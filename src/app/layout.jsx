@@ -47,6 +47,9 @@ export const metadata = {
   },
   verification: {
     google: "wO6fsrP9LMP6dfH2wIbU3wBLUur4Y8lJ_4SlSxcX9Hw",
+    other: {
+      "msvalidate.01": "26B14876AA547DD45F35C5F47798E6B7",
+    },
   },
 };
 
