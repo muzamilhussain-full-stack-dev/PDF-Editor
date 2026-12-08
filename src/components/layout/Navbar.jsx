@@ -35,7 +35,7 @@ export default function Navbar() {
           <span className="text-lg font-bold tracking-tight text-ink">
             Docu
             <span className="text-tangerine-dream-500 dark:text-tangerine-dream-400">
-              Forge
+              Pulce
             </span>
           </span>
           <span className="sr-only">{SITE_CONFIG.name}</span>

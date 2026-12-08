@@ -5,9 +5,9 @@ export const TOOLS_REGISTRY = [
     h1: "Free Online PDF Editor — Edit Text & Annotations Privately",
     shortDescription:
       "Add text, highlights, shapes, and annotations to any PDF directly in your browser with zero server uploads.",
-    seoTitle: "Free Online PDF Editor — Edit PDFs Locally | DocuForge",
+    seoTitle: "Free Online PDF Editor — Edit PDFs Locally | DocuPulce",
     metaDescription:
-      "Edit PDF files free in your browser with DocuForge. Add text, shapes, and highlights locally with zero watermarks or uploads to external servers.",
+      "Edit PDF files free in your browser with DocuPulce. Add text, shapes, and highlights locally with zero watermarks or uploads to external servers.",
     primaryKeyword: "free online pdf editor",
     secondaryKeywords: [
       "edit pdf in browser without uploading",
@@ -40,12 +40,12 @@ export const TOOLS_REGISTRY = [
       {
         question: "Are my PDF files uploaded to a server when I edit them?",
         answer:
-          "No. DocuForge runs 100% client-side using WebAssembly and JavaScript, so your PDF never leaves your device.",
+          "No. DocuPulce runs 100% client-side using WebAssembly and JavaScript, so your PDF never leaves your device.",
       },
       {
         question: "Does the free PDF editor add watermarks to my document?",
         answer:
-          "Never. Every PDF exported from DocuForge is completely free of watermarks, page limits, or signup gates.",
+          "Never. Every PDF exported from DocuPulce is completely free of watermarks, page limits, or signup gates.",
       },
       {
         question: "Can I edit multi-page PDFs on mobile or tablet?",
@@ -66,7 +66,7 @@ export const TOOLS_REGISTRY = [
     h1: "Merge PDF Files Online — Combine Documents Locally",
     shortDescription:
       "Combine multiple PDFs into a single ordered document in seconds, processed entirely on your device.",
-    seoTitle: "Merge PDF Files Free — Private PDF Combiner | DocuForge",
+    seoTitle: "Merge PDF Files Free — Private PDF Combiner | DocuPulce",
     metaDescription:
       "Combine multiple PDF files into one clean document free in your browser. Reorder pages easily and merge PDFs locally with no external server uploads.",
     primaryKeyword: "merge pdf files online free",
@@ -101,7 +101,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Is there a limit on how many PDFs I can merge?",
         answer:
-          "DocuForge imposes no artificial file count limits. Capacity depends only on your device's available browser memory.",
+          "DocuPulce imposes no artificial file count limits. Capacity depends only on your device's available browser memory.",
       },
       {
         question: "Will merging reduce the quality of images or fonts?",
@@ -127,7 +127,7 @@ export const TOOLS_REGISTRY = [
     h1: "Split PDF Pages — Extract Specific Pages Privately",
     shortDescription:
       "Extract individual pages or custom page ranges from a large PDF into separate files right in your browser.",
-    seoTitle: "Split PDF Free — Extract PDF Pages Locally | DocuForge",
+    seoTitle: "Split PDF Free — Extract PDF Pages Locally | DocuPulce",
     metaDescription:
       "Split PDF documents and extract specific page ranges free in your browser. Keep sensitive files private with 100% local client-side PDF tools.",
     primaryKeyword: "split pdf pages online free",
@@ -162,12 +162,12 @@ export const TOOLS_REGISTRY = [
       {
         question: "How do I extract non-consecutive pages from a PDF?",
         answer:
-          "Specify comma-separated page numbers or ranges such as 1, 4-6, 9, and DocuForge will bundle only those pages.",
+          "Specify comma-separated page numbers or ranges such as 1, 4-6, 9, and DocuPulce will bundle only those pages.",
       },
       {
         question: "Does splitting a PDF alter the original file?",
         answer:
-          "No. Your original file on disk remains untouched; DocuForge creates a brand-new PDF for download.",
+          "No. Your original file on disk remains untouched; DocuPulce creates a brand-new PDF for download.",
       },
       {
         question: "Are large PDFs supported?",
@@ -177,7 +177,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Do I need an account to split PDFs?",
         answer:
-          "No account, email, or subscription is required to use any DocuForge tool.",
+          "No account, email, or subscription is required to use any DocuPulce tool.",
       },
     ],
     relatedSlugs: ["merge-pdf", "organize-pdf", "rotate-pdf"],
@@ -188,7 +188,7 @@ export const TOOLS_REGISTRY = [
     h1: "Sign PDF Online — Draw or Type Signatures Locally",
     shortDescription:
       "Create handwritten or typed signatures and place them cleanly on contracts and forms without cloud storage.",
-    seoTitle: "Sign PDF Free Online — Private PDF Signature | DocuForge",
+    seoTitle: "Sign PDF Free Online — Private PDF Signature | DocuPulce",
     metaDescription:
       "Sign PDF documents free in your browser with drawn or typed signatures. Keep contracts private with local client-side signing and zero cloud uploads.",
     primaryKeyword: "sign pdf online free",
@@ -233,10 +233,10 @@ export const TOOLS_REGISTRY = [
       {
         question: "Will the signed PDF open properly in Adobe Acrobat and Preview?",
         answer:
-          "Yes. DocuForge embeds your signature into standard PDF syntax compatible with all major PDF viewers.",
+          "Yes. DocuPulce embeds your signature into standard PDF syntax compatible with all major PDF viewers.",
       },
       {
-        question: "Is signing a PDF on DocuForge free?",
+        question: "Is signing a PDF on DocuPulce free?",
         answer:
           "Yes, completely free with unlimited documents and no hidden subscription walls.",
       },
@@ -249,7 +249,7 @@ export const TOOLS_REGISTRY = [
     h1: "Organize PDF Pages — Reorder & Delete Pages Locally",
     shortDescription:
       "Rearrange page order, remove unwanted blank pages, and clean up multi-page PDFs in one visual grid.",
-    seoTitle: "Organize PDF Pages Free — Reorder & Delete | DocuForge",
+    seoTitle: "Organize PDF Pages Free — Reorder & Delete | DocuPulce",
     metaDescription:
       "Reorder, rearrange, and delete PDF pages free in your browser. Organize multi-page documents privately on your own device with zero server uploads.",
     primaryKeyword: "organize pdf pages online",
@@ -310,7 +310,7 @@ export const TOOLS_REGISTRY = [
     h1: "Rotate PDF Pages — Fix Upside-Down Scans Instantly",
     shortDescription:
       "Rotate individual PDF pages or entire documents 90°, 180°, or 270° and save the corrected orientation.",
-    seoTitle: "Rotate PDF Pages Free — Fix Orientation | DocuForge",
+    seoTitle: "Rotate PDF Pages Free — Fix Orientation | DocuPulce",
     metaDescription:
       "Rotate individual PDF pages or whole documents 90, 180, or 270 degrees free online. Fix sideways scans locally in your browser with full privacy.",
     primaryKeyword: "rotate pdf pages online free",
@@ -345,7 +345,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Is the rotation permanent when I open the PDF later?",
         answer:
-          "Yes. DocuForge updates the page rotation metadata inside the PDF file itself so it stays upright everywhere.",
+          "Yes. DocuPulce updates the page rotation metadata inside the PDF file itself so it stays upright everywhere.",
       },
       {
         question: "Can I rotate just one page instead of the whole document?",
@@ -371,7 +371,7 @@ export const TOOLS_REGISTRY = [
     h1: "Watermark PDF — Stamp Custom Text Overlays Locally",
     shortDescription:
       "Add customizable diagonal or centered text watermarks like CONFIDENTIAL or DRAFT to every page.",
-    seoTitle: "Add Watermark to PDF Free — Local PDF Stamp | DocuForge",
+    seoTitle: "Add Watermark to PDF Free — Local PDF Stamp | DocuPulce",
     metaDescription:
       "Stamp custom text watermarks onto PDF pages free in your browser. Control opacity, angle, and color locally without uploading any sensitive files.",
     primaryKeyword: "add watermark to pdf free",
@@ -432,7 +432,7 @@ export const TOOLS_REGISTRY = [
     h1: "Convert Images to PDF — JPG & PNG to PDF Locally",
     shortDescription:
       "Turn JPG, PNG, or WebP photos and scans into a crisp, multi-page PDF right in your browser.",
-    seoTitle: "Image to PDF Converter Free — JPG & PNG | DocuForge",
+    seoTitle: "Image to PDF Converter Free — JPG & PNG | DocuPulce",
     metaDescription:
       "Convert JPG, PNG, and WebP images to a clean PDF free in your browser. Arrange photo order and build multi-page PDFs locally with zero cloud uploads.",
     primaryKeyword: "image to pdf converter free",
@@ -467,7 +467,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Which image formats can I convert to PDF?",
         answer:
-          "DocuForge supports standard web image formats including JPG, JPEG, PNG, and WebP.",
+          "DocuPulce supports standard web image formats including JPG, JPEG, PNG, and WebP.",
       },
       {
         question: "Can I combine multiple photos into one multi-page PDF?",

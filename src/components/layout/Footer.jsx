@@ -26,7 +26,7 @@ export default function Footer() {
               <span className="text-base font-bold tracking-tight text-ink">
                 Docu
                 <span className="text-tangerine-dream-500 dark:text-tangerine-dream-400">
-                  Forge
+                  Pulce
                 </span>
               </span>
             </Link>

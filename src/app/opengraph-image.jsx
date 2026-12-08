@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "DocuForge — Free Online PDF Editor & Browser Toolkit";
+export const alt = "DocuPulce — Free Online PDF Editor & Browser Toolkit";
 
 export const size = {
   width: 1200,
@@ -60,7 +60,7 @@ export default function OpenGraphImage() {
                 fontWeight: 800,
               }}
             >
-              DF
+              DP
             </div>
             <div
               style={{
@@ -71,7 +71,7 @@ export default function OpenGraphImage() {
               }}
             >
               <span>Docu</span>
-              <span style={{ color: "#f15a0e" }}>Forge</span>
+              <span style={{ color: "#f15a0e" }}>Pulce</span>
             </div>
           </div>
 

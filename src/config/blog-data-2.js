@@ -2,7 +2,7 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-rearrange-and-delete-pdf-pages-in-browser",
     title: "How to Rearrange, Duplicate, and Delete PDF Pages in Your Browser",
-    seoTitle: "Rearrange & Delete PDF Pages in Browser | DocuForge",
+    seoTitle: "Rearrange & Delete PDF Pages in Browser | DocuPulce",
     metaDescription:
       "Visually reorder, duplicate, and delete unwanted PDF pages directly in your browser. Organize multi-page documents privately with zero server uploads.",
     targetKeyword: "rearrange and delete pdf pages in browser",
@@ -23,7 +23,7 @@ export const BLOG_POSTS_PART_2 = [
         heading: "Why Visual Thumbnails Make Organizing PDFs Effortless",
         paragraphs: [
           "Trying to reorder pages by typing page numbers blindly is error-prone, especially when dealing with scanned packets where blank backsides or misordered exhibits are mixed in. Seeing crisp thumbnail previews of every page lets you spot blank sheets, upside-down scans, and out-of-sequence sections at a glance.",
-          "With DocuForge's Organize PDF workspace, your browser renders each page locally onto an HTML5 canvas thumbnail so you can inspect and restructure the entire document without uploading a single page.",
+          "With DocuPulce's Organize PDF workspace, your browser renders each page locally onto an HTML5 canvas thumbnail so you can inspect and restructure the entire document without uploading a single page.",
         ],
         bullets: [
           "Spot blank duplex-scan pages immediately.",
@@ -49,7 +49,7 @@ export const BLOG_POSTS_PART_2 = [
         heading: "Step-by-Step: Organizing a PDF Locally",
         paragraphs: [
           "Open Organize PDF and drop your document into the upload zone. Wait a moment as local thumbnails render in browser memory. Arrange the cards using the left/right arrows, duplicate or delete any sheets as needed, and click Save Organized PDF.",
-          "DocuForge uses pdf-lib's copyPages() engine to assemble the finalized document in your exact new sequence and downloads organized-document.pdf immediately.",
+          "DocuPulce uses pdf-lib's copyPages() engine to assemble the finalized document in your exact new sequence and downloads organized-document.pdf immediately.",
         ],
         bullets: [
           "Step 1: Load your PDF to generate local page thumbnails.",
@@ -92,7 +92,7 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-rotate-pdf-pages-permanently-and-save",
     title: "How to Rotate PDF Pages Permanently and Save the Correct Orientation",
-    seoTitle: "Rotate PDF Pages Permanently & Save | DocuForge",
+    seoTitle: "Rotate PDF Pages Permanently & Save | DocuPulce",
     metaDescription:
       "Fix sideways and upside-down PDF scans permanently in your browser. Rotate individual pages or entire documents 90 or 180 degrees with full privacy.",
     targetKeyword: "rotate pdf pages permanently and save",
@@ -125,7 +125,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Rotating Single Pages vs. Bulk-Rotating Entire Scans",
         paragraphs: [
-          "Scanned packets often mix portrait letters with landscape spreadsheets or upside-down receipts. DocuForge's Rotate PDF tool gives you both bulk controls and per-page controls in one view.",
+          "Scanned packets often mix portrait letters with landscape spreadsheets or upside-down receipts. DocuPulce's Rotate PDF tool gives you both bulk controls and per-page controls in one view.",
           "Use Rotate All 90° Right or Rotate All 90° Left when an entire batch was fed into a scanner sideways. For mixed documents, click the individual Rotate 90° button beneath only the specific pages that need adjustment, watching the live thumbnail preview spin in real time.",
         ],
         bullets: [
@@ -165,7 +165,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Will rotating a PDF make scanned text blurry?",
         answer:
-          "No. DocuForge updates PDF page rotation metadata without re-compressing or rasterizing images.",
+          "No. DocuPulce updates PDF page rotation metadata without re-compressing or rasterizing images.",
       },
       {
         question: "Can I rotate just page 3 of a 10-page PDF?",
@@ -182,7 +182,7 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-add-confidential-watermark-to-pdf-documents",
     title: "How to Add a CONFIDENTIAL Watermark to PDF Documents Locally",
-    seoTitle: "Add CONFIDENTIAL Watermark to PDF Locally | DocuForge",
+    seoTitle: "Add CONFIDENTIAL Watermark to PDF Locally | DocuPulce",
     metaDescription:
       "Stamp customizable CONFIDENTIAL, DRAFT, or DO NOT COPY watermarks onto PDF pages locally in your browser with adjustable opacity, angle, and color.",
     targetKeyword: "add confidential watermark to pdf",
@@ -260,7 +260,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Does the watermark apply to every page automatically?",
         answer:
-          "Yes. DocuForge centers and stamps your watermark across every page in the PDF.",
+          "Yes. DocuPulce centers and stamps your watermark across every page in the PDF.",
       },
       {
         question: "Are my confidential drafts uploaded during watermarking?",
@@ -272,7 +272,7 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-convert-jpg-png-webp-images-into-one-pdf",
     title: "How to Convert JPG, PNG, and WebP Images Into One Clean PDF",
-    seoTitle: "Convert JPG, PNG & WebP Images to PDF | DocuForge",
+    seoTitle: "Convert JPG, PNG & WebP Images to PDF | DocuPulce",
     metaDescription:
       "Turn JPG, PNG, and WebP photos, receipts, and screenshots into a single multi-page PDF locally in your browser with custom page sizes and margins.",
     targetKeyword: "convert jpg png webp to pdf",
@@ -306,7 +306,7 @@ export const BLOG_POSTS_PART_2 = [
         heading: "Choosing Page Size: Fit to Image vs. A4 vs. US Letter",
         paragraphs: [
           "Different workflows call for different page geometry. Choose Fit to Image when compiling digital design mockups or high-res screenshots where you want each PDF page to match the exact aspect ratio of the photo without white bars.",
-          "Choose A4 (595 × 842 pt) or US Letter (612 × 792 pt) when assembling documents meant for printing, HR onboarding, or expense reimbursement. DocuForge scales each image proportionally inside your chosen margin (None, Small, or Medium) so portraits and landscapes never stretch or distort.",
+          "Choose A4 (595 × 842 pt) or US Letter (612 × 792 pt) when assembling documents meant for printing, HR onboarding, or expense reimbursement. DocuPulce scales each image proportionally inside your chosen margin (None, Small, or Medium) so portraits and landscapes never stretch or distort.",
         ],
         bullets: [
           "Fit to Image: Zero cropping or letterboxing; ideal for screen viewing.",
@@ -318,7 +318,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "How WebP Images Are Handled Privately in the Browser",
         paragraphs: [
-          "Standard PDF specifications natively embed JPEG and PNG byte streams rather than WebP. To support WebP without uploading your files, DocuForge decodes WebP (and PNG) images onto a local offscreen HTML5 canvas, exports lossless PNG bytes in browser memory, and embeds them cleanly via pdf-lib—while embedding JPEGs directly for maximum speed.",
+          "Standard PDF specifications natively embed JPEG and PNG byte streams rather than WebP. To support WebP without uploading your files, DocuPulce decodes WebP (and PNG) images onto a local offscreen HTML5 canvas, exports lossless PNG bytes in browser memory, and embeds them cleanly via pdf-lib—while embedding JPEGs directly for maximum speed.",
         ],
         bullets: [
           "JPEG files embed directly via embedJpg() with zero re-encoding.",
@@ -349,7 +349,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Will my photos be stretched if they have different aspect ratios?",
         answer:
-          "No. DocuForge scales each image proportionally to fit inside the selected page dimensions and margins without distortion.",
+          "No. DocuPulce scales each image proportionally to fit inside the selected page dimensions and margins without distortion.",
       },
       {
         question: "Are my personal photos or ID scans uploaded anywhere?",
@@ -361,7 +361,7 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "pdf-vs-pdfa-which-document-format-should-you-use",
     title: "PDF vs. PDF/A: Which Document Format Should You Use in 2026?",
-    seoTitle: "PDF vs. PDF/A: Which Format Should You Use? | DocuForge",
+    seoTitle: "PDF vs. PDF/A: Which Format Should You Use? | DocuPulce",
     metaDescription:
       "Compare standard PDF vs. archival PDF/A formats. Learn when to use standard PDFs for editing and sharing, and when PDF/A is required for long-term archiving.",
     targetKeyword: "pdf vs pdfa which format to use",
@@ -414,7 +414,7 @@ export const BLOG_POSTS_PART_2 = [
           "Court Filings & Permanent Records: Convert final copy to PDF/A.",
           "File Size: Standard PDF is usually smaller; PDF/A embeds full font subsets and ICC profiles.",
         ],
-        tip: "Complete all merging, splitting, signing, and watermarking in DocuForge before archiving a final copy.",
+        tip: "Complete all merging, splitting, signing, and watermarking in DocuPulce before archiving a final copy.",
       },
       {
         heading: "Best Practices for Future-Proofing Your Documents",
@@ -426,7 +426,7 @@ export const BLOG_POSTS_PART_2 = [
           "Use descriptive, dated filenames for long-term folders.",
           "Verify exported PDFs in a standalone viewer before archiving.",
         ],
-        tip: "Need to prepare a multi-document packet before archiving? Merge and organize pages locally with DocuForge first.",
+        tip: "Need to prepare a multi-document packet before archiving? Merge and organize pages locally with DocuPulce first.",
       },
     ],
     faqs: [

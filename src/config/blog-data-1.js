@@ -2,7 +2,7 @@ export const BLOG_POSTS_PART_1 = [
   {
     slug: "how-to-edit-pdf-online-without-uploading",
     title: "How to Edit a PDF Online Without Uploading Your Files to a Server",
-    seoTitle: "Edit PDF Online Without Uploading Files | DocuForge",
+    seoTitle: "Edit PDF Online Without Uploading Files | DocuPulce",
     metaDescription:
       "Learn how to edit PDF documents directly in your browser without uploading sensitive files to cloud servers. Step-by-step client-side PDF editing guide.",
     targetKeyword: "edit pdf online without uploading",
@@ -51,7 +51,7 @@ export const BLOG_POSTS_PART_1 = [
       {
         heading: "Step-by-Step: Editing a PDF Locally in Your Browser",
         paragraphs: [
-          "Editing a PDF without uploading takes under a minute once you know the workflow. Start by opening the DocuForge PDF Editor and dragging your document into the upload zone or selecting it from Finder or File Explorer.",
+          "Editing a PDF without uploading takes under a minute once you know the workflow. Start by opening the DocuPulce PDF Editor and dragging your document into the upload zone or selecting it from Finder or File Explorer.",
           "Once your pages render in the scrollable workspace, choose the tool you need from the sticky top toolbar. Use Add Text to click anywhere on a page and type names, dates, or form responses. Switch to Highlight to mark key clauses, or Freehand Draw to circle figures and sketch quick callouts.",
           "If you need to reposition an annotation, switch back to Select / Move, drag the object to its exact spot, or press Delete/Backspace to remove it cleanly. When everything looks right, click Download Edited PDF to save the updated file straight to your Downloads folder.",
         ],
@@ -86,7 +86,7 @@ export const BLOG_POSTS_PART_1 = [
       {
         question: "Will editing a PDF in my browser reduce text sharpness?",
         answer:
-          "No. DocuForge preserves your original PDF pages intact and overlays high-DPI annotations onto them during export.",
+          "No. DocuPulce preserves your original PDF pages intact and overlays high-DPI annotations onto them during export.",
       },
       {
         question: "Is there a watermark or page limit on edited PDFs?",
@@ -98,7 +98,7 @@ export const BLOG_POSTS_PART_1 = [
   {
     slug: "how-to-sign-a-pdf-electronically-without-printing",
     title: "How to Sign a PDF Electronically Without Printing or Scanning",
-    seoTitle: "Sign a PDF Electronically Without Printing | DocuForge",
+    seoTitle: "Sign a PDF Electronically Without Printing | DocuPulce",
     metaDescription:
       "Sign contracts, leases, and onboarding forms electronically in your browser without printing or uploading files. Complete guide to private PDF signing.",
     targetKeyword: "sign pdf electronically without printing",
@@ -131,7 +131,7 @@ export const BLOG_POSTS_PART_1 = [
       {
         heading: "Drawing vs. Typing Your Electronic Signature",
         paragraphs: [
-          "DocuForge supports two fast ways to create a signature: drawing freehand or typing your full name in a clean italic serif script. Each method works well depending on your device and personal preference.",
+          "DocuPulce supports two fast ways to create a signature: drawing freehand or typing your full name in a clean italic serif script. Each method works well depending on your device and personal preference.",
           "If you are using a laptop trackpad, touchscreen, or stylus, the Draw Signature pad captures natural pen strokes with smooth line joins. Choose Midnight Ink for formal contracts or Pearl Aqua for internal approvals. If you are on a desktop mouse and want a uniform, legible look, switch to Type Signature to generate a balanced cursive-style signature on a transparent background.",
         ],
         bullets: [
@@ -144,7 +144,7 @@ export const BLOG_POSTS_PART_1 = [
       {
         heading: "Adding Dates, Initials, and Printed Names Alongside Your Signature",
         paragraphs: [
-          "Most contracts require more than a signature alone—you often need to fill in the current date, your printed name, or your job title on neighboring lines. Because DocuForge's Sign PDF workspace includes full text tools, you can complete the entire signature block in one pass.",
+          "Most contracts require more than a signature alone—you often need to fill in the current date, your printed name, or your job title on neighboring lines. Because DocuPulce's Sign PDF workspace includes full text tools, you can complete the entire signature block in one pass.",
           "After inserting your signature image and resizing its corner handles to fit the signature line, click Add Text in the top toolbar to place your printed name and date. Use the Select / Move tool to nudge each element into alignment before exporting.",
         ],
         bullets: [
@@ -169,7 +169,7 @@ export const BLOG_POSTS_PART_1 = [
     ],
     faqs: [
       {
-        question: "Does DocuForge store my signature image after I close the tab?",
+        question: "Does DocuPulce store my signature image after I close the tab?",
         answer:
           "No. Your signature is generated on a local HTML5 canvas in temporary memory and disappears as soon as you leave or refresh the page.",
       },
@@ -188,7 +188,7 @@ export const BLOG_POSTS_PART_1 = [
   {
     slug: "are-online-pdf-editors-safe-privacy-guide",
     title: "Are Online PDF Editors Safe? A 2026 Privacy & Security Guide",
-    seoTitle: "Are Online PDF Editors Safe? 2026 Privacy Guide | DocuForge",
+    seoTitle: "Are Online PDF Editors Safe? 2026 Privacy Guide | DocuPulce",
     metaDescription:
       "Understand the security risks of cloud PDF uploaders and learn how to spot truly private client-side PDF tools that keep your files in browser memory.",
     targetKeyword: "are online pdf editors safe",
@@ -222,7 +222,7 @@ export const BLOG_POSTS_PART_1 = [
         heading: "Client-Side vs. Server-Side Processing Explained",
         paragraphs: [
           "In a server-side architecture, your browser sends a POST request containing your PDF binary, waits for a remote worker to process it, and downloads the result. Bandwidth limits, server queues, and retention policies all apply.",
-          "In a client-side architecture like DocuForge, your browser downloads the lightweight JavaScript and WebAssembly engine once, and every PDF operation runs inside your device's local RAM. Your CPU renders pages, merges byte streams, or stamps watermarks directly—with zero file bytes ever transmitted over the network.",
+          "In a client-side architecture like DocuPulce, your browser downloads the lightweight JavaScript and WebAssembly engine once, and every PDF operation runs inside your device's local RAM. Your CPU renders pages, merges byte streams, or stamps watermarks directly—with zero file bytes ever transmitted over the network.",
         ],
         bullets: [
           "Zero data-in-transit exposure for your PDF contents.",
@@ -242,7 +242,7 @@ export const BLOG_POSTS_PART_1 = [
           "Step 2: Load a test PDF and perform an action like Merge or Rotate.",
           "Step 3: Confirm no outgoing upload payload carries your PDF bytes.",
         ],
-        tip: "DocuForge's network activity after page load is zero for file processing—every byte stays in your tab.",
+        tip: "DocuPulce's network activity after page load is zero for file processing—every byte stays in your tab.",
       },
       {
         heading: "Practical Security Checklist for Everyday Document Work",
@@ -264,7 +264,7 @@ export const BLOG_POSTS_PART_1 = [
           "Because files never leave your local device or touch third-party storage, client-side tools avoid cloud transmission risks. Always follow your organization's specific device policies.",
       },
       {
-        question: "Why does DocuForge show ads if it doesn't charge subscriptions?",
+        question: "Why does DocuPulce show ads if it doesn't charge subscriptions?",
         answer:
           "Non-intrusive advertising funds hosting and development while keeping all PDF tools 100% free and watermark-free. Ad scripts never have access to files opened in your local workspace.",
       },
@@ -278,7 +278,7 @@ export const BLOG_POSTS_PART_1 = [
   {
     slug: "how-to-merge-pdf-files-free-on-windows-and-mac",
     title: "How to Merge PDF Files Free on Windows and Mac Without Software",
-    seoTitle: "Merge PDF Files Free on Windows & Mac | DocuForge",
+    seoTitle: "Merge PDF Files Free on Windows & Mac | DocuPulce",
     metaDescription:
       "Combine multiple PDF files into one ordered document free on Windows, Mac, or Chromebook without installing software or uploading files to the cloud.",
     targetKeyword: "merge pdf files free windows and mac",
@@ -322,7 +322,7 @@ export const BLOG_POSTS_PART_1 = [
         tip: "If one of your source PDFs has upside-down pages, fix its orientation in Rotate PDF before merging.",
       },
       {
-        heading: "Step-by-Step: Combining Multiple PDFs with DocuForge",
+        heading: "Step-by-Step: Combining Multiple PDFs with DocuPulce",
         paragraphs: [
           "Open the Merge PDF tool and drop two or more PDFs into the upload box, or click Select PDF Files to pick them together. Each file appears in the Merge Queue with its filename, file size, and total page count.",
           "Use the Move Up and Move Down arrows to arrange your documents in the exact order you want them to appear. Need to include another file? Drop it directly onto the queue or click Add More PDFs. When ready, click Merge PDFs to download merged-document.pdf instantly.",
@@ -351,7 +351,7 @@ export const BLOG_POSTS_PART_1 = [
       {
         question: "Does merging PDFs reduce image resolution or text quality?",
         answer:
-          "No. DocuForge copies PDF page objects losslessly without re-compressing images or rasterizing text.",
+          "No. DocuPulce copies PDF page objects losslessly without re-compressing images or rasterizing text.",
       },
       {
         question: "Is there a maximum number of PDFs I can merge?",
@@ -368,7 +368,7 @@ export const BLOG_POSTS_PART_1 = [
   {
     slug: "how-to-split-and-extract-pages-from-pdf-securely",
     title: "How to Split a PDF and Extract Specific Pages Securely",
-    seoTitle: "Split a PDF & Extract Pages Securely | DocuForge",
+    seoTitle: "Split a PDF & Extract Pages Securely | DocuPulce",
     metaDescription:
       "Learn how to split large PDFs and extract custom page ranges or individual pages locally in your browser without uploading confidential documents.",
     targetKeyword: "split pdf and extract pages securely",
@@ -414,7 +414,7 @@ export const BLOG_POSTS_PART_1 = [
       {
         heading: "Step-by-Step: Extracting Pages Locally",
         paragraphs: [
-          "Open Split PDF and select or drop your source document. DocuForge immediately displays the filename, file size, and total page count.",
+          "Open Split PDF and select or drop your source document. DocuPulce immediately displays the filename, file size, and total page count.",
           "To extract a custom range, type your desired page numbers into the input box (for example, 2-5, 9) and click Extract Range as PDF to download extracted-pages.pdf. To save a single page, simply click its Page button in the grid below.",
         ],
         bullets: [
@@ -427,7 +427,7 @@ export const BLOG_POSTS_PART_1 = [
       {
         heading: "Keeping Extracted Pages Private and Compliant",
         paragraphs: [
-          "Because DocuForge processes page extraction via local pdf-lib byte copying in browser memory, neither the discarded pages nor the extracted pages ever touch an external server. This makes it safe for HR records, legal discovery, and client deliverables.",
+          "Because DocuPulce processes page extraction via local pdf-lib byte copying in browser memory, neither the discarded pages nor the extracted pages ever touch an external server. This makes it safe for HR records, legal discovery, and client deliverables.",
         ],
         bullets: [
           "Original PDF remains unmodified on your computer.",
@@ -446,7 +446,7 @@ export const BLOG_POSTS_PART_1 = [
       {
         question: "Does splitting a PDF change or delete pages from my original file?",
         answer:
-          "No. Your original file on disk is never altered; DocuForge creates a separate new PDF for download.",
+          "No. Your original file on disk is never altered; DocuPulce creates a separate new PDF for download.",
       },
       {
         question: "Are bookmarks and text searchability preserved?",

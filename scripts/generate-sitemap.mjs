@@ -13,7 +13,7 @@ const rootDir = path.resolve(__dirname, "..");
 const baseUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   SITE_CONFIG.url ||
-  "https://docuforge.duckdns.org"
+  "https://docupulce.dev"
 ).replace(/\/$/, "");
 
 const BLOG_POSTS = [...BLOG_POSTS_PART_1, ...BLOG_POSTS_PART_2];
