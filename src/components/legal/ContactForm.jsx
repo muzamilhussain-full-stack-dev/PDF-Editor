@@ -5,7 +5,10 @@ import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 
 // Submissions are handled by Netlify Forms (free tier). Netlify detects
 // the form from the static copy in public/__forms.html at deploy time;
-// this component posts the same fields to "/" with form-name=contact.
+// this component posts the same fields to "/__forms.html" with
+// form-name=contact. Posting to "/" does not reach Netlify Forms on a
+// Next.js site (the request is handled by the Next.js runtime instead),
+// which was verified live on 2026-12-14.
 export default function ContactForm({ contactEmail = "support@docupulce.dev" }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -27,7 +30,7 @@ export default function ContactForm({ contactEmail = "support@docupulce.dev" }) 
         topic,
         message: message.trim(),
       });
-      const response = await fetch("/", {
+      const response = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body.toString(),
