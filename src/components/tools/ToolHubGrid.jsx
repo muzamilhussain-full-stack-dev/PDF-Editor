@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import ToolIcon, { toolAccentClass } from "@/components/tools/ToolIcon";
+import ToolIcon, { toolAccentClass, toolTintClass } from "@/components/tools/ToolIcon";
 
 const CATEGORIES = [
   { id: "all", label: "All Tools" },
@@ -26,7 +26,7 @@ export default function ToolHubGrid({ tools }) {
         <div className="max-w-2xl">
           <h2
             id="tools-grid-heading"
-            className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+            className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
           >
             Every tool you need to work with PDFs
           </h2>
@@ -50,9 +50,9 @@ export default function ToolHubGrid({ tools }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category.id)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-full px-5 py-2.5 text-sm font-bold transition-all ${
                   isActive
-                    ? "bg-ink text-card"
+                    ? "bg-midnight-violet-900 text-white shadow-lg"
                     : "border border-line bg-card text-ink-muted hover:border-ink-muted hover:text-ink"
                 }`}
               >
@@ -68,18 +68,18 @@ export default function ToolHubGrid({ tools }) {
           <Link
             key={tool.slug}
             href={`/tools/${tool.slug}`}
-            className="group relative flex h-full flex-col rounded-xl border border-line bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink-muted/50 hover:shadow-[0_10px_30px_-12px_rgba(23,27,30,0.25)]"
+            className={`group relative flex h-full flex-col rounded-3xl border-2 border-transparent p-6 transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-20px_rgba(15,30,58,0.45)] ${toolTintClass(tool.slug)}`}
           >
             <ArrowUpRight
-              className="absolute right-5 top-5 h-4 w-4 text-ink-muted opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              className="absolute right-5 top-5 h-5 w-5 text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
               aria-hidden="true"
             />
             <span
-              className={`mb-5 inline-flex h-12 w-12 items-center justify-center rounded-lg ${toolAccentClass(tool.slug)}`}
+              className={`mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110 ${toolAccentClass(tool.slug)}`}
             >
-              <ToolIcon name={tool.iconName} className="h-6 w-6" />
+              <ToolIcon name={tool.iconName} className="h-7 w-7" />
             </span>
-            <h3 className="text-base font-semibold tracking-tight text-ink">
+            <h3 className="text-lg font-extrabold tracking-tight text-ink">
               {tool.title}
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">

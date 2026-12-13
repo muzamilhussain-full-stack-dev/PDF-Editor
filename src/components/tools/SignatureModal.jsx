@@ -132,7 +132,7 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
     >
       <div className="w-full max-w-lg rounded-2xl border border-line bg-card p-6 text-ink shadow-2xl">
         <div className="flex items-center justify-between border-b border-line pb-4">
-          <h2 id="signature-modal-title" className="text-lg font-bold text-ink">
+          <h2 id="signature-modal-title" className="truncate text-lg font-extrabold tracking-tight text-ink sm:text-xl">
             Create Your Signature
           </h2>
           <button

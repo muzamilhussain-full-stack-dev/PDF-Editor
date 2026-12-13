@@ -3,7 +3,7 @@ import { ChevronRight, ShieldCheck, Lock, Cpu, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import JsonLd from "@/components/seo/JsonLd";
-import ToolIcon, { toolAccentClass } from "@/components/tools/ToolIcon";
+import ToolIcon, { toolAccentClass, toolTintClass } from "@/components/tools/ToolIcon";
 import { getBlogPostBySlug } from "@/config/blog-posts";
 
 export default function ToolPageShell({ tool, children }) {
@@ -15,7 +15,7 @@ export default function ToolPageShell({ tool, children }) {
   const guide = tool.guideSlug ? getBlogPostBySlug(tool.guideSlug) : null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <JsonLd
         softwareApp={{
           name: `${tool.title} — ${SITE_CONFIG.name}`,
@@ -56,14 +56,14 @@ export default function ToolPageShell({ tool, children }) {
       </nav>
 
       {/* Tool Header */}
-      <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-start">
+      <header className={`mb-6 flex flex-col gap-5 rounded-[2rem] border-2 border-transparent p-6 sm:flex-row sm:items-center sm:p-8 ${toolTintClass(tool.slug)}`}>
         <span
-          className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${toolAccentClass(tool.slug)}`}
+          className={`inline-flex h-20 w-20 shrink-0 -rotate-3 items-center justify-center rounded-3xl ${toolAccentClass(tool.slug)}`}
         >
-          <ToolIcon name={tool.iconName} className="h-7 w-7" />
+          <ToolIcon name={tool.iconName} className="h-10 w-10" />
         </span>
         <div className="min-w-0">
-          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
             {tool.h1}
           </h1>
           <p className="mt-2 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -80,8 +80,11 @@ export default function ToolPageShell({ tool, children }) {
       </header>
 
       {/* Interactive Tool Workspace */}
-      <section aria-label={`${tool.title} workspace`} className="mb-12">
-        {children}
+      <section
+        aria-label={`${tool.title} workspace`}
+        className="relative left-1/2 mb-14 w-[100vw] -translate-x-1/2 px-3 sm:px-6"
+      >
+        <div className="mx-auto max-w-[1500px]">{children}</div>
       </section>
 
       {tool.longDescription ? (
@@ -233,11 +236,11 @@ export default function ToolPageShell({ tool, children }) {
               <Link
                 key={rel.slug}
                 href={`/tools/${rel.slug}`}
-                className="group flex flex-col justify-between rounded-xl border border-line bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink-muted/50 hover:shadow-[0_10px_30px_-12px_rgba(23,27,30,0.25)]"
+                className={`group flex flex-col justify-between rounded-3xl border-2 border-transparent p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_40px_-20px_rgba(15,30,58,0.45)] ${toolTintClass(rel.slug)}`}
               >
                 <div>
                   <div
-                    className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg ${toolAccentClass(rel.slug)}`}
+                    className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl ${toolAccentClass(rel.slug)}`}
                   >
                     <ToolIcon name={rel.iconName} className="h-5 w-5" />
                   </div>

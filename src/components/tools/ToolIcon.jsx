@@ -25,34 +25,42 @@ const ICON_MAP = {
   ListOrdered,
 };
 
-/** Flat, muted accent tile per tool — one recognisable colour per tool. */
+/** Saturated solid identity tile per tool — white icon, recognisable colour. */
 export const TOOL_ACCENT_CLASSES = {
-  "edit-pdf":
-    "bg-teal-100 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300",
-  "merge-pdf":
-    "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300",
-  "split-pdf":
-    "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
-  "sign-pdf":
-    "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300",
-  "organize-pdf":
-    "bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300",
-  "rotate-pdf":
-    "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
-  "watermark-pdf":
-    "bg-slate-200 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300",
-  "image-to-pdf":
-    "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
-  "pdf-to-jpg":
-    "bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300",
-  "add-page-numbers":
-    "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300",
+  "edit-pdf": "bg-red-500 text-white shadow-lg shadow-red-500/40",
+  "merge-pdf": "bg-orange-500 text-white shadow-lg shadow-orange-500/40",
+  "split-pdf": "bg-rose-500 text-white shadow-lg shadow-rose-500/40",
+  "sign-pdf": "bg-indigo-600 text-white shadow-lg shadow-indigo-600/40",
+  "organize-pdf": "bg-sky-500 text-white shadow-lg shadow-sky-500/40",
+  "rotate-pdf": "bg-amber-500 text-white shadow-lg shadow-amber-500/40",
+  "watermark-pdf": "bg-slate-600 text-white shadow-lg shadow-slate-600/40",
+  "image-to-pdf": "bg-emerald-500 text-white shadow-lg shadow-emerald-500/40",
+  "pdf-to-jpg": "bg-violet-600 text-white shadow-lg shadow-violet-600/40",
+  "add-page-numbers": "bg-cyan-600 text-white shadow-lg shadow-cyan-600/40",
 };
+
+/** Soft tinted card background per tool, for homepage/related cards. */
+export const TOOL_TINT_CLASSES = {
+  "edit-pdf": "bg-red-50 hover:border-red-300 dark:bg-red-500/10 dark:hover:border-red-400/50",
+  "merge-pdf": "bg-orange-50 hover:border-orange-300 dark:bg-orange-500/10 dark:hover:border-orange-400/50",
+  "split-pdf": "bg-rose-50 hover:border-rose-300 dark:bg-rose-500/10 dark:hover:border-rose-400/50",
+  "sign-pdf": "bg-indigo-50 hover:border-indigo-300 dark:bg-indigo-500/10 dark:hover:border-indigo-400/50",
+  "organize-pdf": "bg-sky-50 hover:border-sky-300 dark:bg-sky-500/10 dark:hover:border-sky-400/50",
+  "rotate-pdf": "bg-amber-50 hover:border-amber-300 dark:bg-amber-500/10 dark:hover:border-amber-400/50",
+  "watermark-pdf": "bg-slate-100 hover:border-slate-300 dark:bg-slate-500/10 dark:hover:border-slate-400/50",
+  "image-to-pdf": "bg-emerald-50 hover:border-emerald-300 dark:bg-emerald-500/10 dark:hover:border-emerald-400/50",
+  "pdf-to-jpg": "bg-violet-50 hover:border-violet-300 dark:bg-violet-500/10 dark:hover:border-violet-400/50",
+  "add-page-numbers": "bg-cyan-50 hover:border-cyan-300 dark:bg-cyan-500/10 dark:hover:border-cyan-400/50",
+};
+
+export function toolTintClass(slug) {
+  return TOOL_TINT_CLASSES[slug] || "bg-card hover:border-ink-muted/50";
+}
 
 export function toolAccentClass(slug) {
   return (
     TOOL_ACCENT_CLASSES[slug] ||
-    "bg-pearl-aqua-100 text-pearl-aqua-700 dark:bg-pearl-aqua-500/15 dark:text-pearl-aqua-300"
+    "bg-red-500 text-white shadow-lg shadow-red-500/40"
   );
 }
 

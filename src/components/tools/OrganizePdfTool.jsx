@@ -165,25 +165,25 @@ export default function OrganizePdfTool() {
             const f = e.dataTransfer.files?.[0];
             if (f) handleFile(f);
           }}
-          className={`flex min-h-[420px] flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors sm:min-h-[480px] sm:px-12 ${
+          className={`dp-dropzone ${
             isDragging
               ? "border-tangerine-dream-400 bg-tangerine-dream-500/10"
-              : "border-line bg-card hover:border-ink-muted"
+              : "dp-dropzone-idle"
           }`}
         >
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-xl bg-pearl-aqua-100 text-pearl-aqua-700 dark:bg-pearl-aqua-500/15 dark:text-pearl-aqua-300">
+          <div className="dp-dropzone-icon">
             {isLoading ? (
               <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
             ) : (
               <LayoutGrid className="h-8 w-8" aria-hidden="true" />
             )}
           </div>
-          <h2 className="text-xl font-bold text-ink">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             {isLoading
               ? "Rendering Page Thumbnails..."
               : "Drop a PDF to reorder or delete pages"}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
+          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
             Rearrange pages, duplicate key sheets, or remove blank pages
             visually in your browser.
           </p>
@@ -192,7 +192,7 @@ export default function OrganizePdfTool() {
               type="button"
               disabled={isLoading}
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-2 rounded-lg bg-cta px-8 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
+              className="dp-btn-primary disabled:opacity-60"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
               <span>Select PDF File</span>
@@ -213,10 +213,10 @@ export default function OrganizePdfTool() {
   }
 
   return (
-    <div className="space-y-6 rounded-xl border border-line bg-card p-5 shadow-sm sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+    <div className="dp-workspace space-y-6">
+      <div className="dp-workspace-head">
         <div>
-          <h2 className="text-lg font-bold text-ink">{pdfMeta.name}</h2>
+          <h2 className="truncate text-lg font-extrabold tracking-tight text-ink sm:text-xl">{pdfMeta.name}</h2>
           <p className="text-xs text-ink-muted">
             {pages.length} {pages.length === 1 ? "page" : "pages"} in output
             &bull; {formatFileSize(pdfMeta.size)}
@@ -240,7 +240,7 @@ export default function OrganizePdfTool() {
             type="button"
             disabled={isSaving}
             onClick={handleSave}
-            className="inline-flex items-center gap-2 rounded-lg bg-cta px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
+            className="dp-btn-action disabled:opacity-60"
           >
             {isSaving ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

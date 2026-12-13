@@ -14,23 +14,23 @@ export default function Footer() {
   const copyrightYear = SITE_CONFIG.lastUpdated.slice(0, 4);
 
   return (
-    <footer className="border-t border-line bg-card text-ink-muted">
+    <footer className="border-t border-line bg-midnight-violet-900 text-white/70">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-4">
           {/* Brand & Privacy Summary */}
           <div className="md:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-pearl-aqua-600">
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-tangerine-dream-500 shadow-lg shadow-tangerine-dream-500/40">
                 <FileText className="h-4 w-4 text-white" />
               </span>
-              <span className="text-base font-bold tracking-tight text-ink">
+              <span className="text-lg font-extrabold tracking-tight text-white">
                 Docu
                 <span className="text-tangerine-dream-500 dark:text-tangerine-dream-400">
                   Pulce
                 </span>
               </span>
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+            <p className="mt-3 text-sm leading-relaxed text-white/70">
               {SITE_CONFIG.description}
             </p>
             <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-tea-green-500/35 bg-tea-green-500/10 px-3 py-1 text-xs font-medium text-tea-green-700 dark:border-tea-green-400/30 dark:bg-tea-green-400/10 dark:text-tea-green-300">
@@ -41,7 +41,7 @@ export default function Footer() {
 
           {/* All PDF Tools */}
           <div className="md:col-span-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
               PDF Tools
             </h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
@@ -60,7 +60,7 @@ export default function Footer() {
 
           {/* Guides & Trust Pages */}
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
               Resources &amp; Trust
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -86,7 +86,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 text-xs sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs sm:flex-row sm:items-center">
           <p>
             &copy; {copyrightYear} {SITE_CONFIG.name}. All rights reserved.
           </p>

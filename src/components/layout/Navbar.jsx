@@ -22,17 +22,17 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-card">
+    <header className="sticky top-0 z-40 border-b border-line bg-card/90 shadow-[0_10px_30px_-24px_rgba(15,30,58,0.5)] backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link
           href="/"
           className="group flex items-center gap-2.5 focus:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-pearl-aqua-600 transition-colors group-hover:bg-pearl-aqua-700">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-tangerine-dream-500 shadow-lg shadow-tangerine-dream-500/40 transition-transform group-hover:-rotate-6">
             <FileText className="h-5 w-5 text-white" />
           </span>
-          <span className="text-lg font-bold tracking-tight text-ink">
+          <span className="text-xl font-extrabold tracking-tight text-ink">
             Docu
             <span className="text-tangerine-dream-500 dark:text-tangerine-dream-400">
               Pulce

@@ -473,10 +473,10 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
           const droppedFile = e.dataTransfer.files?.[0];
           if (droppedFile) loadPdfFile(droppedFile);
         }}
-        className={`flex min-h-[420px] flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors sm:min-h-[480px] sm:px-12 ${
+        className={`dp-dropzone ${
           isDragging
             ? "border-tangerine-dream-400 bg-tangerine-dream-500/10"
-            : "border-line bg-card hover:border-ink-muted"
+            : "dp-dropzone-idle"
         }`}
       >
         <input
@@ -490,7 +490,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
           }}
         />
 
-        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-xl bg-pearl-aqua-100 text-pearl-aqua-700 dark:bg-pearl-aqua-500/15 dark:text-pearl-aqua-300">
+        <div className="dp-dropzone-icon">
           {isLoadingPdf ? (
             <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
           ) : (
@@ -498,12 +498,12 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
           )}
         </div>
 
-        <h2 className="text-xl font-bold text-ink">
+        <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
           {isLoadingPdf
             ? "Loading PDF into Browser Memory..."
             : "Drop your PDF file here"}
         </h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
+        <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
           Recommended under 50 MB for smooth multi-page canvas rendering. Your
           document stays strictly on your device.
         </p>
@@ -519,7 +519,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
             type="button"
             disabled={isLoadingPdf}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 rounded-lg bg-cta px-8 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
+            className="dp-btn-primary disabled:opacity-60"
           >
             <Upload className="h-4 w-4" aria-hidden="true" />
             <span>Select PDF File</span>
@@ -543,9 +543,9 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
 
   // Active Editor State
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+    <div className="dp-workspace dp-workspace-flush">
       {/* Top Sticky Toolbar */}
-      <div className="sticky top-[61px] z-30 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-card px-4 py-3">
+      <div className="dp-editor-toolbar">
         {/* Tool Modes */}
         <div className="flex flex-wrap items-center gap-1.5">
           {TOOL_BUTTONS.map((btn) => {
@@ -655,7 +655,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
             type="button"
             disabled={isExporting}
             onClick={handleDownloadPdf}
-            className="inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
+            className="dp-btn-action disabled:opacity-60"
           >
             {isExporting ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -688,7 +688,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
       )}
 
       {/* Multi-Page PDF + Fabric Canvas Stack */}
-      <div className="max-h-[75vh] overflow-auto bg-app/80 p-4 sm:p-8">
+      <div className="dp-canvas max-h-[78vh] overflow-auto p-4 sm:p-10">
         <div className="flex flex-col items-center gap-6">
           {pageSizes.map((size, idx) => (
             <div key={idx} className="space-y-1.5">

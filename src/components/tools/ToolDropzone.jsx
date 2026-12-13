@@ -33,10 +33,10 @@ export default function ToolDropzone({ tool }) {
         setIsDragging(false);
         handleFiles(e.dataTransfer.files);
       }}
-      className={`flex min-h-[420px] flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors sm:min-h-[480px] sm:px-12 ${
+      className={`dp-dropzone ${
         isDragging
           ? "border-tangerine-dream-400 bg-tangerine-dream-500/10"
-          : "border-line bg-card hover:border-ink-muted"
+          : "dp-dropzone-idle"
       }`}
     >
       <input
@@ -48,16 +48,16 @@ export default function ToolDropzone({ tool }) {
         onChange={(e) => handleFiles(e.target.files)}
       />
 
-      <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-xl bg-pearl-aqua-100 text-pearl-aqua-700 dark:bg-pearl-aqua-500/15 dark:text-pearl-aqua-300">
+      <div className="dp-dropzone-icon">
         <ToolIcon name={tool.iconName} className="h-8 w-8" />
       </div>
 
       {selectedFiles.length === 0 ? (
         <>
-          <h2 className="text-xl font-bold text-ink">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Drop your {tool.slug === "image-to-pdf" ? "images" : "PDF file"} here
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
+          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
             {allowMultiple
               ? "Select one or multiple files to queue locally in your browser."
               : "Select a file from your computer — processed 100% in browser memory."}
@@ -86,7 +86,7 @@ export default function ToolDropzone({ tool }) {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center gap-2 rounded-lg bg-cta px-8 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover focus:outline-none focus:ring-2 focus:ring-tangerine-dream-400 focus:ring-offset-2 focus:ring-offset-app"
+          className="dp-btn-primary focus:outline-none focus:ring-2 focus:ring-tangerine-dream-400 focus:ring-offset-2 focus:ring-offset-app"
         >
           <Upload className="h-4 w-4" aria-hidden="true" />
           <span>

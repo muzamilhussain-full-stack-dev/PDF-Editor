@@ -167,19 +167,19 @@ export default function PdfToJpgTool() {
             setIsDragging(false);
             handleFiles(e.dataTransfer.files);
           }}
-          className={`flex min-h-[420px] flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors sm:min-h-[480px] sm:px-12 ${
+          className={`dp-dropzone ${
             isDragging
               ? "border-tangerine-dream-400 bg-tangerine-dream-500/10"
-              : "border-line bg-card hover:border-ink-muted"
+              : "dp-dropzone-idle"
           }`}
         >
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+          <div className="dp-dropzone-icon">
             <ImageDown className="h-10 w-10" aria-hidden="true" />
           </div>
           <h2 className="text-xl font-bold text-ink sm:text-2xl">
             Drop your PDF here to convert it to JPG
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
             Every page becomes a high-quality JPG image you can download
             individually or together as a ZIP file.
           </p>
@@ -187,7 +187,7 @@ export default function PdfToJpgTool() {
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-2 rounded-lg bg-cta px-8 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover"
+              className="dp-btn-primary"
             >
               <Upload className="h-5 w-5" aria-hidden="true" />
               <span>Select PDF File</span>
@@ -199,9 +199,9 @@ export default function PdfToJpgTool() {
           </p>
         </div>
       ) : (
-        <div className="space-y-6 rounded-xl border border-line bg-card p-5 shadow-sm sm:p-8">
+        <div className="dp-workspace space-y-6">
           {/* Workspace toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+          <div className="dp-workspace-head">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
                 <FileText className="h-5 w-5" aria-hidden="true" />
@@ -247,7 +247,7 @@ export default function PdfToJpgTool() {
                 type="button"
                 disabled={isConverting || pages.length === 0}
                 onClick={downloadAll}
-                className="inline-flex items-center gap-2 rounded-lg bg-cta px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:opacity-50"
+                className="dp-btn-action disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download all (ZIP)</span>

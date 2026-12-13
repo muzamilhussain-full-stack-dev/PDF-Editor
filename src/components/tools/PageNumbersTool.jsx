@@ -211,19 +211,19 @@ export default function PageNumbersTool() {
             setIsDragging(false);
             handleFiles(e.dataTransfer.files);
           }}
-          className={`flex min-h-[420px] flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors sm:min-h-[480px] sm:px-12 ${
+          className={`dp-dropzone ${
             isDragging
               ? "border-tangerine-dream-400 bg-tangerine-dream-500/10"
-              : "border-line bg-card hover:border-ink-muted"
+              : "dp-dropzone-idle"
           }`}
         >
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300">
+          <div className="dp-dropzone-icon">
             <ListOrdered className="h-10 w-10" aria-hidden="true" />
           </div>
           <h2 className="text-xl font-bold text-ink sm:text-2xl">
             Drop your PDF here to add page numbers
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
             Choose the position and style, preview it on your first page, then
             download the numbered PDF.
           </p>
@@ -232,7 +232,7 @@ export default function PageNumbersTool() {
               type="button"
               disabled={isWorking}
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-2 rounded-lg bg-cta px-8 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
+              className="dp-btn-primary disabled:opacity-60"
             >
               {isWorking ? (
                 <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
@@ -248,9 +248,9 @@ export default function PageNumbersTool() {
           </p>
         </div>
       ) : (
-        <div className="rounded-xl border border-line bg-card p-5 shadow-sm sm:p-8">
+        <div className="dp-workspace">
           {/* Workspace toolbar */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+          <div className="dp-workspace-head mb-6">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300">
                 <FileText className="h-5 w-5" aria-hidden="true" />
@@ -278,7 +278,7 @@ export default function PageNumbersTool() {
                 type="button"
                 disabled={isWorking}
                 onClick={applyNumbers}
-                className="inline-flex items-center gap-2 rounded-lg bg-cta px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:opacity-50"
+                className="dp-btn-action disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isWorking ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
