@@ -7,6 +7,8 @@ import OrganizePdfTool from "@/components/tools/OrganizePdfTool";
 import RotatePdfTool from "@/components/tools/RotatePdfTool";
 import WatermarkPdfTool from "@/components/tools/WatermarkPdfTool";
 import ImageToPdfTool from "@/components/tools/ImageToPdfTool";
+import PdfToJpgTool from "@/components/tools/PdfToJpgTool";
+import PageNumbersTool from "@/components/tools/PageNumbersTool";
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -26,6 +28,10 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <WatermarkPdfTool />;
     case "image-to-pdf":
       return <ImageToPdfTool />;
+    case "pdf-to-jpg":
+      return <PdfToJpgTool />;
+    case "add-page-numbers":
+      return <PageNumbersTool />;
     default:
       return null;
   }

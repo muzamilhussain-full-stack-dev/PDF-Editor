@@ -8,6 +8,7 @@ export default function JsonLd({
   includeWebSite = false,
   softwareApp = null,
   faqs = null,
+  howTo = null,
   article = null,
   breadcrumbs = null,
   extraNodes = [],
@@ -78,6 +79,19 @@ export default function JsonLd({
         name: SITE_CONFIG.name,
         url: SITE_CONFIG.url,
       },
+    });
+  }
+
+  if (howTo && Array.isArray(howTo.steps) && howTo.steps.length > 0) {
+    graph.push({
+      "@type": "HowTo",
+      name: howTo.name,
+      step: howTo.steps.map((step, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        name: step.title,
+        text: step.detail,
+      })),
     });
   }
 

@@ -1,11 +1,9 @@
-import Script from "next/script";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/config/site-config";
 import { ThemeProvider } from "@/components/theme-provider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import GlobalAdScripts from "@/components/ads/GlobalAdScripts";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -54,8 +52,6 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const adsensePubId = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID;
-
   return (
     <html
       lang="en"
@@ -63,19 +59,15 @@ export default function RootLayout({ children }) {
       className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body suppressHydrationWarning className="font-sans antialiased">
-        {adsensePubId ? (
-          <Script
-            id="google-adsense"
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsensePubId}`}
-            strategy="afterInteractive"
-            crossOrigin="anonymous"
-          />
-        ) : null}
-        <GlobalAdScripts />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+        >
+          Skip to content
+        </a>
         <ThemeProvider>
           <Navbar />
-          <main className="min-h-screen bg-app text-ink">{children}</main>
+          <main id="main-content" className="min-h-screen bg-app text-ink">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>

@@ -2,7 +2,6 @@ import { BookOpen } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
 import { BLOG_POSTS } from "@/config/blog-posts";
 import BlogDirectoryGrid from "@/components/blog/BlogDirectoryGrid";
-import AdSlot from "@/components/ads/AdSlot";
 
 export const metadata = {
   title: "PDF Guides, Tutorials & Document Privacy Tips",
@@ -31,10 +30,6 @@ export default function BlogPage() {
       </header>
 
       <BlogDirectoryGrid posts={BLOG_POSTS} />
-
-      <div className="mt-12">
-        <AdSlot slot="bottom" format="leaderboard" />
-      </div>
     </div>
   );
 }

@@ -30,7 +30,20 @@ export default function ContactPage() {
             aria-hidden="true"
           />
           <h2 className="mt-3 text-sm font-semibold text-ink">Support Email</h2>
-          <p className="mt-1 text-xs text-ink-muted">support@yourdomain.com</p>
+          {SITE_CONFIG.contactEmail ? (
+            <p className="mt-1 break-all text-xs text-ink-muted">
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                className="font-medium text-pearl-aqua-700 hover:underline dark:text-pearl-aqua-300"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
+            </p>
+          ) : (
+            <p className="mt-1 text-xs text-ink-muted">
+              Use the form below and we will reply to your email address.
+            </p>
+          )}
         </div>
         <div className="rounded-2xl border border-line bg-card p-5">
           <Clock
@@ -53,7 +66,7 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <ContactForm />
+      <ContactForm contactEmail={SITE_CONFIG.contactEmail} />
     </div>
   );
 }

@@ -22,15 +22,15 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-card/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-card">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link
           href="/"
           className="group flex items-center gap-2.5 focus:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-pearl-aqua-500/15 ring-1 ring-pearl-aqua-500/40 transition-colors group-hover:bg-pearl-aqua-500/25">
-            <FileText className="h-5 w-5 text-pearl-aqua-600 dark:text-pearl-aqua-400" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-pearl-aqua-600 transition-colors group-hover:bg-pearl-aqua-700">
+            <FileText className="h-5 w-5 text-white" />
           </span>
           <span className="text-lg font-bold tracking-tight text-ink">
             Docu

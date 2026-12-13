@@ -20,8 +20,8 @@ export default function Footer() {
           {/* Brand & Privacy Summary */}
           <div className="md:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-pearl-aqua-500/15 ring-1 ring-pearl-aqua-500/40">
-                <FileText className="h-4 w-4 text-pearl-aqua-600 dark:text-pearl-aqua-400" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-pearl-aqua-600">
+                <FileText className="h-4 w-4 text-white" />
               </span>
               <span className="text-base font-bold tracking-tight text-ink">
                 Docu
@@ -39,7 +39,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* All 8 PDF Tools */}
+          {/* All PDF Tools */}
           <div className="md:col-span-2">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-ink">
               PDF Tools

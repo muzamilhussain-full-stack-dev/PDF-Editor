@@ -2,7 +2,7 @@ import { SITE_CONFIG } from "@/config/site-config";
 
 export const metadata = {
   title: "Privacy Policy",
-  description: `Read the ${SITE_CONFIG.name} Privacy Policy covering local browser PDF processing, zero server uploads, and Google AdSense cookie disclosures.`,
+  description: `Read the ${SITE_CONFIG.name} Privacy Policy covering local browser PDF processing, zero server uploads.`,
   alternates: {
     canonical: "/privacy-policy",
   },
@@ -41,49 +41,15 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-ink">
-            2. Google AdSense &amp; Third-Party Advertising Cookies
+            2. Advertising &amp; Cookies
           </h2>
           <p>
-            To keep {SITE_CONFIG.name} free without subscriptions or
-            watermarks, we display advertisements served by third-party
-            advertising partners, including <strong className="text-ink">Google AdSense</strong>.
-          </p>
-          <ul className="list-disc space-y-2 pl-5">
-            <li>
-              Third-party vendors, including Google, use cookies (such as the
-              DoubleClick cookie) to serve ads based on a user&apos;s prior
-              visits to this website or other websites on the internet.
-            </li>
-            <li>
-              Google&apos;s use of advertising cookies enables it and its
-              partners to serve personalized ads to you based on your browsing
-              activity across sites.
-            </li>
-            <li>
-              Advertising cookies do not have access to any PDF files or
-              documents you open in our client-side tools.
-            </li>
-          </ul>
-          <p>
-            You may opt out of personalized advertising at any time by visiting{" "}
-            <a
-              href="https://adssettings.google.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-pearl-aqua-600 underline hover:text-pearl-aqua-500 dark:text-pearl-aqua-400"
-            >
-              Google Ad Settings
-            </a>{" "}
-            or by visiting{" "}
-            <a
-              href="https://www.aboutads.info/choices/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-pearl-aqua-600 underline hover:text-pearl-aqua-500 dark:text-pearl-aqua-400"
-            >
-              aboutads.info
-            </a>
-            .
+            {SITE_CONFIG.name} currently displays{" "}
+            <strong className="text-ink">no advertisements</strong> and uses
+            no advertising or cross-site tracking cookies. If that ever
+            changes, this policy will be updated before any ads appear, with
+            clear information about the advertising partner and how to opt
+            out of personalized advertising.
           </p>
         </section>
 
@@ -111,8 +77,20 @@ export default function PrivacyPolicyPage() {
               className="font-medium text-pearl-aqua-600 underline hover:text-pearl-aqua-500 dark:text-pearl-aqua-400"
             >
               Contact page
-            </a>{" "}
-            or at <span className="text-ink">support@yourdomain.com</span>.
+            </a>
+            {SITE_CONFIG.contactEmail ? (
+              <>
+                {" "}
+                or at{" "}
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="font-medium text-pearl-aqua-600 underline hover:text-pearl-aqua-500 dark:text-pearl-aqua-400"
+                >
+                  {SITE_CONFIG.contactEmail}
+                </a>
+              </>
+            ) : null}
+            .
           </p>
         </section>
       </div>

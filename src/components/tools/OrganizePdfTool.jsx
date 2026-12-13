@@ -165,13 +165,13 @@ export default function OrganizePdfTool() {
             const f = e.dataTransfer.files?.[0];
             if (f) handleFile(f);
           }}
-          className={`rounded-2xl border-2 border-dashed p-8 text-center transition-colors sm:p-12 ${
+          className={`flex min-h-[420px] flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors sm:min-h-[480px] sm:px-12 ${
             isDragging
               ? "border-tangerine-dream-400 bg-tangerine-dream-500/10"
-              : "border-tangerine-dream-400/70 bg-card hover:bg-card-hover"
+              : "border-line bg-card hover:border-ink-muted"
           }`}
         >
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-pearl-aqua-500/15 text-pearl-aqua-600 ring-1 ring-pearl-aqua-500/30 dark:text-pearl-aqua-400">
+          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-xl bg-pearl-aqua-100 text-pearl-aqua-700 dark:bg-pearl-aqua-500/15 dark:text-pearl-aqua-300">
             {isLoading ? (
               <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
             ) : (
@@ -192,7 +192,7 @@ export default function OrganizePdfTool() {
               type="button"
               disabled={isLoading}
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-2 rounded-xl bg-cta px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-cta px-8 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
               <span>Select PDF File</span>
@@ -213,7 +213,7 @@ export default function OrganizePdfTool() {
   }
 
   return (
-    <div className="space-y-6 rounded-2xl border border-line bg-card p-6">
+    <div className="space-y-6 rounded-xl border border-line bg-card p-5 shadow-sm sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div>
           <h2 className="text-lg font-bold text-ink">{pdfMeta.name}</h2>
@@ -240,7 +240,7 @@ export default function OrganizePdfTool() {
             type="button"
             disabled={isSaving}
             onClick={handleSave}
-            className="inline-flex items-center gap-2 rounded-xl bg-cta px-5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-cta px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
           >
             {isSaving ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

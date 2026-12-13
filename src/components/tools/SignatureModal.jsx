@@ -269,7 +269,7 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
             type="button"
             disabled={!canInsert}
             onClick={handleInsertSignature}
-            className="inline-flex items-center gap-2 rounded-xl bg-cta px-5 py-2 text-sm font-semibold text-pearl-aqua-50 transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-cta px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Check className="h-4 w-4" aria-hidden="true" />
             <span>Insert Signature</span>

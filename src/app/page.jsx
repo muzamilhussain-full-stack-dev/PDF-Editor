@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { ShieldCheck, ArrowRight, CheckCircle2, XCircle } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, XCircle } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import { BLOG_POSTS } from "@/config/blog-posts";
 import JsonLd from "@/components/seo/JsonLd";
 import ToolHubGrid from "@/components/tools/ToolHubGrid";
-import AdSlot from "@/components/ads/AdSlot";
 
 export const metadata = {
-  title: `${SITE_CONFIG.name} — Free Online PDF Editor & Browser Document Toolkit`,
-  description: SITE_CONFIG.description,
+  title:
+    "Free Online PDF Tools — Edit, Merge, Split & Sign PDFs | DocuPulce",
+  description:
+    "Free online PDF tools that run entirely in your browser: edit, merge, split, sign, organize, rotate, watermark and convert images to PDF. No sign-up, no watermarks, no uploads — files never leave your device.",
   alternates: {
     canonical: "/",
   },
@@ -44,48 +45,48 @@ export default function HomePage() {
       <JsonLd includeWebSite />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl border border-line bg-card px-6 py-12 text-center sm:px-12 sm:py-16">
-        <div className="mx-auto max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-tea-green-500/35 bg-tea-green-500/10 px-4 py-1.5 text-xs font-semibold text-tea-green-700 dark:border-tea-green-400/30 dark:bg-tea-green-400/10 dark:text-tea-green-300">
-            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Zero Server Uploads • 100% Private Browser Processing</span>
-          </div>
+      <section className="mx-auto max-w-3xl pb-4 pt-10 text-center sm:pt-14">
+        <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
+          Free online PDF tools, right in your browser
+        </h1>
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          Edit, merge, split, sign, organize, rotate and watermark PDFs — or
+          turn images into a PDF — without uploading a single file. Your
+          documents stay on your own device, always.
+        </p>
 
-          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
-            Free Online PDF Editor &amp; Browser Document Toolkit
-          </h1>
-
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            Edit, sign, merge, split, rotate, watermark, and convert PDFs right
-            inside your browser. Your confidential files stay strictly on your
-            own device—never uploaded to external servers.
-          </p>
-
-          <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
-            <Link
-              href="/tools/edit-pdf"
-              className="inline-flex items-center gap-2 rounded-xl bg-cta px-7 py-3.5 text-sm font-semibold text-pearl-aqua-50 shadow-sm transition-colors hover:bg-cta-hover"
-            >
-              <span>Open PDF Editor</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="#tools"
-              className="inline-flex items-center gap-2 rounded-xl border border-line bg-app px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-card-hover"
-            >
-              <span>Browse All 8 Tools</span>
-            </Link>
-          </div>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            href="/tools/edit-pdf"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cta px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover sm:w-auto"
+          >
+            <span>Open PDF Editor</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link
+            href="#tools"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-card px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink-muted hover:bg-card-hover sm:w-auto"
+          >
+            <span>Browse all {TOOLS_REGISTRY.length} tools</span>
+          </Link>
         </div>
+
+        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-ink-muted">
+          {[
+            "100% free, no watermarks",
+            "No sign-up required",
+            "Files never leave your device",
+          ].map((item) => (
+            <li key={item} className="inline-flex items-center gap-1.5">
+              <Check className="h-4 w-4 text-safe" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Filterable Tools Grid */}
       <ToolHubGrid tools={TOOLS_REGISTRY} />
-
-      {/* CLS-Safe Top Leaderboard Ad Slot */}
-      <div className="my-8">
-        <AdSlot slot="top" format="leaderboard" />
-      </div>
 
       {/* Comparison Table */}
       <section aria-labelledby="comparison-heading" className="py-10">
@@ -157,11 +158,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CLS-Safe Mid Rectangle Ad Slot */}
-      <div className="my-8">
-        <AdSlot slot="mid" format="rectangle" />
-      </div>
-
       {/* Latest PDF Guides & Tutorials */}
       <section aria-labelledby="latest-guides-heading" className="py-10">
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -191,7 +187,7 @@ export default function HomePage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group flex flex-col justify-between rounded-2xl border border-line bg-card p-5 transition-colors hover:bg-card-hover"
+              className="group flex flex-col justify-between rounded-xl border border-line bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink-muted/50 hover:shadow-[0_10px_30px_-12px_rgba(23,27,30,0.25)]"
             >
               <div>
                 <div className="mb-2.5 flex items-center justify-between text-[11px]">
@@ -200,7 +196,7 @@ export default function HomePage() {
                   </span>
                   <span className="text-ink-muted">{post.readTime}</span>
                 </div>
-                <h3 className="text-base font-bold leading-snug text-ink group-hover:text-pearl-aqua-600 dark:group-hover:text-pearl-aqua-400">
+                <h3 className="text-base font-semibold leading-snug tracking-tight text-ink">
                   {post.title}
                 </h3>
                 <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-ink-muted">
@@ -218,6 +214,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
     </div>
   );
 }

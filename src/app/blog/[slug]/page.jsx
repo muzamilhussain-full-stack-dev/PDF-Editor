@@ -14,7 +14,6 @@ import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import { BLOG_POSTS, getBlogPostBySlug } from "@/config/blog-posts";
 import JsonLd from "@/components/seo/JsonLd";
-import AdSlot from "@/components/ads/AdSlot";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -60,7 +59,6 @@ async function BlogPostContent({ params }) {
     0,
     3
   );
-  const midpointIndex = Math.floor(post.sections.length / 2);
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
@@ -180,11 +178,6 @@ async function BlogPostContent({ params }) {
         </div>
       )}
 
-      {/* Top Leaderboard Ad Slot */}
-      <div className="mb-10">
-        <AdSlot slot="top" format="leaderboard" />
-      </div>
-
       {/* Article Sections */}
       <div className="space-y-10">
         {post.sections.map((section, idx) => (
@@ -224,12 +217,6 @@ async function BlogPostContent({ params }) {
                 </div>
               )}
             </section>
-
-            {idx === midpointIndex - 1 && (
-              <div className="py-2">
-                <AdSlot slot="mid" format="rectangle" />
-              </div>
-            )}
           </div>
         ))}
       </div>
@@ -263,11 +250,6 @@ async function BlogPostContent({ params }) {
           </div>
         </section>
       )}
-
-      {/* Bottom Native Ad Slot */}
-      <div className="mt-12">
-        <AdSlot slot="bottom" format="native" />
-      </div>
 
       {/* Related Guides */}
       <section aria-labelledby="related-guides-heading" className="mt-14">

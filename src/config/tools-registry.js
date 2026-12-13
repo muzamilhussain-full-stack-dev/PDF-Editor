@@ -5,9 +5,9 @@ export const TOOLS_REGISTRY = [
     h1: "Free Online PDF Editor — Edit Text & Annotations Privately",
     shortDescription:
       "Add text, highlights, shapes, and annotations to any PDF directly in your browser with zero server uploads.",
-    seoTitle: "Free Online PDF Editor — Edit PDFs Locally | DocuPulce",
+    seoTitle: "Edit PDF Online Free — No Watermark, No Upload",
     metaDescription:
-      "Edit PDF files free in your browser with DocuPulce. Add text, shapes, and highlights locally with zero watermarks or uploads to external servers.",
+      "Edit PDF online free in your browser — add text, highlights and annotations with no watermark and no sign-up. Your files never leave your device.",
     primaryKeyword: "free online pdf editor",
     secondaryKeywords: [
       "edit pdf in browser without uploading",
@@ -18,7 +18,10 @@ export const TOOLS_REGISTRY = [
     category: "edit-sign",
     isAi: false,
     iconName: "FilePenLine",
-    lastModified: "2026-12-02",
+    guideSlug: "how-to-edit-pdf-online-without-uploading",
+    longDescription:
+      "Need to fix a typo, fill in a form, or mark up a contract? This free online PDF editor lets you add text, highlights, shapes and freehand annotations to any PDF, then download a clean copy — no watermark and no sign-up. Because editing happens entirely in your browser, even confidential documents never leave your device.",
+    lastModified: "2026-12-13",
     howToSteps: [
       {
         title: "Open Your PDF Locally",
@@ -66,9 +69,9 @@ export const TOOLS_REGISTRY = [
     h1: "Merge PDF Files Online — Combine Documents Locally",
     shortDescription:
       "Combine multiple PDFs into a single ordered document in seconds, processed entirely on your device.",
-    seoTitle: "Merge PDF Files Free — Private PDF Combiner | DocuPulce",
+    seoTitle: "Merge PDF Online Free — No Watermark",
     metaDescription:
-      "Combine multiple PDF files into one clean document free in your browser. Reorder pages easily and merge PDFs locally with no external server uploads.",
+      "Merge PDF files online free with no watermark and no sign-up. Combine and reorder PDFs in your browser — files are never uploaded to a server.",
     primaryKeyword: "merge pdf files online free",
     secondaryKeywords: [
       "combine pdf documents locally",
@@ -79,7 +82,10 @@ export const TOOLS_REGISTRY = [
     category: "organize",
     isAi: false,
     iconName: "Combine",
-    lastModified: "2026-12-02",
+    guideSlug: "how-to-merge-pdf-files-free-on-windows-and-mac",
+    longDescription:
+      "Combining invoices, chapters or scanned pages into one document takes seconds with this free PDF merger. Add as many files as you need, put them in the right order, and download a single tidy PDF. There is no watermark and no file-size paywall, and your documents are merged locally — never uploaded to a server.",
+    lastModified: "2026-12-13",
     howToSteps: [
       {
         title: "Select Multiple PDF Files",
@@ -127,9 +133,9 @@ export const TOOLS_REGISTRY = [
     h1: "Split PDF Pages — Extract Specific Pages Privately",
     shortDescription:
       "Extract individual pages or custom page ranges from a large PDF into separate files right in your browser.",
-    seoTitle: "Split PDF Free — Extract PDF Pages Locally | DocuPulce",
+    seoTitle: "Split PDF Online Free — Extract Pages",
     metaDescription:
-      "Split PDF documents and extract specific page ranges free in your browser. Keep sensitive files private with 100% local client-side PDF tools.",
+      "Split a PDF online free and extract only the pages you need. No watermark, no sign-up and no uploads — splitting happens entirely in your browser.",
     primaryKeyword: "split pdf pages online free",
     secondaryKeywords: [
       "extract pages from pdf locally",
@@ -140,7 +146,10 @@ export const TOOLS_REGISTRY = [
     category: "organize",
     isAi: false,
     iconName: "Scissors",
-    lastModified: "2026-12-02",
+    guideSlug: "how-to-split-and-extract-pages-from-pdf-securely",
+    longDescription:
+      "When you only need a few pages from a long report, splitting the PDF is far faster than printing and rescanning. Pick individual pages or page ranges and save them as separate files, free and without watermarks. Everything runs in your browser, so sensitive pages stay private on your device.",
+    lastModified: "2026-12-13",
     howToSteps: [
       {
         title: "Load Your Source PDF",
@@ -188,9 +197,9 @@ export const TOOLS_REGISTRY = [
     h1: "Sign PDF Online — Draw or Type Signatures Locally",
     shortDescription:
       "Create handwritten or typed signatures and place them cleanly on contracts and forms without cloud storage.",
-    seoTitle: "Sign PDF Free Online — Private PDF Signature | DocuPulce",
+    seoTitle: "Sign PDF Online Free — Draw or Type Signature",
     metaDescription:
-      "Sign PDF documents free in your browser with drawn or typed signatures. Keep contracts private with local client-side signing and zero cloud uploads.",
+      "Sign PDF documents online free by drawing or typing your signature. No watermark, no sign-up, no uploads — your contracts stay on your device.",
     primaryKeyword: "sign pdf online free",
     secondaryKeywords: [
       "add signature to pdf without uploading",
@@ -201,7 +210,10 @@ export const TOOLS_REGISTRY = [
     category: "edit-sign",
     isAi: false,
     iconName: "Signature",
-    lastModified: "2026-12-02",
+    guideSlug: "how-to-sign-a-pdf-electronically-without-printing",
+    longDescription:
+      "Print, sign, scan, email — that old routine is gone. Draw your signature with a mouse or finger, or type it in a handwriting style, place it on the page and download the signed PDF. It is free, takes under a minute, and your contract is never uploaded anywhere.",
+    lastModified: "2026-12-13",
     howToSteps: [
       {
         title: "Open the Document to Sign",
@@ -249,9 +261,9 @@ export const TOOLS_REGISTRY = [
     h1: "Organize PDF Pages — Reorder & Delete Pages Locally",
     shortDescription:
       "Rearrange page order, remove unwanted blank pages, and clean up multi-page PDFs in one visual grid.",
-    seoTitle: "Organize PDF Pages Free — Reorder & Delete | DocuPulce",
+    seoTitle: "Organize PDF Online Free — Reorder & Delete Pages",
     metaDescription:
-      "Reorder, rearrange, and delete PDF pages free in your browser. Organize multi-page documents privately on your own device with zero server uploads.",
+      "Reorder, rearrange and delete PDF pages online free. Organize documents visually in your browser with no watermark, no sign-up and zero uploads.",
     primaryKeyword: "organize pdf pages online",
     secondaryKeywords: [
       "reorder pdf pages free no upload",
@@ -262,7 +274,10 @@ export const TOOLS_REGISTRY = [
     category: "organize",
     isAi: false,
     iconName: "LayoutGrid",
-    lastModified: "2026-12-02",
+    guideSlug: "how-to-rearrange-and-delete-pdf-pages-in-browser",
+    longDescription:
+      "Pages in the wrong order, or duplicate scans mixed into a document? Organize PDF shows every page as a thumbnail so you can reorder or delete pages visually, then save the cleaned-up document. It is free, adds no watermark, and processes everything on your own device.",
+    lastModified: "2026-12-13",
     howToSteps: [
       {
         title: "Load PDF Thumbnails",
@@ -310,9 +325,9 @@ export const TOOLS_REGISTRY = [
     h1: "Rotate PDF Pages — Fix Upside-Down Scans Instantly",
     shortDescription:
       "Rotate individual PDF pages or entire documents 90°, 180°, or 270° and save the corrected orientation.",
-    seoTitle: "Rotate PDF Pages Free — Fix Orientation | DocuPulce",
+    seoTitle: "Rotate PDF Online Free — Fix Page Orientation",
     metaDescription:
-      "Rotate individual PDF pages or whole documents 90, 180, or 270 degrees free online. Fix sideways scans locally in your browser with full privacy.",
+      "Rotate PDF pages online free — turn sideways or upside-down scans 90, 180 or 270 degrees and save. No watermark, no uploads, files stay in your browser.",
     primaryKeyword: "rotate pdf pages online free",
     secondaryKeywords: [
       "fix upside down pdf scan locally",
@@ -323,7 +338,10 @@ export const TOOLS_REGISTRY = [
     category: "organize",
     isAi: false,
     iconName: "RotateCw",
-    lastModified: "2026-12-02",
+    guideSlug: "how-to-rotate-pdf-pages-permanently-and-save",
+    longDescription:
+      "Sideways scans and upside-down pages make documents hard to read and unprofessional to share. Rotate single pages or the whole PDF by 90, 180 or 270 degrees and save the corrected orientation permanently. Free in your browser, with no uploads and no watermark.",
+    lastModified: "2026-12-13",
     howToSteps: [
       {
         title: "Open Your Scanned PDF",
@@ -371,9 +389,9 @@ export const TOOLS_REGISTRY = [
     h1: "Watermark PDF — Stamp Custom Text Overlays Locally",
     shortDescription:
       "Add customizable diagonal or centered text watermarks like CONFIDENTIAL or DRAFT to every page.",
-    seoTitle: "Add Watermark to PDF Free — Local PDF Stamp | DocuPulce",
+    seoTitle: "Add Watermark to PDF Online Free",
     metaDescription:
-      "Stamp custom text watermarks onto PDF pages free in your browser. Control opacity, angle, and color locally without uploading any sensitive files.",
+      "Add a text watermark to PDF pages online free. Control opacity, angle and colour in your browser — no sign-up and no file uploads.",
     primaryKeyword: "add watermark to pdf free",
     secondaryKeywords: [
       "stamp confidential watermark pdf locally",
@@ -384,7 +402,10 @@ export const TOOLS_REGISTRY = [
     category: "edit-sign",
     isAi: false,
     iconName: "Stamp",
-    lastModified: "2026-12-02",
+    guideSlug: "how-to-add-confidential-watermark-to-pdf-documents",
+    longDescription:
+      "Mark drafts as CONFIDENTIAL, stamp invoices as PAID, or protect your work with your name across every page. Choose the text, opacity, angle and colour, preview the result, and download — free, without sign-up, and without uploading the document.",
+    lastModified: "2026-12-13",
     howToSteps: [
       {
         title: "Choose Your PDF Document",
@@ -432,9 +453,9 @@ export const TOOLS_REGISTRY = [
     h1: "Convert Images to PDF — JPG & PNG to PDF Locally",
     shortDescription:
       "Turn JPG, PNG, or WebP photos and scans into a crisp, multi-page PDF right in your browser.",
-    seoTitle: "Image to PDF Converter Free — JPG & PNG | DocuPulce",
+    seoTitle: "JPG to PDF Online Free — Image to PDF Converter",
     metaDescription:
-      "Convert JPG, PNG, and WebP images to a clean PDF free in your browser. Arrange photo order and build multi-page PDFs locally with zero cloud uploads.",
+      "Convert JPG, PNG and WebP images to PDF online free. Arrange photos in order and build a clean multi-page PDF in your browser — no watermark, no uploads.",
     primaryKeyword: "image to pdf converter free",
     secondaryKeywords: [
       "convert jpg to pdf without uploading",
@@ -445,7 +466,10 @@ export const TOOLS_REGISTRY = [
     category: "convert",
     isAi: false,
     iconName: "ImagePlus",
-    lastModified: "2026-12-02",
+    guideSlug: "how-to-convert-jpg-png-webp-images-into-one-pdf",
+    longDescription:
+      "Turn photos, scans and screenshots into one clean PDF for emailing or archiving. Add JPG, PNG or WebP images, arrange them in order, and generate a multi-page PDF in seconds. Free, no watermark, and your images never leave your browser.",
+    lastModified: "2026-12-13",
     howToSteps: [
       {
         title: "Add Your Images",
@@ -486,5 +510,133 @@ export const TOOLS_REGISTRY = [
       },
     ],
     relatedSlugs: ["merge-pdf", "organize-pdf", "edit-pdf"],
+  },
+  {
+    slug: "pdf-to-jpg",
+    title: "PDF to JPG",
+    h1: "Convert PDF to JPG Online — Every Page as an Image",
+    shortDescription:
+      "Turn each PDF page into a high-quality JPG image, ready to download individually or as a ZIP.",
+    seoTitle: "PDF to JPG Online Free — Convert PDF Pages to Images",
+    metaDescription:
+      "Convert PDF to JPG online free — every page becomes a high-quality image. No watermark, no sign-up and no uploads; conversion happens in your browser.",
+    primaryKeyword: "pdf to jpg online free",
+    secondaryKeywords: [
+      "convert pdf pages to jpg images",
+      "pdf to image converter no watermark",
+      "extract images from pdf free",
+      "pdf to jpg without uploading",
+    ],
+    category: "convert",
+    isAi: false,
+    iconName: "ImageDown",
+    guideSlug: "how-to-convert-pdf-to-jpg-online-free",
+    longDescription:
+      "Need a PDF page as a picture for a presentation, a chat message, or a website? This free PDF to JPG converter renders every page as a crisp JPG image at standard or high resolution. Download pages one by one or grab them all in a single ZIP file — no watermark, no sign-up, and your document is never uploaded to a server.",
+    lastModified: "2026-12-13",
+    howToSteps: [
+      {
+        title: "Select Your PDF",
+        detail:
+          "Drop or choose the PDF you want to convert. It loads directly into your browser memory.",
+      },
+      {
+        title: "Choose Image Quality",
+        detail:
+          "Pick standard quality for sharing or high resolution for printing and detailed graphics.",
+      },
+      {
+        title: "Download Your JPGs",
+        detail:
+          "Save individual pages as JPG images, or download every page together in one ZIP file.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the PDF to JPG converter really free?",
+        answer:
+          "Yes. Converting PDF pages to JPG images is completely free, with no watermark, no sign-up and no page limits.",
+      },
+      {
+        question: "Are my PDF files uploaded to a server?",
+        answer:
+          "No. Pages are rendered to images locally in your browser, so your documents never leave your device.",
+      },
+      {
+        question: "What quality are the JPG images?",
+        answer:
+          "Standard quality renders pages at about 150 DPI, ideal for sharing. High quality renders at about 300 DPI for printing or detailed diagrams.",
+      },
+      {
+        question: "Can I download all pages at once?",
+        answer:
+          "Yes. Use Download all to get every converted page together in a single ZIP file, or save pages individually.",
+      },
+    ],
+    relatedSlugs: ["image-to-pdf", "split-pdf", "edit-pdf"],
+  },
+  {
+    slug: "add-page-numbers",
+    title: "Add Page Numbers",
+    h1: "Add Page Numbers to PDF Online — Free & Private",
+    shortDescription:
+      "Stamp clean page numbers on every page in the position and style you choose.",
+    seoTitle: "Add Page Numbers to PDF Online Free",
+    metaDescription:
+      "Add page numbers to a PDF online free — choose position, format and starting number, skip the cover page, and download. No watermark, no uploads.",
+    primaryKeyword: "add page numbers to pdf online free",
+    secondaryKeywords: [
+      "insert page numbers in pdf",
+      "pdf page numbering tool free",
+      "number pdf pages without uploading",
+      "add page numbers to pdf no watermark",
+    ],
+    category: "edit-sign",
+    isAi: false,
+    iconName: "ListOrdered",
+    guideSlug: null,
+    longDescription:
+      "Reports, theses and contracts look unfinished without page numbers — and readers get lost referencing pages. This free tool stamps tidy numbers on every page in the position and format you choose, with the option to skip the cover page or start counting from any number. Preview the result on your first page, then download; your document never leaves your browser.",
+    lastModified: "2026-12-13",
+    howToSteps: [
+      {
+        title: "Select Your PDF",
+        detail:
+          "Drop or choose the document you want to number. A preview of the first page appears instantly.",
+      },
+      {
+        title: "Choose Position & Style",
+        detail:
+          "Pick where numbers sit, the format you prefer, the starting number and the font size.",
+      },
+      {
+        title: "Download Numbered PDF",
+        detail:
+          "Apply the numbers and download your finished, watermark-free PDF right away.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I skip numbering the cover page?",
+        answer:
+          "Yes. Tick 'Skip the first page' and numbering starts from the second page, which is ideal for reports with a title page.",
+      },
+      {
+        question: "Can numbering start from a number other than 1?",
+        answer:
+          "Yes. Set any starting number — useful when your PDF is one chapter of a larger document.",
+      },
+      {
+        question: "Is adding page numbers free, without watermarks?",
+        answer:
+          "Completely free, with no watermark, no sign-up and no uploads. Everything happens in your browser.",
+      },
+      {
+        question: "Will page numbers cover my document content?",
+        answer:
+          "Numbers sit in the page margin area. Choose the position with the most empty space, and adjust the font size to suit your layout.",
+      },
+    ],
+    relatedSlugs: ["organize-pdf", "watermark-pdf", "merge-pdf"],
   },
 ];

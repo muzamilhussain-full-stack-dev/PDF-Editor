@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
 
-export default function ContactForm() {
+export default function ContactForm({ contactEmail = null }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("General Support");
@@ -13,6 +13,13 @@ export default function ContactForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
+    if (contactEmail) {
+      const subject = encodeURIComponent(`[${topic}] Message from ${name.trim()}`);
+      const body = encodeURIComponent(
+        `${message.trim()}\n\n— ${name.trim()} (${email.trim()})`
+      );
+      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    }
     setSubmitted(true);
   };
 
@@ -24,13 +31,24 @@ export default function ContactForm() {
           aria-hidden="true"
         />
         <h2 className="mt-3 text-xl font-bold text-ink">
-          Feedback Recorded Locally
+          {contactEmail ? "Opening Your Email App" : "Message Prepared"}
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
-          Thank you, {name}. Your message regarding{" "}
-          <span className="font-semibold text-ink">{topic}</span> has been
-          prepared. For urgent inquiries, you can also email{" "}
-          <span className="font-medium text-ink">support@yourdomain.com</span>.
+          Thank you, {name}.{" "}
+          {contactEmail ? (
+            <>
+              Your message about{" "}
+              <span className="font-semibold text-ink">{topic}</span> is ready
+              in your email app — press send there to deliver it to{" "}
+              <span className="font-medium text-ink">{contactEmail}</span>.
+            </>
+          ) : (
+            <>
+              Direct email contact is being set up. Please keep your message
+              about <span className="font-semibold text-ink">{topic}</span>{" "}
+              and check back shortly — nothing was sent from this page.
+            </>
+          )}
         </p>
         <button
           type="button"
@@ -133,7 +151,7 @@ export default function ContactForm() {
         className="inline-flex items-center gap-2 rounded-xl bg-cta px-6 py-3 text-sm font-semibold text-pearl-aqua-50 transition-colors hover:bg-cta-hover"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
-        <span>Send Feedback</span>
+        <span>{contactEmail ? "Send via Email" : "Prepare Message"}</span>
       </button>
     </form>
   );
