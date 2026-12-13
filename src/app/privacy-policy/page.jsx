@@ -1,11 +1,21 @@
 import { SITE_CONFIG } from "@/config/site-config";
+import { socialMetadata } from "@/lib/seo";
+
+const PRIVACY_TITLE = "Privacy Policy";
+const PRIVACY_DESCRIPTION =
+  "Read how DocuPulce protects your privacy: PDFs are processed locally in your browser, never uploaded, and the site shows no ads or tracking cookies.";
 
 export const metadata = {
-  title: "Privacy Policy",
-  description: `Read the ${SITE_CONFIG.name} Privacy Policy covering local browser PDF processing, zero server uploads.`,
+  title: PRIVACY_TITLE,
+  description: PRIVACY_DESCRIPTION,
   alternates: {
     canonical: "/privacy-policy",
   },
+  ...socialMetadata({
+    title: PRIVACY_TITLE,
+    description: PRIVACY_DESCRIPTION,
+    url: "/privacy-policy",
+  }),
 };
 
 export default function PrivacyPolicyPage() {
@@ -27,21 +37,43 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p>
             {SITE_CONFIG.name} is engineered as a 100% client-side document
-            toolkit. All PDF editing, merging, splitting, signing, rotating,
-            watermarking, and image-to-PDF conversions happen exclusively inside
-            your web browser&apos;s local memory.
+            toolkit. All 10 tools — editing, merging, splitting, signing,
+            organizing, rotating and watermarking PDFs, converting images to
+            PDF, converting PDF pages to JPG, and adding page numbers — run
+            exclusively inside your web browser&apos;s local memory.
           </p>
           <p>
-            Your PDF files and images are <strong className="text-ink">never</strong>{" "}
-            uploaded to, stored on, or transmitted through our servers. When you
-            close or refresh your browser tab, all document data in memory is
-            discarded automatically.
+            Your PDF files and images are{" "}
+            <strong className="text-ink">never</strong> uploaded to, stored
+            on, or transmitted through our servers. When you close or refresh
+            your browser tab, all document data in memory is discarded
+            automatically.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-ink">
-            2. Advertising &amp; Cookies
+            2. Information We Collect
+          </h2>
+          <p>
+            We collect no information from the files you process: document
+            contents, file names and the results you download never reach us,
+            and {SITE_CONFIG.name} has no user accounts, so we never ask for
+            your name, email address or payment details to use a tool.
+          </p>
+          <p>
+            Like most websites, our hosting provider may automatically log
+            standard technical information when your browser requests a page
+            — such as your IP address, browser type, the page requested,
+            referring page and the time of the request. These logs are used
+            for security, reliability and abuse prevention, never include
+            document contents, and we do not sell personal information.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-ink">
+            3. Advertising &amp; Tracking
           </h2>
           <p>
             {SITE_CONFIG.name} currently displays{" "}
@@ -55,20 +87,47 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-ink">
-            3. Browser Preferences &amp; Standard Logs
+            4. Cookies &amp; Local Storage
           </h2>
           <p>
-            We store your Light/Dark theme preference locally in your browser
-            (via <code className="font-mono text-xs text-ink">localStorage</code>).
-            Like most websites, our hosting infrastructure may record standard
-            HTTP request metadata (such as browser type, referring page, and
-            approximate timestamp) for security and reliability—never document
-            contents.
+            We store only your Light/Dark theme preference locally in your
+            browser (via{" "}
+            <code className="font-mono text-xs text-ink">localStorage</code>
+            ), so the site remembers your chosen appearance on your next
+            visit. This value stays on your device, is not used for tracking
+            or advertising, and can be cleared at any time through your
+            browser settings. We set no tracking or advertising cookies.
           </p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-xl font-bold text-ink">4. Contact Us</h2>
+          <h2 className="text-xl font-bold text-ink">5. Children</h2>
+          <p>
+            {SITE_CONFIG.name} is a general-purpose document toolkit and is
+            not directed at children. Because the tools require no account
+            and collect no file contents or personal details, we do not
+            knowingly collect personal information from children. If you
+            believe a child has provided personal information through the
+            contact form, please let us know so we can remove it.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-ink">
+            6. Changes to This Policy
+          </h2>
+          <p>
+            We may update this Privacy Policy from time to time — for
+            example if tools, hosting or advertising arrangements change.
+            Any changes will be posted on this page with a revised
+            &ldquo;Last updated&rdquo; date, and material changes (such as
+            introducing advertising) will be reflected here before they take
+            effect.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-ink">7. Contact Us</h2>
           <p>
             If you have questions about this Privacy Policy, please contact{" "}
             {SITE_CONFIG.author} via our{" "}
@@ -97,4 +156,3 @@ export default function PrivacyPolicyPage() {
     </article>
   );
 }
-

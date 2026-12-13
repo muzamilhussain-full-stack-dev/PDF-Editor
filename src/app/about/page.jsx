@@ -1,13 +1,22 @@
 import Link from "next/link";
 import { ShieldCheck, Cpu, HeartHandshake, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
+import { socialMetadata } from "@/lib/seo";
+
+const ABOUT_TITLE = "About Us — Privacy-First Browser PDF Toolkit";
+const ABOUT_DESCRIPTION = `Learn about ${SITE_CONFIG.name}'s mission to deliver fast, free, and 100% client-side PDF editing and document tools without server uploads.`;
 
 export const metadata = {
-  title: "About Us — Privacy-First Browser PDF Toolkit",
-  description: `Learn about ${SITE_CONFIG.name}'s mission to deliver fast, free, and 100% client-side PDF editing and document tools without server uploads.`,
+  title: ABOUT_TITLE,
+  description: ABOUT_DESCRIPTION,
   alternates: {
     canonical: "/about",
   },
+  ...socialMetadata({
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
+    url: "/about",
+  }),
 };
 
 export default function AboutPage() {
@@ -27,6 +36,11 @@ export default function AboutPage() {
           identity documents to a stranger&apos;s server just to merge, sign, or
           edit a PDF.
         </p>
+        <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
+          {SITE_CONFIG.name} is an independent project, built and maintained
+          as a small, focused toolkit rather than a large software company —
+          which is exactly why it can stay simple, free and private.
+        </p>
       </header>
 
       <div className="space-y-8">
@@ -41,7 +55,8 @@ export default function AboutPage() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
                 Every tool on {SITE_CONFIG.name} runs directly inside your
-                browser using modern WebAssembly and JavaScript PDF engines.
+                browser using modern JavaScript PDF engines running on your
+                own device.
                 When you open a file, it stays in your device&apos;s temporary
                 memory. No document bytes are ever transmitted to our servers,
                 and closing your browser tab immediately clears your session.
@@ -61,8 +76,8 @@ export default function AboutPage() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
                 Because your browser performs the computation rather than
-                expensive cloud processing clusters, we can keep all 8 core PDF
-                utilities free without artificial page caps, login walls, or
+                expensive cloud processing clusters, we can keep all 10 PDF
+                tools free without artificial page caps, login walls, or
                 watermarked exports.
               </p>
             </div>

@@ -2,13 +2,22 @@ import { BookOpen } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
 import { BLOG_POSTS } from "@/config/blog-posts";
 import BlogDirectoryGrid from "@/components/blog/BlogDirectoryGrid";
+import { socialMetadata } from "@/lib/seo";
+
+const BLOG_TITLE = "PDF Guides, Tutorials & Document Privacy Tips";
+const BLOG_DESCRIPTION = `Browse practical tutorials on editing, signing, merging, splitting, and securing PDFs privately in your browser with ${SITE_CONFIG.name}.`;
 
 export const metadata = {
-  title: "PDF Guides, Tutorials & Document Privacy Tips",
-  description: `Browse practical tutorials on editing, signing, merging, splitting, and securing PDFs privately in your browser with ${SITE_CONFIG.name}.`,
+  title: BLOG_TITLE,
+  description: BLOG_DESCRIPTION,
   alternates: {
     canonical: "/blog",
   },
+  ...socialMetadata({
+    title: BLOG_TITLE,
+    description: BLOG_DESCRIPTION,
+    url: "/blog",
+  }),
 };
 
 export default function BlogPage() {

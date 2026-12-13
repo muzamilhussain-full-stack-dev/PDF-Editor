@@ -6,16 +6,74 @@ import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import { BLOG_POSTS } from "@/config/blog-posts";
 import JsonLd from "@/components/seo/JsonLd";
 import ToolHubGrid from "@/components/tools/ToolHubGrid";
+import { socialMetadata } from "@/lib/seo";
+
+const HOME_TITLE = "Free Online PDF Tools — No Uploads, No Watermark";
+const HOME_DESCRIPTION =
+  "Free online PDF tools that run in your browser: edit, merge, split, sign, convert and more. No sign-up, no watermark, no uploads — files stay private.";
 
 export const metadata = {
-  title:
-    "Free Online PDF Tools — Edit, Merge, Split & Sign PDFs | DocuPulce",
-  description:
-    "Free online PDF tools that run entirely in your browser: edit, merge, split, sign, organize, rotate, watermark and convert images to PDF. No sign-up, no watermarks, no uploads — files never leave your device.",
+  // The layout title template does not apply to the root segment, so the
+  // brand suffix is included here exactly once via `absolute`.
+  title: { absolute: `${HOME_TITLE} | DocuPulce` },
+  description: HOME_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
+  ...socialMetadata({
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: "/",
+  }),
 };
+
+const HOME_FAQS = [
+  {
+    question: "Is DocuPulce really free?",
+    answer:
+      "Yes. All 10 PDF tools are completely free to use, with no sign-up, no subscription and no watermark added to your files. The site currently shows no ads either.",
+  },
+  {
+    question: "Are my files uploaded to a server?",
+    answer:
+      "No. Every tool runs locally in your browser using JavaScript, so your documents are processed on your own device and are never uploaded to DocuPulce or any other server. Closing the tab clears the file from memory.",
+  },
+  {
+    question: "Do I need an account to use the tools?",
+    answer:
+      "No account, email address or sign-up is required. Open any tool, add your file and download the result.",
+  },
+  {
+    question: "Will my downloads have watermarks?",
+    answer:
+      "No. DocuPulce never stamps its own watermark on your documents. The only watermark that can appear is one you deliberately add yourself with the Watermark PDF tool.",
+  },
+  {
+    question: "Which devices and browsers work with DocuPulce?",
+    answer:
+      "DocuPulce works in modern browsers such as Chrome, Edge, Firefox and Safari on Windows, Mac, Linux, Android and iOS. A larger screen is more comfortable for detailed editing and signing.",
+  },
+  {
+    question: "Is there a file size limit?",
+    answer:
+      "There is no artificial file size cap or daily task limit. Because processing happens on your device, very large files are limited by your device's available memory and speed — if a huge document struggles, try splitting it into smaller parts first.",
+  },
+];
+
+const HOW_IT_WORKS = [
+  {
+    title: "Choose a tool",
+    text: "Pick from 10 free tools — edit, merge, split, sign, convert and more. No account needed.",
+  },
+  {
+    title: "Add your file",
+    text: "Drop your PDF or images into the tool. Everything stays on your device; nothing is uploaded.",
+  },
+  {
+    title: "Download the result",
+    text: "Save your finished file straight to your device — clean, with no watermark added.",
+  },
+];
 
 const COMPARISON_ROWS = [
   {
@@ -31,19 +89,35 @@ const COMPARISON_ROWS = [
   {
     feature: "File Size & Page Limits",
     local: "No artificial paywalls or daily task caps",
-    cloud: "Often capped at 2–3 tasks per day or strict MB limits",
+    cloud: "Often capped after a few tasks, or limited by strict MB limits",
   },
   {
     feature: "Cost & Watermarks",
-    local: "Completely free forever with zero watermarks",
-    cloud: "Requires paid subscription for watermark-free exports",
+    local: "Completely free with zero watermarks",
+    cloud: "Often paywalled for watermark-free exports",
   },
 ];
 
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <JsonLd includeWebSite />
+      <JsonLd
+        includeWebSite
+        faqs={HOME_FAQS}
+        extraNodes={[
+          {
+            "@type": "ItemList",
+            name: "Free Online PDF Tools",
+            numberOfItems: TOOLS_REGISTRY.length,
+            itemListElement: TOOLS_REGISTRY.map((tool, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: tool.title,
+              url: `${SITE_CONFIG.url}/tools/${tool.slug}`,
+            })),
+          },
+        ]}
+      />
 
       {/* Hero Section */}
       <section className="dp-hero dp-rise px-5 pb-12 pt-12 text-center sm:px-10 sm:pt-16">
@@ -76,14 +150,14 @@ export default function HomePage() {
             100% free · No sign-up · No uploads
           </p>
           <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-            Every PDF tool you need,{" "}
-            <span className="text-tangerine-dream-500">free</span> in your
-            browser
+            Free PDF Tools Online —{" "}
+            <span className="text-tangerine-dream-500">Right in Your Browser</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl">
-            Edit, merge, split, sign, organize, rotate and watermark PDFs — or
-            turn images into a PDF — without uploading a single file. Your
-            documents stay on your own device, always.
+            Edit, merge, split, sign, organize, rotate and watermark PDFs,
+            convert images to PDF, convert PDF pages to JPG, or add page
+            numbers — without uploading a single file. Your documents stay on
+            your own device, always.
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -117,7 +191,7 @@ export default function HomePage() {
       {/* Trust strip */}
       <section aria-label="Why DocuPulce" className="mt-6 grid gap-4 rounded-[2rem] bg-midnight-violet-900 px-6 py-8 text-white shadow-xl sm:grid-cols-2 sm:px-10 lg:grid-cols-4">
         {[
-          { icon: Wallet, title: "Completely free", text: "Every tool, unlimited use, zero watermarks on your files." },
+          { icon: Wallet, title: "Completely free", text: "Every tool is free to use, with zero watermarks on your files." },
           { icon: UserX, title: "No sign-up", text: "Open a tool and start working — no account, no email." },
           { icon: ShieldCheck, title: "Private by design", text: "Files are processed in your browser and never uploaded." },
           { icon: Zap, title: "Instant results", text: "No upload queues — your device does the work in seconds." },
@@ -136,6 +210,37 @@ export default function HomePage() {
 
       {/* Filterable Tools Grid */}
       <ToolHubGrid tools={TOOLS_REGISTRY} />
+
+      {/* How It Works */}
+      <section aria-labelledby="how-it-works-heading" className="py-10">
+        <div className="mb-6 max-w-2xl">
+          <h2
+            id="how-it-works-heading"
+            className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+          >
+            How It Works
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+            Three simple steps — and your files never leave your device.
+          </p>
+        </div>
+        <ol className="grid gap-5 md:grid-cols-3">
+          {HOW_IT_WORKS.map((step, index) => (
+            <li
+              key={step.title}
+              className="rounded-2xl border border-line bg-card p-6"
+            >
+              <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-pearl-aqua-500/15 text-sm font-bold text-pearl-aqua-700 dark:text-pearl-aqua-300">
+                {index + 1}
+              </span>
+              <h3 className="text-base font-semibold text-ink">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                {step.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {/* Comparison Table */}
       <section aria-labelledby="comparison-heading" className="py-10">
@@ -207,6 +312,36 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section aria-labelledby="home-faq-heading" className="py-10">
+        <div className="mb-6 max-w-2xl">
+          <h2
+            id="home-faq-heading"
+            className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+          >
+            Frequently Asked Questions
+          </h2>
+        </div>
+        <div className="space-y-3">
+          {HOME_FAQS.map((faq) => (
+            <details
+              key={faq.question}
+              className="group rounded-xl border border-line bg-card px-5 py-4 transition-colors open:bg-card-hover"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink sm:text-base">
+                <span>{faq.question}</span>
+                <span className="text-lg leading-none text-ink-muted transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       {/* Latest PDF Guides & Tutorials */}
       <section aria-labelledby="latest-guides-heading" className="py-10">
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -232,7 +367,10 @@ export default function HomePage() {
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {BLOG_POSTS.slice(0, 4).map((post) => (
+          {[...BLOG_POSTS]
+            .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+            .slice(0, 4)
+            .map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}

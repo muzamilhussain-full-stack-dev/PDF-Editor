@@ -14,6 +14,110 @@ import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import { BLOG_POSTS, getBlogPostBySlug } from "@/config/blog-posts";
 import JsonLd from "@/components/seo/JsonLd";
+import { socialMetadata } from "@/lib/seo";
+
+// Phrases that can be linkified to each tool on first in-body mention.
+const TOOL_LINK_PHRASES = {
+  "edit-pdf": ["DocuPulce PDF Editor", "Edit PDF tool", "PDF Editor", "Edit PDF"],
+  "merge-pdf": ["Merge PDF"],
+  "split-pdf": ["Split PDF"],
+  "sign-pdf": ["Sign PDF"],
+  "organize-pdf": ["Organize PDF"],
+  "rotate-pdf": ["Rotate PDF"],
+  "watermark-pdf": ["Watermark PDF"],
+  "image-to-pdf": ["Image to PDF"],
+  "pdf-to-jpg": ["PDF to JPG"],
+  "add-page-numbers": ["Add Page Numbers"],
+};
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Plan in-body internal links: the first mention of the related tool and
+ * the first mention of one other tool mentioned in the article.
+ * Returns a Map keyed by block id ("p-<section>-<index>", "b-...", "t-...")
+ * with [{ start, end, slug }] sorted by position.
+ */
+function planBodyLinks(post) {
+  const blocks = [];
+  post.sections.forEach((section, sIdx) => {
+    section.paragraphs.forEach((text, pIdx) =>
+      blocks.push({ id: `p-${sIdx}-${pIdx}`, text })
+    );
+    (section.bullets || []).forEach((text, bIdx) =>
+      blocks.push({ id: `b-${sIdx}-${bIdx}`, text })
+    );
+    if (section.tip) blocks.push({ id: `t-${sIdx}`, text: section.tip });
+  });
+
+  const firstMention = (slug) => {
+    for (const phrase of TOOL_LINK_PHRASES[slug] || []) {
+      const pattern = new RegExp(`\\b${escapeRegExp(phrase)}\\b`, "i");
+      for (let i = 0; i < blocks.length; i += 1) {
+        const match = pattern.exec(blocks[i].text);
+        if (match) {
+          return {
+            slug,
+            blockIndex: i,
+            blockId: blocks[i].id,
+            start: match.index,
+            end: match.index + match[0].length,
+          };
+        }
+      }
+    }
+    return null;
+  };
+
+  const plan = new Map();
+  const addLink = (mention) => {
+    if (!mention) return;
+    const existing = plan.get(mention.blockId) || [];
+    const overlaps = existing.some(
+      (link) => mention.start < link.end && mention.end > link.start
+    );
+    if (!overlaps) {
+      existing.push(mention);
+      existing.sort((a, b) => a.start - b.start);
+      plan.set(mention.blockId, existing);
+    }
+  };
+
+  addLink(firstMention(post.relatedToolSlug));
+
+  const otherMentions = TOOLS_REGISTRY.filter(
+    (tool) => tool.slug !== post.relatedToolSlug
+  )
+    .map((tool) => firstMention(tool.slug))
+    .filter(Boolean)
+    .sort((a, b) => a.blockIndex - b.blockIndex || a.start - b.start);
+  addLink(otherMentions[0]);
+
+  return plan;
+}
+
+function renderLinkedText(text, links) {
+  if (!links || links.length === 0) return text;
+  const parts = [];
+  let cursor = 0;
+  links.forEach((link, index) => {
+    if (link.start > cursor) parts.push(text.slice(cursor, link.start));
+    parts.push(
+      <Link
+        key={`${link.slug}-${index}`}
+        href={`/tools/${link.slug}`}
+        className="font-medium text-pearl-aqua-600 underline decoration-pearl-aqua-500/40 underline-offset-2 transition-colors hover:text-pearl-aqua-500 dark:text-pearl-aqua-400"
+      >
+        {text.slice(link.start, link.end)}
+      </Link>
+    );
+    cursor = link.end;
+  });
+  if (cursor < text.length) parts.push(text.slice(cursor));
+  return parts;
+}
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -34,13 +138,16 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
-    openGraph: {
-      type: "article",
-      publishedTime: post.publishedAt,
+    ...socialMetadata({
       title: post.seoTitle,
       description: post.metaDescription,
       url: `/blog/${post.slug}`,
-    },
+      type: "article",
+      extraOpenGraph: {
+        publishedTime: post.publishedAt,
+        modifiedTime: post.updatedAt || post.publishedAt,
+      },
+    }),
   };
 }
 
@@ -55,10 +162,21 @@ async function BlogPostContent({ params }) {
   const relatedTool = TOOLS_REGISTRY.find(
     (t) => t.slug === post.relatedToolSlug
   );
-  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(
-    0,
-    3
-  );
+  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug)
+    .map((p) => ({
+      post: p,
+      score:
+        (p.relatedToolSlug === post.relatedToolSlug ? 2 : 0) +
+        (p.category === post.category ? 1 : 0),
+    }))
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        b.post.publishedAt.localeCompare(a.post.publishedAt)
+    )
+    .slice(0, 3)
+    .map((entry) => entry.post);
+  const bodyLinks = planBodyLinks(post);
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
@@ -68,7 +186,8 @@ async function BlogPostContent({ params }) {
           description: post.metaDescription,
           url: `${SITE_CONFIG.url}/blog/${post.slug}`,
           datePublished: post.publishedAt,
-          dateModified: post.publishedAt,
+          dateModified: post.updatedAt || post.publishedAt,
+          image: `${SITE_CONFIG.url}/opengraph-image`,
           author: SITE_CONFIG.author,
         }}
         faqs={post.faqs}
@@ -192,14 +311,19 @@ async function BlogPostContent({ params }) {
                   key={pIdx}
                   className="text-sm leading-relaxed text-ink-muted sm:text-base"
                 >
-                  {para}
+                  {renderLinkedText(para, bodyLinks.get(`p-${idx}-${pIdx}`))}
                 </p>
               ))}
 
               {Array.isArray(section.bullets) && section.bullets.length > 0 && (
                 <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted sm:text-base">
-                  {section.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                  {section.bullets.map((bullet, bIdx) => (
+                    <li key={bullet}>
+                      {renderLinkedText(
+                        bullet,
+                        bodyLinks.get(`b-${idx}-${bIdx}`)
+                      )}
+                    </li>
                   ))}
                 </ul>
               )}
@@ -212,7 +336,9 @@ async function BlogPostContent({ params }) {
                   />
                   <p className="leading-relaxed">
                     <strong className="font-semibold text-ink">Pro Tip:</strong>{" "}
-                    <span className="text-ink-muted">{section.tip}</span>
+                    <span className="text-ink-muted">
+                      {renderLinkedText(section.tip, bodyLinks.get(`t-${idx}`))}
+                    </span>
                   </p>
                 </div>
               )}

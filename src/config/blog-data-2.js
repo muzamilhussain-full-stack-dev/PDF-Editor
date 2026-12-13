@@ -14,7 +14,7 @@ export const BLOG_POSTS_PART_2 = [
     ],
     category: "Productivity",
     publishedAt: "2026-12-02",
-    readTime: "5 min read",
+    readTime: "3 min read",
     excerpt:
       "Clean up messy multi-page scans, remove blank separator sheets, and put pages into their proper reading order using a visual thumbnail grid.",
     relatedToolSlug: "organize-pdf",
@@ -104,7 +104,7 @@ export const BLOG_POSTS_PART_2 = [
     ],
     category: "Tutorials",
     publishedAt: "2026-12-02",
-    readTime: "5 min read",
+    readTime: "3 min read",
     excerpt:
       "Tired of rotating a PDF in your viewer only for it to reopen sideways? Learn how to write permanent page rotation metadata directly in your browser.",
     relatedToolSlug: "rotate-pdf",
@@ -194,7 +194,7 @@ export const BLOG_POSTS_PART_2 = [
     ],
     category: "Privacy & Security",
     publishedAt: "2026-12-02",
-    readTime: "6 min read",
+    readTime: "3 min read",
     excerpt:
       "Deter unauthorized sharing and clearly label internal drafts by stamping customizable diagonal watermarks across every PDF page in your browser.",
     relatedToolSlug: "watermark-pdf",
@@ -284,7 +284,7 @@ export const BLOG_POSTS_PART_2 = [
     ],
     category: "Tutorials",
     publishedAt: "2026-12-02",
-    readTime: "5 min read",
+    readTime: "3 min read",
     excerpt:
       "Bundle expense receipts, whiteboard photos, and WebP screenshots into a single portable PDF with A4, US Letter, or Fit-to-Image sizing.",
     relatedToolSlug: "image-to-pdf",
@@ -373,7 +373,8 @@ export const BLOG_POSTS_PART_2 = [
     ],
     category: "Privacy & Security",
     publishedAt: "2026-12-02",
-    readTime: "6 min read",
+    updatedAt: "2026-12-13",
+    readTime: "4 min read",
     excerpt:
       "Understand the practical differences between everyday PDFs and ISO-standardized PDF/A archival files so you pick the right format every time.",
     relatedToolSlug: "edit-pdf",
@@ -415,6 +416,20 @@ export const BLOG_POSTS_PART_2 = [
           "File Size: Standard PDF is usually smaller; PDF/A embeds full font subsets and ICC profiles.",
         ],
         tip: "Complete all merging, splitting, signing, and watermarking in DocuPulce before archiving a final copy.",
+      },
+      {
+        heading: "How to Tell Which Format Your File Is",
+        paragraphs: [
+          "You cannot tell PDF from PDF/A by the file extension — both end in .pdf. The difference lives in the document's internal metadata: PDF/A files carry an XMP identification entry declaring their conformance level (such as PDF/A-1b, PDF/A-2u or PDF/A-3), and desktop tools like Adobe Acrobat show this in the document properties or a standards banner when the file opens.",
+          "In practice, most PDFs you receive by email or download from websites are standard PDFs. You will usually only meet PDF/A when an institution asks for it explicitly — a court e-filing portal, a university thesis archive, a patent office or a government records system. If nobody has asked for PDF/A by name, standard PDF is almost certainly what you need, and it is also the format everyday tools like the DocuPulce Edit PDF and Merge PDF tools are designed to work with.",
+          "One more practical point: because PDF/A embeds every font and colour profile, archival files are often noticeably larger than the same document as a standard PDF. That extra size is the price of guaranteeing the file renders identically decades from now, without relying on fonts installed on the reader's computer.",
+        ],
+        bullets: [
+          "Check document properties for a PDF/A conformance entry if you are unsure.",
+          "Institutions that require PDF/A will say so explicitly in their submission rules.",
+          "Expect PDF/A files to be larger because fonts and colour profiles are embedded.",
+        ],
+        tip: "If a portal rejects your upload for not being PDF/A, finish all editing first, then convert the final copy with a dedicated PDF/A converter — editing afterwards can break compliance.",
       },
       {
         heading: "Best Practices for Future-Proofing Your Documents",
@@ -462,7 +477,7 @@ export const BLOG_POSTS_PART_2 = [
     ],
     category: "Guides",
     publishedAt: "2026-12-13",
-    readTime: "4 min read",
+    readTime: "3 min read",
     excerpt:
       "Turn every PDF page into a crisp JPG image for presentations, chats and websites — free, in your browser, with no uploads and no watermark.",
     relatedToolSlug: "pdf-to-jpg",
@@ -527,6 +542,104 @@ export const BLOG_POSTS_PART_2 = [
         question: "What resolution should I choose?",
         answer:
           "Standard (about 150 DPI) is ideal for sharing and websites. High (about 300 DPI) is best for printing or detailed graphics.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-add-page-numbers-to-pdf-online-free",
+    title: "How to Add Page Numbers to a PDF Online Free (No Uploads)",
+    seoTitle: "Add Page Numbers to PDF Online Free — Guide",
+    metaDescription:
+      "Learn how to add page numbers to a PDF online free: choose position and format, skip the cover page, set a starting number and download with no uploads.",
+    targetKeyword: "add page numbers to pdf online free",
+    secondaryKeywords: [
+      "insert page numbers in pdf",
+      "number pdf pages without uploading",
+      "pdf page numbering tool free",
+      "add page numbers to pdf no watermark",
+    ],
+    category: "Tutorials",
+    publishedAt: "2026-12-13",
+    readTime: "5 min read",
+    excerpt:
+      "Stamp clean page numbers on a report, thesis or contract in your browser — choose the position and format, skip the cover page, and download free with no uploads.",
+    relatedToolSlug: "add-page-numbers",
+    sections: [
+      {
+        heading: "Why Page Numbers Matter More Than You Think",
+        paragraphs: [
+          "A long PDF without page numbers is surprisingly hard to use. Readers cannot reference a specific page in an email or meeting, printed copies fall out of order with no way to reassemble them, and reviewers end up writing vague comments like \u201Cthe table near the end\u201D instead of \u201Cthe table on page 14\u201D. For theses, reports, contracts and manuals, page numbers are not decoration — they are how people navigate and cite your document.",
+          "The problem is that many PDFs are born without numbers: documents exported from word processors with numbering switched off, scanned paper files, or PDFs assembled by merging several smaller files together. Rebuilding the original document just to add numbers is slow, and heavyweight desktop software is overkill for such a small job. That is exactly what the Add Page Numbers tool is for: it stamps tidy numbers onto the PDF you already have, directly in your browser.",
+        ],
+        bullets: [
+          "Make long documents easy to reference in meetings and emails.",
+          "Keep printed copies in the right order.",
+          "Give theses, reports and contracts a finished, professional look.",
+        ],
+        tip: "If your PDF was assembled from several files, merge and organise the pages first, then add page numbers as the final step so the sequence is correct.",
+      },
+      {
+        heading: "Step-by-Step: Numbering Your PDF in the Browser",
+        paragraphs: [
+          "Open the Add Page Numbers tool and drop your PDF into the upload area, or click to select it from your device. A preview of the first page appears straight away, showing exactly where the number will sit. Nothing is uploaded: the file is read into your browser's memory and processed on your own device, so confidential reports and contracts stay private.",
+          "Next, choose where the numbers should go. You can place them at the top or bottom of the page, aligned left, centre or right — bottom centre is the classic choice for reports, while bottom right suits documents that will be printed and bound. Then pick a format: a plain number (1, 2, 3), a labelled style (Page 1, Page 2), or a total-pages style (1 / 10, 2 / 10) that tells readers how far through the document they are. Adjust the font size so the numbers match your document's body text, and watch the preview update as you change settings.",
+          "Finally, click to apply the numbers and download your finished PDF. The download is completely free, with no watermark stamped over your pages and no sign-up required. Your original file is untouched, so you can re-run the tool with different settings if the first attempt does not look right.",
+        ],
+        bullets: [
+          "Step 1: Select or drop your PDF — a first-page preview appears instantly.",
+          "Step 2: Choose position (top/bottom, left/centre/right) and number format.",
+          "Step 3: Set the starting number and font size, then check the preview.",
+          "Step 4: Apply and download your numbered, watermark-free PDF.",
+        ],
+        tip: "Choose the position with the most empty margin space so numbers never overlap your text, headers or footers.",
+      },
+      {
+        heading: "Skipping the Cover Page and Starting From Any Number",
+        paragraphs: [
+          "Reports and theses usually have a title or cover page that should not carry a number. Tick \u201CSkip the first page\u201D and numbering begins on the second page instead, which keeps the cover clean while the rest of the document is numbered normally. The preview confirms the cover is skipped before you download.",
+          "You can also start counting from any number, not just 1. This is ideal when your PDF is one chapter of a larger document, an appendix that continues from the main report, or a section that will be inserted into a printed pack. Set the starting number to whatever the sequence requires and every page follows on from there.",
+        ],
+        bullets: [
+          "Skip the first page for reports with a title or cover page.",
+          "Start from any number for chapters, appendices and document sections.",
+          "Combine both options for a chapter with its own cover sheet.",
+        ],
+        tip: "Numbering a contract? Pair page numbers with a CONFIDENTIAL or DRAFT stamp from the Watermark PDF tool so every page is both identifiable and clearly marked.",
+      },
+      {
+        heading: "Tips for Clean, Professional Results",
+        paragraphs: [
+          "Consistency is what makes page numbers look professional. Use the same position and format throughout, keep the font size close to your body text size, and avoid placing numbers where existing headers, footers or scanned page furniture already sit. If your document already has faint numbers from a scanner, placing the new numbers in the opposite corner avoids a messy overlap.",
+          "Always open the downloaded PDF and flick through a few pages before sharing it, especially the first numbered page and the last page. Check that numbers are not clipped at the page edge and that the sequence is correct after any skipped cover page. Because everything runs locally, re-doing the job with adjusted settings takes seconds and costs nothing.",
+        ],
+        bullets: [
+          "Match the number size to your body text for a tidy finish.",
+          "Avoid corners already used by headers, footers or scan marks.",
+          "Spot-check the first and last pages of the downloaded file.",
+        ],
+        tip: "Need to remove or reorder pages first? Run the file through Organize PDF, then add page numbers last so nothing falls out of sequence.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I add page numbers to a PDF for free?",
+        answer:
+          "Yes. Adding page numbers with DocuPulce is completely free, with no watermark, no sign-up and no page limits.",
+      },
+      {
+        question: "Are my PDF files uploaded when I add page numbers?",
+        answer:
+          "No. The tool runs entirely in your browser using JavaScript, so your document is processed on your own device and never uploaded to a server.",
+      },
+      {
+        question: "Can I skip numbering the cover page?",
+        answer:
+          "Yes. Tick 'Skip the first page' and numbering starts from the second page, which is ideal for reports and theses with a title page.",
+      },
+      {
+        question: "Can numbering start from a number other than 1?",
+        answer:
+          "Yes. Set any starting number you like — useful when your PDF is one chapter or appendix of a larger document.",
       },
     ],
   },

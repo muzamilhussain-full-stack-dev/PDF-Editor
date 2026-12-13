@@ -60,7 +60,7 @@ export default function ContactForm({ contactEmail = null }) {
           }}
           className="mt-5 rounded-xl border border-line bg-card px-5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-card-hover"
         >
-          Send Another Message
+          {contactEmail ? "Send Another Message" : "Prepare Another Message"}
         </button>
       </div>
     );
@@ -145,6 +145,12 @@ export default function ContactForm({ contactEmail = null }) {
           className="w-full rounded-xl border border-line bg-app px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:outline-none"
         />
       </div>
+
+      <p className="text-xs leading-relaxed text-ink-muted">
+        {contactEmail
+          ? "Submitting opens your email app with this message addressed to us — you still press send there to deliver it. Nothing is sent from this page itself."
+          : "Direct email contact is being set up, so this form only prepares your message on this page — nothing is sent or stored when you submit it."}
+      </p>
 
       <button
         type="submit"

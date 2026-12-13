@@ -99,7 +99,7 @@ export default function ToolDropzone({ tool }) {
 
       <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-ink-muted">
         <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
-        <span>Zero uploads • Private WebAssembly workspace</span>
+        <span>Zero uploads • Private in-browser workspace</span>
       </p>
     </div>
   );

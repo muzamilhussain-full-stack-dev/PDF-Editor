@@ -1,13 +1,23 @@
-import { Mail, Clock, ShieldCheck } from "lucide-react";
+import { Mail, ClipboardList, ShieldCheck } from "lucide-react";
+import { socialMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/config/site-config";
 import ContactForm from "@/components/legal/ContactForm";
 
+const CONTACT_TITLE = "Contact Us — Support & Feedback";
+const CONTACT_DESCRIPTION =
+  "Contact DocuPulce for support, bug reports, feature requests or privacy questions about our free browser-based PDF tools and how they work.";
+
 export const metadata = {
-  title: "Contact Us — Support & Feedback",
-  description: `Contact ${SITE_CONFIG.name} for technical support, bug reports, feature suggestions, or privacy inquiries.`,
+  title: CONTACT_TITLE,
+  description: CONTACT_DESCRIPTION,
   alternates: {
     canonical: "/contact",
   },
+  ...socialMetadata({
+    title: CONTACT_TITLE,
+    description: CONTACT_DESCRIPTION,
+    url: "/contact",
+  }),
 };
 
 export default function ContactPage() {
@@ -29,7 +39,9 @@ export default function ContactPage() {
             className="h-5 w-5 text-pearl-aqua-600 dark:text-pearl-aqua-400"
             aria-hidden="true"
           />
-          <h2 className="mt-3 text-sm font-semibold text-ink">Support Email</h2>
+          <h2 className="mt-3 text-sm font-semibold text-ink">
+            {SITE_CONFIG.contactEmail ? "Support Email" : "Contact Form"}
+          </h2>
           {SITE_CONFIG.contactEmail ? (
             <p className="mt-1 break-all text-xs text-ink-muted">
               <a
@@ -41,18 +53,23 @@ export default function ContactPage() {
             </p>
           ) : (
             <p className="mt-1 text-xs text-ink-muted">
-              Use the form below and we will reply to your email address.
+              A direct support inbox is not set up yet. The form below helps
+              you prepare your message on this page — it does not send
+              anything by itself.
             </p>
           )}
         </div>
         <div className="rounded-2xl border border-line bg-card p-5">
-          <Clock
+          <ClipboardList
             className="h-5 w-5 text-tangerine-dream-500 dark:text-tangerine-dream-400"
             aria-hidden="true"
           />
-          <h2 className="mt-3 text-sm font-semibold text-ink">Response Time</h2>
+          <h2 className="mt-3 text-sm font-semibold text-ink">
+            What to Include
+          </h2>
           <p className="mt-1 text-xs text-ink-muted">
-            Typically within 1–2 business days
+            For bug reports, mention the tool, your browser and what happened
+            — that helps us reproduce and fix the problem faster.
           </p>
         </div>
         <div className="rounded-2xl border border-line bg-card p-5">

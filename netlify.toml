@@ -1,0 +1,21 @@
+# Netlify headers and redirects for DocuPulce.
+# Build settings are intentionally not defined here so the existing
+# Netlify build configuration stays unchanged.
+
+[[headers]]
+  for = "/pdf.worker.min.mjs"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[redirects]]
+  from = "https://www.docupulce.dev/*"
+  to = "https://docupulce.dev/:splat"
+  status = 301
+  force = true

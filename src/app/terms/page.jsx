@@ -1,12 +1,22 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site-config";
+import { socialMetadata } from "@/lib/seo";
+
+const TERMS_TITLE = "Terms of Service";
+const TERMS_DESCRIPTION =
+  "Review the DocuPulce Terms of Service: permitted use, document ownership, local processing, backups and liability for our free browser PDF tools.";
 
 export const metadata = {
-  title: "Terms of Service",
-  description: `Review the ${SITE_CONFIG.name} Terms of Service covering permitted use, document ownership, and client-side tool disclaimers.`,
+  title: TERMS_TITLE,
+  description: TERMS_DESCRIPTION,
   alternates: {
     canonical: "/terms",
   },
+  ...socialMetadata({
+    title: TERMS_TITLE,
+    description: TERMS_DESCRIPTION,
+    url: "/terms",
+  }),
 };
 
 export default function TermsPage() {
@@ -32,15 +42,14 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-xl font-bold text-ink">
-            2. Permitted Use &amp; Document Rights
-          </h2>
+          <h2 className="text-xl font-bold text-ink">2. Permitted Use</h2>
           <p>
             {SITE_CONFIG.name} provides free browser-based utilities for
-            editing, merging, splitting, signing, organizing, rotating,
-            watermarking, and converting PDF and image files. You represent and
-            warrant that you own or have legal permission to modify, combine, or
-            distribute any documents you process using our tools.
+            editing, merging, splitting, signing, organizing, rotating and
+            watermarking PDFs, converting between PDF and images, and adding
+            page numbers. You represent and warrant that you own or have legal
+            permission to modify, combine, or distribute any documents you
+            process using our tools.
           </p>
           <p>
             You agree not to use {SITE_CONFIG.name} for unlawful purposes,
@@ -51,7 +60,20 @@ export default function TermsPage() {
 
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-ink">
-            3. Local Execution &amp; Backup Responsibility
+            3. Your Documents Stay Yours
+          </h2>
+          <p>
+            You retain all ownership and intellectual property rights in the
+            documents and images you process with {SITE_CONFIG.name}, and in
+            the files you download from it. We claim no rights over your
+            content — because processing happens entirely in your browser,
+            your files are never uploaded to us in the first place.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-ink">
+            4. Local Execution &amp; Backup Responsibility
           </h2>
           <p>
             Because all processing happens locally in your browser without
@@ -64,7 +86,20 @@ export default function TermsPage() {
 
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-ink">
-            4. Disclaimer of Warranties &amp; Limitation of Liability
+            5. Changes to the Service
+          </h2>
+          <p>
+            {SITE_CONFIG.name} is an independent project and may add, change
+            or remove tools and features at any time, or temporarily suspend
+            the service for maintenance. We will try to keep the tools free
+            and available, but we do not guarantee that any particular tool
+            will remain available indefinitely.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-ink">
+            6. Disclaimer of Warranties &amp; Limitation of Liability
           </h2>
           <p>
             {SITE_CONFIG.name} is provided on an &ldquo;as-is&rdquo; and
@@ -77,7 +112,19 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-xl font-bold text-ink">5. Questions</h2>
+          <h2 className="text-xl font-bold text-ink">
+            7. Changes to These Terms
+          </h2>
+          <p>
+            We may update these Terms of Service from time to time. Changes
+            will be posted on this page with a revised &ldquo;Last
+            updated&rdquo; date, and continuing to use {SITE_CONFIG.name}{" "}
+            after changes are posted means you accept the updated terms.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-ink">8. Questions</h2>
           <p>
             For questions regarding these Terms, please reach out through our{" "}
             <Link
@@ -93,4 +140,3 @@ export default function TermsPage() {
     </article>
   );
 }
-

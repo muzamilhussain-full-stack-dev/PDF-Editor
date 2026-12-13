@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, ShieldCheck, Lock, Cpu, ArrowRight } from "lucide-react";
+import { ChevronRight, ShieldCheck, Lock, Cpu, ArrowRight, Check } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import JsonLd from "@/components/seo/JsonLd";
@@ -22,13 +22,13 @@ export default function ToolPageShell({ tool, children }) {
           description: tool.metaDescription,
           url: toolUrl,
           dateModified: tool.lastModified,
-          featureList: tool.secondaryKeywords,
+          featureList: tool.useCases?.length ? tool.useCases : [tool.shortDescription],
         }}
         faqs={tool.faqs}
         howTo={{ name: `How to use ${tool.title}`, steps: tool.howToSteps }}
         breadcrumbs={[
           { name: "Home", item: "/" },
-          { name: "Tools", item: "/#tools" },
+          { name: "Tools", item: "/tools" },
           { name: tool.title, item: `/tools/${tool.slug}` },
         ]}
       />
@@ -46,7 +46,7 @@ export default function ToolPageShell({ tool, children }) {
         </Link>
         <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <Link
-          href="/#tools"
+          href="/tools"
           className="transition-colors hover:text-pearl-aqua-600 dark:hover:text-pearl-aqua-400"
         >
           Tools
@@ -95,6 +95,32 @@ export default function ToolPageShell({ tool, children }) {
         </section>
       ) : null}
 
+      {Array.isArray(tool.useCases) && tool.useCases.length > 0 ? (
+        <section aria-labelledby="common-uses-heading" className="mb-12">
+          <h2
+            id="common-uses-heading"
+            className="mb-6 text-2xl font-bold tracking-tight text-ink"
+          >
+            Common Uses for {tool.title}
+          </h2>
+          <ul className="grid gap-5 md:grid-cols-3">
+            {tool.useCases.map((useCase) => (
+              <li
+                key={useCase}
+                className="flex items-start gap-3 rounded-2xl border border-line bg-card p-6"
+              >
+                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-tea-green-500/15 text-tea-green-700 dark:text-tea-green-300">
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="text-sm leading-relaxed text-ink-muted">
+                  {useCase}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {/* How to Use Section */}
       <section aria-labelledby="how-to-use-heading" className="mb-12">
         <h2
@@ -136,7 +162,7 @@ export default function ToolPageShell({ tool, children }) {
           Most online PDF utilities upload your contracts, tax records, and
           personal scans to remote cloud servers before processing them.{" "}
           {SITE_CONFIG.name} executes every operation locally inside your
-          browser using modern JavaScript and WebAssembly.
+          browser using modern JavaScript running on your own device.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="flex items-start gap-3 rounded-xl border border-line bg-app p-4">

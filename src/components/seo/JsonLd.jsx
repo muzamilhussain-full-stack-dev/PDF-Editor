@@ -24,8 +24,13 @@ export default function JsonLd({
       description: SITE_CONFIG.description,
       publisher: {
         "@type": "Organization",
+        "@id": `${SITE_CONFIG.url}/#organization`,
         name: SITE_CONFIG.name,
         url: SITE_CONFIG.url,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_CONFIG.url}/icon`,
+        },
       },
     });
   }
@@ -70,14 +75,24 @@ export default function JsonLd({
       url: article.url,
       datePublished: article.datePublished || SITE_CONFIG.lastUpdated,
       dateModified: article.dateModified || SITE_CONFIG.lastUpdated,
+      image: article.image || `${SITE_CONFIG.url}/opengraph-image`,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": article.url,
+      },
       author: {
         "@type": "Organization",
         name: article.author || SITE_CONFIG.author,
       },
       publisher: {
         "@type": "Organization",
+        "@id": `${SITE_CONFIG.url}/#organization`,
         name: SITE_CONFIG.name,
         url: SITE_CONFIG.url,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_CONFIG.url}/icon`,
+        },
       },
     });
   }

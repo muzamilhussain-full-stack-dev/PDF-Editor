@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/config/site-config";
 import { ThemeProvider } from "@/components/theme-provider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { OG_IMAGE } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -33,11 +34,13 @@ export const metadata = {
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} — Free Client-Side PDF Editor & Toolkit`,
     description: SITE_CONFIG.description,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — Free Client-Side PDF Editor & Toolkit`,
     description: SITE_CONFIG.description,
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -49,6 +52,13 @@ export const metadata = {
       "msvalidate.01": "26B14876AA547DD45F35C5F47798E6B7",
     },
   },
+};
+
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f04a38" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1e3a" },
+  ],
 };
 
 export default function RootLayout({ children }) {

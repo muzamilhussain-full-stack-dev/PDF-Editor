@@ -19,7 +19,7 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#170d12",
+          backgroundColor: "#0f1e3a",
           padding: "64px 72px",
           position: "relative",
         }}
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
             left: 0,
             right: 0,
             height: "10px",
-            backgroundColor: "#f15a0e",
+            backgroundColor: "#f04a38",
           }}
         />
 
@@ -50,12 +50,12 @@ export default function OpenGraphImage() {
                 width: "52px",
                 height: "52px",
                 borderRadius: "14px",
-                backgroundColor: "#211219",
-                border: "2px solid #3bc4bd",
+                backgroundColor: "#182a47",
+                border: "2px solid #60a5fa",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#3bc4bd",
+                color: "#60a5fa",
                 fontSize: "26px",
                 fontWeight: 800,
               }}
@@ -66,12 +66,12 @@ export default function OpenGraphImage() {
               style={{
                 fontSize: "34px",
                 fontWeight: 800,
-                color: "#ebf9f8",
+                color: "#f2f6ff",
                 display: "flex",
               }}
             >
               <span>Docu</span>
-              <span style={{ color: "#f15a0e" }}>Pulce</span>
+              <span style={{ color: "#f04a38" }}>Pulce</span>
             </div>
           </div>
 
@@ -79,7 +79,7 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               alignItems: "center",
-              backgroundColor: "#211219",
+              backgroundColor: "#182a47",
               border: "2px solid #9fd85a",
               borderRadius: "9999px",
               padding: "10px 24px",
@@ -106,7 +106,7 @@ export default function OpenGraphImage() {
               fontSize: "64px",
               fontWeight: 800,
               lineHeight: 1.1,
-              color: "#ebf9f8",
+              color: "#f2f6ff",
             }}
           >
             Free Online PDF Editor &amp; Browser Toolkit
@@ -115,11 +115,11 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "28px",
               lineHeight: 1.4,
-              color: "#c89db2",
+              color: "#a8b6cf",
             }}
           >
-            Edit, sign, merge, split, rotate, watermark, and convert PDFs
-            locally in your browser.
+            Edit, sign, merge, split, rotate, watermark, convert and add page
+            numbers — locally in your browser.
           </div>
         </div>
 
@@ -130,15 +130,15 @@ export default function OpenGraphImage() {
             alignItems: "center",
             gap: "16px",
             fontSize: "20px",
-            color: "#3bc4bd",
+            color: "#60a5fa",
             fontWeight: 600,
           }}
         >
-          <span>8 Free PDF Tools</span>
+          <span>10 Free PDF Tools</span>
           <span>•</span>
           <span>No Watermarks</span>
           <span>•</span>
-          <span>WebAssembly Powered</span>
+          <span>Runs in Your Browser</span>
         </div>
       </div>
     ),

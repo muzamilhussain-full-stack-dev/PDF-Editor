@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import ToolPageShell from "@/components/layout/ToolPageShell";
 import ToolWorkspaceRouter from "@/components/tools/ToolWorkspaceRouter";
+import { socialMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return TOOLS_REGISTRY.map((tool) => ({ slug: tool.slug }));
@@ -23,12 +24,11 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: `/tools/${tool.slug}`,
     },
-    openGraph: {
+    ...socialMetadata({
       title: tool.seoTitle,
       description: tool.metaDescription,
       url: `/tools/${tool.slug}`,
-      type: "website",
-    },
+    }),
   };
 }
 
