@@ -69,6 +69,12 @@ export default function PrivacyPolicyPage() {
             for security, reliability and abuse prevention, never include
             document contents, and we do not sell personal information.
           </p>
+          <p>
+            The one exception is our contact form: if you choose to message
+            us, the name, email address and message you submit are
+            processed by our hosting provider (Netlify) solely to deliver
+            your message to us, and we use them only to reply to you.
+          </p>
         </section>
 
         <section className="space-y-3">

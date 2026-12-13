@@ -150,27 +150,34 @@
 
 /* ---- DocuPulce design system: vibrant brand, tool workspace ---- */
 @layer components {
+  /* Full-bleed hero: the dotted gradient design is the section background
+     itself, edge to edge, fading into the page background at the bottom —
+     no card, border or rounded box around it. */
   .dp-hero {
     position: relative;
     overflow: hidden;
-    border-radius: 2.5rem;
     background:
-      radial-gradient(circle at 12% 18%, rgba(245,166,35,.28) 0 90px, transparent 91px),
-      radial-gradient(circle at 88% 12%, rgba(59,130,246,.22) 0 120px, transparent 121px),
-      radial-gradient(circle at 82% 88%, rgba(230,58,46,.16) 0 100px, transparent 101px),
+      linear-gradient(to bottom, transparent 80%, var(--surface-app) 100%),
+      radial-gradient(circle at 7% 20%, rgba(245,166,35,.30) 0 130px, transparent 131px),
+      radial-gradient(circle at 93% 10%, rgba(59,130,246,.24) 0 170px, transparent 171px),
+      radial-gradient(circle at 88% 90%, rgba(230,58,46,.16) 0 140px, transparent 141px),
+      radial-gradient(circle at 4% 92%, rgba(185,70,114,.14) 0 90px, transparent 91px),
       linear-gradient(160deg, #fff7ec 0%, #fff1f0 45%, #eef4ff 100%);
-    border: 1px solid #f3ddc8;
   }
   .dark .dp-hero {
     background:
-      radial-gradient(circle at 12% 18%, rgba(245,166,35,.18) 0 90px, transparent 91px),
-      radial-gradient(circle at 88% 12%, rgba(59,130,246,.25) 0 120px, transparent 121px),
+      linear-gradient(to bottom, transparent 80%, var(--surface-app) 100%),
+      radial-gradient(circle at 7% 20%, rgba(245,166,35,.18) 0 130px, transparent 131px),
+      radial-gradient(circle at 93% 10%, rgba(59,130,246,.28) 0 170px, transparent 171px),
+      radial-gradient(circle at 88% 90%, rgba(230,58,46,.18) 0 140px, transparent 141px),
+      radial-gradient(circle at 4% 92%, rgba(185,70,114,.20) 0 90px, transparent 91px),
       linear-gradient(160deg, #16264a 0%, #1b2340 55%, #2a1830 100%);
-    border-color: #24365c;
   }
   .dp-hero-dots {
     background-image: radial-gradient(rgba(15,30,58,.14) 1.6px, transparent 1.7px);
     background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 97%);
+    mask-image: linear-gradient(to bottom, black 72%, transparent 97%);
   }
   .dark .dp-hero-dots { background-image: radial-gradient(rgba(255,255,255,.16) 1.6px, transparent 1.7px); }
   @keyframes dp-float { 0%,100% { transform: translateY(0) rotate(var(--dp-rot,0deg)); } 50% { transform: translateY(-9px) rotate(var(--dp-rot,0deg)); } }

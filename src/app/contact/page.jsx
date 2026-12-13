@@ -78,7 +78,7 @@ export default function ContactPage() {
             Privacy Reminder
           </h2>
           <p className="mt-1 text-xs text-ink-muted">
-            Do not attach sensitive PDFs to support messages
+            Do not attach sensitive PDFs to support messages.
           </p>
         </div>
       </div>

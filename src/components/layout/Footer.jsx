@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldCheck, FileText } from "lucide-react";
+import { ShieldCheck, FileText, Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 
@@ -33,6 +33,13 @@ export default function Footer() {
             <p className="mt-3 text-sm leading-relaxed text-white/70">
               {SITE_CONFIG.description}
             </p>
+            <a
+              href={`mailto:${SITE_CONFIG.contactEmail}`}
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-white/85 transition-colors hover:text-pearl-aqua-400"
+            >
+              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{SITE_CONFIG.contactEmail}</span>
+            </a>
             <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-tea-green-500/35 bg-tea-green-500/10 px-3 py-1 text-xs font-medium text-tea-green-700 dark:border-tea-green-400/30 dark:bg-tea-green-400/10 dark:text-tea-green-300">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
               <span>Local Browser Processing</span>

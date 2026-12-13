@@ -100,7 +100,7 @@ const COMPARISON_ROWS = [
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <>
       <JsonLd
         includeWebSite
         faqs={HOME_FAQS}
@@ -119,32 +119,33 @@ export default function HomePage() {
         ]}
       />
 
-      {/* Hero Section */}
-      <section className="dp-hero dp-rise px-5 pb-12 pt-12 text-center sm:px-10 sm:pt-16">
+      {/* Hero Section — full-bleed: the dotted gradient design is the
+          section background itself, edge to edge with no box around it */}
+      <section className="dp-hero dp-rise pb-16 pt-14 text-center sm:pb-20 sm:pt-20">
         <div className="dp-hero-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         {/* Floating tool chips */}
-        <div className="pointer-events-none absolute left-6 top-10 hidden lg:block" aria-hidden="true">
+        <div className="pointer-events-none absolute left-6 top-12 hidden lg:block xl:left-24" aria-hidden="true">
           <span className={`dp-float inline-flex h-16 w-16 items-center justify-center rounded-3xl ${toolAccentClass("merge-pdf")}`} style={{ "--dp-rot": "-8deg" }}>
             <ToolIcon name="Combine" className="h-8 w-8" />
           </span>
         </div>
-        <div className="pointer-events-none absolute right-8 top-16 hidden lg:block" aria-hidden="true">
+        <div className="pointer-events-none absolute right-8 top-20 hidden lg:block xl:right-28" aria-hidden="true">
           <span className={`dp-float inline-flex h-16 w-16 items-center justify-center rounded-3xl ${toolAccentClass("sign-pdf")}`} style={{ "--dp-rot": "7deg", animationDelay: ".8s" }}>
             <ToolIcon name="Signature" className="h-8 w-8" />
           </span>
         </div>
-        <div className="pointer-events-none absolute bottom-14 left-14 hidden lg:block" aria-hidden="true">
+        <div className="pointer-events-none absolute bottom-16 left-14 hidden lg:block xl:left-36" aria-hidden="true">
           <span className={`dp-float inline-flex h-14 w-14 items-center justify-center rounded-3xl ${toolAccentClass("pdf-to-jpg")}`} style={{ "--dp-rot": "6deg", animationDelay: "1.6s" }}>
             <ToolIcon name="ImageDown" className="h-7 w-7" />
           </span>
         </div>
-        <div className="pointer-events-none absolute bottom-20 right-16 hidden lg:block" aria-hidden="true">
+        <div className="pointer-events-none absolute bottom-24 right-16 hidden lg:block xl:right-40" aria-hidden="true">
           <span className={`dp-float inline-flex h-14 w-14 items-center justify-center rounded-3xl ${toolAccentClass("image-to-pdf")}`} style={{ "--dp-rot": "-6deg", animationDelay: "2.2s" }}>
             <ToolIcon name="ImagePlus" className="h-7 w-7" />
           </span>
         </div>
 
-        <div className="relative mx-auto max-w-3xl">
+        <div className="relative mx-auto max-w-3xl px-5 sm:px-6">
           <p className="mx-auto inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-tangerine-dream-600 shadow-sm dark:bg-white/10 dark:text-tangerine-dream-300">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             100% free · No sign-up · No uploads
@@ -188,8 +189,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Trust strip */}
-      <section aria-label="Why DocuPulce" className="mt-6 grid gap-4 rounded-[2rem] bg-midnight-violet-900 px-6 py-8 text-white shadow-xl sm:grid-cols-2 sm:px-10 lg:grid-cols-4">
+      {/* Trust strip — full-width section, edge to edge, no rounded box */}
+      <section aria-label="Why DocuPulce" className="bg-midnight-violet-900 text-white">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:grid-cols-2 sm:px-6 sm:py-12 lg:grid-cols-4 lg:px-8">
         {[
           { icon: Wallet, title: "Completely free", text: "Every tool is free to use, with zero watermarks on your files." },
           { icon: UserX, title: "No sign-up", text: "Open a tool and start working — no account, no email." },
@@ -206,7 +208,10 @@ export default function HomePage() {
             </div>
           </div>
         ))}
+        </div>
       </section>
+
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8">
 
       {/* Filterable Tools Grid */}
       <ToolHubGrid tools={TOOLS_REGISTRY} />
@@ -401,8 +406,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-    </div>
+      </div>
+    </>
   );
 }
 
