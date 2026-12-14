@@ -183,7 +183,217 @@
   @keyframes dp-float { 0%,100% { transform: translateY(0) rotate(var(--dp-rot,0deg)); } 50% { transform: translateY(-9px) rotate(var(--dp-rot,0deg)); } }
   .dp-float { animation: dp-float 5s ease-in-out infinite; }
   @keyframes dp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-  .dp-rise { animation: dp-rise .55s ease-out both; }
+  /* Hero headline letters: plain ink normally (black on light theme,
+     white on dark, via currentColor). Entering a letter plays ONE
+     ~2s colour cycle (Coolors-style): the colour appears at once,
+     the letter bounces in the first ~0.8s, the colour then HOLDS at
+     full strength until ~1s and fades gradually back to ink over
+     1s-2s. Moving across letters lights each new one while previous
+     letters keep fading behind it, forming a trail. It never loops
+     or retriggers while the cursor stays on the letter — classes are
+     added on mouseenter by HeroHeadline and removed on animation
+     end, so a new cycle needs leave + re-enter. Neighbours lift a
+     little with a softer tint over ~1.2s, also one-shot, and never
+     replace a letter's own active cycle (that would kill the trail).
+     --hue is randomised per entry by JS; CSS-only fallback uses a
+     per-letter rainbow hue. */
+  @keyframes dp-letter-hover {
+    0% { color: hsl(var(--hue, calc(var(--i) * 40)) 95% 55%); transform: translateY(0); }
+    10% { transform: translateY(-0.12em); }
+    20% { transform: translateY(0.04em); }
+    30% { transform: translateY(-0.05em); }
+    40% { transform: translateY(0); }
+    50% { color: hsl(var(--hue, calc(var(--i) * 40)) 95% 55%); }
+    100% { color: currentColor; transform: translateY(0); }
+  }
+  @keyframes dp-letter-neighbour {
+    0% { color: hsl(calc(var(--hue, calc(var(--i) * 40)) + 60) 90% 60%); transform: translateY(0); }
+    10% { transform: translateY(-0.05em); }
+    50% { color: hsl(calc(var(--hue, calc(var(--i) * 40)) + 60) 90% 60%); transform: translateY(-0.05em); }
+    100% { color: currentColor; transform: translateY(0); }
+  }
+  .dp-hero-letter {
+    display: inline-block;
+    cursor: default;
+    /* Return journey (the no-JS persistence mechanism): when the
+       cursor leaves a letter, its colour HOLDS at full strength
+       for ~1s (the transition delay), then fades back to ink over
+       ~1s — ~2s total after leaving, no JS needed. The :hover
+       rule below overrides the transition so the colour arrives
+       instantly on entry. A :hover *animation* cannot do this: it
+       is removed the moment hover ends and the colour dies with
+       it, which is exactly the bug this replaces. */
+    transition: color 1s ease-in-out 1s, transform .35s ease;
+  }
+  /* CSS-only path (JS hydration delayed or failed, e.g. over a
+     tunnel): hovering lights the letter instantly in its
+     per-letter rainbow hue (--i) with a slight lift; leaving
+     starts the hold-then-fade return transition above, so
+     sweeping across letters leaves a fading trail behind the
+     cursor. When JS is alive, HeroHeadline adds .dp-letter-active
+     (the same ~2s cycle as a keyframe animation, random --hue,
+     bounce, neighbour lift) which overrides this colour while it
+     runs, and .dp-letter-spent on animation end, which blocks
+     this :hover rule from lighting the letter again while the
+     cursor stays parked on it. */
+  .dp-hero-letter:hover:not(.dp-letter-spent) {
+    color: hsl(var(--hue, calc(var(--i) * 40)) 95% 55%);
+    transform: translateY(-0.1em);
+    transition: color 0s, transform .18s ease;
+  }
+  .dp-hero-letter.dp-letter-active {
+    animation: dp-letter-hover 2s ease-in-out 1;
+  }
+  .dp-hero-letter.dp-letter-neighbour {
+    animation: dp-letter-neighbour 1.2s ease-in-out 1;
+  }
+  /* After a JS cycle ends with the cursor still parked, the
+     underlying colour drops from the hover colour to ink; kill
+     the return transition so it cannot pop back to full colour
+     and hold/fade a second time. */
+  .dp-hero-letter.dp-letter-spent {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dp-hero-letter,
+    .dp-hero-letter:hover:not(.dp-letter-spent) { transition: none; }
+    .dp-hero-letter:hover:not(.dp-letter-spent) { color: inherit; transform: none; }
+    .dp-hero-letter.dp-letter-active,
+    .dp-hero-letter.dp-letter-neighbour { animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+
+
+/* ---- DocuPulce design system: vibrant brand, tool workspace ---- */
+@layer components {
+  /* Full-bleed hero: the dotted gradient design is the section background
+     itself, edge to edge, fading into the page background at the bottom —
+     no card, border or rounded box around it. */
+  .dp-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(to bottom, transparent 80%, var(--surface-app) 100%),
+      radial-gradient(circle at 7% 20%, rgba(245,166,35,.30) 0 130px, transparent 131px),
+      radial-gradient(circle at 93% 10%, rgba(59,130,246,.24) 0 170px, transparent 171px),
+      radial-gradient(circle at 88% 90%, rgba(230,58,46,.16) 0 140px, transparent 141px),
+      radial-gradient(circle at 4% 92%, rgba(185,70,114,.14) 0 90px, transparent 91px),
+      linear-gradient(160deg, #fff7ec 0%, #fff1f0 45%, #eef4ff 100%);
+  }
+  .dark .dp-hero {
+    background:
+      linear-gradient(to bottom, transparent 80%, var(--surface-app) 100%),
+      radial-gradient(circle at 7% 20%, rgba(245,166,35,.18) 0 130px, transparent 131px),
+      radial-gradient(circle at 93% 10%, rgba(59,130,246,.28) 0 170px, transparent 171px),
+      radial-gradient(circle at 88% 90%, rgba(230,58,46,.18) 0 140px, transparent 141px),
+      radial-gradient(circle at 4% 92%, rgba(185,70,114,.20) 0 90px, transparent 91px),
+      linear-gradient(160deg, #16264a 0%, #1b2340 55%, #2a1830 100%);
+  }
+  .dp-hero-dots {
+    background-image: radial-gradient(rgba(15,30,58,.14) 1.6px, transparent 1.7px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 97%);
+    mask-image: linear-gradient(to bottom, black 72%, transparent 97%);
+  }
+  .dark .dp-hero-dots { background-image: radial-gradient(rgba(255,255,255,.16) 1.6px, transparent 1.7px); }
+  @keyframes dp-float { 0%,100% { transform: translateY(0) rotate(var(--dp-rot,0deg)); } 50% { transform: translateY(-9px) rotate(var(--dp-rot,0deg)); } }
+  .dp-float { animation: dp-float 5s ease-in-out infinite; }
+  @keyframes dp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  /* Hero headline letters: plain ink normally (black on light theme,
+     white on dark, via currentColor). Entering a letter plays ONE
+     ~2s colour cycle (Coolors-style): the colour appears at once,
+     the letter bounces in the first ~0.8s, the colour then HOLDS at
+     full strength until ~1s and fades gradually back to ink over
+     1s-2s. Moving across letters lights each new one while previous
+     letters keep fading behind it, forming a trail. It never loops
+     or retriggers while the cursor stays on the letter — classes are
+     added on mouseenter by HeroHeadline and removed on animation
+     end, so a new cycle needs leave + re-enter. Neighbours lift a
+     little with a softer tint over ~1.2s, also one-shot, and never
+     replace a letter's own active cycle (that would kill the trail).
+     --hue is randomised per entry by JS; CSS-only fallback uses a
+     per-letter rainbow hue. */
+  @keyframes dp-letter-hover {
+    0% { color: hsl(var(--hue, calc(var(--i) * 40)) 95% 55%); transform: translateY(0); }
+    10% { transform: translateY(-0.12em); }
+    20% { transform: translateY(0.04em); }
+    30% { transform: translateY(-0.05em); }
+    40% { transform: translateY(0); }
+    50% { color: hsl(var(--hue, calc(var(--i) * 40)) 95% 55%); }
+    100% { color: currentColor; transform: translateY(0); }
+  }
+  @keyframes dp-letter-neighbour {
+    0% { color: hsl(calc(var(--hue, calc(var(--i) * 40)) + 60) 90% 60%); transform: translateY(0); }
+    10% { transform: translateY(-0.05em); }
+    50% { color: hsl(calc(var(--hue, calc(var(--i) * 40)) + 60) 90% 60%); transform: translateY(-0.05em); }
+    100% { color: currentColor; transform: translateY(0); }
+  }
+  .dp-hero-letter {
+    display: inline-block;
+    cursor: default;
+    /* Return journey (the no-JS persistence mechanism): when the
+       cursor leaves a letter, its colour HOLDS at full strength
+       for ~1s (the transition delay), then fades back to ink over
+       ~1s — ~2s total after leaving, no JS needed. The :hover
+       rule below overrides the transition so the colour arrives
+       instantly on entry. A :hover *animation* cannot do this: it
+       is removed the moment hover ends and the colour dies with
+       it, which is exactly the bug this replaces. */
+    transition: color 1s ease-in-out 1s, transform .35s ease;
+  }
+  /* CSS-only path (JS hydration delayed or failed, e.g. over a
+     tunnel): hovering lights the letter instantly in its
+     per-letter rainbow hue (--i) with a slight lift; leaving
+     starts the hold-then-fade return transition above, so
+     sweeping across letters leaves a fading trail behind the
+     cursor. When JS is alive, HeroHeadline adds .dp-letter-active
+     (the same ~2s cycle as a keyframe animation, random --hue,
+     bounce, neighbour lift) which overrides this colour while it
+     runs, and .dp-letter-spent on animation end, which blocks
+     this :hover rule from lighting the letter again while the
+     cursor stays parked on it. */
+  .dp-hero-letter:hover:not(.dp-letter-spent) {
+    color: hsl(var(--hue, calc(var(--i) * 40)) 95% 55%);
+    transform: translateY(-0.1em);
+    transition: color 0s, transform .18s ease;
+  }
+  .dp-hero-letter.dp-letter-active {
+    animation: dp-letter-hover 2s ease-in-out 1;
+  }
+  .dp-hero-letter.dp-letter-neighbour {
+    animation: dp-letter-neighbour 1.2s ease-in-out 1;
+  }
+  /* After a JS cycle ends with the cursor still parked, the
+     underlying colour drops from the hover colour to ink; kill
+     the return transition so it cannot pop back to full colour
+     and hold/fade a second time. */
+  .dp-hero-letter.dp-letter-spent {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dp-hero-letter,
+    .dp-hero-letter:hover:not(.dp-letter-spent) { transition: none; }
+    .dp-hero-letter:hover:not(.dp-letter-spent) { color: inherit; transform: none; }
+    .dp-hero-letter.dp-letter-active,
+    .dp-hero-letter.dp-letter-neighbour { animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dp-hero-letter:hover:not(.dp-letter-spent),
+    .dp-hero-letter.dp-letter-active,
+    .dp-hero-letter.dp-letter-neighbour { animation: none; }
+  }
 
   .dp-btn-primary {
     display: inline-flex; align-items: center; gap: .6rem;

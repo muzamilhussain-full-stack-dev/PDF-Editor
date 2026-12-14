@@ -72,8 +72,8 @@ export default function PrivacyPolicyPage() {
           <p>
             The one exception is our contact form: if you choose to message
             us, the name, email address and message you submit are
-            processed by our hosting provider (Netlify) solely to deliver
-            your message to us, and we use them only to reply to you.
+            delivered to our email inbox via EmailJS, a third-party email
+            delivery service, and we use them only to reply to you.
           </p>
         </section>
 

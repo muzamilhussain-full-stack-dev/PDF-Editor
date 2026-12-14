@@ -6,6 +6,7 @@ import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import { BLOG_POSTS } from "@/config/blog-posts";
 import JsonLd from "@/components/seo/JsonLd";
 import ToolHubGrid from "@/components/tools/ToolHubGrid";
+import HeroHeadline from "@/components/HeroHeadline";
 import { socialMetadata } from "@/lib/seo";
 
 const HOME_TITLE = "Free Online PDF Tools — No Uploads, No Watermark";
@@ -123,25 +124,27 @@ export default function HomePage() {
           section background itself, edge to edge with no box around it */}
       <section className="dp-hero dp-rise pb-16 pt-14 text-center sm:pb-20 sm:pt-20">
         <div className="dp-hero-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-        {/* Floating tool chips */}
-        <div className="pointer-events-none absolute left-6 top-12 hidden lg:block xl:left-24" aria-hidden="true">
-          <span className={`dp-float inline-flex h-16 w-16 items-center justify-center rounded-3xl ${toolAccentClass("merge-pdf")}`} style={{ "--dp-rot": "-8deg" }}>
-            <ToolIcon name="Combine" className="h-8 w-8" />
+        {/* Floating tool icons — bare coloured glyphs, no boxes,
+            scattered around the headline instead of pinned to corners.
+            No background shapes behind them — simple icons only. */}
+        <div className="pointer-events-none absolute left-[11%] top-24 hidden lg:block" aria-hidden="true">
+          <span className="dp-float relative inline-block text-orange-500" style={{ "--dp-rot": "-10deg", filter: "drop-shadow(0 10px 16px rgba(249,115,22,.35))" }}>
+            <ToolIcon name="Combine" className="h-12 w-12" />
           </span>
         </div>
-        <div className="pointer-events-none absolute right-8 top-20 hidden lg:block xl:right-28" aria-hidden="true">
-          <span className={`dp-float inline-flex h-16 w-16 items-center justify-center rounded-3xl ${toolAccentClass("sign-pdf")}`} style={{ "--dp-rot": "7deg", animationDelay: ".8s" }}>
-            <ToolIcon name="Signature" className="h-8 w-8" />
+        <div className="pointer-events-none absolute right-[12%] top-36 hidden lg:block" aria-hidden="true">
+          <span className="dp-float relative inline-block text-indigo-500" style={{ "--dp-rot": "8deg", animationDelay: ".8s", filter: "drop-shadow(0 10px 16px rgba(99,102,241,.35))" }}>
+            <ToolIcon name="Signature" className="h-14 w-14" />
           </span>
         </div>
-        <div className="pointer-events-none absolute bottom-16 left-14 hidden lg:block xl:left-36" aria-hidden="true">
-          <span className={`dp-float inline-flex h-14 w-14 items-center justify-center rounded-3xl ${toolAccentClass("pdf-to-jpg")}`} style={{ "--dp-rot": "6deg", animationDelay: "1.6s" }}>
-            <ToolIcon name="ImageDown" className="h-7 w-7" />
+        <div className="pointer-events-none absolute bottom-32 left-[15%] hidden lg:block" aria-hidden="true">
+          <span className="dp-float relative inline-block text-violet-500" style={{ "--dp-rot": "7deg", animationDelay: "1.6s", filter: "drop-shadow(0 10px 16px rgba(139,92,246,.35))" }}>
+            <ToolIcon name="ImageDown" className="h-11 w-11" />
           </span>
         </div>
-        <div className="pointer-events-none absolute bottom-24 right-16 hidden lg:block xl:right-40" aria-hidden="true">
-          <span className={`dp-float inline-flex h-14 w-14 items-center justify-center rounded-3xl ${toolAccentClass("image-to-pdf")}`} style={{ "--dp-rot": "-6deg", animationDelay: "2.2s" }}>
-            <ToolIcon name="ImagePlus" className="h-7 w-7" />
+        <div className="pointer-events-none absolute bottom-44 right-[14%] hidden lg:block" aria-hidden="true">
+          <span className="dp-float relative inline-block text-emerald-500" style={{ "--dp-rot": "-7deg", animationDelay: "2.2s", filter: "drop-shadow(0 10px 16px rgba(16,185,129,.35))" }}>
+            <ToolIcon name="ImagePlus" className="h-11 w-11" />
           </span>
         </div>
 
@@ -150,10 +153,7 @@ export default function HomePage() {
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             100% free · No sign-up · No uploads
           </p>
-          <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-            Free PDF Tools Online —{" "}
-            <span className="text-tangerine-dream-500">Right in Your Browser</span>
-          </h1>
+          <HeroHeadline />
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl">
             Edit, merge, split, sign, organize, rotate and watermark PDFs,
             convert images to PDF, convert PDF pages to JPG, or add page

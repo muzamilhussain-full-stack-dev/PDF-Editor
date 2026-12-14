@@ -3,12 +3,20 @@
 import { useState } from "react";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 
-// Submissions are handled by Netlify Forms (free tier). Netlify detects
-// the form from the static copy in public/__forms.html at deploy time;
-// this component posts the same fields to "/__forms.html" with
-// form-name=contact. Posting to "/" does not reach Netlify Forms on a
-// Next.js site (the request is handled by the Next.js runtime instead),
-// which was verified live on 2026-12-14.
+// Submissions are delivered by EmailJS (free tier) straight to our
+// inbox. The three NEXT_PUBLIC_EMAILJS_* env vars come from the
+// EmailJS dashboard (service, template, public key) and must be set
+// in Netlify for the live site. We call the EmailJS REST API directly
+// instead of adding their SDK as a dependency. Switched from Netlify
+// Forms on 2026-12-14 because submissions kept landing in Netlify's
+// spam queue and needed manual verification before any email arrived.
+const EMAILJS_SERVICE_ID =
+  process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_0okboki";
+const EMAILJS_TEMPLATE_ID =
+  process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_wwfewyj";
+const EMAILJS_PUBLIC_KEY =
+  process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "bmHoThDDU2XnqCUJK";
+
 export default function ContactForm({ contactEmail = "support@docupulce.dev" }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -20,21 +28,39 @@ export default function ContactForm({ contactEmail = "support@docupulce.dev" }) 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
+    // Honeypot filled means a bot: pretend success, send nothing.
+    if (botField) {
+      setStatus("sent");
+      return;
+    }
+    // Without EmailJS keys we cannot deliver anything; be honest and
+    // point the visitor at the direct email address instead.
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      setStatus("error");
+      return;
+    }
     setStatus("sending");
     try {
-      const body = new URLSearchParams({
-        "form-name": "contact",
-        "bot-field": botField,
-        name: name.trim(),
-        email: email.trim(),
-        topic,
-        message: message.trim(),
-      });
-      const response = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString(),
-      });
+      const response = await fetch(
+        "https://api.emailjs.com/api/v1.0/email/send",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service_id: EMAILJS_SERVICE_ID,
+            template_id: EMAILJS_TEMPLATE_ID,
+            user_id: EMAILJS_PUBLIC_KEY,
+            template_params: {
+              from_name: name.trim(),
+              from_email: email.trim(),
+              reply_to: email.trim(),
+              topic,
+              message: message.trim(),
+              to_email: contactEmail,
+            },
+          }),
+        },
+      );
       if (!response.ok) throw new Error(`Form submit failed: ${response.status}`);
       setStatus("sent");
     } catch {
@@ -78,13 +104,9 @@ export default function ContactForm({ contactEmail = "support@docupulce.dev" }) 
   return (
     <form
       name="contact"
-      method="POST"
-      data-netlify="true"
-      data-netlify-honeypot="bot-field"
       onSubmit={handleSubmit}
       className="space-y-5 rounded-2xl border border-line bg-card p-6 sm:p-8"
     >
-      <input type="hidden" name="form-name" value="contact" />
       {/* Honeypot: hidden from people, catches spam bots */}
       <p className="hidden" aria-hidden="true">
         <label>
