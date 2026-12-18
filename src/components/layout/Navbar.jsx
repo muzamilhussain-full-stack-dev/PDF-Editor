@@ -1,27 +1,66 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { FileText, ShieldCheck, Sun, Moon, Menu, X } from "lucide-react";
+import {
+  FileText,
+  ShieldCheck,
+  Sun,
+  Moon,
+  Menu,
+  X,
+  ChevronDown,
+  ArrowRight,
+} from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
+import { TOOLS_REGISTRY } from "@/config/tools-registry";
+import ToolIcon, { toolAccentClass } from "@/components/tools/ToolIcon";
 
 const NAV_LINKS = [
-  { href: "/", label: "All Tools" },
-  { href: "/tools/edit-pdf", label: "PDF Editor" },
-  { href: "/tools/merge-pdf", label: "Merge PDF" },
   { href: "/blog", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
+const TOOL_CATEGORIES = [
+  { id: "edit-sign", label: "Edit & Sign" },
+  { id: "organize", label: "Organize" },
+  { id: "convert", label: "Convert" },
+];
+
+function toolsInCategory(id) {
+  return TOOLS_REGISTRY.filter((tool) => tool.category === id);
+}
+
 export default function Navbar() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
+  const toolsRef = useRef(null);
 
   const handleToggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
+
+  useEffect(() => {
+    if (!toolsOpen) return;
+    const onPointerDown = (event) => {
+      if (toolsRef.current && !toolsRef.current.contains(event.target)) {
+        setToolsOpen(false);
+      }
+    };
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setToolsOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [toolsOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-card/90 shadow-[0_10px_30px_-24px_rgba(15,30,58,0.5)] backdrop-blur">
@@ -48,6 +87,69 @@ export default function Navbar() {
           aria-label="Main navigation"
           className="hidden items-center gap-1 md:flex"
         >
+          {/* All Tools mega dropdown */}
+          <div
+            ref={toolsRef}
+            className="relative"
+            onMouseEnter={() => setToolsOpen(true)}
+            onMouseLeave={() => setToolsOpen(false)}
+          >
+            <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={toolsOpen}
+              onClick={() => setToolsOpen((prev) => !prev)}
+              className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-card-hover hover:text-ink"
+            >
+              All Tools
+              <ChevronDown
+                className={`h-4 w-4 transition-transform ${toolsOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+
+            {toolsOpen && (
+              <div className="absolute left-1/2 top-full z-50 w-[42rem] max-w-[90vw] -translate-x-1/2 pt-2">
+                <div className="rounded-2xl border border-line bg-card p-5 shadow-[0_24px_60px_-24px_rgba(15,30,58,0.45)]">
+                  <div className="grid grid-cols-3 gap-5">
+                    {TOOL_CATEGORIES.map((category) => (
+                      <div key={category.id}>
+                        <p className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-ink-muted">
+                          {category.label}
+                        </p>
+                        <ul className="flex flex-col">
+                          {toolsInCategory(category.id).map((tool) => (
+                            <li key={tool.slug}>
+                              <Link
+                                href={`/tools/${tool.slug}`}
+                                onClick={() => setToolsOpen(false)}
+                                className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-card-hover"
+                              >
+                                <span
+                                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${toolAccentClass(tool.slug)}`}
+                                >
+                                  <ToolIcon name={tool.iconName} className="h-4 w-4" />
+                                </span>
+                                {tool.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <Link
+                    href="/tools"
+                    onClick={() => setToolsOpen(false)}
+                    className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-card-hover px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-tangerine-dream-500"
+                  >
+                    View all {TOOLS_REGISTRY.length} tools
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -96,9 +198,46 @@ export default function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-line bg-card px-4 py-3 md:hidden"
+          className="max-h-[80vh] overflow-y-auto border-t border-line bg-card px-4 py-3 md:hidden"
         >
           <div className="flex flex-col gap-1">
+            <button
+              type="button"
+              aria-expanded={mobileToolsOpen}
+              onClick={() => setMobileToolsOpen((prev) => !prev)}
+              className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-card-hover hover:text-ink"
+            >
+              All Tools
+              <ChevronDown
+                className={`h-4 w-4 transition-transform ${mobileToolsOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+            {mobileToolsOpen &&
+              TOOL_CATEGORIES.map((category) => (
+                <div key={category.id} className="px-3 py-1">
+                  <p className="mb-1 text-xs font-bold uppercase tracking-wider text-ink-muted">
+                    {category.label}
+                  </p>
+                  <ul className="flex flex-col">
+                    {toolsInCategory(category.id).map((tool) => (
+                      <li key={tool.slug}>
+                        <Link
+                          href={`/tools/${tool.slug}`}
+                          onClick={() => setMobileOpen(false)}
+                          className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-card-hover"
+                        >
+                          <span
+                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${toolAccentClass(tool.slug)}`}
+                          >
+                            <ToolIcon name={tool.iconName} className="h-4 w-4" />
+                          </span>
+                          {tool.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -119,4 +258,3 @@ export default function Navbar() {
     </header>
   );
 }
-

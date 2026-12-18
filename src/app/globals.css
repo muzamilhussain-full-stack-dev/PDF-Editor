@@ -118,6 +118,7 @@
     color: var(--text-ink);
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 }
 

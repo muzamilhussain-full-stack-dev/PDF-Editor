@@ -263,21 +263,21 @@ export default function HomePage() {
         </div>
 
         <div className="overflow-x-auto rounded-2xl border border-line bg-card">
-          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-line bg-app/70">
-                <th scope="col" className="px-6 py-4 font-semibold text-ink">
+                <th scope="col" className="px-4 py-3 sm:px-6 sm:py-4 font-semibold text-ink">
                   Feature
                 </th>
                 <th
                   scope="col"
-                  className="px-6 py-4 font-semibold text-pearl-aqua-700 dark:text-pearl-aqua-300"
+                  className="px-4 py-3 sm:px-6 sm:py-4 font-semibold text-pearl-aqua-700 dark:text-pearl-aqua-300"
                 >
                   {SITE_CONFIG.name} (Client-Side)
                 </th>
                 <th
                   scope="col"
-                  className="px-6 py-4 font-semibold text-ink-muted"
+                  className="px-4 py-3 sm:px-6 sm:py-4 font-semibold text-ink-muted"
                 >
                   Traditional Cloud PDF Uploaders
                 </th>
@@ -288,11 +288,11 @@ export default function HomePage() {
                 <tr key={row.feature} className="hover:bg-card-hover/50">
                   <th
                     scope="row"
-                    className="px-6 py-4 font-semibold text-ink align-top"
+                    className="px-4 py-3 sm:px-6 sm:py-4 font-semibold text-ink align-top"
                   >
                     {row.feature}
                   </th>
-                  <td className="px-6 py-4 text-ink align-top">
+                  <td className="px-4 py-3 sm:px-6 sm:py-4 text-ink align-top">
                     <div className="flex items-start gap-2">
                       <CheckCircle2
                         className="mt-0.5 h-4 w-4 shrink-0 text-safe"
@@ -301,7 +301,7 @@ export default function HomePage() {
                       <span>{row.local}</span>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-ink-muted align-top">
+                  <td className="px-4 py-3 sm:px-6 sm:py-4 text-ink-muted align-top">
                     <div className="flex items-start gap-2">
                       <XCircle
                         className="mt-0.5 h-4 w-4 shrink-0 text-tangerine-dream-500"
