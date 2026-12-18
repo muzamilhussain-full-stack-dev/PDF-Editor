@@ -198,7 +198,7 @@ export default function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="max-h-[80vh] overflow-y-auto border-t border-line bg-card px-4 py-3 md:hidden"
+          className="absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-b border-line bg-card px-4 py-3 shadow-[0_24px_40px_-24px_rgba(15,30,58,0.45)] md:hidden"
         >
           <div className="flex flex-col gap-1">
             <button

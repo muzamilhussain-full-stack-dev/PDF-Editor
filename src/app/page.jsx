@@ -122,7 +122,7 @@ export default function HomePage() {
 
       {/* Hero Section — full-bleed: the dotted gradient design is the
           section background itself, edge to edge with no box around it */}
-      <section className="dp-hero dp-rise pb-16 pt-14 text-center sm:pb-20 sm:pt-20">
+      <section className="dp-hero dp-rise pb-12 pt-10 sm:pb-16 sm:pt-14 text-center sm:pb-20 sm:pt-20">
         <div className="dp-hero-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         {/* Floating tool icons — bare coloured glyphs, no boxes,
             scattered around the headline instead of pinned to corners.
@@ -149,12 +149,12 @@ export default function HomePage() {
         </div>
 
         <div className="relative mx-auto max-w-3xl px-5 sm:px-6">
-          <p className="mx-auto inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-tangerine-dream-600 shadow-sm dark:bg-white/10 dark:text-tangerine-dream-300">
+          <p className="mx-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/80 px-3 py-1.5 text-[10px] sm:gap-2 sm:px-4 sm:text-xs font-bold uppercase tracking-wider text-tangerine-dream-600 shadow-sm dark:bg-white/10 dark:text-tangerine-dream-300">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             100% free · No sign-up · No uploads
           </p>
           <HeroHeadline />
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:mt-6 text-ink-muted sm:text-xl">
             Edit, merge, split, sign, organize, rotate and watermark PDFs,
             convert images to PDF, convert PDF pages to JPG, or add page
             numbers — without uploading a single file. Your documents stay on

@@ -26,7 +26,7 @@ export default function ToolHubGrid({ tools }) {
         <div className="max-w-2xl">
           <h2
             id="tools-grid-heading"
-            className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
+            className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl"
           >
             Every tool you need to work with PDFs
           </h2>
@@ -39,7 +39,7 @@ export default function ToolHubGrid({ tools }) {
         <div
           role="tablist"
           aria-label="Filter PDF tools by category"
-          className="flex flex-wrap gap-2"
+          className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible"
         >
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category.id;
@@ -50,7 +50,7 @@ export default function ToolHubGrid({ tools }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category.id)}
-                className={`rounded-full px-5 py-2.5 text-sm font-bold transition-all ${
+                className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold sm:px-5 sm:py-2.5 transition-all ${
                   isActive
                     ? "bg-midnight-violet-900 text-white shadow-lg"
                     : "border border-line bg-card text-ink-muted hover:border-ink-muted hover:text-ink"

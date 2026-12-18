@@ -68,7 +68,7 @@ export default function HeroHeadline() {
   return (
     <h1
       ref={rootRef}
-      className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl"
+      className="mt-5 text-[2.55rem] font-extrabold leading-[1.1] sm:mt-6 tracking-tight text-ink sm:text-6xl lg:text-7xl"
       aria-label="Free PDF Tools Online Right in Your Browser"
     >
       <span aria-hidden="true">
