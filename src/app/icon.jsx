@@ -7,6 +7,7 @@ export const size = {
 
 export const contentType = "image/png";
 
+// Matches the navbar logo: white document mark on the tangerine brand square.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -17,18 +18,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#170d12",
-          borderRadius: "8px",
-          position: "relative",
+          backgroundColor: "#f04a38",
+          borderRadius: "9px",
         }}
       >
-        {/* Geometric Document Mark */}
         <div
           style={{
-            width: "16px",
-            height: "20px",
+            width: "14px",
+            height: "18px",
             borderRadius: "3px",
-            border: "2.5px solid #3bc4bd",
+            border: "2.5px solid #ffffff",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -40,7 +39,7 @@ export default function Icon() {
             style={{
               width: "100%",
               height: "2px",
-              backgroundColor: "#3bc4bd",
+              backgroundColor: "#ffffff",
               borderRadius: "1px",
             }}
           />
@@ -48,23 +47,11 @@ export default function Icon() {
             style={{
               width: "70%",
               height: "2px",
-              backgroundColor: "#3bc4bd",
+              backgroundColor: "#ffffff",
               borderRadius: "1px",
             }}
           />
         </div>
-        {/* Corner Accent */}
-        <div
-          style={{
-            position: "absolute",
-            top: "4px",
-            right: "4px",
-            width: "6px",
-            height: "6px",
-            borderRadius: "9999px",
-            backgroundColor: "#f15a0e",
-          }}
-        />
       </div>
     ),
     {
@@ -72,4 +59,3 @@ export default function Icon() {
     }
   );
 }
-

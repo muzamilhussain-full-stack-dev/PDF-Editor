@@ -9,6 +9,11 @@ import {
   ImagePlus,
   ImageDown,
   ListOrdered,
+  Minimize2,
+  Crop,
+  FileImage,
+  Images,
+  FileType2,
   FileText,
 } from "lucide-react";
 
@@ -23,6 +28,11 @@ const ICON_MAP = {
   ImagePlus,
   ImageDown,
   ListOrdered,
+  Minimize2,
+  Crop,
+  FileImage,
+  Images,
+  FileType2,
 };
 
 /** Saturated solid identity tile per tool — white icon, recognisable colour. */
@@ -37,6 +47,11 @@ export const TOOL_ACCENT_CLASSES = {
   "image-to-pdf": "bg-emerald-500 text-white shadow-lg shadow-emerald-500/40",
   "pdf-to-jpg": "bg-violet-600 text-white shadow-lg shadow-violet-600/40",
   "add-page-numbers": "bg-cyan-600 text-white shadow-lg shadow-cyan-600/40",
+  "compress-pdf": "bg-teal-600 text-white shadow-lg shadow-teal-600/40",
+  "crop-pdf": "bg-fuchsia-600 text-white shadow-lg shadow-fuchsia-600/40",
+  "pdf-to-png": "bg-pink-600 text-white shadow-lg shadow-pink-600/40",
+  "extract-images-from-pdf": "bg-lime-600 text-white shadow-lg shadow-lime-600/40",
+  "pdf-to-word": "bg-blue-600 text-white shadow-lg shadow-blue-600/40",
 };
 
 /** Soft tinted card background per tool, for homepage/related cards. */
@@ -51,6 +66,11 @@ export const TOOL_TINT_CLASSES = {
   "image-to-pdf": "bg-emerald-50 hover:border-emerald-300 dark:bg-emerald-500/10 dark:hover:border-emerald-400/50",
   "pdf-to-jpg": "bg-violet-50 hover:border-violet-300 dark:bg-violet-500/10 dark:hover:border-violet-400/50",
   "add-page-numbers": "bg-cyan-50 hover:border-cyan-300 dark:bg-cyan-500/10 dark:hover:border-cyan-400/50",
+  "compress-pdf": "bg-teal-50 hover:border-teal-300 dark:bg-teal-500/10 dark:hover:border-teal-400/50",
+  "crop-pdf": "bg-fuchsia-50 hover:border-fuchsia-300 dark:bg-fuchsia-500/10 dark:hover:border-fuchsia-400/50",
+  "pdf-to-png": "bg-pink-50 hover:border-pink-300 dark:bg-pink-500/10 dark:hover:border-pink-400/50",
+  "extract-images-from-pdf": "bg-lime-50 hover:border-lime-300 dark:bg-lime-500/10 dark:hover:border-lime-400/50",
+  "pdf-to-word": "bg-blue-50 hover:border-blue-300 dark:bg-blue-500/10 dark:hover:border-blue-400/50",
 };
 
 export function toolTintClass(slug) {

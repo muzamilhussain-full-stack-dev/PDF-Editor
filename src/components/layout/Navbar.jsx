@@ -11,6 +11,8 @@ const NAV_LINKS = [
   { href: "/tools/edit-pdf", label: "PDF Editor" },
   { href: "/tools/merge-pdf", label: "Merge PDF" },
   { href: "/blog", label: "Guides" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {

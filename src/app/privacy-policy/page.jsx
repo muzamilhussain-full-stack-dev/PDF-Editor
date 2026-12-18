@@ -37,9 +37,10 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p>
             {SITE_CONFIG.name} is engineered as a 100% client-side document
-            toolkit. All 10 tools — editing, merging, splitting, signing,
-            organizing, rotating and watermarking PDFs, converting images to
-            PDF, converting PDF pages to JPG, and adding page numbers — run
+            toolkit. All 15 tools — editing, merging, splitting, signing,
+            organizing, rotating, watermarking, compressing and cropping PDFs,
+            converting images to
+            PDF, converting PDF pages to JPG and PNG, converting PDFs to Word, extracting images from PDFs, and adding page numbers — run
             exclusively inside your web browser&apos;s local memory.
           </p>
           <p>

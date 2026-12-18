@@ -643,4 +643,406 @@ export const BLOG_POSTS_PART_2 = [
       },
     ],
   },
+  {
+    slug: "how-to-compress-pdf-online-free",
+    title: "How to Compress a PDF Online Free (No Uploads, No Watermark)",
+    seoTitle: "Compress PDF Online Free — Reduce File Size Guide",
+    metaDescription:
+      "Learn how to compress a PDF online free to reduce file size for email and uploads — balanced, strong or keep-text modes, with no uploads or watermark.",
+    targetKeyword: "compress pdf online free",
+    secondaryKeywords: [
+      "reduce pdf file size free",
+      "make pdf smaller for email",
+      "compress pdf without uploading",
+      "pdf compressor no watermark",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-14",
+    readTime: "4 min read",
+    excerpt:
+      "Shrink a PDF that is too large to email or upload — free in your browser, with balanced, strong and keep-text modes and no uploads.",
+    relatedToolSlug: "compress-pdf",
+    sections: [
+      {
+        heading: "Why PDFs Get Too Large to Send",
+        paragraphs: [
+          "Most oversized PDFs have the same culprit: images. Scanned pages saved at full resolution, phone photos pasted into a report, or a presentation exported with uncompressed graphics can easily push a document past 10 or 25 MB — beyond what email and many application portals accept.",
+          "Compressing the PDF re-encodes those page images at a sensible resolution and quality, which is where nearly all the saving comes from. A scanned contract or photo-heavy report can shrink dramatically, while a plain text document is already tiny and will barely change.",
+        ],
+        bullets: [
+          "Scanned pages and phone photos are the biggest cause of large PDFs.",
+          "Email and portal limits are commonly 10–25 MB per file.",
+          "Image-heavy files compress far more than text-only files.",
+        ],
+        tip: "Only need part of a huge document? Split the PDF first, then compress just the pages you are sending.",
+      },
+      {
+        heading: "Step-by-Step: Compressing a PDF in Your Browser",
+        paragraphs: [
+          "Open the Compress PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and processed on your own device — it is never uploaded to a server, so confidential documents stay private.",
+          "Compression starts at the Balanced level, which suits most files. When it finishes you see the exact before-and-after size and the percentage saved, so you know immediately whether the result fits your email or upload limit. Download the compressed PDF, or switch level and re-run — your original file is never altered.",
+        ],
+        bullets: [
+          "Step 1: Select or drop the PDF that is too large.",
+          "Step 2: Pick Balanced, Strong, or Keep selectable text.",
+          "Step 3: Check the before-and-after size and download.",
+        ],
+        tip: "If the result is still too large for a strict portal limit, re-run at Strong — it trades some sharpness for the smallest possible file.",
+      },
+      {
+        heading: "Choosing the Right Compression Level",
+        paragraphs: [
+          "Balanced re-encodes pages at a resolution that stays crisp on screen and acceptable in print, and is the right default for emailing scans and reports. Strong goes further for hard size caps; text remains readable but softer when zoomed or printed.",
+          "One honest trade-off: Balanced and Strong rebuild each page as an image, so text in the result is no longer selectable or searchable. If you need searchable text — for a contract, thesis or archived report — choose Keep selectable text instead. It rebuilds the file structure and strips metadata for a smaller saving without touching page content.",
+        ],
+        bullets: [
+          "Balanced: best everyday trade-off for scans and reports.",
+          "Strong: smallest file for strict upload limits.",
+          "Keep selectable text: modest saving, searchable text preserved.",
+        ],
+        tip: "Merging several files into one? Merge first, then compress the combined document once at the end.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How much smaller will my PDF get?",
+        answer:
+          "Scanned and photo-heavy PDFs usually shrink a lot; text-only PDFs are already small and may barely change. The tool shows the exact before-and-after size before you download.",
+      },
+      {
+        question: "Will my text stay selectable after compression?",
+        answer:
+          "With Balanced or Strong, pages are rebuilt as images, so text is no longer selectable. Choose 'Keep selectable text' if searchable text matters.",
+      },
+      {
+        question: "Are my PDF files uploaded when I compress them?",
+        answer:
+          "No. Compression runs entirely in your browser, so your documents never leave your device.",
+      },
+      {
+        question: "Is compressing a PDF free on DocuPulce?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up and no daily limits.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-crop-pdf-online-free",
+    title: "How to Crop a PDF Online Free (Trim Margins, No Uploads)",
+    seoTitle: "Crop PDF Online Free — Trim Margins Guide",
+    metaDescription:
+      "Learn how to crop a PDF online free to trim white margins and scanner borders from every page — with a live preview, no uploads and no watermark.",
+    targetKeyword: "crop pdf online free",
+    secondaryKeywords: [
+      "trim pdf margins online",
+      "remove white margins from pdf",
+      "crop pdf pages without uploading",
+      "pdf cropper no watermark",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-15",
+    readTime: "3 min read",
+    excerpt:
+      "Trim white margins and dark scanner borders from every page of a PDF — free in your browser, with a live preview and no uploads.",
+    relatedToolSlug: "crop-pdf",
+    sections: [
+      {
+        heading: "Why PDFs End Up With Margins Worth Trimming",
+        paragraphs: [
+          "Scanners rarely frame a page perfectly: the result is a dark border on one side, a sliver of the desk, or a wide white frame around the actual content. Exported reports and slides have the opposite problem — generous built-in margins that shrink the text when the file is read on a phone or e-reader.",
+          "Cropping trims those margins from every page at once, so the content fills the page again. The document becomes easier to read on small screens and looks cleaner when shared or printed.",
+        ],
+        bullets: [
+          "Scanner borders and desk edges disappear from every page.",
+          "Text displays larger on phones, tablets and e-readers.",
+          "Slides and reports crop neatly to their content area.",
+        ],
+        tip: "If pages are also sideways, rotate them first, then crop — the margins will line up with the upright page.",
+      },
+      {
+        heading: "Step-by-Step: Cropping a PDF in Your Browser",
+        paragraphs: [
+          "Open the Crop PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and the first page is previewed locally — nothing is uploaded to a server, so private documents stay private.",
+          "Drag the top, bottom, left and right margin sliders. The shaded area in the preview shows exactly what will be trimmed, and the same margins are applied to every page when you click Crop & Download. Your original file is never altered.",
+        ],
+        bullets: [
+          "Step 1: Select or drop the PDF with margins to trim.",
+          "Step 2: Set each margin with the sliders, watching the preview.",
+          "Step 3: Click Crop & Download to save the trimmed PDF.",
+        ],
+        tip: "Leave a small margin — around 2–3% — so text near the edge is never clipped by a printer.",
+      },
+      {
+        heading: "What Cropping Does and Does Not Do",
+        paragraphs: [
+          "Cropping changes the visible page area; it does not delete the content outside it. Text or images in the trimmed margins can still exist inside the file and may be recoverable with other tools.",
+          "That makes cropping perfect for presentation — cleaner pages, bigger text, no scanner borders — but the wrong tool for hiding sensitive information. For that, the content itself must be permanently removed with redaction.",
+        ],
+        bullets: [
+          "Crop for readability and presentation, not for secrecy.",
+          "The same margins apply to all pages, suiting uniform documents.",
+          "Selectable text and quality are untouched — only the page frame changes.",
+        ],
+        tip: "Cropping a scanned book chapter for an e-reader? Trim generously, then compress the result if the file is large.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does cropping delete content in the margins?",
+        answer:
+          "No. Cropping hides the trimmed area rather than deleting it, so it must not be used to hide sensitive information.",
+      },
+      {
+        question: "Does the crop apply to every page?",
+        answer:
+          "Yes, the margins you set are applied to all pages of the PDF.",
+      },
+      {
+        question: "Are my PDF files uploaded when I crop them?",
+        answer:
+          "No. Cropping runs entirely in your browser, so your documents never leave your device.",
+      },
+      {
+        question: "Is cropping a PDF free on DocuPulce?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up and no daily limits.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-convert-pdf-to-png-online-free",
+    title: "How to Convert PDF to PNG Online Free (No Uploads, No Watermark)",
+    seoTitle: "PDF to PNG Online Free — Conversion Guide",
+    metaDescription:
+      "Learn how to convert PDF to PNG online free — every page becomes a crisp, lossless image with no uploads, no watermark and no sign-up.",
+    targetKeyword: "pdf to png online free",
+    secondaryKeywords: [
+      "convert pdf pages to png images",
+      "pdf to image converter no watermark",
+      "pdf to png without uploading",
+      "extract png images from pdf free",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-16",
+    readTime: "3 min read",
+    excerpt:
+      "Turn every PDF page into a crisp, lossless PNG image — free in your browser, with no uploads and no watermark.",
+    relatedToolSlug: "pdf-to-png",
+    sections: [
+      {
+        heading: "Why PNG Is the Right Format for Document Pages",
+        paragraphs: [
+          "JPG compression is built for photographs, and it shows on documents: small text gets fuzzy halos and sharp diagram lines blur. PNG is lossless, so letters, tables and line art stay exactly as crisp as they were in the PDF.",
+          "That makes PNG the better choice for certificates, screenshots of reports, charts for slides, and any page you plan to zoom into or print. The trade-off is larger files, which rarely matters for a page or two.",
+        ],
+        bullets: [
+          "Text and diagrams stay perfectly sharp — no compression blur.",
+          "Ideal for certificates, charts, slides and website images.",
+          "Use JPG instead for photo-heavy pages where small size matters more.",
+        ],
+        tip: "For print or detailed diagrams, choose the high (300 DPI) quality; standard (150 DPI) is plenty for screens and chat sharing.",
+      },
+      {
+        heading: "Step-by-Step: Converting a PDF to PNG in Your Browser",
+        paragraphs: [
+          "Open the PDF to PNG tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and every page is rendered locally — nothing is uploaded to a server, so private documents stay private.",
+          "Pick standard or high quality, then download pages individually or all together in one ZIP file. Your original PDF is never altered.",
+        ],
+        bullets: [
+          "Step 1: Select or drop the PDF you want to convert.",
+          "Step 2: Choose standard (150 DPI) or high (300 DPI) quality.",
+          "Step 3: Download single pages as PNG, or every page in one ZIP.",
+        ],
+        tip: "Only need one page? Convert the whole file anyway and download just that page — it takes seconds and needs no splitting first.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is converting PDF to PNG free on DocuPulce?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up and no page limits.",
+      },
+      {
+        question: "PNG or JPG — which should I pick for PDF pages?",
+        answer:
+          "PNG for sharp text, diagrams and certificates; JPG for photographs or when you need the smallest possible file size.",
+      },
+      {
+        question: "Are my PDF files uploaded when I convert them?",
+        answer:
+          "No. Conversion runs entirely in your browser, so your documents never leave your device.",
+      },
+      {
+        question: "Can I download every page at once?",
+        answer:
+          "Yes. Download all saves every converted page together in a single ZIP file.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-extract-images-from-pdf-online-free",
+    title: "How to Extract Images from a PDF Online Free (No Uploads)",
+    seoTitle: "Extract Images from PDF Free — Step-by-Step Guide",
+    metaDescription:
+      "Learn how to extract images from a PDF online free — save embedded photos, logos and scans at their stored size as PNG, with no uploads or watermark.",
+    targetKeyword: "extract images from pdf online free",
+    secondaryKeywords: [
+      "save images from pdf without uploading",
+      "extract photos from pdf free",
+      "pdf image extractor no watermark",
+      "get logo out of pdf file",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-17",
+    readTime: "3 min read",
+    excerpt:
+      "Pull the photos, logos and scans stored inside a PDF out as PNG images — free in your browser, with no uploads and no watermark.",
+    relatedToolSlug: "extract-images-from-pdf",
+    sections: [
+      {
+        heading: "The Pictures Inside a PDF Are Still There",
+        paragraphs: [
+          "When a photo, logo or scan is placed in a PDF, the file keeps it as a separate image stored inside the document. So when the original pictures are lost but the report, catalogue or presentation survives, the images can be pulled back out at the size they were stored — far better than taking screenshots of pages.",
+          "This is different from converting pages to images. Extraction saves just the pictures, without the surrounding text and layout; page conversion renders the whole page exactly as it looks.",
+        ],
+        bullets: [
+          "Recover product photos from a PDF catalogue or report.",
+          "Save a logo or diagram out of a presentation PDF.",
+          "Pull scanned pages or ID images out of a bundled PDF.",
+        ],
+        tip: "A logo repeated on every page is listed once, so you do not download dozens of identical copies.",
+      },
+      {
+        heading: "Step-by-Step: Extracting Images in Your Browser",
+        paragraphs: [
+          "Open the Extract Images from PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and scanned locally — nothing is uploaded to a server, so private documents stay private.",
+          "Every embedded image is listed with its page number and stored pixel size. Download the ones you need individually as PNG files, or grab them all together in one ZIP file. Your original PDF is never altered.",
+        ],
+        bullets: [
+          "Step 1: Select or drop the PDF that contains the images.",
+          "Step 2: Review the images found, with page numbers and sizes.",
+          "Step 3: Download single PNGs, or every image in one ZIP.",
+        ],
+        tip: "Images are saved at their stored size — if a photo was placed small in the PDF, the extracted file is that stored image, not an enlarged version.",
+      },
+      {
+        heading: "When No Images Are Found",
+        paragraphs: [
+          "Some PDFs contain no stored pictures at all: the pages are live text plus vector drawings such as charts, lines and logos drawn with shapes. Those look like images on screen but are not stored as image files, so there is nothing to extract.",
+          "In that case, save the whole page as an image instead — PDF to PNG keeps text and diagrams sharp, while PDF to JPG gives smaller files for photo-heavy pages.",
+        ],
+        bullets: [
+          "Text-only PDFs have no embedded images to extract.",
+          "Vector charts and logos need whole-page conversion.",
+          "Scanned pages are usually stored as one large image per page.",
+        ],
+        tip: "Not sure which you need? Extract first for the original pictures; convert pages when you want the layout exactly as it appears.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is extracting images from a PDF free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up and no page limits.",
+      },
+      {
+        question: "Extract images or PDF to PNG — which should I use?",
+        answer:
+          "Extract when you want the original pictures at their stored size. Use PDF to PNG when you want each whole page — text and layout included — as one image.",
+      },
+      {
+        question: "Are my PDF files uploaded when I extract images?",
+        answer:
+          "No. Extraction runs entirely in your browser, so your documents never leave your device.",
+      },
+      {
+        question: "Can I download every extracted image at once?",
+        answer:
+          "Yes. Download all saves every image together in a single ZIP file.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-convert-pdf-to-word-online-free",
+    title: "How to Convert PDF to Word Online Free (No Uploads)",
+    seoTitle: "PDF to Word Free — Step-by-Step Guide",
+    metaDescription:
+      "Learn how to convert PDF to Word online free — get an editable DOCX with headings and paragraphs kept, with no uploads, watermark or sign-up.",
+    targetKeyword: "pdf to word online free",
+    secondaryKeywords: [
+      "convert pdf to docx without uploading",
+      "pdf to word converter no watermark",
+      "make pdf editable in word free",
+      "pdf to word without email",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-18",
+    readTime: "3 min read",
+    excerpt:
+      "Turn a PDF into an editable Word document in your browser — headings and paragraphs kept, no uploads and no watermark.",
+    relatedToolSlug: "pdf-to-word",
+    sections: [
+      {
+        heading: "Why Convert a PDF to Word?",
+        paragraphs: [
+          "PDFs are made for sharing, not editing. When a contract, assignment, resume or report arrives as a PDF and you need to change the text, retyping it wastes time and invites mistakes. Converting to Word (.docx) gives you the same words as fully editable paragraphs.",
+          "A good converter keeps the structure you can see — headings stay headings, bold text stays bold, and each PDF page ends where the original page ended — instead of dumping one unformatted block of text.",
+        ],
+        bullets: [
+          "Edit agreements and letters sent to you as PDFs.",
+          "Reuse text from old reports without retyping.",
+          "Update a resume that only exists as a PDF.",
+        ],
+        tip: "Text-based PDFs convert best. Scanned pages are pictures of text and need OCR before any converter can make them editable.",
+      },
+      {
+        heading: "Step-by-Step: Converting in Your Browser",
+        paragraphs: [
+          "Open the PDF to Word tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and converted locally — nothing is uploaded to a server, so private documents stay private.",
+          "Check the preview and the page, paragraph and word counts, then download the .docx. It opens in Microsoft Word, Google Docs and LibreOffice Writer, ready to edit. Your original PDF is never altered.",
+        ],
+        bullets: [
+          "Step 1: Select or drop the PDF you want to convert.",
+          "Step 2: Review the extracted-text preview and counts.",
+          "Step 3: Download the editable Word (.docx) file.",
+        ],
+        tip: "Complex tables and multi-column layouts are simplified into reading-order paragraphs — the words stay editable instead of being locked inside text boxes.",
+      },
+      {
+        heading: "When Conversion Finds No Text",
+        paragraphs: [
+          "If the tool reports that no selectable text was found, your PDF is almost certainly a scan or made of images. There is no stored text layer to convert, so the pages first need OCR (optical character recognition) to become editable.",
+          "In the meantime you can still work with the pages as pictures: PDF to PNG keeps text and diagrams sharp, PDF to JPG gives smaller files, and Extract Images from PDF pulls the stored scans out at their original size.",
+        ],
+        bullets: [
+          "Scanned PDFs need OCR before Word conversion.",
+          "Image-only PDFs convert to page images instead.",
+          "Text-based PDFs from Word or Google Docs convert cleanly.",
+        ],
+        tip: "Not sure which kind you have? Try selecting text in your PDF reader — if you can highlight words, the PDF has a text layer and will convert.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is converting PDF to Word free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up, no email required and no page limits.",
+      },
+      {
+        question: "Will headings and bold text survive conversion?",
+        answer:
+          "Yes. Headings are detected from font size, bold and italic runs are kept, and page breaks match the original PDF.",
+      },
+      {
+        question: "Are my PDF files uploaded when I convert them?",
+        answer:
+          "No. Conversion runs entirely in your browser, so your documents never leave your device.",
+      },
+      {
+        question: "Which apps open the converted file?",
+        answer:
+          "The .docx opens in Microsoft Word, Google Docs, LibreOffice Writer and other Word-compatible editors.",
+      },
+    ],
+  },
 ];

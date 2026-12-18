@@ -48,6 +48,24 @@ const PageNumbersTool = dynamic(
   () => import("@/components/tools/PageNumbersTool"),
   { loading: ToolLoading }
 );
+const CompressPdfTool = dynamic(
+  () => import("@/components/tools/CompressPdfTool"),
+  { loading: ToolLoading }
+);
+const CropPdfTool = dynamic(() => import("@/components/tools/CropPdfTool"), {
+  loading: ToolLoading,
+});
+const PdfToPngTool = dynamic(() => import("@/components/tools/PdfToPngTool"), {
+  loading: ToolLoading,
+});
+const ExtractImagesTool = dynamic(
+  () => import("@/components/tools/ExtractImagesTool"),
+  { loading: ToolLoading }
+);
+const PdfToWordTool = dynamic(
+  () => import("@/components/tools/PdfToWordTool"),
+  { loading: ToolLoading }
+);
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -71,6 +89,16 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <PdfToJpgTool />;
     case "add-page-numbers":
       return <PageNumbersTool />;
+    case "compress-pdf":
+      return <CompressPdfTool />;
+    case "crop-pdf":
+      return <CropPdfTool />;
+    case "pdf-to-png":
+      return <PdfToPngTool />;
+    case "extract-images-from-pdf":
+      return <ExtractImagesTool />;
+    case "pdf-to-word":
+      return <PdfToWordTool />;
     default:
       return null;
   }

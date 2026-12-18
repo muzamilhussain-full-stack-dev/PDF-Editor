@@ -32,7 +32,7 @@ const HOME_FAQS = [
   {
     question: "Is DocuPulce really free?",
     answer:
-      "Yes. All 10 PDF tools are completely free to use, with no sign-up, no subscription and no watermark added to your files. The site currently shows no ads either.",
+      "Yes. All 15 PDF tools are completely free to use, with no sign-up, no subscription and no watermark added to your files. The site currently shows no ads either.",
   },
   {
     question: "Are my files uploaded to a server?",
@@ -64,7 +64,7 @@ const HOME_FAQS = [
 const HOW_IT_WORKS = [
   {
     title: "Choose a tool",
-    text: "Pick from 10 free tools — edit, merge, split, sign, convert and more. No account needed.",
+    text: "Pick from 15 free tools — edit, merge, split, sign, compress, crop, convert and more. No account needed.",
   },
   {
     title: "Add your file",

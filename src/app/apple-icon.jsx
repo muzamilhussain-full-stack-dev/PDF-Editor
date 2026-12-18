@@ -7,8 +7,8 @@ export const size = {
 
 export const contentType = "image/png";
 
-// Same document mark as icon.jsx, scaled up for Apple touch icons and
-// recoloured to the red/navy brand palette.
+// Same logo mark as icon.jsx, scaled up for Apple touch icons:
+// white document on the tangerine brand square (Apple masks the corners).
 export default function AppleIcon() {
   return new ImageResponse(
     (
@@ -19,51 +19,39 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0f1e3a",
-          position: "relative",
+          backgroundColor: "#f04a38",
         }}
       >
         <div
           style={{
-            width: "88px",
-            height: "112px",
-            borderRadius: "16px",
-            border: "12px solid #60a5fa",
+            width: "80px",
+            height: "104px",
+            borderRadius: "14px",
+            border: "13px solid #ffffff",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            gap: "16px",
-            padding: "16px",
+            gap: "15px",
+            padding: "14px",
           }}
         >
           <div
             style={{
               width: "100%",
-              height: "10px",
-              backgroundColor: "#60a5fa",
-              borderRadius: "5px",
+              height: "11px",
+              backgroundColor: "#ffffff",
+              borderRadius: "6px",
             }}
           />
           <div
             style={{
               width: "70%",
-              height: "10px",
-              backgroundColor: "#60a5fa",
-              borderRadius: "5px",
+              height: "11px",
+              backgroundColor: "#ffffff",
+              borderRadius: "6px",
             }}
           />
         </div>
-        <div
-          style={{
-            position: "absolute",
-            top: "24px",
-            right: "24px",
-            width: "32px",
-            height: "32px",
-            borderRadius: "9999px",
-            backgroundColor: "#f04a38",
-          }}
-        />
       </div>
     ),
     {
