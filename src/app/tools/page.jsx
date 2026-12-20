@@ -8,7 +8,7 @@ import { socialMetadata } from "@/lib/seo";
 
 const TOOLS_TITLE = "All Free PDF Tools Online — No Uploads";
 const TOOLS_DESCRIPTION =
-  "Browse all 18 free PDF tools: edit, merge, split, sign, organize, rotate, watermark, compress, crop, unlock, protect, convert to Word, Markdown, JPG and PNG, extract images and add page numbers — in your browser, with no uploads.";
+  "Browse free PDF tools online — PDF editor, PDF merger, split, sign, compress, crop, unlock, protect and convert to Word, Markdown, JPG or PNG. No uploads.";
 
 export const metadata = {
   title: TOOLS_TITLE,

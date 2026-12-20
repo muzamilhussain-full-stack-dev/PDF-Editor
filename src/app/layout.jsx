@@ -5,6 +5,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { OG_IMAGE } from "@/lib/seo";
+import { Suspense } from "react";
+import NavigationLoader from "@/components/ui/NavigationLoader";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -81,6 +83,9 @@ export default function RootLayout({ children }) {
           Skip to content
         </a>
         <ThemeProvider>
+          <Suspense fallback={null}>
+            <NavigationLoader />
+          </Suspense>
           <Navbar />
           <main id="main-content" className="min-h-screen bg-app text-ink">{children}</main>
           <Footer />

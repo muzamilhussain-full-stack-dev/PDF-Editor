@@ -16,6 +16,7 @@ import {
   parsePageRanges,
 } from "@/lib/pdf-helpers";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
+import PdfFirstPagePreview from "@/components/tools/PdfFirstPagePreview";
 
 export default function SplitPdfTool() {
   const inputRef = useRef(null);
@@ -191,26 +192,10 @@ export default function SplitPdfTool() {
             {formatFileSize(pdfData.size)}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setPdfData(null);
-            setErrorMessage("");
-          }}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-app px-3.5 py-2 text-xs font-semibold text-ink-muted transition-colors hover:bg-card-hover hover:text-ink"
-        >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Choose Another PDF</span>
-        </button>
-      </div>)}>
-    <div className="dp-workspace space-y-6">
-      {/* File Header */}
-      
-
       {/* Mode 1: Custom Range Extraction */}
       <form
         onSubmit={handleExtractRange}
-        className="dp-panel"
+        className="dp-fs-prop"
       >
         <h3 className="text-sm font-bold text-ink">
           Extract Custom Page Range
@@ -220,7 +205,7 @@ export default function SplitPdfTool() {
           <code className="font-mono text-ink">1-3, 5, 8-10</code>). Valid
           range: 1–{pdfData.pageCount}.
         </p>
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-2 flex flex-col gap-2">
           <input
             type="text"
             value={rangeInput}
@@ -245,6 +230,24 @@ export default function SplitPdfTool() {
           </button>
         </div>
       </form>
+        <button
+          type="button"
+          onClick={() => {
+            setPdfData(null);
+            setErrorMessage("");
+          }}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-app px-3.5 py-2 text-xs font-semibold text-ink-muted transition-colors hover:bg-card-hover hover:text-ink"
+        >
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Choose Another PDF</span>
+        </button>
+      </div>)}>
+    <div className="dp-workspace space-y-6">
+          <PdfFirstPagePreview bytes={pdfData.bytes} />
+      {/* File Header */}
+      
+
+
 
       {errorMessage && (
         <p className="rounded-xl border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-2.5 text-xs font-medium text-tangerine-dream-500">

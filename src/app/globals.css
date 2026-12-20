@@ -445,16 +445,18 @@
   }
 
   /* After upload: full dashboard workspace */
+  /* Edge-to-edge dotted dashboard: never a floating rounded cube */
   .dp-workspace {
     min-height: 72vh;
-    border-radius: 2rem;
-    border: 1px solid var(--border-line);
+    margin: 0;
+    border-radius: 0;
+    border: 0;
     background:
       radial-gradient(rgba(15,30,58,.07) 1.4px, transparent 1.5px) 0 0/22px 22px,
       linear-gradient(180deg, var(--surface-card), var(--surface-app));
-    box-shadow: 0 30px 60px -30px rgba(15,30,58,.35);
+    box-shadow: none;
     padding: 1.25rem;
-    animation: dp-rise .45s ease-out both;
+    animation: none;
   }
   @media (min-width: 640px) { .dp-workspace { padding: 2rem; } }
   .dark .dp-workspace { background: radial-gradient(rgba(255,255,255,.06) 1.4px, transparent 1.5px) 0 0/22px 22px, linear-gradient(180deg,#121f3a,#0a1428); }
@@ -561,12 +563,65 @@
 @keyframes dp-loader-fade { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .dp-loader-ring, .dp-loader-logo, .dp-loader-label { animation: none; } }
 
+/* Full-screen centered loader overlay (all page/processing loading states) */
+.dp-loader-overlay, .dp-nav-loader { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--surface-app) 92%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.dp-nav-loader { animation: dp-loader-overlay-in .18s ease-out both; }
+.dp-nav-loader-leaving { opacity: 0; pointer-events: none; transition: opacity .28s ease; }
+@keyframes dp-loader-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dp-nav-loader { animation: none; } .dp-nav-loader-leaving { transition: none; } }
+
 /* Toolbar controls moved into right sidebar */
-.dp-fs-props .dp-workspace-head { position: static; flex-direction: column; align-items: stretch; justify-content: flex-start; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; padding: 0; }
+.dp-fs-props .dp-workspace-head { position: static; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; padding: 0; }
 .dp-fs-props .dp-workspace-head > div { flex-direction: column; align-items: stretch !important; }
-.dp-fs-props .dp-workspace-head select, .dp-fs-props .dp-workspace-head input { width: 100%; }
+.dp-fs-props .dp-workspace-head select, .dp-fs-props .dp-workspace-head input:not([type="radio"]):not([type="checkbox"]) { width: 100%; }
 .dp-fs-props .dp-workspace-head button { width: 100%; justify-content: center; }
 
-@keyframes dp-page-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.dp-page-enter { animation: dp-page-enter .35s ease-out both; }
+/* Sidebar overflow guards (all tools): nothing may spill past the rail */
+.dp-fs-editor { max-width: 100vw; overflow: hidden; }
+.dp-fs-body { min-width: 0; max-width: 100%; }
+.dp-fs-main { min-width: 0; }
+.dp-fs-props { box-sizing: border-box; overflow-x: hidden; width: min(15rem, 38vw); }
+.dp-fs-props > *, .dp-fs-props .dp-workspace-head, .dp-fs-props .dp-workspace-head > div { min-width: 0; max-width: 100%; }
+.dp-fs-props select, .dp-fs-props input, .dp-fs-props textarea { box-sizing: border-box; max-width: 100%; }
+.dp-fs-props fieldset { min-width: 0; max-width: 100%; }
+.dp-fs-props label { min-width: 0; overflow-wrap: break-word; }
+.dp-fs-props button { box-sizing: border-box; max-width: 100%; }
+.dp-fs-props .dp-btn-action { white-space: normal; text-align: center; }
+.dp-fs-props h2, .dp-fs-props p { overflow-wrap: break-word; }
+@media (max-width: 767px) { .dp-fs-props { width: min(15rem, 86vw); } }
+
+/* Dashboard pattern (all tools, like Edit PDF): center = PDF pages on a
+   full-panel dotted background; right sidebar = all controls, actions
+   pinned at the bottom. */
+.dp-fs-main {
+  padding: 0;
+  background:
+    radial-gradient(rgba(15,30,58,.07) 1.4px, transparent 1.5px) 0 0/22px 22px,
+    linear-gradient(180deg, var(--surface-card), var(--surface-app));
+}
+.dp-fs-props { background: var(--surface-card); }
+.dp-fs-main .dp-panel { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0; }
+.dark .dp-fs-main { background: radial-gradient(rgba(255,255,255,.06) 1.4px, transparent 1.5px) 0 0/22px 22px, linear-gradient(180deg,#121f3a,#0a1428); }
+.dp-fs-main > * { min-height: 100%; }
+.dp-fs-main .dp-workspace { max-width: none; width: 100%; min-height: 100%; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; animation: none; padding: 1.25rem; }
+@media (min-width: 640px) { .dp-fs-main .dp-workspace { padding: 2rem; } }
+.dark .dp-fs-main .dp-workspace { background: transparent; }
+.dp-fs-props > .dp-workspace-head { flex: 1; min-height: 0; flex-flow: column nowrap; }
+.dp-fs-props .dp-workspace-head > div:last-child { margin-top: auto; width: 100%; }
+.dp-fs-props > .dp-btn-action { margin-top: auto; }
+@keyframes dp-toast-in { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.dp-toast-in { animation: dp-toast-in .3s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .dp-toast-in { animation: none; } }
+/* Status messages inside tool panels: small toast popup at top, not big boxes */
+.dp-fs-editor p[class*="border-tea-green-500/40"],
+.dp-fs-editor p[class*="border-tangerine-dream-500/40"] {
+  position: fixed; top: 4.25rem; left: 50%; transform: translateX(-50%);
+  z-index: 85; width: min(92vw, 26rem); margin: 0;
+  border-radius: 1rem; padding: .7rem 1rem; font-size: .85rem;
+  box-shadow: 0 20px 40px -18px rgba(15,30,58,.45); backdrop-filter: blur(8px);
+  animation: dp-toast-in .3s ease-out both;
+}
+
+@keyframes dp-page-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.dp-page-enter { animation: dp-page-enter .65s cubic-bezier(.22,.61,.36,1) both; }
 @media (prefers-reduced-motion: reduce) { .dp-page-enter { animation: none; } }

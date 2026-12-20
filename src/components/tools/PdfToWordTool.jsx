@@ -20,6 +20,7 @@ import {
   blocksToPlainText,
 } from "@/lib/pdf-to-word";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
+import PdfFirstPagePreview from "@/components/tools/PdfFirstPagePreview";
 
 export default function PdfToWordTool() {
   const inputRef = useRef(null);
@@ -222,6 +223,7 @@ export default function PdfToWordTool() {
             </div>
           </div>)}>
 <div className="dp-workspace space-y-6">
+          <PdfFirstPagePreview file={file} />
           
 
           {isConverting ? (

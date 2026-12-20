@@ -9,6 +9,7 @@ export default function robots() {
       },
     ],
     sitemap: `${SITE_CONFIG.url}/sitemap.xml`,
+    host: SITE_CONFIG.url,
   };
 }
 

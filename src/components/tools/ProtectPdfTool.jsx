@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import BrandedLoader from "@/components/ui/BrandedLoader";
+import StatusToast from "@/components/ui/StatusToast";
 import {
   Upload,
   Download,
@@ -17,6 +18,7 @@ import { formatFileSize } from "@/lib/pdf-helpers";
 import { downloadBlob } from "@/lib/zip-store";
 import { probePdfEncryption, protectPdf } from "@/lib/pdf-password";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
+import PdfFirstPagePreview from "@/components/tools/PdfFirstPagePreview";
 
 export default function ProtectPdfTool() {
   const inputRef = useRef(null);
@@ -235,34 +237,9 @@ export default function ProtectPdfTool() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={reset}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-app px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-card-hover"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>New file</span>
-              </button>
-              <button
-                type="button"
-                disabled={isWorking || !result}
-                onClick={() =>
-                  downloadBlob(result.blob, `${baseName}-protected.pdf`)
-                }
-                className="dp-btn-action disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download Protected PDF</span>
-              </button>
-            </div>
-          </div>)}>
-<div className="dp-workspace space-y-6">
-          
-
           {isEncrypted === false && !result ? (
             <form
-              className="mx-auto max-w-md space-y-4"
+              className="space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
                 runProtect();
@@ -272,13 +249,13 @@ export default function ProtectPdfTool() {
                 "Set a password",
                 password,
                 setPassword,
-                "At least 4 characters"
+                "Min. 4 characters"
               )}
               {passwordField(
                 "Confirm password",
                 confirmPassword,
                 setConfirmPassword,
-                "Type the same password again"
+                "Repeat password"
               )}
               <p className="text-xs leading-relaxed text-ink-muted">
                 Anyone opening the protected PDF will need this password.
@@ -302,6 +279,33 @@ export default function ProtectPdfTool() {
               </button>
             </form>
           ) : null}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={reset}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-app px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-card-hover"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <span>New file</span>
+              </button>
+              <button
+                type="button"
+                disabled={isWorking || !result}
+                onClick={() =>
+                  downloadBlob(result.blob, `${baseName}-protected.pdf`)
+                }
+                className="dp-btn-action disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download Protected PDF</span>
+              </button>
+            </div>
+          </div>)}>
+<div className="dp-workspace space-y-6">
+          <PdfFirstPagePreview file={file} />
+          
+
+
 
           {isWorking && isEncrypted === null ? (
             <div className="py-6 text-center">
@@ -311,12 +315,6 @@ export default function ProtectPdfTool() {
               </p>
             </div>
           ) : null}
-
-          {successMessage && !isWorking ? (
-            <p className="rounded-lg border border-tea-green-500/40 bg-tea-green-500/10 px-4 py-3 text-sm font-medium text-tea-green-700 dark:text-tea-green-300">
-              {successMessage}
-            </p>
-          ) : null}
         </div>
 
       {errorMessage ? (
@@ -324,6 +322,8 @@ export default function ProtectPdfTool() {
           {errorMessage}
         </p>
       ) : null}
+      <StatusToast message={successMessage} type="success" onClose={() => setSuccessMessage("")} />
+      <StatusToast message={errorMessage} type="error" onClose={() => setErrorMessage("")} />
         </ToolFullscreenPanel>
       )}
 

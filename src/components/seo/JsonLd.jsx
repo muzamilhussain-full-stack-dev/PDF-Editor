@@ -22,6 +22,7 @@ export default function JsonLd({
       name: SITE_CONFIG.name,
       alternateName: ["DocuPulce PDF Tools", "docupulce.dev", "DocuPulse PDF Tools", "docupulse pdf", "free pdf editor", "free pdf merger"],
       url: SITE_CONFIG.url,
+      inLanguage: "en",
       description: SITE_CONFIG.description,
       publisher: {
         "@type": "Organization",
@@ -41,11 +42,15 @@ export default function JsonLd({
   if (softwareApp) {
     graph.push({
       "@type": "SoftwareApplication",
+      "@id": `${softwareApp.url || SITE_CONFIG.url}#software`,
       name: softwareApp.name || SITE_CONFIG.name,
       description: softwareApp.description || SITE_CONFIG.description,
       url: softwareApp.url || SITE_CONFIG.url,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Any (Web Browser)",
+      browserRequirements: "Requires JavaScript and a modern web browser",
+      isAccessibleForFree: true,
+      inLanguage: "en",
       offers: {
         "@type": "Offer",
         price: "0",
@@ -78,6 +83,7 @@ export default function JsonLd({
       url: article.url,
       datePublished: article.datePublished || SITE_CONFIG.lastUpdated,
       dateModified: article.dateModified || SITE_CONFIG.lastUpdated,
+      inLanguage: "en",
       image: article.image || `${SITE_CONFIG.url}/opengraph-image`,
       mainEntityOfPage: {
         "@type": "WebPage",

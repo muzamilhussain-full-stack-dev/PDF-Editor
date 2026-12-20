@@ -318,7 +318,7 @@ export default function ImageToPdfTool() {
                     className="absolute right-2 top-2 touch-none cursor-grab rounded-lg bg-midnight-violet-950/60 p-1.5 text-white active:cursor-grabbing">
                     <GripVertical className="h-4 w-4" />
                   </button>
-                  <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold text-ink">{item.name}</p>
                       <p className="text-[11px] text-ink-muted">{formatFileSize(item.size)}</p>

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { downloadPdfBytes, formatFileSize } from "@/lib/pdf-helpers";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
+import PdfFirstPagePreview from "@/components/tools/PdfFirstPagePreview";
 
 const POSITIONS = [
   { id: "top-left", label: "Top left" },
@@ -249,183 +250,99 @@ export default function PageNumbersTool() {
           </p>
         </div>
       ) : (
-                <ToolFullscreenPanel title="Add Page Numbers" subtitle={file.name} onClose={reset} sidebar={(<div className="dp-workspace-head mb-6">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300">
-                <FileText className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <h2 className="truncate text-base font-bold text-ink">
-                  {file.name}
-                </h2>
-                <p className="text-xs text-ink-muted">
-                  {formatFileSize(file.size)} • {pageCount}{" "}
-                  {pageCount === 1 ? "page" : "pages"}
-                </p>
+                <ToolFullscreenPanel title="Add Page Numbers" subtitle={file.name} onClose={reset} sidebar={(
+            <>
+              <div className="dp-fs-prop">
+                <p className="dp-fs-prop-label">File</p>
+                <h2 className="truncate text-base font-extrabold tracking-tight text-ink">{file.name}</h2>
+                <p className="text-xs text-ink-muted">{formatFileSize(file.size)} &bull; {pageCount} {pageCount === 1 ? "page" : "pages"}</p>
               </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={reset}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-app px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-card-hover"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>New file</span>
-              </button>
-              <button
-                type="button"
-                disabled={isWorking}
-                onClick={applyNumbers}
-                className="dp-btn-action disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {isWorking ? (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                ) : (
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                )}
-                <span>Add page numbers &amp; download</span>
-              </button>
-            </div>
-          </div>)}>
-<div className="dp-workspace">
-          
 
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-            {/* Preview */}
-            <div>
-              <h3 className="mb-3 text-sm font-semibold text-ink">
-                Preview — first page
-              </h3>
-              <div className="relative mx-auto max-w-md overflow-hidden rounded-lg border border-line bg-white shadow-sm">
-                {previewUrl ? (
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={previewUrl}
-                      alt={`First page of ${file.name} preview`}
-                      className="w-full"
-                    />
-                    {!skipFirstPage ? (
-                      <span
-                        className={`absolute rounded bg-white/85 px-1.5 py-0.5 font-medium text-neutral-800 ${overlayPositionClass}`}
-                        style={{ fontSize: `${Math.max(fontSize, 10)}px` }}
-                      >
-                        {previewLabel}
-                      </span>
-                    ) : (
-                      <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded bg-neutral-800/80 px-2 py-0.5 text-xs font-medium text-white">
-                        First page skipped
-                      </span>
-                    )}
-                  </>
-                ) : (
-                  <div className="flex aspect-[3/4] items-center justify-center text-sm text-ink-muted">
-                    Preview unavailable
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Settings panel */}
-            <div className="space-y-6">
-              <fieldset>
-                <legend className="mb-2.5 text-sm font-semibold text-ink">
-                  Position
-                </legend>
-                <div className="grid grid-cols-3 gap-2">
+              <fieldset className="dp-fs-prop">
+                <legend className="dp-fs-prop-label">Position</legend>
+                <div className="grid grid-cols-2 gap-1.5">
                   {POSITIONS.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={position === item.id}
+                    <button key={item.id} type="button" aria-pressed={position === item.id}
                       onClick={() => setPosition(item.id)}
-                      className={`rounded-lg border px-2 py-2.5 text-xs font-semibold transition-colors ${
-                        position === item.id
-                          ? "border-pearl-aqua-600 bg-pearl-aqua-500/10 text-pearl-aqua-700 dark:text-pearl-aqua-300"
-                          : "border-line bg-app text-ink-muted hover:border-ink-muted hover:text-ink"
-                      }`}
-                    >
+                      className={`rounded-lg border px-2 py-2 text-xs font-semibold transition-colors ${position === item.id ? "border-pearl-aqua-600 bg-pearl-aqua-500/10 text-pearl-aqua-700 dark:text-pearl-aqua-300" : "border-line bg-app text-ink-muted hover:border-ink-muted hover:text-ink"}`}>
                       {item.label}
                     </button>
                   ))}
                 </div>
               </fieldset>
 
-              <fieldset>
-                <legend className="mb-2.5 text-sm font-semibold text-ink">
-                  Number format
-                </legend>
-                <div className="grid grid-cols-3 gap-2">
+              <fieldset className="dp-fs-prop">
+                <legend className="dp-fs-prop-label">Number Format</legend>
+                <div className="flex flex-col gap-1.5">
                   {FORMATS.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={format === item.id}
+                    <button key={item.id} type="button" aria-pressed={format === item.id}
                       onClick={() => setFormat(item.id)}
-                      className={`rounded-lg border px-2 py-2.5 text-xs font-semibold transition-colors ${
-                        format === item.id
-                          ? "border-pearl-aqua-600 bg-pearl-aqua-500/10 text-pearl-aqua-700 dark:text-pearl-aqua-300"
-                          : "border-line bg-app text-ink-muted hover:border-ink-muted hover:text-ink"
-                      }`}
-                    >
+                      className={`rounded-lg border px-2 py-2 text-xs font-semibold transition-colors ${format === item.id ? "border-pearl-aqua-600 bg-pearl-aqua-500/10 text-pearl-aqua-700 dark:text-pearl-aqua-300" : "border-line bg-app text-ink-muted hover:border-ink-muted hover:text-ink"}`}>
                       {item.label}
                     </button>
                   ))}
                 </div>
               </fieldset>
 
-              <div className="grid grid-cols-2 gap-4">
-                <label className="block">
-                  <span className="mb-2 block text-sm font-semibold text-ink">
-                    Start numbering at
-                  </span>
-                  <input
-                    type="number"
-                    min="0"
-                    max="9999"
-                    value={startAt}
-                    onChange={(e) =>
-                      setStartAt(
-                        Math.max(0, Math.min(9999, Number(e.target.value) || 0))
-                      )
-                    }
-                    className="w-full rounded-lg border border-line bg-app px-3 py-2.5 text-sm font-medium text-ink"
-                  />
-                </label>
-                <label className="block">
-                  <span className="mb-2 block text-sm font-semibold text-ink">
-                    Font size ({fontSize}pt)
-                  </span>
-                  <input
-                    type="range"
-                    min="8"
-                    max="20"
-                    value={fontSize}
-                    onChange={(e) => setFontSize(Number(e.target.value))}
-                    className="w-full accent-pearl-aqua-600"
-                  />
-                </label>
+              <div className="dp-fs-prop">
+                <label htmlFor="pn-start" className="dp-fs-prop-label">Start Numbering At</label>
+                <input id="pn-start" type="number" min="0" max="9999" value={startAt}
+                  onChange={(e) => setStartAt(Math.max(0, Math.min(9999, Number(e.target.value) || 0)))}
+                  className="w-full rounded-lg border border-line bg-app px-3 py-2.5 text-sm font-medium text-ink" />
+              </div>
+
+              <div className="dp-fs-prop">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="pn-font" className="dp-fs-prop-label">Font Size</label>
+                  <span className="text-xs font-bold text-ink">{fontSize}pt</span>
+                </div>
+                <input id="pn-font" type="range" min="8" max="20" value={fontSize}
+                  onChange={(e) => setFontSize(Number(e.target.value))}
+                  className="w-full accent-pearl-aqua-600" />
               </div>
 
               <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-ink">
-                <input
-                  type="checkbox"
-                  checked={skipFirstPage}
+                <input type="checkbox" checked={skipFirstPage}
                   onChange={(e) => setSkipFirstPage(e.target.checked)}
-                  className="h-4 w-4 rounded accent-pearl-aqua-600"
-                />
+                  className="h-4 w-4 shrink-0 rounded accent-pearl-aqua-600" />
                 <span>Skip the first page (cover page)</span>
               </label>
-            </div>
-          </div>
 
-          {successMessage ? (
-            <p className="mt-6 rounded-lg border border-tea-green-500/40 bg-tea-green-500/10 px-4 py-3 text-sm font-medium text-tea-green-700 dark:text-tea-green-300">
-              {successMessage}
-            </p>
-          ) : null}
-        </div>
+              <button type="button" onClick={reset}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-line bg-app px-3.5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-card-hover">
+                <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>New File</span>
+              </button>
+              <button type="button" disabled={isWorking} onClick={applyNumbers}
+                className="dp-btn-action mt-auto w-full justify-center disabled:cursor-not-allowed disabled:opacity-50">
+                {isWorking ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" /> : <Download className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                <span>Add Page Numbers &amp; Download</span>
+              </button>
+            </>
+          )}>
+          <div className="dp-workspace">
+            {successMessage ? (
+              <p className="mx-auto mb-5 max-w-2xl rounded-lg border border-tea-green-500/40 bg-tea-green-500/10 px-4 py-3 text-sm font-medium text-tea-green-700 dark:text-tea-green-300">
+                {successMessage}
+              </p>
+            ) : null}
+            <PdfFirstPagePreview file={file} label="Live preview">
+              {(idx) => (
+                skipFirstPage && idx === 0 ? (
+                  <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded bg-neutral-800/80 px-2 py-0.5 text-xs font-medium text-white">
+                    First page skipped
+                  </span>
+                ) : (
+                  <span
+                    className={`absolute rounded bg-white/85 px-1.5 py-0.5 font-medium text-neutral-800 ${overlayPositionClass}`}
+                    style={{ fontSize: `${(fontSize / 595) * 100}cqw` }}
+                  >
+                    {formatLabel(format, startAt + idx - (skipFirstPage ? 1 : 0), Math.max(pageCount, 1))}
+                  </span>
+                )
+              )}
+            </PdfFirstPagePreview>
+          </div>
 
       {errorMessage ? (
         <p className="mt-4 rounded-lg border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-3 text-sm font-medium text-tangerine-dream-600 dark:text-tangerine-dream-400">

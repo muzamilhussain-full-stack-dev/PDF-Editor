@@ -29,6 +29,14 @@ const TOOL_LINK_PHRASES = {
   "image-to-pdf": ["Image to PDF"],
   "pdf-to-jpg": ["PDF to JPG"],
   "add-page-numbers": ["Add Page Numbers"],
+  "compress-pdf": ["Compress PDF"],
+  "crop-pdf": ["Crop PDF"],
+  "pdf-to-png": ["PDF to PNG"],
+  "extract-images-from-pdf": ["Extract Images from PDF", "Extract Images"],
+  "pdf-to-word": ["PDF to Word"],
+  "pdf-to-markdown": ["PDF to Markdown"],
+  "unlock-pdf": ["Unlock PDF"],
+  "protect-pdf": ["Protect PDF"],
 };
 
 function escapeRegExp(value) {

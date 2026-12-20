@@ -201,6 +201,36 @@ export default function CropPdfTool() {
             {formatFileSize(pdfMeta.size)} &bull; crop applies to all pages
           </p>
         </div>
+        <div className="dp-fs-prop">
+          <h3 className="text-sm font-extrabold tracking-tight text-ink">
+            Margins to trim
+          </h3>
+          {SIDES.map(({ key, label }) => (
+            <label key={key} className="block">
+              <span className="mb-1.5 flex items-center justify-between text-xs font-semibold text-ink">
+                {label}
+                <span className="rounded-full bg-pearl-aqua-500/15 px-2 py-0.5 text-[11px] font-semibold text-pearl-aqua-700 dark:text-pearl-aqua-300">
+                  {margins[key]}%
+                </span>
+              </span>
+              <input
+                type="range"
+                min="0"
+                max="45"
+                step="1"
+                value={margins[key]}
+                onChange={(e) => setMargin(key, Number(e.target.value))}
+                className="w-full accent-cta"
+                aria-label={label}
+              />
+            </label>
+          ))}
+          <p className="text-xs leading-relaxed text-ink-muted">
+            The shaded area is trimmed from every page. Cropping hides the
+            margins rather than deleting content, so it is not a way to
+            redact sensitive information.
+          </p>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -244,47 +274,14 @@ export default function CropPdfTool() {
         </p>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="flex items-start justify-center rounded-xl border border-line bg-app/60 p-4">
+      <div className="flex items-start justify-center">
           <div className="relative inline-block max-w-full overflow-hidden rounded bg-white shadow-sm">
-            <canvas ref={previewRef} className="block max-h-[560px] w-auto max-w-full" />
+            <canvas ref={previewRef} className="block max-h-[calc(100dvh-180px)] w-auto max-w-full" />
             <div className={shade} style={{ top: 0, left: 0, right: 0, height: `${margins.top}%` }} />
             <div className={shade} style={{ bottom: 0, left: 0, right: 0, height: `${margins.bottom}%` }} />
             <div className={shade} style={{ top: `${margins.top}%`, bottom: `${margins.bottom}%`, left: 0, width: `${margins.left}%` }} />
             <div className={shade} style={{ top: `${margins.top}%`, bottom: `${margins.bottom}%`, right: 0, width: `${margins.right}%` }} />
           </div>
-        </div>
-
-        <div className="space-y-5 rounded-xl border border-line bg-app p-5">
-          <h3 className="text-sm font-extrabold tracking-tight text-ink">
-            Margins to trim
-          </h3>
-          {SIDES.map(({ key, label }) => (
-            <label key={key} className="block">
-              <span className="mb-1.5 flex items-center justify-between text-xs font-semibold text-ink">
-                {label}
-                <span className="rounded-full bg-pearl-aqua-500/15 px-2 py-0.5 text-[11px] font-semibold text-pearl-aqua-700 dark:text-pearl-aqua-300">
-                  {margins[key]}%
-                </span>
-              </span>
-              <input
-                type="range"
-                min="0"
-                max="45"
-                step="1"
-                value={margins[key]}
-                onChange={(e) => setMargin(key, Number(e.target.value))}
-                className="w-full accent-cta"
-                aria-label={label}
-              />
-            </label>
-          ))}
-          <p className="text-xs leading-relaxed text-ink-muted">
-            The shaded area is trimmed from every page. Cropping hides the
-            margins rather than deleting content, so it is not a way to
-            redact sensitive information.
-          </p>
-        </div>
       </div>
     </div>
     </ToolFullscreenPanel>

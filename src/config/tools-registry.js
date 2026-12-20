@@ -978,7 +978,7 @@ export const TOOLS_REGISTRY = [
       "Turn a PDF into an editable Word document (.docx) with headings, paragraphs and bold text kept.",
     seoTitle: "PDF to Word Converter Free — No Watermark",
     metaDescription:
-      "Convert PDF to Word online free — get an editable DOCX with headings and paragraphs kept. No watermark, no sign-up and no uploads; conversion happens in your browser.",
+      "Convert PDF to Word online free — get an editable DOCX with headings kept. No watermark, no sign-up, no uploads; it runs in your browser.",
     primaryKeyword: "pdf to word online free",
     secondaryKeywords: [
       "convert pdf to docx without uploading",
@@ -1047,7 +1047,7 @@ export const TOOLS_REGISTRY = [
       "Turn a PDF into clean Markdown with headings, bold text and lists kept — copy it or download the .md file.",
     seoTitle: "PDF to Markdown Converter Free — No Upload",
     metaDescription:
-      "Convert PDF to Markdown online free — clean .md with headings, bold text and lists kept, ready for notes, GitHub or AI chats. No watermark, no sign-up and no uploads.",
+      "Convert PDF to Markdown online free — clean .md with headings and lists kept, for notes, GitHub or AI chats. No watermark or uploads.",
     primaryKeyword: "pdf to markdown converter",
     secondaryKeywords: [
       "convert pdf to markdown online free",
@@ -1121,7 +1121,7 @@ export const TOOLS_REGISTRY = [
       "Remove password protection from your own PDF using its known password, entirely in your browser.",
     seoTitle: "Unlock PDF Online Free — Remove PDF Password",
     metaDescription:
-      "Unlock PDF online free — remove the password from a PDF you own using the password you already know. No uploads, no watermark and no sign-up; your file and password never leave your browser.",
+      "Unlock PDF online free — remove the password from a PDF you own with the password you know. No uploads; file and password stay in your browser.",
     primaryKeyword: "unlock pdf online free",
     secondaryKeywords: [
       "remove pdf password online",
@@ -1200,7 +1200,7 @@ export const TOOLS_REGISTRY = [
       "Add a password with AES-256 encryption so only people who know it can open your PDF.",
     seoTitle: "Protect PDF Online Free — Add PDF Password",
     metaDescription:
-      "Protect PDF online free — add a password with strong AES-256 encryption in your browser. No uploads, no watermark and no sign-up; your file and password never leave your device.",
+      "Protect PDF online free — add a password with AES-256 encryption in your browser. No uploads or sign-up; your file never leaves your device.",
     primaryKeyword: "protect pdf with password online",
     secondaryKeywords: [
       "add password to pdf online free",

@@ -111,3 +111,32 @@ export async function renderPdfPageCanvases(arrayBuffer, scale = 0.5) {
   pdf.destroy?.();
   return results;
 }
+
+/**
+ * Render just the first page of a PDF as a thumbnail data URL
+ * (for file cards, e.g. Merge PDF). Returns null on failure.
+ */
+export async function renderPdfFirstPageThumbnail(bytes, targetWidth = 360) {
+  try {
+    const pdfjs = await import("pdfjs-dist");
+    pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+    const loadingTask = pdfjs.getDocument({ data: bytes.slice(0) });
+    const pdf = await loadingTask.promise;
+    const page = await pdf.getPage(1);
+    const base = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: targetWidth / base.width });
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    const url = canvas.toDataURL("image/jpeg", 0.82);
+    pdf.destroy?.();
+    return url;
+  } catch {
+    return null;
+  }
+}

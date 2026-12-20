@@ -9,9 +9,9 @@ import ToolHubGrid from "@/components/tools/ToolHubGrid";
 import HeroHeadline from "@/components/HeroHeadline";
 import { socialMetadata } from "@/lib/seo";
 
-const HOME_TITLE = "Free Online PDF Tools — No Uploads, No Watermark";
+const HOME_TITLE = "Free PDF Editor & Online PDF Tools — No Uploads";
 const HOME_DESCRIPTION =
-  "Free online PDF tools that run in your browser: edit, merge, split, sign, convert and more. No sign-up, no watermark, no uploads — files stay private.";
+  "Free PDF editor and PDF merger that run in your browser: edit, merge, split, sign and convert. No sign-up, watermark or uploads — files stay private.";
 
 export const metadata = {
   // The layout title template does not apply to the root segment, so the
@@ -32,7 +32,7 @@ const HOME_FAQS = [
   {
     question: "Is DocuPulce really free?",
     answer:
-      "Yes. All 18 PDF tools are completely free to use, with no sign-up, no subscription and no watermark added to your files. The site currently shows no ads either.",
+      "Yes. All our PDF tools are completely free to use, with no sign-up, no subscription and no watermark added to your files. The site currently shows no ads either.",
   },
   {
     question: "Are my files uploaded to a server?",
@@ -64,7 +64,7 @@ const HOME_FAQS = [
 const HOW_IT_WORKS = [
   {
     title: "Choose a tool",
-    text: "Pick from 18 free tools — edit, merge, split, sign, compress, crop, unlock, protect, convert and more. No account needed.",
+    text: "Pick from our free tools — edit, merge, split, sign, compress, crop, unlock, protect, convert and more. No account needed.",
   },
   {
     title: "Add your file",

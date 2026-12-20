@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import BrandedLoader from "@/components/ui/BrandedLoader";
+import StatusToast from "@/components/ui/StatusToast";
 import {
   Upload,
   Download,
@@ -17,6 +18,7 @@ import { formatFileSize } from "@/lib/pdf-helpers";
 import { downloadBlob } from "@/lib/zip-store";
 import { probePdfEncryption, unlockPdf } from "@/lib/pdf-password";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
+import PdfFirstPagePreview from "@/components/tools/PdfFirstPagePreview";
 
 export default function UnlockPdfTool() {
   const inputRef = useRef(null);
@@ -197,34 +199,9 @@ export default function UnlockPdfTool() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={reset}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-app px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-card-hover"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>New file</span>
-              </button>
-              <button
-                type="button"
-                disabled={isWorking || !result}
-                onClick={() =>
-                  downloadBlob(result.blob, `${baseName}-unlocked.pdf`)
-                }
-                className="dp-btn-action disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download Unlocked PDF</span>
-              </button>
-            </div>
-          </div>)}>
-<div className="dp-workspace space-y-6">
-          
-
           {isEncrypted && !result ? (
             <form
-              className="mx-auto max-w-md"
+              className="space-y-3"
               onSubmit={(e) => {
                 e.preventDefault();
                 runUnlock();
@@ -240,7 +217,7 @@ export default function UnlockPdfTool() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     autoComplete="off"
-                    placeholder="Enter the password for this PDF"
+                    placeholder="PDF password"
                     className="w-full rounded-lg border border-line bg-app px-3 py-2.5 pr-11 text-sm font-medium text-ink"
                   />
                   <button
@@ -279,6 +256,33 @@ export default function UnlockPdfTool() {
               </button>
             </form>
           ) : null}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={reset}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-app px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-card-hover"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <span>New file</span>
+              </button>
+              <button
+                type="button"
+                disabled={isWorking || !result}
+                onClick={() =>
+                  downloadBlob(result.blob, `${baseName}-unlocked.pdf`)
+                }
+                className="dp-btn-action disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download Unlocked PDF</span>
+              </button>
+            </div>
+          </div>)}>
+<div className="dp-workspace space-y-6">
+          <PdfFirstPagePreview file={file} />
+          
+
+
 
           {isWorking && isEncrypted === null ? (
             <div className="py-6 text-center">
@@ -288,12 +292,6 @@ export default function UnlockPdfTool() {
               </p>
             </div>
           ) : null}
-
-          {successMessage && !isWorking ? (
-            <p className="rounded-lg border border-tea-green-500/40 bg-tea-green-500/10 px-4 py-3 text-sm font-medium text-tea-green-700 dark:text-tea-green-300">
-              {successMessage}
-            </p>
-          ) : null}
         </div>
 
       {errorMessage ? (
@@ -301,6 +299,8 @@ export default function UnlockPdfTool() {
           {errorMessage}
         </p>
       ) : null}
+      <StatusToast message={successMessage} type="success" onClose={() => setSuccessMessage("")} />
+      <StatusToast message={errorMessage} type="error" onClose={() => setErrorMessage("")} />
         </ToolFullscreenPanel>
       )}
 

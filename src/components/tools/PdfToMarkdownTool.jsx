@@ -22,6 +22,7 @@ import {
 } from "@/lib/pdf-to-word";
 import { blocksToMarkdown, markdownToBlob } from "@/lib/pdf-to-markdown";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
+import PdfFirstPagePreview from "@/components/tools/PdfFirstPagePreview";
 
 export default function PdfToMarkdownTool() {
   const inputRef = useRef(null);
@@ -247,6 +248,7 @@ export default function PdfToMarkdownTool() {
             </div>
           </div>)}>
 <div className="dp-workspace space-y-6">
+          <PdfFirstPagePreview file={file} />
           
 
           {isConverting ? (

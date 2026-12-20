@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { formatFileSize, downloadPdfBytes } from "@/lib/pdf-helpers";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
+import PdfFirstPagePreview from "@/components/tools/PdfFirstPagePreview";
 
 const MODE_OPTIONS = [
   {
@@ -248,37 +249,11 @@ export default function CompressPdfTool() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={reset}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-app px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-card-hover"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>New file</span>
-              </button>
-              <button
-                type="button"
-                disabled={isCompressing || !result}
-                onClick={() =>
-                  result &&
-                  downloadPdfBytes(result.bytes, `${baseName}-compressed.pdf`)
-                }
-                className="dp-btn-action disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download compressed PDF</span>
-              </button>
-            </div>
-          </div>)}>
-<div className="dp-workspace space-y-6">
-          
-
           <fieldset>
             <legend className="text-sm font-bold text-ink">
               Compression level
             </legend>
-            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            <div className="mt-3 flex flex-col gap-2">
               {MODE_OPTIONS.map((option) => (
                 <label
                   key={option.id}
@@ -314,6 +289,34 @@ export default function CompressPdfTool() {
               </p>
             ) : null}
           </fieldset>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={reset}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-app px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-card-hover"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <span>New file</span>
+              </button>
+              <button
+                type="button"
+                disabled={isCompressing || !result}
+                onClick={() =>
+                  result &&
+                  downloadPdfBytes(result.bytes, `${baseName}-compressed.pdf`)
+                }
+                className="dp-btn-action disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download compressed PDF</span>
+              </button>
+            </div>
+          </div>)}>
+<div className="dp-workspace space-y-6">
+          <PdfFirstPagePreview file={file} />
+          
+
+
 
           {isCompressing ? (
             <div className="py-10 text-center">
@@ -333,7 +336,7 @@ export default function CompressPdfTool() {
               <p className="rounded-lg border border-tea-green-500/40 bg-tea-green-500/10 px-4 py-3 text-sm font-medium text-tea-green-700 dark:text-tea-green-300">
                 Done: {formatFileSize(file.size)} →{" "}
                 {formatFileSize(result.bytes.length)} ({savedPercent}% smaller).
-                Download your compressed PDF above.
+                Download your compressed PDF from the sidebar.
               </p>
             ) : (
               <p className="rounded-lg border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-3 text-sm font-medium text-tangerine-dream-600 dark:text-tangerine-dream-400">

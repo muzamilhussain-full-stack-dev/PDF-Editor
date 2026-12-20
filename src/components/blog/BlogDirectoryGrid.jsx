@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Clock, ArrowRight } from "lucide-react";
+import {
+  Clock, ArrowRight, PenLine, Signature, ShieldCheck, Combine, Scissors,
+  LayoutGrid, RotateCw, Stamp, ImagePlus, FileImage, ListOrdered,
+  Minimize2, Crop, Images, FileText, FileCode2, LockOpen, LockKeyhole, BookOpen,
+} from "lucide-react";
 
 const BLOG_CATEGORIES = [
   "All Guides",
@@ -10,6 +14,65 @@ const BLOG_CATEGORIES = [
   "Privacy & Security",
   "Productivity",
 ];
+
+/* Cover art per related tool: rich gradient + icon, pure CSS/SVG (no images) */
+const TOOL_COVERS = {
+  "edit-pdf": { icon: PenLine, gradient: "linear-gradient(135deg,#f97316,#ef4444 55%,#b91c1c)" },
+  "sign-pdf": { icon: Signature, gradient: "linear-gradient(135deg,#8b5cf6,#6d28d9 55%,#4c1d95)" },
+  "merge-pdf": { icon: Combine, gradient: "linear-gradient(135deg,#14b8a6,#0d9488 55%,#115e59)" },
+  "split-pdf": { icon: Scissors, gradient: "linear-gradient(135deg,#ec4899,#db2777 55%,#9d174d)" },
+  "organize-pdf": { icon: LayoutGrid, gradient: "linear-gradient(135deg,#3b82f6,#2563eb 55%,#1e40af)" },
+  "rotate-pdf": { icon: RotateCw, gradient: "linear-gradient(135deg,#06b6d4,#0891b2 55%,#155e75)" },
+  "watermark-pdf": { icon: Stamp, gradient: "linear-gradient(135deg,#a855f7,#9333ea 55%,#581c87)" },
+  "image-to-pdf": { icon: ImagePlus, gradient: "linear-gradient(135deg,#f59e0b,#d97706 55%,#92400e)" },
+  "pdf-to-jpg": { icon: FileImage, gradient: "linear-gradient(135deg,#10b981,#059669 55%,#065f46)" },
+  "add-page-numbers": { icon: ListOrdered, gradient: "linear-gradient(135deg,#6366f1,#4f46e5 55%,#312e81)" },
+  "compress-pdf": { icon: Minimize2, gradient: "linear-gradient(135deg,#0ea5e9,#0284c7 55%,#0c4a6e)" },
+  "crop-pdf": { icon: Crop, gradient: "linear-gradient(135deg,#84cc16,#65a30d 55%,#365314)" },
+  "pdf-to-png": { icon: FileImage, gradient: "linear-gradient(135deg,#2dd4bf,#0d9488 55%,#134e4a)" },
+  "extract-images-from-pdf": { icon: Images, gradient: "linear-gradient(135deg,#fb7185,#e11d48 55%,#881337)" },
+  "pdf-to-word": { icon: FileText, gradient: "linear-gradient(135deg,#2563eb,#1d4ed8 55%,#172554)" },
+  "pdf-to-markdown": { icon: FileCode2, gradient: "linear-gradient(135deg,#475569,#334155 55%,#0f172a)" },
+  "unlock-pdf": { icon: LockOpen, gradient: "linear-gradient(135deg,#facc15,#eab308 55%,#a16207)" },
+  "protect-pdf": { icon: LockKeyhole, gradient: "linear-gradient(135deg,#f43f5e,#be123c 55%,#4c0519)" },
+};
+const DEFAULT_COVER = { icon: BookOpen, gradient: "linear-gradient(135deg,#f97316,#ea580c 55%,#7c2d12)" };
+const PRIVACY_COVER = { icon: ShieldCheck, gradient: "linear-gradient(135deg,#0f766e,#115e59 55%,#042f2e)" };
+
+function coverFor(post) {
+  if (post.category === "Privacy & Security" && !TOOL_COVERS[post.relatedToolSlug]) return PRIVACY_COVER;
+  return TOOL_COVERS[post.relatedToolSlug] || DEFAULT_COVER;
+}
+
+function GuideCover({ post }) {
+  const { icon: Icon, gradient } = coverFor(post);
+  return (
+    <div className="relative h-36 shrink-0 overflow-hidden" style={{ background: gradient }} aria-hidden="true">
+      {/* decorative document sheet */}
+      <svg className="absolute -right-4 -top-6 h-40 w-32 rotate-12 opacity-25 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105" viewBox="0 0 100 130" fill="none">
+        <rect x="4" y="4" width="92" height="122" rx="10" fill="white" />
+        <rect x="18" y="24" width="64" height="8" rx="4" fill="rgba(15,30,58,.35)" />
+        <rect x="18" y="42" width="64" height="6" rx="3" fill="rgba(15,30,58,.22)" />
+        <rect x="18" y="56" width="48" height="6" rx="3" fill="rgba(15,30,58,.22)" />
+        <rect x="18" y="70" width="56" height="6" rx="3" fill="rgba(15,30,58,.22)" />
+        <rect x="18" y="92" width="30" height="14" rx="7" fill="rgba(15,30,58,.3)" />
+      </svg>
+      <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-white/15" />
+      <div className="absolute bottom-6 left-24 h-14 w-14 rounded-full bg-white/10" />
+      <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,.7)_1.2px,transparent_1.3px)] [background-size:18px_18px]" />
+      <span className="absolute bottom-4 left-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-white shadow-lg ring-1 ring-white/40 backdrop-blur-sm transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105">
+        <Icon className="h-7 w-7" />
+      </span>
+      <span className="absolute left-5 top-4 rounded-full bg-black/25 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">
+        {post.category}
+      </span>
+      <span className="absolute bottom-4 right-5 inline-flex items-center gap-1 rounded-full bg-black/25 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+        <Clock className="h-3 w-3" />
+        {post.readTime}
+      </span>
+    </div>
+  );
+}
 
 export default function BlogDirectoryGrid({ posts }) {
   const [activeCategory, setActiveCategory] = useState("All Guides");
@@ -36,10 +99,10 @@ export default function BlogDirectoryGrid({ posts }) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveCategory(category)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+              className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
                 isActive
-                  ? "bg-brand text-midnight-violet-950"
-                  : "border border-line bg-card text-ink-muted hover:bg-card-hover hover:text-ink"
+                  ? "bg-brand text-midnight-violet-950 shadow-md"
+                  : "border border-line bg-card text-ink-muted hover:-translate-y-px hover:bg-card-hover hover:text-ink"
               }`}
             >
               {category}
@@ -54,36 +117,26 @@ export default function BlogDirectoryGrid({ posts }) {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group flex flex-col justify-between rounded-2xl border border-line bg-card p-6 transition-colors hover:bg-card-hover"
+            className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
           >
-            <div>
-              <div className="mb-3 flex items-center justify-between gap-2 text-xs">
-                <span className="rounded-full border border-pearl-aqua-500/30 bg-pearl-aqua-500/10 px-2.5 py-0.5 font-semibold text-pearl-aqua-700 dark:text-pearl-aqua-300">
-                  {post.category}
-                </span>
-                <span className="inline-flex items-center gap-1 text-ink-muted">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{post.readTime}</span>
-                </span>
-              </div>
-
-              <h2 className="text-lg font-bold leading-snug text-ink group-hover:text-pearl-aqua-600 dark:group-hover:text-pearl-aqua-400">
+            <GuideCover post={post} />
+            <div className="flex flex-1 flex-col p-6">
+              <h2 className="text-xl font-extrabold leading-snug tracking-tight text-ink transition-colors group-hover:text-pearl-aqua-600 dark:group-hover:text-pearl-aqua-400">
                 {post.title}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+              <p className="mb-5 mt-2.5 line-clamp-3 text-sm leading-relaxed text-ink-muted">
                 {post.excerpt}
               </p>
-            </div>
-
-            <div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs">
-              <span className="text-ink-muted">{post.publishedAt}</span>
-              <span className="inline-flex items-center gap-1 font-semibold text-pearl-aqua-600 dark:text-pearl-aqua-400">
-                <span>Read guide</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </span>
+              <div className="mt-auto flex items-center justify-between border-t border-line pt-4 text-xs">
+                <span className="font-medium text-ink-muted">{post.publishedAt}</span>
+                <span className="inline-flex items-center gap-1 font-bold text-pearl-aqua-600 dark:text-pearl-aqua-400">
+                  <span>Read guide</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
+              </div>
             </div>
           </Link>
         ))}
@@ -91,4 +144,3 @@ export default function BlogDirectoryGrid({ posts }) {
     </div>
   );
 }
-
