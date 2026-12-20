@@ -7,7 +7,7 @@ const HERO_WORDS = ["Free", "PDF", "Tools", "Online", "Right", "in", "Your", "Br
 /*
  * Hero headline with a one-shot letter effect: entering a letter plays a
  * single colour cycle (colour appears, holds, then fades back to the
- * resting ink colour) with a bounce, and its neighbours lift slightly.
+ * resting ink colour) with a bounce,.
  * The effect is triggered on mouseenter only, so while the cursor stays
  * on one letter nothing retriggers — a new cycle needs the cursor to
  * leave and come back. Moving across letters triggers each newly
@@ -38,13 +38,8 @@ export default function HeroHeadline() {
   };
 
   const handleEnter = (event) => {
-    const letter = event.currentTarget;
-    const letters = rootRef.current?.querySelectorAll(".dp-hero-letter");
-    if (!letters) return;
-    const index = Array.prototype.indexOf.call(letters, letter);
-    play(letters[index - 1], "dp-letter-neighbour");
-    play(letters[index + 1], "dp-letter-neighbour");
-    play(letter, "dp-letter-active");
+    // Only the hovered letter animates — neighbours stay still.
+    play(event.currentTarget, "dp-letter-active");
   };
 
   const handleAnimationEnd = (event) => {

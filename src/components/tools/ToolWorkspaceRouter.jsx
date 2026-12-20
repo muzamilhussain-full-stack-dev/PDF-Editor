@@ -1,14 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 
 function ToolLoading() {
   return (
-    <div
-      className="dp-workspace flex items-center justify-center text-sm text-ink-muted"
-      role="status"
-    >
-      Loading PDF tool workspace...
+    <div className="dp-workspace flex items-center justify-center">
+      <BrandedLoader label="Loading PDF tool workspace…" />
     </div>
   );
 }

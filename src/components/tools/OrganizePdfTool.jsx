@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import {
   Upload,
   LayoutGrid,
@@ -38,7 +39,7 @@ function PageThumbnailCanvas({ sourceCanvas }) {
   return (
     <canvas
       ref={canvasRef}
-      className="mx-auto max-h-52 w-auto rounded-lg border border-line bg-pearl-aqua-50 shadow-sm"
+      className="mx-auto max-h-52 w-auto max-w-full rounded-lg border border-line bg-pearl-aqua-50 shadow-sm"
     />
   );
 }
@@ -174,7 +175,7 @@ export default function OrganizePdfTool() {
         >
           <div className="dp-dropzone-icon">
             {isLoading ? (
-              <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
+              <BrandedLoader compact />
             ) : (
               <LayoutGrid className="h-8 w-8" aria-hidden="true" />
             )}
@@ -214,9 +215,7 @@ export default function OrganizePdfTool() {
   }
 
   return (
-    <ToolFullscreenPanel title="Organize PDF" subtitle={pdfMeta.name} onClose={() => { setPdfMeta(null); setSourceCanvases([]); setPages([]); setErrorMessage(""); }}>
-    <div className="dp-workspace space-y-6">
-      <div className="dp-workspace-head">
+    <ToolFullscreenPanel title="Organize PDF" subtitle={pdfMeta.name} onClose={() => { setPdfMeta(null); setSourceCanvases([]); setPages([]); setErrorMessage(""); }} sidebar={(<div className="dp-workspace-head">
         <div>
           <h2 className="truncate text-lg font-extrabold tracking-tight text-ink sm:text-xl">{pdfMeta.name}</h2>
           <p className="text-xs text-ink-muted">
@@ -252,7 +251,9 @@ export default function OrganizePdfTool() {
             <span>{isSaving ? "Saving..." : "Save Organized PDF"}</span>
           </button>
         </div>
-      </div>
+      </div>)}>
+    <div className="dp-workspace space-y-6">
+      
 
       {errorMessage && (
         <p className="rounded-xl border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-2.5 text-xs font-medium text-tangerine-dream-500">

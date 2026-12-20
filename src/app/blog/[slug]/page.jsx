@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -416,9 +417,7 @@ export default function BlogPostPage({ params }) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-4xl px-4 py-12 text-sm text-ink-muted sm:px-6 lg:px-8">
-          Loading guide...
-        </div>
+        <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-16"><BrandedLoader label="Loading guide…" /></div>
       }
     >
       <BlogPostContent params={params} />

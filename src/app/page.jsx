@@ -170,7 +170,7 @@ export default function HomePage() {
               href="#tools"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink/15 bg-white/80 px-8 py-4 text-base font-bold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-ink/30 dark:bg-white/10 sm:w-auto"
             >
-              <span>Browse all {TOOLS_REGISTRY.length} tools</span>
+              <span>Browse all tools</span>
             </Link>
           </div>
 

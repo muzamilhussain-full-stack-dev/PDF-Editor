@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ShieldCheck, X } from "lucide-react";
+import { ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 
 /**
  * Full-screen workspace panel shown after a file is selected (same pattern
@@ -15,9 +15,11 @@ export default function ToolFullscreenPanel({
   title,
   subtitle = "",
   onClose,
+  sidebar = null,
   children,
 }) {
   const [showLeavePopup, setShowLeavePopup] = useState(false);
+  const [showSidebar, setShowSidebar] = useState(false);
   const downloadedRef = useRef(false);
 
   useEffect(() => {
@@ -84,6 +86,12 @@ export default function ToolFullscreenPanel({
             ) : null}
           </div>
         </div>
+        {sidebar ? (
+          <button type="button" onClick={() => setShowSidebar((v) => !v)}
+            className="dp-fs-iconbtn shrink-0 md:hidden" aria-label="Toggle options panel">
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={requestClose}
@@ -98,6 +106,11 @@ export default function ToolFullscreenPanel({
         <div className="dp-fs-main" onClickCapture={onClickCapture}>
           {children}
         </div>
+        {sidebar ? (
+          <aside className={`dp-fs-props ${showSidebar ? "dp-fs-props-open" : ""}`} aria-label="Options" onClickCapture={onClickCapture}>
+            {sidebar}
+          </aside>
+        ) : (
         <aside className="dp-fs-props dp-fs-info" aria-label="About this workspace">
           <div className="dp-fs-prop">
             <p className="dp-fs-prop-label">{title}</p>
@@ -122,6 +135,7 @@ export default function ToolFullscreenPanel({
             Close workspace
           </button>
         </aside>
+        )}
       </div>
 
       {showLeavePopup ? (

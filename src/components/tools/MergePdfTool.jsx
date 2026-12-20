@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import {
   Upload,
   ArrowUp,
@@ -164,7 +165,7 @@ export default function MergePdfTool() {
         >
           <div className="dp-dropzone-icon">
             {isReading ? (
-              <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
+              <BrandedLoader compact />
             ) : (
               <Upload className="h-8 w-8" aria-hidden="true" />
             )}
@@ -193,25 +194,7 @@ export default function MergePdfTool() {
           </div>
         </div>
       ) : (
-        <ToolFullscreenPanel title="Merge PDF" onClose={() => { setFiles([]); setErrorMessage(""); setSuccessMessage(""); }}>
-        <div
-          onDragOver={(e) => {
-            e.preventDefault();
-            setIsDragging(true);
-          }}
-          onDragLeave={() => setIsDragging(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setIsDragging(false);
-            addPdfFiles(e.dataTransfer.files);
-          }}
-          className={`dp-workspace space-y-4 ${
-            isDragging
-              ? "dp-workspace-dragging"
-              : ""
-          }`}
-        >
-          <div className="dp-workspace-head mb-2">
+        <ToolFullscreenPanel title="Merge PDF" onClose={() => { setFiles([]); setErrorMessage(""); setSuccessMessage(""); }} sidebar={(<div className="dp-workspace-head mb-2">
             <div>
               <h2 className="truncate text-lg font-extrabold tracking-tight text-ink sm:text-xl">
                 Merge Queue ({files.length}{" "}
@@ -263,7 +246,25 @@ export default function MergePdfTool() {
                 <span>{isMerging ? "Merging..." : "Merge PDFs"}</span>
               </button>
             </div>
-          </div>
+          </div>)}>
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setIsDragging(true);
+          }}
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setIsDragging(false);
+            addPdfFiles(e.dataTransfer.files);
+          }}
+          className={`dp-workspace space-y-4 ${
+            isDragging
+              ? "dp-workspace-dragging"
+              : ""
+          }`}
+        >
+          
 
           <ul className="space-y-3">
             {files.map((item, idx) => (

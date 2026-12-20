@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import {
   Upload,
   Stamp,
@@ -158,7 +159,7 @@ export default function WatermarkPdfTool() {
         >
           <div className="dp-dropzone-icon">
             {isLoading ? (
-              <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
+              <BrandedLoader compact />
             ) : (
               <Stamp className="h-8 w-8" aria-hidden="true" />
             )}
@@ -195,9 +196,7 @@ export default function WatermarkPdfTool() {
   }
 
   return (
-    <ToolFullscreenPanel title="Watermark PDF" subtitle={pdfData.name} onClose={() => { setPdfData(null); setErrorMessage(""); }}>
-    <div className="dp-workspace space-y-6">
-      <div className="dp-workspace-head">
+    <ToolFullscreenPanel title="Watermark PDF" subtitle={pdfData.name} onClose={() => { setPdfData(null); setErrorMessage(""); }} sidebar={(<div className="dp-workspace-head">
         <div>
           <h2 className="truncate text-lg font-extrabold tracking-tight text-ink sm:text-xl">{pdfData.name}</h2>
           <p className="text-xs text-ink-muted">
@@ -234,7 +233,9 @@ export default function WatermarkPdfTool() {
             </span>
           </button>
         </div>
-      </div>
+      </div>)}>
+    <div className="dp-workspace space-y-6">
+      
 
       {errorMessage && (
         <p className="rounded-xl border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-2.5 text-xs font-medium text-tangerine-dream-500">

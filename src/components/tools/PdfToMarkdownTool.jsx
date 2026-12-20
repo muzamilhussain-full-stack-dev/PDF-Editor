@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import {
   Upload,
   Download,
@@ -186,9 +187,7 @@ export default function PdfToMarkdownTool() {
           </p>
         </div>
       ) : (
-                <ToolFullscreenPanel title="PDF to Markdown" subtitle={file.name} onClose={reset}>
-<div className="dp-workspace space-y-6">
-          <div className="dp-workspace-head">
+                <ToolFullscreenPanel title="PDF to Markdown" subtitle={file.name} onClose={reset} sidebar={(<div className="dp-workspace-head">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
                 <FileText className="h-5 w-5" aria-hidden="true" />
@@ -246,14 +245,13 @@ export default function PdfToMarkdownTool() {
                 <span>Download Markdown (.md)</span>
               </button>
             </div>
-          </div>
+          </div>)}>
+<div className="dp-workspace space-y-6">
+          
 
           {isConverting ? (
             <div className="py-10 text-center">
-              <Loader2
-                className="mx-auto h-10 w-10 animate-spin text-pearl-aqua-600"
-                aria-hidden="true"
-              />
+              <BrandedLoader hideLabel />
               <p className="mt-4 text-sm font-medium text-ink">
                 Reading text and building your Markdown… {progress}%
               </p>

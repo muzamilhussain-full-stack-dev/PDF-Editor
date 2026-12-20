@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import { Upload, Crop, Download, Loader2, ShieldCheck } from "lucide-react";
 import {
   downloadPdfBytes,
@@ -150,7 +151,7 @@ export default function CropPdfTool() {
         >
           <div className="dp-dropzone-icon">
             {isLoading ? (
-              <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
+              <BrandedLoader compact />
             ) : (
               <Crop className="h-8 w-8" aria-hidden="true" />
             )}
@@ -190,9 +191,7 @@ export default function CropPdfTool() {
   const shade =
     "pointer-events-none absolute bg-ink/55 backdrop-grayscale";
   return (
-    <ToolFullscreenPanel title="Crop PDF" subtitle={pdfMeta.name} onClose={() => { setPdfMeta(null); setFirstCanvas(null); setPageCount(0); }}>
-    <div className="dp-workspace space-y-6">
-      <div className="dp-workspace-head">
+    <ToolFullscreenPanel title="Crop PDF" subtitle={pdfMeta.name} onClose={() => { setPdfMeta(null); setFirstCanvas(null); setPageCount(0); }} sidebar={(<div className="dp-workspace-head">
         <div>
           <h2 className="truncate text-lg font-extrabold tracking-tight text-ink sm:text-xl">
             {pdfMeta.name}
@@ -235,7 +234,9 @@ export default function CropPdfTool() {
             <span>{isSaving ? "Applying..." : "Crop & Download"}</span>
           </button>
         </div>
-      </div>
+      </div>)}>
+    <div className="dp-workspace space-y-6">
+      
 
       {errorMessage && (
         <p className="rounded-xl border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-2.5 text-xs font-medium text-tangerine-dream-500">

@@ -70,7 +70,7 @@ export default function Navbar() {
           href="/"
           className="group flex items-center gap-1 focus:outline-none"
         >
-          <img src="/logo.svg" alt="DocuPulce logo" className="h-11 w-11 -mr-1 rounded-2xl object-contain transition-transform group-hover:-rotate-6" />
+          <img src="/logo.svg" alt="DocuPulce logo" className="h-11 w-11 -mr-1 rounded-2xl object-contain" />
           <span className="text-xl font-extrabold tracking-tight text-ink">
             Docu
             <span className="text-tangerine-dream-500 dark:text-tangerine-dream-400">
@@ -140,7 +140,7 @@ export default function Navbar() {
                     onClick={() => setToolsOpen(false)}
                     className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-card-hover px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-tangerine-dream-500"
                   >
-                    View all {TOOLS_REGISTRY.length} tools
+                    View all tools
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>

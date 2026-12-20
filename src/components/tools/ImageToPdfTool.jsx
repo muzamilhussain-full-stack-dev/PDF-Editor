@@ -11,6 +11,7 @@ import {
   Download,
   Loader2,
   ShieldCheck,
+  GripVertical,
 } from "lucide-react";
 import { downloadPdfBytes, formatFileSize } from "@/lib/pdf-helpers";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
@@ -110,6 +111,36 @@ export default function ImageToPdfTool() {
       next.splice(target, 0, item);
       return next;
     });
+  };
+
+  const [dragIndex, setDragIndex] = useState(null);
+  const [overIndex, setOverIndex] = useState(null);
+  const reorderTo = (from, to) => {
+    if (from === null || to === null || from === to) return;
+    setImages((prev) => {
+      const next = [...prev];
+      const [item] = next.splice(from, 1);
+      next.splice(to, 0, item);
+      return next;
+    });
+  };
+  // Touch-friendly reorder: drag by the grip handle, target from element under pointer
+  const handleGripPointerDown = (e, idx) => {
+    e.preventDefault();
+    setDragIndex(idx); setOverIndex(idx);
+    const move = (ev) => {
+      const el = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.("[data-img-index]");
+      if (el) setOverIndex(Number(el.dataset.imgIndex));
+    };
+    const up = (ev) => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      const el = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.("[data-img-index]");
+      reorderTo(idx, el ? Number(el.dataset.imgIndex) : idx);
+      setDragIndex(null); setOverIndex(null);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
   };
 
   const removeImage = (id) => {
@@ -240,146 +271,74 @@ export default function ImageToPdfTool() {
           </div>
         </div>
       ) : (
-                <ToolFullscreenPanel title="Image to PDF" onClose={() => { setImages([]); setErrorMessage(""); }}>
-<div className="dp-workspace space-y-6">
-          {/* Options & Actions Bar */}
-          <div className="dp-workspace-head">
-            <div className="flex flex-wrap items-center gap-3">
-              <div>
-                <label
-                  htmlFor="img-page-size"
-                  className="mr-2 text-xs font-semibold text-ink-muted"
-                >
-                  Page Size:
-                </label>
-                <select
-                  id="img-page-size"
-                  value={pageSize}
-                  onChange={(e) => setPageSize(e.target.value)}
-                  className="rounded-lg border border-line bg-app px-3 py-1.5 text-xs font-medium text-ink focus:border-brand focus:outline-none"
-                >
-                  {PAGE_SIZES.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.label}
-                    </option>
-                  ))}
+                <ToolFullscreenPanel title="Image to PDF" subtitle={`${images.length} image${images.length === 1 ? "" : "s"} · drag cards to reorder`}
+          onClose={() => { setImages([]); setErrorMessage(""); }}
+          sidebar={(
+            <>
+              <div className="dp-fs-prop">
+                <label htmlFor="img-page-size" className="dp-fs-prop-label">Page Size</label>
+                <select id="img-page-size" value={pageSize} onChange={(e) => setPageSize(e.target.value)} className="dp-fs-select">
+                  {PAGE_SIZES.map((s2) => <option key={s2.id} value={s2.id}>{s2.label}</option>)}
                 </select>
               </div>
-
-              <div>
-                <label
-                  htmlFor="img-margin"
-                  className="mr-2 text-xs font-semibold text-ink-muted"
-                >
-                  Margin:
-                </label>
-                <select
-                  id="img-margin"
-                  value={marginId}
-                  onChange={(e) => setMarginId(e.target.value)}
-                  className="rounded-lg border border-line bg-app px-3 py-1.5 text-xs font-medium text-ink focus:border-brand focus:outline-none"
-                >
-                  {MARGINS.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
-                  ))}
+              <div className="dp-fs-prop">
+                <label htmlFor="img-margin" className="dp-fs-prop-label">Margin</label>
+                <select id="img-margin" value={marginId} onChange={(e) => setMarginId(e.target.value)} className="dp-fs-select">
+                  {MARGINS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
                 </select>
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => inputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-app px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-card-hover"
-              >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Add Images</span>
+              <button type="button" onClick={() => inputRef.current?.click()}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-line bg-app px-3.5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-card-hover">
+                <Plus className="h-4 w-4" aria-hidden="true" /><span>Add Images</span>
               </button>
-              <button
-                type="button"
-                disabled={isConverting}
-                onClick={handleConvert}
-                className="dp-btn-action disabled:opacity-60"
-              >
-                {isConverting ? (
-                  <Loader2
-                    className="h-3.5 w-3.5 animate-spin"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span>
-                  {isConverting ? "Converting..." : "Convert to PDF"}
-                </span>
+              <p className="text-xs leading-relaxed text-ink-muted">Drag image cards by the grip handle to change page order. Images stay on your device.</p>
+              <button type="button" disabled={isConverting} onClick={handleConvert}
+                className="dp-btn-action mt-auto w-full justify-center disabled:opacity-60">
+                {isConverting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Download className="h-4 w-4" aria-hidden="true" />}
+                <span>{isConverting ? "Converting..." : "Convert to PDF"}</span>
               </button>
-            </div>
-          </div>
-
-          {/* Image List */}
-          <ul className="space-y-3">
-            {images.map((item, idx) => (
-              <li
-                key={item.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-app px-4 py-3"
-              >
-                <div className="flex min-w-0 items-center gap-3">
+            </>
+          )}>
+          <div className="dp-workspace">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+              {images.map((item, idx) => (
+                <li key={item.id} data-img-index={idx}
+                  draggable
+                  onDragStart={() => { setDragIndex(idx); setOverIndex(idx); }}
+                  onDragOver={(e) => { e.preventDefault(); setOverIndex(idx); }}
+                  onDrop={(e) => { e.preventDefault(); reorderTo(dragIndex, idx); setDragIndex(null); setOverIndex(null); }}
+                  onDragEnd={() => { setDragIndex(null); setOverIndex(null); }}
+                  className={`group relative overflow-hidden rounded-2xl border bg-app shadow-sm transition-all ${overIndex === idx && dragIndex !== null && dragIndex !== idx ? "border-pearl-aqua-400 ring-2 ring-pearl-aqua-400/40" : "border-line"} ${dragIndex === idx ? "opacity-50" : ""}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.previewUrl}
-                    alt={item.name}
-                    className="h-12 w-12 shrink-0 rounded-lg border border-line object-cover"
-                  />
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink">
-                      {idx + 1}. {item.name}
-                    </p>
-                    <p className="text-xs text-ink-muted">
-                      {formatFileSize(item.size)}
-                    </p>
+                  <img src={item.previewUrl} alt={item.name} draggable={false}
+                    className="aspect-[3/4] w-full bg-pearl-aqua-50 object-contain" />
+                  <span className="absolute left-2 top-2 rounded-full bg-midnight-violet-950/75 px-2 py-0.5 text-[11px] font-bold text-white">{idx + 1}</span>
+                  <button type="button" aria-label={`Drag ${item.name} to reorder`}
+                    onPointerDown={(e) => handleGripPointerDown(e, idx)}
+                    className="absolute right-2 top-2 touch-none cursor-grab rounded-lg bg-midnight-violet-950/60 p-1.5 text-white active:cursor-grabbing">
+                    <GripVertical className="h-4 w-4" />
+                  </button>
+                  <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-semibold text-ink">{item.name}</p>
+                      <p className="text-[11px] text-ink-muted">{formatFileSize(item.size)}</p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button type="button" disabled={idx === 0} onClick={() => moveImage(idx, -1)} aria-label={`Move ${item.name} earlier`}
+                        className="rounded-lg border border-line bg-card p-1.5 text-ink-muted hover:bg-card-hover disabled:opacity-40"><ArrowUp className="h-3.5 w-3.5" /></button>
+                      <button type="button" disabled={idx === images.length - 1} onClick={() => moveImage(idx, 1)} aria-label={`Move ${item.name} later`}
+                        className="rounded-lg border border-line bg-card p-1.5 text-ink-muted hover:bg-card-hover disabled:opacity-40"><ArrowDown className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={() => removeImage(item.id)} aria-label={`Remove ${item.name}`}
+                        className="rounded-lg border border-line bg-card p-1.5 text-tangerine-dream-500 hover:bg-tangerine-dream-500/10"><Trash2 className="h-3.5 w-3.5" /></button>
+                    </div>
                   </div>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    disabled={idx === 0}
-                    onClick={() => moveImage(idx, -1)}
-                    aria-label={`Move ${item.name} up`}
-                    className="rounded-lg border border-line bg-card p-2 text-ink-muted transition-colors hover:bg-card-hover hover:text-ink disabled:opacity-40"
-                  >
-                    <ArrowUp className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    disabled={idx === images.length - 1}
-                    onClick={() => moveImage(idx, 1)}
-                    aria-label={`Move ${item.name} down`}
-                    className="rounded-lg border border-line bg-card p-2 text-ink-muted transition-colors hover:bg-card-hover hover:text-ink disabled:opacity-40"
-                  >
-                    <ArrowDown className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => removeImage(item.id)}
-                    aria-label={`Remove ${item.name}`}
-                    className="rounded-lg border border-line bg-card p-2 text-tangerine-dream-500 transition-colors hover:bg-tangerine-dream-500/10"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-      {errorMessage && (
-        <p className="rounded-xl border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-2.5 text-xs font-medium text-tangerine-dream-500">
-          {errorMessage}
-        </p>
-      )}
+                </li>
+              ))}
+            </ul>
+            {errorMessage && (
+              <p className="mt-4 rounded-xl border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-2.5 text-xs font-medium text-tangerine-dream-500">{errorMessage}</p>
+            )}
+          </div>
         </ToolFullscreenPanel>
       )}
 

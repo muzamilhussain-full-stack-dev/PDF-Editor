@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import {
   Upload,
   Download,
@@ -171,9 +172,7 @@ export default function UnlockPdfTool() {
           </p>
         </div>
       ) : (
-                <ToolFullscreenPanel title="Unlock PDF" subtitle={file.name} onClose={reset}>
-<div className="dp-workspace space-y-6">
-          <div className="dp-workspace-head">
+                <ToolFullscreenPanel title="Unlock PDF" subtitle={file.name} onClose={reset} sidebar={(<div className="dp-workspace-head">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
                 <FileText className="h-5 w-5" aria-hidden="true" />
@@ -219,7 +218,9 @@ export default function UnlockPdfTool() {
                 <span>Download Unlocked PDF</span>
               </button>
             </div>
-          </div>
+          </div>)}>
+<div className="dp-workspace space-y-6">
+          
 
           {isEncrypted && !result ? (
             <form
@@ -281,10 +282,7 @@ export default function UnlockPdfTool() {
 
           {isWorking && isEncrypted === null ? (
             <div className="py-6 text-center">
-              <Loader2
-                className="mx-auto h-8 w-8 animate-spin text-pearl-aqua-600"
-                aria-hidden="true"
-              />
+              <BrandedLoader hideLabel />
               <p className="mt-3 text-sm font-medium text-ink">
                 Checking whether this PDF is password protected…
               </p>

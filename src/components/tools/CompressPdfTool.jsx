@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import {
   Upload,
   Download,
@@ -229,9 +230,7 @@ export default function CompressPdfTool() {
           </p>
         </div>
       ) : (
-                <ToolFullscreenPanel title="Compress PDF" subtitle={file.name} onClose={reset}>
-<div className="dp-workspace space-y-6">
-          <div className="dp-workspace-head">
+                <ToolFullscreenPanel title="Compress PDF" subtitle={file.name} onClose={reset} sidebar={(<div className="dp-workspace-head">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-100 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300">
                 <FileText className="h-5 w-5" aria-hidden="true" />
@@ -271,7 +270,9 @@ export default function CompressPdfTool() {
                 <span>Download compressed PDF</span>
               </button>
             </div>
-          </div>
+          </div>)}>
+<div className="dp-workspace space-y-6">
+          
 
           <fieldset>
             <legend className="text-sm font-bold text-ink">
@@ -316,10 +317,7 @@ export default function CompressPdfTool() {
 
           {isCompressing ? (
             <div className="py-10 text-center">
-              <Loader2
-                className="mx-auto h-10 w-10 animate-spin text-pearl-aqua-600"
-                aria-hidden="true"
-              />
+              <BrandedLoader hideLabel />
               <p className="mt-4 text-sm font-medium text-ink">
                 Compressing… {progress}%
               </p>

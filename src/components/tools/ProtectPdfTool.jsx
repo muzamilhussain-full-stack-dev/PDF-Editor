@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import {
   Upload,
   Download,
@@ -214,9 +215,7 @@ export default function ProtectPdfTool() {
           </p>
         </div>
       ) : (
-                <ToolFullscreenPanel title="Protect PDF" subtitle={file.name} onClose={reset}>
-<div className="dp-workspace space-y-6">
-          <div className="dp-workspace-head">
+                <ToolFullscreenPanel title="Protect PDF" subtitle={file.name} onClose={reset} sidebar={(<div className="dp-workspace-head">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-200 text-slate-700 dark:bg-slate-500/15 dark:text-slate-300">
                 <FileText className="h-5 w-5" aria-hidden="true" />
@@ -257,7 +256,9 @@ export default function ProtectPdfTool() {
                 <span>Download Protected PDF</span>
               </button>
             </div>
-          </div>
+          </div>)}>
+<div className="dp-workspace space-y-6">
+          
 
           {isEncrypted === false && !result ? (
             <form
@@ -304,10 +305,7 @@ export default function ProtectPdfTool() {
 
           {isWorking && isEncrypted === null ? (
             <div className="py-6 text-center">
-              <Loader2
-                className="mx-auto h-8 w-8 animate-spin text-pearl-aqua-600"
-                aria-hidden="true"
-              />
+              <BrandedLoader hideLabel />
               <p className="mt-3 text-sm font-medium text-ink">
                 Checking your PDF…
               </p>

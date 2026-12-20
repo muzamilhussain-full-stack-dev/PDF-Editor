@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import { notFound } from "next/navigation";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import ToolPageShell from "@/components/layout/ToolPageShell";
@@ -51,9 +52,7 @@ export default function ToolPage({ params }) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-6xl px-4 py-12 text-sm text-ink-muted sm:px-6 lg:px-8">
-          Loading PDF tool workspace...
-        </div>
+        <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-16"><BrandedLoader label="Loading PDF tool workspace…" /></div>
       }
     >
       <ToolPageContent params={params} />

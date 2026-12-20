@@ -2,6 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X, Eraser, PenTool, Type, Check } from "lucide-react";
+import { Great_Vibes, Dancing_Script, Allura, Sacramento, Caveat, Satisfy } from "next/font/google";
+
+const greatVibes = Great_Vibes({ subsets: ["latin"], weight: "400", display: "swap" });
+const dancingScript = Dancing_Script({ subsets: ["latin"], weight: "600", display: "swap" });
+const allura = Allura({ subsets: ["latin"], weight: "400", display: "swap" });
+const sacramento = Sacramento({ subsets: ["latin"], weight: "400", display: "swap" });
+const caveat = Caveat({ subsets: ["latin"], weight: "600", display: "swap" });
+const satisfy = Satisfy({ subsets: ["latin"], weight: "400", display: "swap" });
+
+const SIGNATURE_STYLES = [
+  { id: "plain", label: "Plain", family: 'Georgia, "Times New Roman", serif', italic: true },
+  { id: "great-vibes", label: "Elegant", family: '"Great Vibes", cursive' },
+  { id: "dancing-script", label: "Flowing", family: '"Dancing Script", cursive' },
+  { id: "allura", label: "Classic Script", family: '"Allura", cursive' },
+  { id: "sacramento", label: "Thin Script", family: '"Sacramento", cursive' },
+  { id: "caveat", label: "Handwritten", family: '"Caveat", cursive' },
+  { id: "satisfy", label: "Stylish", family: '"Satisfy", cursive' },
+];
 
 const INK_COLORS = [
   { label: "Midnight Ink", value: "#170d12" },
@@ -14,6 +32,9 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
   const [inkColor, setInkColor] = useState("#170d12");
   const [typedName, setTypedName] = useState("");
   const [hasDrawn, setHasDrawn] = useState(false);
+  const [styleId, setStyleId] = useState("great-vibes");
+  const selectedStyle = SIGNATURE_STYLES.find((s2) => s2.id === styleId) || SIGNATURE_STYLES[0];
+
 
   const drawCanvasRef = useRef(null);
   const isDrawingRef = useRef(false);
@@ -89,7 +110,7 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
     setHasDrawn(false);
   };
 
-  const handleInsertSignature = () => {
+  const handleInsertSignature = async () => {
     if (activeTab === "draw") {
       const canvas = drawCanvasRef.current;
       if (!canvas || !hasDrawn) return;
@@ -110,7 +131,13 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
 
     ctx.clearRect(0, 0, offscreen.width, offscreen.height);
     ctx.fillStyle = inkColor;
-    ctx.font = 'italic 58px Georgia, "Times New Roman", serif';
+    let fontSize = 64;
+    const fontSpec = (size) => `${selectedStyle.italic ? "italic " : ""}${size}px ${selectedStyle.family}`;
+    try { await document.fonts.load(fontSpec(fontSize), trimmed); } catch {}
+    ctx.font = fontSpec(fontSize);
+    while (ctx.measureText(trimmed).width > offscreen.width - 40 && fontSize > 20) {
+      fontSize -= 4; ctx.font = fontSpec(fontSize);
+    }
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(trimmed, offscreen.width / 2, offscreen.height / 2);
@@ -236,22 +263,19 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
               placeholder="Type your full name"
               className="w-full rounded-xl border border-line bg-app px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:outline-none"
             />
-            <div className="flex h-36 items-center justify-center rounded-xl border border-line bg-pearl-aqua-50 px-4">
-              {typedName.trim() ? (
-                <span
-                  style={{
-                    color: inkColor,
-                    fontFamily: 'Georgia, "Times New Roman", serif',
-                  }}
-                  className="truncate text-4xl italic"
-                >
-                  {typedName}
-                </span>
-              ) : (
-                <span className="text-xs font-medium text-midnight-violet-500">
-                  Signature preview appears here
-                </span>
-              )}
+            <div className="max-h-64 space-y-2 overflow-y-auto pr-1" role="radiogroup" aria-label="Signature style">
+              {SIGNATURE_STYLES.map((style) => (
+                <button key={style.id} type="button" role="radio" aria-checked={styleId === style.id}
+                  onClick={() => setStyleId(style.id)}
+                  className={`flex w-full items-center justify-between gap-3 rounded-xl border bg-pearl-aqua-50 px-4 py-2.5 text-left transition-colors ${
+                    styleId === style.id ? "border-pearl-aqua-400 ring-2 ring-pearl-aqua-400/40" : "border-line hover:border-pearl-aqua-300"}`}>
+                  <span style={{ color: inkColor, fontFamily: style.family }}
+                    className={`truncate text-2xl leading-tight ${style.italic ? "italic" : ""}`}>
+                    {typedName.trim() || "Your Name"}
+                  </span>
+                  <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">{style.label}</span>
+                </button>
+              ))}
             </div>
           </div>
         )}

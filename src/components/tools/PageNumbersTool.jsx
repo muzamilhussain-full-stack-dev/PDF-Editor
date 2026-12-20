@@ -249,10 +249,7 @@ export default function PageNumbersTool() {
           </p>
         </div>
       ) : (
-                <ToolFullscreenPanel title="Add Page Numbers" subtitle={file.name} onClose={reset}>
-<div className="dp-workspace">
-          {/* Workspace toolbar */}
-          <div className="dp-workspace-head mb-6">
+                <ToolFullscreenPanel title="Add Page Numbers" subtitle={file.name} onClose={reset} sidebar={(<div className="dp-workspace-head mb-6">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300">
                 <FileText className="h-5 w-5" aria-hidden="true" />
@@ -290,7 +287,9 @@ export default function PageNumbersTool() {
                 <span>Add page numbers &amp; download</span>
               </button>
             </div>
-          </div>
+          </div>)}>
+<div className="dp-workspace">
+          
 
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
             {/* Preview */}

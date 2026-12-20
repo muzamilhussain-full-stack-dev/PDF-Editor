@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import { createPortal } from "react-dom";
 import {
   MousePointer2,
@@ -33,6 +34,16 @@ const SIZE_OPTIONS = [
   { label: "Medium", stroke: 4, font: 22 },
   { label: "Large", stroke: 7, font: 30 },
   { label: "XL", stroke: 11, font: 40 },
+];
+
+const FONT_OPTIONS = [
+  { label: "Sans (Arial)", value: "Helvetica, Arial, sans-serif" },
+  { label: "Serif (Georgia)", value: "Georgia, 'Times New Roman', serif" },
+  { label: "Times", value: "'Times New Roman', Times, serif" },
+  { label: "Mono (Courier)", value: "'Courier New', Courier, monospace" },
+  { label: "Verdana", value: "Verdana, Geneva, sans-serif" },
+  { label: "Comic Sans", value: "'Comic Sans MS', 'Comic Sans', cursive" },
+  { label: "Impact", value: "Impact, 'Arial Black', sans-serif" },
 ];
 
 const ZOOM_OPTIONS = [
@@ -69,10 +80,33 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
   const [activeColor, setActiveColor] = useState("#170d12");
   const [sizeIndex, setSizeIndex] = useState(1);
   const [zoom, setZoom] = useState(1);
+  const canvasWrapRef = useRef(null);
+  const [canvasWrapWidth, setCanvasWrapWidth] = useState(0);
+  // Fit-to-width: shrink pages to the visible canvas area on small screens
+  // (zoom multiplies this, so zooming in still enlarges beyond fit).
+  const maxPageWidth = pageSizes.reduce((m, s2) => Math.max(m, s2.width), 0);
+  const fitScale = maxPageWidth && canvasWrapWidth
+    ? Math.min(1, Math.max(0.2, (canvasWrapWidth - 24) / maxPageWidth))
+    : 1;
+  const scale = zoom * fitScale;
+  useEffect(() => {
+    const el = canvasWrapRef.current;
+    if (!el || pageCount === 0) return;
+    const update = () => setCanvasWrapWidth(el.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [pageCount]);
   const [isSignatureModalOpen, setIsSignatureModalOpen] = useState(false);
   const [showProps, setShowProps] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
   const [fabricReady, setFabricReady] = useState(false);
+  const [fontSize, setFontSize] = useState(22);
+  const [fontFamily, setFontFamily] = useState(FONT_OPTIONS[0].value);
+  const [isBold, setIsBold] = useState(false);
+  const [isItalic, setIsItalic] = useState(false);
+  const [hasSelection, setHasSelection] = useState(false);
   const [showLeavePopup, setShowLeavePopup] = useState(false);
 
   const currentSize = SIZE_OPTIONS[sizeIndex] || SIZE_OPTIONS[1];
@@ -221,12 +255,12 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
         if (!el) return null;
 
         const fc = new Canvas(el, {
-          width: size.width * zoom,
-          height: size.height * zoom,
+          width: size.width * scale,
+          height: size.height * scale,
           selection: true,
           preserveObjectStacking: true,
         });
-        fc.setZoom(zoom);
+        fc.setZoom(scale);
         fc.freeDrawingBrush = new PencilBrush(fc);
 
         fc.on("mouse:down", () => {
@@ -235,6 +269,25 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
         fc.on("object:added", markDirty);
         fc.on("object:modified", markDirty);
         fc.on("object:removed", markDirty);
+        const syncSelection = () => {
+          const obj = fc.getActiveObject();
+          setHasSelection(!!obj);
+          if (!obj) return;
+          if (obj.type === "i-text" || obj.type === "text" || obj.type === "textbox") {
+            if (obj.fontSize) setFontSize(Math.round(obj.fontSize));
+            if (obj.fontFamily) setFontFamily(obj.fontFamily);
+            setIsBold(obj.fontWeight === "bold" || Number(obj.fontWeight) >= 600);
+            setIsItalic(obj.fontStyle === "italic");
+            if (typeof obj.fill === "string") setActiveColor(obj.fill);
+          } else if (obj.type === "path" && typeof obj.stroke === "string") {
+            setActiveColor(obj.stroke);
+          } else if (typeof obj.fill === "string") {
+            setActiveColor(obj.fill);
+          }
+        };
+        fc.on("selection:created", syncSelection);
+        fc.on("selection:updated", syncSelection);
+        fc.on("selection:cleared", () => setHasSelection(false));
 
         return fc;
       });
@@ -269,7 +322,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
         if (!canvas) continue;
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const viewport = page.getViewport({ scale: zoom });
+        const viewport = page.getViewport({ scale });
 
         canvas.width = Math.floor(viewport.width * dpr);
         canvas.height = Math.floor(viewport.height * dpr);
@@ -294,17 +347,17 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
       const base = pageSizes[idx];
       if (!fc || !base) return;
       fc.setDimensions({
-        width: base.width * zoom,
-        height: base.height * zoom,
+        width: base.width * scale,
+        height: base.height * scale,
       });
-      fc.setZoom(zoom);
+      fc.setZoom(scale);
       fc.renderAll();
     });
 
     return () => {
       cancelled = true;
     };
-  }, [pageCount, pageSizes, zoom]);
+  }, [pageCount, pageSizes, scale]);
 
   // Sync activeTool, activeColor, and size to all Fabric canvases
   useEffect(() => {
@@ -340,8 +393,10 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
             left: pointer.x,
             top: pointer.y,
             fill: activeColor,
-            fontSize: currentSize.font,
-            fontFamily: "Helvetica, Arial, sans-serif",
+            fontSize,
+            fontFamily,
+            fontWeight: isBold ? "bold" : "normal",
+            fontStyle: isItalic ? "italic" : "normal",
           });
           fc.add(textBox);
           fc.setActiveObject(textBox);
@@ -376,7 +431,46 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
     return () => {
       cleanups.forEach((fn) => fn());
     };
-  }, [activeTool, activeColor, currentSize, pageCount, fabricReady]);
+  }, [activeTool, activeColor, currentSize, pageCount, fabricReady, fontSize, fontFamily, isBold, isItalic]);
+
+  const applyToSelected = useCallback((apply) => {
+    let changed = false;
+    fabricInstancesRef.current.forEach((fc) => {
+      if (!fc) return;
+      fc.getActiveObjects().forEach((obj) => { apply(obj); obj.setCoords?.(); changed = true; });
+      if (changed) fc.renderAll();
+    });
+    if (changed) markDirty();
+    return changed;
+  }, [markDirty]);
+
+  const handleColorChange = (value) => {
+    setActiveColor(value);
+    applyToSelected((obj) => {
+      if (obj.type === "path") obj.set("stroke", value);
+      else obj.set("fill", value);
+    });
+  };
+  const handleFontSizeChange = (value) => {
+    const size = Math.min(72, Math.max(8, Number(value) || 8));
+    setFontSize(size);
+    applyToSelected((obj) => {
+      if (obj.type === "i-text" || obj.type === "text" || obj.type === "textbox") obj.set("fontSize", size);
+      else if (obj.type === "path") obj.set("strokeWidth", Math.max(1, Math.round(size / 6)));
+    });
+  };
+  const handleFontFamilyChange = (value) => {
+    setFontFamily(value);
+    applyToSelected((obj) => { if ("fontFamily" in obj) obj.set("fontFamily", value); });
+  };
+  const handleBoldToggle = () => {
+    const next = !isBold; setIsBold(next);
+    applyToSelected((obj) => { if ("fontWeight" in obj) obj.set("fontWeight", next ? "bold" : "normal"); });
+  };
+  const handleItalicToggle = () => {
+    const next = !isItalic; setIsItalic(next);
+    applyToSelected((obj) => { if ("fontStyle" in obj) obj.set("fontStyle", next ? "italic" : "normal"); });
+  };
 
   const handleDeleteSelected = useCallback(() => {
     fabricInstancesRef.current.forEach((fc) => {
@@ -472,10 +566,10 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
 
         // Restore user's zoom level immediately
         fc.setDimensions({
-          width: base.width * zoom,
-          height: base.height * zoom,
+          width: base.width * scale,
+          height: base.height * scale,
         });
-        fc.setZoom(zoom);
+        fc.setZoom(scale);
         fc.renderAll();
 
         const pngBytes = await fetch(pngDataUrl).then((res) =>
@@ -546,7 +640,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
 
         <div className="dp-dropzone-icon">
           {isLoadingPdf ? (
-            <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
+            <BrandedLoader compact />
           ) : (
             <Upload className="h-8 w-8" aria-hidden="true" />
           )}
@@ -669,14 +763,14 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
         </div>
 
         {/* Center canvas */}
-        <div className="dp-canvas dp-fs-canvas">
-          <div className="flex min-w-max flex-col items-center gap-6 px-3 py-5 sm:px-8">
+        <div className="dp-canvas dp-fs-canvas" ref={canvasWrapRef}>
+          <div className="mx-auto flex w-max max-w-none flex-col items-center gap-6 px-3 py-5 sm:px-8">
             {pageSizes.map((size, idx) => (
               <div key={idx} className="space-y-1.5">
                 <div className="text-center text-[11px] font-medium text-ink-muted">
                   Page {idx + 1} of {pageCount}
                 </div>
-                <div style={{ width: `${size.width * zoom}px`, height: `${size.height * zoom}px` }}
+                <div style={{ width: `${size.width * scale}px`, height: `${size.height * scale}px` }}
                   className="relative overflow-hidden rounded-lg border border-line bg-pearl-aqua-50 shadow-lg">
                   <canvas ref={(el) => { pdfCanvasRefs.current[idx] = el; }} className="block" />
                   <div className="absolute inset-0">
@@ -695,7 +789,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
             <div className="flex flex-wrap items-center gap-2" aria-label="Annotation color">
               {COLOR_SWATCHES.map((swatch) => (
                 <button key={swatch.value} type="button" aria-label={swatch.label}
-                  onClick={() => setActiveColor(swatch.value)}
+                  onClick={() => handleColorChange(swatch.value)}
                   style={{ backgroundColor: swatch.value }}
                   className={`h-8 w-8 rounded-full border-2 transition-transform ${
                     activeColor === swatch.value
@@ -707,11 +801,36 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
           <div className="dp-fs-prop">
             <span className="dp-fs-prop-label">Size</span>
             <select aria-label="Font and stroke size" value={sizeIndex}
-              onChange={(e) => setSizeIndex(Number(e.target.value))} className="dp-fs-select">
+              onChange={(e) => { const i = Number(e.target.value); setSizeIndex(i); handleFontSizeChange(SIZE_OPTIONS[i].font); applyToSelected((obj) => { if (obj.type === "path") obj.set("strokeWidth", SIZE_OPTIONS[i].stroke); }); }} className="dp-fs-select">
               {SIZE_OPTIONS.map((opt, idx) => (
                 <option key={opt.label} value={idx}>{opt.label}</option>
               ))}
             </select>
+          </div>
+          <div className="dp-fs-prop">
+            <span className="dp-fs-prop-label">Text size</span>
+            <div className="flex items-center gap-2">
+              <input type="range" min="8" max="72" value={fontSize} aria-label="Text size slider"
+                onChange={(e) => handleFontSizeChange(e.target.value)} className="min-w-0 flex-1" />
+              <input type="number" min="8" max="72" value={fontSize} aria-label="Text size number"
+                onChange={(e) => handleFontSizeChange(e.target.value)}
+                className="dp-fs-select !w-16 shrink-0" />
+            </div>
+          </div>
+          <div className="dp-fs-prop">
+            <span className="dp-fs-prop-label">Font style</span>
+            <select aria-label="Font style" value={fontFamily}
+              onChange={(e) => handleFontFamilyChange(e.target.value)} className="dp-fs-select">
+              {FONT_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+            <div className="mt-2 flex gap-2">
+              <button type="button" onClick={handleBoldToggle} aria-pressed={isBold}
+                className={`dp-fs-select flex-1 font-extrabold ${isBold ? "!border-pearl-aqua-400 ring-2 ring-pearl-aqua-400/40" : ""}`}>B</button>
+              <button type="button" onClick={handleItalicToggle} aria-pressed={isItalic}
+                className={`dp-fs-select flex-1 italic ${isItalic ? "!border-pearl-aqua-400 ring-2 ring-pearl-aqua-400/40" : ""}`}>I</button>
+            </div>
           </div>
           <div className="dp-fs-prop">
             <span className="dp-fs-prop-label"><ZoomIn className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />Zoom</span>
@@ -722,7 +841,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
               ))}
             </select>
           </div>
-          <p className="text-xs leading-relaxed text-ink-muted">{hint}</p>
+          <p className="text-xs leading-relaxed text-ink-muted">{hasSelection ? "Selected item: color, size and font changes apply to it." : hint}</p>
           <button type="button" disabled={isExporting} onClick={handleDownloadPdf}
             className="dp-btn-action w-full justify-center disabled:opacity-60">
             {isExporting

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import {
   Upload,
   Scissors,
@@ -143,7 +144,7 @@ export default function SplitPdfTool() {
         >
           <div className="dp-dropzone-icon">
             {isLoading ? (
-              <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
+              <BrandedLoader compact />
             ) : (
               <Scissors className="h-8 w-8" aria-hidden="true" />
             )}
@@ -181,10 +182,7 @@ export default function SplitPdfTool() {
   }
 
   return (
-    <ToolFullscreenPanel title="Split PDF" subtitle={pdfData.name} onClose={() => { setPdfData(null); setErrorMessage(""); }}>
-    <div className="dp-workspace space-y-6">
-      {/* File Header */}
-      <div className="dp-workspace-head">
+    <ToolFullscreenPanel title="Split PDF" subtitle={pdfData.name} onClose={() => { setPdfData(null); setErrorMessage(""); }} sidebar={(<div className="dp-workspace-head">
         <div>
           <h2 className="truncate text-lg font-extrabold tracking-tight text-ink sm:text-xl">{pdfData.name}</h2>
           <p className="text-xs text-ink-muted">
@@ -204,7 +202,10 @@ export default function SplitPdfTool() {
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Choose Another PDF</span>
         </button>
-      </div>
+      </div>)}>
+    <div className="dp-workspace space-y-6">
+      {/* File Header */}
+      
 
       {/* Mode 1: Custom Range Extraction */}
       <form

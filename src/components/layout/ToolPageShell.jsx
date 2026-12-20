@@ -36,7 +36,7 @@ export default function ToolPageShell({ tool, children }) {
       {/* Accessible Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="mb-3 flex items-center gap-1.5 text-xs text-ink-muted sm:mb-6"
+        className="mb-2 flex items-center gap-1.5 text-xs text-ink-muted sm:mb-3"
       >
         <Link
           href="/"
@@ -56,21 +56,21 @@ export default function ToolPageShell({ tool, children }) {
       </nav>
 
       {/* Tool Header */}
-      <header className={`mb-4 flex flex-row items-start gap-3 rounded-3xl border-2 border-transparent p-4 sm:mb-6 sm:items-center sm:gap-5 sm:rounded-[2rem] sm:p-8 ${toolTintClass(tool.slug)}`}>
+      <header className={`mb-2.5 px-1 py-1 max-sm:!bg-transparent sm:mb-4 sm:flex sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:border sm:border-line sm:px-5 sm:py-3.5 ${toolTintClass(tool.slug)}`}>
         <span
-          className={`inline-flex h-12 w-12 shrink-0 -rotate-3 items-center justify-center rounded-2xl sm:h-20 sm:w-20 sm:rounded-3xl ${toolAccentClass(tool.slug)}`}
+          className={`hidden shrink-0 items-center justify-center sm:inline-flex sm:h-12 sm:w-12 sm:rounded-2xl ${toolAccentClass(tool.slug)}`}
         >
-          <ToolIcon name={tool.iconName} className="h-6 w-6 sm:h-10 sm:w-10" />
+          <ToolIcon name={tool.iconName} className="sm:h-6 sm:w-6" />
         </span>
         <div className="min-w-0">
-          <h1 className="text-xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
+          <h1 className="text-lg font-extrabold leading-tight tracking-tight text-ink sm:text-2xl sm:leading-snug">
             {tool.h1}
           </h1>
-          <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-muted sm:mt-2 sm:text-lg">
+          <p className="hidden max-w-3xl text-ink-muted sm:mt-0.5 sm:block sm:text-sm sm:leading-relaxed">
             {tool.shortDescription}
           </p>
-          <p className="mt-2 inline-flex items-start gap-1.5 text-xs font-medium sm:mt-3 sm:items-center sm:text-sm text-tea-green-700 dark:text-tea-green-300">
-            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <p className="hidden font-semibold text-tea-green-700 dark:text-tea-green-300 sm:mt-1 sm:inline-flex sm:items-center sm:gap-1.5 sm:text-xs">
+            <ShieldCheck className="sm:h-3.5 sm:w-3.5" aria-hidden="true" />
             <span>
               100% private — files are processed in your browser and never
               uploaded
