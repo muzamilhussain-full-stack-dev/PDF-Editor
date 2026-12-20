@@ -19,10 +19,8 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           {/* Brand & Privacy Summary */}
           <div className="md:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-tangerine-dream-500 shadow-lg shadow-tangerine-dream-500/40">
-                <FileText className="h-4 w-4 text-white" />
-              </span>
+            <Link href="/" className="inline-flex items-center gap-1">
+              <img src="/logo.svg" alt="DocuPulce logo" className="h-10 w-10 -mr-1 rounded-2xl object-contain" />
               <span className="text-lg font-extrabold tracking-tight text-white">
                 Docu
                 <span className="text-tangerine-dream-500 dark:text-tangerine-dream-400">
@@ -40,6 +38,17 @@ export default function Footer() {
               <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{SITE_CONFIG.contactEmail}</span>
             </a>
+            <div className="mt-4 flex items-center gap-3">
+              <a href="https://www.youtube.com/@docupulce" target="_blank" rel="noopener noreferrer" aria-label="DocuPulce on YouTube" className="text-sm font-medium text-white/70 transition-colors hover:text-pearl-aqua-400">
+                YouTube
+              </a>
+              <a href="https://www.instagram.com/docupulce/" target="_blank" rel="noopener noreferrer" aria-label="DocuPulce on Instagram" className="text-sm font-medium text-white/70 transition-colors hover:text-pearl-aqua-400">
+                Instagram
+              </a>
+              <a href="https://www.facebook.com/docupulce" target="_blank" rel="noopener noreferrer" aria-label="DocuPulce on Facebook" className="text-sm font-medium text-white/70 transition-colors hover:text-pearl-aqua-400">
+                Facebook
+              </a>
+            </div>
             <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-tea-green-500/35 bg-tea-green-500/10 px-3 py-1 text-xs font-medium text-tea-green-700 dark:border-tea-green-400/30 dark:bg-tea-green-400/10 dark:text-tea-green-300">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
               <span>Local Browser Processing</span>

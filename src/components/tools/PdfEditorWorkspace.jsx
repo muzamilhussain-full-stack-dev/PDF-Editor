@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   MousePointer2,
   Type,
@@ -14,6 +15,8 @@ import {
   ShieldCheck,
   Loader2,
   ZoomIn,
+  X,
+  SlidersHorizontal,
 } from "lucide-react";
 import SignatureModal from "@/components/tools/SignatureModal";
 
@@ -48,6 +51,9 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
   const fabricInstancesRef = useRef([]);
   const fabricModuleRef = useRef(null);
   const activePageRef = useRef(0);
+  const isDirtyRef = useRef(false);
+  const markDirty = useCallback(() => { isDirtyRef.current = true; setIsDirty(true); }, []);
+  const clearDirty = useCallback(() => { isDirtyRef.current = false; setIsDirty(false); }, []);
 
   const [isDragging, setIsDragging] = useState(false);
   const [fileName, setFileName] = useState("");
@@ -64,8 +70,48 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
   const [sizeIndex, setSizeIndex] = useState(1);
   const [zoom, setZoom] = useState(1);
   const [isSignatureModalOpen, setIsSignatureModalOpen] = useState(false);
+  const [showProps, setShowProps] = useState(false);
+  const [isDirty, setIsDirty] = useState(false);
+  const [fabricReady, setFabricReady] = useState(false);
+  const [showLeavePopup, setShowLeavePopup] = useState(false);
 
   const currentSize = SIZE_OPTIONS[sizeIndex] || SIZE_OPTIONS[1];
+
+  // Full-screen editor: lock page scroll behind the overlay
+  useEffect(() => {
+    if (pageCount === 0) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [pageCount]);
+
+  // Warn before leaving with unsaved edits (tab close / reload / back)
+  useEffect(() => {
+    if (pageCount === 0) return;
+    const onBeforeUnload = (e) => {
+      if (!isDirtyRef.current) return;
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    window.history.pushState({ dpEditor: true }, "");
+    const onPopState = () => {
+      if (isDirtyRef.current) {
+        window.history.pushState({ dpEditor: true }, "");
+        setShowLeavePopup(true);
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("beforeunload", onBeforeUnload);
+      window.removeEventListener("popstate", onPopState);
+    };
+  }, [pageCount]);
+
+  const requestClose = () => {
+    if (isDirtyRef.current) setShowLeavePopup(true);
+    else handleResetFile();
+  };
 
   const disposeFabricInstances = useCallback(() => {
     fabricInstancesRef.current.forEach((fc) => {
@@ -90,7 +136,9 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
     setPageSizes([]);
     setErrorMessage("");
     setZoom(1);
-  }, [disposeFabricInstances]);
+    clearDirty();
+    setShowLeavePopup(false);
+  }, [disposeFabricInstances, clearDirty]);
 
   useEffect(() => {
     return () => {
@@ -184,11 +232,15 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
         fc.on("mouse:down", () => {
           activePageRef.current = idx;
         });
+        fc.on("object:added", markDirty);
+        fc.on("object:modified", markDirty);
+        fc.on("object:removed", markDirty);
 
         return fc;
       });
 
       fabricInstancesRef.current = instances;
+      setFabricReady(true);
     };
 
     setupFabricCanvases();
@@ -324,7 +376,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
     return () => {
       cleanups.forEach((fn) => fn());
     };
-  }, [activeTool, activeColor, currentSize, pageCount]);
+  }, [activeTool, activeColor, currentSize, pageCount, fabricReady]);
 
   const handleDeleteSelected = useCallback(() => {
     fabricInstancesRef.current.forEach((fc) => {
@@ -450,6 +502,8 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
+      clearDirty();
+      setShowLeavePopup(false);
     } catch (err) {
       console.error("PDF export failed:", err);
       setErrorMessage("Failed to export PDF. Please try again.");
@@ -498,12 +552,12 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
           )}
         </div>
 
-        <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
           {isLoadingPdf
             ? "Loading PDF into Browser Memory..."
             : "Drop your PDF file here"}
         </h2>
-        <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+        <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
           Recommended under 50 MB for smooth multi-page canvas rendering. Your
           document stays strictly on your device.
         </p>
@@ -541,185 +595,170 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
     { id: "highlight", label: "Highlight", icon: Highlighter },
   ];
 
-  // Active Editor State
-  return (
-    <div className="dp-workspace dp-workspace-flush">
-      {/* Top Sticky Toolbar */}
-      <div className="dp-editor-toolbar">
-        {/* Tool Modes */}
-        <div className="flex flex-wrap items-center gap-1.5">
+  // Active Editor State — full-screen Photoshop-style panel overlay.
+  // Page (intro/guide/SEO) stays in the DOM behind it.
+  const hint =
+    activeTool === "text" ? "Click anywhere on a page to place text"
+    : activeTool === "draw" ? "Drag to draw freehand annotations"
+    : activeTool === "highlight" ? "Click on a page to place a highlight"
+    : "Click objects to move, resize, or press Delete";
+
+  // Portal to <body> so no transformed ancestor can shrink the fixed overlay
+  return createPortal(
+    <div className="dp-fs-editor" role="dialog" aria-label="PDF Editor">
+      {/* Slim top bar */}
+      <div className="dp-fs-topbar">
+        <div className="flex min-w-0 items-center gap-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="DocuPulce" className="h-8 w-8 shrink-0 rounded-lg" />
+          <span className="hidden font-extrabold tracking-tight text-ink sm:inline">
+            Docu<span className="text-brand">Pulce</span>
+          </span>
+          <span className="truncate text-xs font-medium text-ink-muted">
+            {fileName} · {pageCount} {pageCount === 1 ? "page" : "pages"}
+          </span>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <button type="button" onClick={() => setShowProps((v) => !v)}
+            className="dp-fs-iconbtn md:hidden" aria-label="Toggle properties panel">
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button type="button" disabled={isExporting} onClick={handleDownloadPdf}
+            className="dp-btn-action !px-4 !py-2 !text-xs md:hidden">
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{isExporting ? "..." : "Download"}</span>
+          </button>
+          <button type="button" onClick={requestClose}
+            className="dp-fs-iconbtn" aria-label="Close editor" title="Close editor">
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {errorMessage && (
+        <div className="bg-tangerine-dream-500/10 px-4 py-2 text-xs font-medium text-tangerine-dream-500">
+          {errorMessage}
+        </div>
+      )}
+
+      <div className="dp-fs-body">
+        {/* Left tools rail */}
+        <div className="dp-fs-rail" aria-label="Editor tools">
           {TOOL_BUTTONS.map((btn) => {
             const Icon = btn.icon;
             const isActive = activeTool === btn.id;
             return (
-              <button
-                key={btn.id}
-                type="button"
-                onClick={() => setActiveTool(btn.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  isActive
-                    ? "bg-brand text-midnight-violet-950"
-                    : "border border-line bg-app text-ink-muted hover:bg-card-hover hover:text-ink"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{btn.label}</span>
+              <button key={btn.id} type="button" onClick={() => setActiveTool(btn.id)}
+                className={`dp-fs-tool ${isActive ? "dp-fs-tool-active" : ""}`}>
+                <Icon className="h-5 w-5" aria-hidden="true" />
+                <span>{btn.label.replace(" / Move", "").replace("Freehand ", "")}</span>
               </button>
             );
           })}
-
-          <button
-            type="button"
-            onClick={() => setIsSignatureModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-pearl-aqua-500/40 bg-pearl-aqua-500/10 px-3 py-1.5 text-xs font-semibold text-pearl-aqua-700 transition-colors hover:bg-pearl-aqua-500/20 dark:text-pearl-aqua-300"
-          >
-            <Signature className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Sign PDF</span>
+          <button type="button" onClick={() => setIsSignatureModalOpen(true)} className="dp-fs-tool">
+            <Signature className="h-5 w-5" aria-hidden="true" /><span>Sign</span>
+          </button>
+          <div className="dp-fs-rail-sep" />
+          <button type="button" onClick={handleDeleteSelected} className="dp-fs-tool"
+            title="Delete Selected (Delete / Backspace)">
+            <Trash2 className="h-5 w-5" aria-hidden="true" /><span>Delete</span>
+          </button>
+          <button type="button" onClick={requestClose} className="dp-fs-tool">
+            <RotateCcw className="h-5 w-5" aria-hidden="true" /><span>Reset</span>
           </button>
         </div>
 
-        {/* Swatches & Size */}
-        <div className="flex flex-wrap items-center gap-3">
-          <div
-            className="flex items-center gap-1.5"
-            aria-label="Annotation color"
-          >
-            {COLOR_SWATCHES.map((swatch) => (
-              <button
-                key={swatch.value}
-                type="button"
-                aria-label={swatch.label}
-                onClick={() => setActiveColor(swatch.value)}
-                style={{ backgroundColor: swatch.value }}
-                className={`h-6 w-6 rounded-full border-2 transition-transform ${
-                  activeColor === swatch.value
-                    ? "scale-110 border-pearl-aqua-400 ring-2 ring-pearl-aqua-400/40"
-                    : "border-line"
-                }`}
-              />
+        {/* Center canvas */}
+        <div className="dp-canvas dp-fs-canvas">
+          <div className="flex min-w-max flex-col items-center gap-6 px-3 py-5 sm:px-8">
+            {pageSizes.map((size, idx) => (
+              <div key={idx} className="space-y-1.5">
+                <div className="text-center text-[11px] font-medium text-ink-muted">
+                  Page {idx + 1} of {pageCount}
+                </div>
+                <div style={{ width: `${size.width * zoom}px`, height: `${size.height * zoom}px` }}
+                  className="relative overflow-hidden rounded-lg border border-line bg-pearl-aqua-50 shadow-lg">
+                  <canvas ref={(el) => { pdfCanvasRefs.current[idx] = el; }} className="block" />
+                  <div className="absolute inset-0">
+                    <canvas ref={(el) => { fabricCanvasRefs.current[idx] = el; }} />
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
+        </div>
 
-          <select
-            aria-label="Font and stroke size"
-            value={sizeIndex}
-            onChange={(e) => setSizeIndex(Number(e.target.value))}
-            className="rounded-lg border border-line bg-app px-2.5 py-1.5 text-xs font-medium text-ink focus:border-brand focus:outline-none"
-          >
-            {SIZE_OPTIONS.map((opt, idx) => (
-              <option key={opt.label} value={idx}>
-                Size: {opt.label}
-              </option>
-            ))}
-          </select>
-
-          <div className="flex items-center gap-1">
-            <ZoomIn className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-            <select
-              aria-label="Zoom level"
-              value={zoom}
-              onChange={(e) => setZoom(Number(e.target.value))}
-              className="rounded-lg border border-line bg-app px-2 py-1.5 text-xs font-medium text-ink focus:border-brand focus:outline-none"
-            >
-              {ZOOM_OPTIONS.map((opt) => (
-                <option key={opt.label} value={opt.value}>
-                  {opt.label}
-                </option>
+        {/* Right properties panel */}
+        <div className={`dp-fs-props ${showProps ? "dp-fs-props-open" : ""}`}>
+          <div className="dp-fs-prop">
+            <span className="dp-fs-prop-label">Color</span>
+            <div className="flex flex-wrap items-center gap-2" aria-label="Annotation color">
+              {COLOR_SWATCHES.map((swatch) => (
+                <button key={swatch.value} type="button" aria-label={swatch.label}
+                  onClick={() => setActiveColor(swatch.value)}
+                  style={{ backgroundColor: swatch.value }}
+                  className={`h-8 w-8 rounded-full border-2 transition-transform ${
+                    activeColor === swatch.value
+                      ? "scale-110 border-pearl-aqua-400 ring-2 ring-pearl-aqua-400/40"
+                      : "border-line"}`} />
+              ))}
+            </div>
+          </div>
+          <div className="dp-fs-prop">
+            <span className="dp-fs-prop-label">Size</span>
+            <select aria-label="Font and stroke size" value={sizeIndex}
+              onChange={(e) => setSizeIndex(Number(e.target.value))} className="dp-fs-select">
+              {SIZE_OPTIONS.map((opt, idx) => (
+                <option key={opt.label} value={idx}>{opt.label}</option>
               ))}
             </select>
           </div>
-        </div>
-
-        {/* Actions & Export */}
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleDeleteSelected}
-            title="Delete Selected (Delete / Backspace)"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-app px-2.5 py-1.5 text-xs font-semibold text-ink-muted transition-colors hover:bg-card-hover hover:text-ink"
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Delete Selected</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleResetFile}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-app px-2.5 py-1.5 text-xs font-semibold text-ink-muted transition-colors hover:bg-card-hover hover:text-ink"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Reset File</span>
-          </button>
-
-          <button
-            type="button"
-            disabled={isExporting}
-            onClick={handleDownloadPdf}
-            className="dp-btn-action disabled:opacity-60"
-          >
-            {isExporting ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-            ) : (
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
+          <div className="dp-fs-prop">
+            <span className="dp-fs-prop-label"><ZoomIn className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />Zoom</span>
+            <select aria-label="Zoom level" value={zoom}
+              onChange={(e) => setZoom(Number(e.target.value))} className="dp-fs-select">
+              {ZOOM_OPTIONS.map((opt) => (
+                <option key={opt.label} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
+          <p className="text-xs leading-relaxed text-ink-muted">{hint}</p>
+          <button type="button" disabled={isExporting} onClick={handleDownloadPdf}
+            className="dp-btn-action w-full justify-center disabled:opacity-60">
+            {isExporting
+              ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              : <Download className="h-4 w-4" aria-hidden="true" />}
             <span>{isExporting ? "Exporting..." : "Download Edited PDF"}</span>
           </button>
         </div>
       </div>
 
-      {/* Status Bar */}
-      <div className="flex items-center justify-between border-b border-line bg-app/60 px-4 py-2 text-xs text-ink-muted">
-        <span className="truncate font-medium text-ink">
-          {fileName} ({pageCount} {pageCount === 1 ? "page" : "pages"})
-        </span>
-        <span>
-          {activeTool === "text" && "Click anywhere on a page to place text"}
-          {activeTool === "draw" && "Drag to draw freehand annotations"}
-          {activeTool === "highlight" && "Click on a page to place a highlight"}
-          {activeTool === "select" &&
-            "Click objects to move, resize, or press Delete"}
-        </span>
-      </div>
-
-      {errorMessage && (
-        <div className="border-b border-line bg-tangerine-dream-500/10 px-4 py-2 text-xs font-medium text-tangerine-dream-500">
-          {errorMessage}
+      {showLeavePopup && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-midnight-violet-950/70 p-4 backdrop-blur-sm"
+          role="alertdialog" aria-label="Unsaved edits">
+          <div className="w-full max-w-sm rounded-3xl border border-line bg-card p-6 text-center shadow-2xl">
+            <h2 className="text-lg font-extrabold text-ink">Are you sure?</h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+              Your edits will be lost. Download first?
+            </p>
+            <div className="mt-5 flex flex-col gap-2">
+              <button type="button" disabled={isExporting} onClick={handleDownloadPdf}
+                className="dp-btn-action w-full justify-center disabled:opacity-60">
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>{isExporting ? "Exporting..." : "Download"}</span>
+              </button>
+              <button type="button" onClick={handleResetFile}
+                className="rounded-full border border-line bg-app px-4 py-2.5 text-sm font-bold text-ink">
+                Leave anyway
+              </button>
+              <button type="button" onClick={() => setShowLeavePopup(false)}
+                className="rounded-full px-4 py-2.5 text-sm font-bold text-ink-muted">
+                Stay
+              </button>
+            </div>
+          </div>
         </div>
       )}
-
-      {/* Multi-Page PDF + Fabric Canvas Stack */}
-      <div className="dp-canvas max-h-[78vh] overflow-auto p-4 sm:p-10">
-        <div className="flex flex-col items-center gap-6">
-          {pageSizes.map((size, idx) => (
-            <div key={idx} className="space-y-1.5">
-              <div className="text-center text-[11px] font-medium text-ink-muted">
-                Page {idx + 1} of {pageCount}
-              </div>
-              <div
-                style={{
-                  width: `${size.width * zoom}px`,
-                  height: `${size.height * zoom}px`,
-                }}
-                className="relative overflow-hidden rounded-lg border border-line bg-pearl-aqua-50 shadow-lg"
-              >
-                <canvas
-                  ref={(el) => {
-                    pdfCanvasRefs.current[idx] = el;
-                  }}
-                  className="block"
-                />
-                <div className="absolute inset-0">
-                  <canvas
-                    ref={(el) => {
-                      fabricCanvasRefs.current[idx] = el;
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
 
       {isSignatureModalOpen && (
         <SignatureModal
@@ -728,6 +767,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
           onInsert={handleInsertSignature}
         />
       )}
-    </div>
+    </div>,
+    document.body
   );
 }

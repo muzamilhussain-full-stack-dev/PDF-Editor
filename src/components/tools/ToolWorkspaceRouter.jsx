@@ -66,6 +66,18 @@ const PdfToWordTool = dynamic(
   () => import("@/components/tools/PdfToWordTool"),
   { loading: ToolLoading }
 );
+const PdfToMarkdownTool = dynamic(
+  () => import("@/components/tools/PdfToMarkdownTool"),
+  { loading: ToolLoading }
+);
+const UnlockPdfTool = dynamic(
+  () => import("@/components/tools/UnlockPdfTool"),
+  { loading: ToolLoading }
+);
+const ProtectPdfTool = dynamic(
+  () => import("@/components/tools/ProtectPdfTool"),
+  { loading: ToolLoading }
+);
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -99,6 +111,12 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <ExtractImagesTool />;
     case "pdf-to-word":
       return <PdfToWordTool />;
+    case "pdf-to-markdown":
+      return <PdfToMarkdownTool />;
+    case "unlock-pdf":
+      return <UnlockPdfTool />;
+    case "protect-pdf":
+      return <ProtectPdfTool />;
     default:
       return null;
   }

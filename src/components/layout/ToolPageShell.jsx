@@ -15,7 +15,7 @@ export default function ToolPageShell({ tool, children }) {
   const guide = tool.guideSlug ? getBlogPostBySlug(tool.guideSlug) : null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
       <JsonLd
         softwareApp={{
           name: `${tool.title} — ${SITE_CONFIG.name}`,
@@ -36,7 +36,7 @@ export default function ToolPageShell({ tool, children }) {
       {/* Accessible Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="mb-6 flex items-center gap-1.5 text-xs text-ink-muted"
+        className="mb-3 flex items-center gap-1.5 text-xs text-ink-muted sm:mb-6"
       >
         <Link
           href="/"
@@ -56,20 +56,20 @@ export default function ToolPageShell({ tool, children }) {
       </nav>
 
       {/* Tool Header */}
-      <header className={`mb-6 flex flex-col gap-5 rounded-[2rem] border-2 border-transparent p-6 sm:flex-row sm:items-center sm:p-8 ${toolTintClass(tool.slug)}`}>
+      <header className={`mb-4 flex flex-row items-start gap-3 rounded-3xl border-2 border-transparent p-4 sm:mb-6 sm:items-center sm:gap-5 sm:rounded-[2rem] sm:p-8 ${toolTintClass(tool.slug)}`}>
         <span
-          className={`inline-flex h-20 w-20 shrink-0 -rotate-3 items-center justify-center rounded-3xl ${toolAccentClass(tool.slug)}`}
+          className={`inline-flex h-12 w-12 shrink-0 -rotate-3 items-center justify-center rounded-2xl sm:h-20 sm:w-20 sm:rounded-3xl ${toolAccentClass(tool.slug)}`}
         >
-          <ToolIcon name={tool.iconName} className="h-10 w-10" />
+          <ToolIcon name={tool.iconName} className="h-6 w-6 sm:h-10 sm:w-10" />
         </span>
         <div className="min-w-0">
-          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
+          <h1 className="text-xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
             {tool.h1}
           </h1>
-          <p className="mt-2 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-muted sm:mt-2 sm:text-lg">
             {tool.shortDescription}
           </p>
-          <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-tea-green-700 dark:text-tea-green-300">
+          <p className="mt-2 inline-flex items-start gap-1.5 text-xs font-medium sm:mt-3 sm:items-center sm:text-sm text-tea-green-700 dark:text-tea-green-300">
             <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
               100% private — files are processed in your browser and never
@@ -82,11 +82,13 @@ export default function ToolPageShell({ tool, children }) {
       {/* Interactive Tool Workspace */}
       <section
         aria-label={`${tool.title} workspace`}
-        className="relative left-1/2 mb-14 w-[100vw] -translate-x-1/2 px-3 sm:px-6"
+        className="relative left-1/2 mb-10 w-[100vw] -translate-x-1/2 px-3 sm:mb-14 sm:px-6"
       >
         <div className="mx-auto max-w-[1500px]">{children}</div>
       </section>
 
+      {/* Guide content framed in the same panel design (all SEO text kept) */}
+      <div className="dp-guide-panel">
       {tool.longDescription ? (
         <section aria-label={`About ${tool.title}`} className="mb-12 max-w-3xl">
           <p className="text-base leading-relaxed text-ink-muted">
@@ -286,6 +288,7 @@ export default function ToolPageShell({ tool, children }) {
           </div>
         </section>
       )}
+      </div>
     </div>
   );
 }

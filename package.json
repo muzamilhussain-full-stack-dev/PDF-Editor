@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "copy-worker": "node -e \"require('fs').copyFileSync('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','public/pdf.worker.min.mjs')\"",
+    "copy-worker": "node scripts/copy-worker.cjs",
     "dev": "npm run copy-worker && next dev",
     "build": "npm run copy-worker && next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
     "fabric": "^7.4.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.86.0",

@@ -7,6 +7,7 @@ import {
   formatFileSize,
   renderPdfPageCanvases,
 } from "@/lib/pdf-helpers";
+import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 
 const SIDES = [
   { key: "top", label: "Top margin" },
@@ -154,10 +155,10 @@ export default function CropPdfTool() {
               <Crop className="h-8 w-8" aria-hidden="true" />
             )}
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
             {isLoading ? "Rendering Page Preview..." : "Drop a PDF to crop margins"}
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Trim white margins and scanner borders from every page, right in
             your browser.
           </p>
@@ -189,6 +190,7 @@ export default function CropPdfTool() {
   const shade =
     "pointer-events-none absolute bg-ink/55 backdrop-grayscale";
   return (
+    <ToolFullscreenPanel title="Crop PDF" subtitle={pdfMeta.name} onClose={() => { setPdfMeta(null); setFirstCanvas(null); setPageCount(0); }}>
     <div className="dp-workspace space-y-6">
       <div className="dp-workspace-head">
         <div>
@@ -284,5 +286,6 @@ export default function CropPdfTool() {
         </div>
       </div>
     </div>
+    </ToolFullscreenPanel>
   );
 }

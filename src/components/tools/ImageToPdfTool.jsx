@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { downloadPdfBytes, formatFileSize } from "@/lib/pdf-helpers";
+import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 
 const PAGE_SIZES = [
   { id: "fit", label: "Fit to Image" },
@@ -216,10 +217,10 @@ export default function ImageToPdfTool() {
           <div className="dp-dropzone-icon">
             <ImagePlus className="h-8 w-8" aria-hidden="true" />
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Drop JPG, PNG, or WebP images here
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Combine photos, receipts, and scans into a single multi-page PDF
             locally in your browser.
           </p>
@@ -239,7 +240,8 @@ export default function ImageToPdfTool() {
           </div>
         </div>
       ) : (
-        <div className="dp-workspace space-y-6">
+                <ToolFullscreenPanel title="Image to PDF" onClose={() => { setImages([]); setErrorMessage(""); }}>
+<div className="dp-workspace space-y-6">
           {/* Options & Actions Bar */}
           <div className="dp-workspace-head">
             <div className="flex flex-wrap items-center gap-3">
@@ -372,6 +374,13 @@ export default function ImageToPdfTool() {
             ))}
           </ul>
         </div>
+
+      {errorMessage && (
+        <p className="rounded-xl border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-2.5 text-xs font-medium text-tangerine-dream-500">
+          {errorMessage}
+        </p>
+      )}
+        </ToolFullscreenPanel>
       )}
 
       {errorMessage && (

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { formatFileSize } from "@/lib/pdf-helpers";
 import { createZipBlob, downloadBlob } from "@/lib/zip-store";
+import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 
 // pdfjs ImageKind values: 1 = grayscale 1bpp, 2 = RGB 24bpp, 3 = RGBA 32bpp.
 function imageDataToCanvas(img) {
@@ -274,7 +275,7 @@ export default function ExtractImagesTool() {
           <h2 className="text-xl font-bold text-ink sm:text-2xl">
             Drop your PDF here to extract its images
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Every photo, logo and scan stored inside the PDF is pulled out at
             its stored size — download individually or together as a ZIP.
           </p>
@@ -294,7 +295,8 @@ export default function ExtractImagesTool() {
           </p>
         </div>
       ) : (
-        <div className="dp-workspace space-y-6">
+                <ToolFullscreenPanel title="Extract Images from PDF" subtitle={file.name} onClose={reset}>
+<div className="dp-workspace space-y-6">
           <div className="dp-workspace-head">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-lime-100 text-lime-700 dark:bg-lime-500/15 dark:text-lime-300">
@@ -389,6 +391,13 @@ export default function ExtractImagesTool() {
             </p>
           ) : null}
         </div>
+
+      {errorMessage ? (
+        <p className="mt-4 rounded-lg border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-3 text-sm font-medium text-tangerine-dream-600 dark:text-tangerine-dream-400">
+          {errorMessage}
+        </p>
+      ) : null}
+        </ToolFullscreenPanel>
       )}
 
       {errorMessage ? (

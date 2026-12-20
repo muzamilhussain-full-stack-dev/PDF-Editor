@@ -14,6 +14,9 @@ import {
   FileImage,
   Images,
   FileType2,
+  FileCode2,
+  LockOpen,
+  LockKeyhole,
   FileText,
 } from "lucide-react";
 
@@ -33,6 +36,9 @@ const ICON_MAP = {
   FileImage,
   Images,
   FileType2,
+  FileCode2,
+  LockOpen,
+  LockKeyhole,
 };
 
 /** Saturated solid identity tile per tool — white icon, recognisable colour. */
@@ -52,6 +58,9 @@ export const TOOL_ACCENT_CLASSES = {
   "pdf-to-png": "bg-pink-600 text-white shadow-lg shadow-pink-600/40",
   "extract-images-from-pdf": "bg-lime-600 text-white shadow-lg shadow-lime-600/40",
   "pdf-to-word": "bg-blue-600 text-white shadow-lg shadow-blue-600/40",
+  "pdf-to-markdown": "bg-green-600 text-white shadow-lg shadow-green-600/40",
+  "unlock-pdf": "bg-yellow-500 text-white shadow-lg shadow-yellow-500/40",
+  "protect-pdf": "bg-zinc-700 text-white shadow-lg shadow-zinc-700/40",
 };
 
 /** Soft tinted card background per tool, for homepage/related cards. */
@@ -71,6 +80,9 @@ export const TOOL_TINT_CLASSES = {
   "pdf-to-png": "bg-pink-50 hover:border-pink-300 dark:bg-pink-500/10 dark:hover:border-pink-400/50",
   "extract-images-from-pdf": "bg-lime-50 hover:border-lime-300 dark:bg-lime-500/10 dark:hover:border-lime-400/50",
   "pdf-to-word": "bg-blue-50 hover:border-blue-300 dark:bg-blue-500/10 dark:hover:border-blue-400/50",
+  "pdf-to-markdown": "bg-green-50 hover:border-green-300 dark:bg-green-500/10 dark:hover:border-green-400/50",
+  "unlock-pdf": "bg-yellow-50 hover:border-yellow-300 dark:bg-yellow-500/10 dark:hover:border-yellow-400/50",
+  "protect-pdf": "bg-zinc-100 hover:border-zinc-400 dark:bg-zinc-500/10 dark:hover:border-zinc-400/50",
 };
 
 export function toolTintClass(slug) {

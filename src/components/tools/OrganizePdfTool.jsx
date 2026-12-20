@@ -18,6 +18,7 @@ import {
   formatFileSize,
   renderPdfPageCanvases,
 } from "@/lib/pdf-helpers";
+import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 
 function PageThumbnailCanvas({ sourceCanvas }) {
   const canvasRef = useRef(null);
@@ -178,12 +179,12 @@ export default function OrganizePdfTool() {
               <LayoutGrid className="h-8 w-8" aria-hidden="true" />
             )}
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
             {isLoading
               ? "Rendering Page Thumbnails..."
               : "Drop a PDF to reorder or delete pages"}
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Rearrange pages, duplicate key sheets, or remove blank pages
             visually in your browser.
           </p>
@@ -213,6 +214,7 @@ export default function OrganizePdfTool() {
   }
 
   return (
+    <ToolFullscreenPanel title="Organize PDF" subtitle={pdfMeta.name} onClose={() => { setPdfMeta(null); setSourceCanvases([]); setPages([]); setErrorMessage(""); }}>
     <div className="dp-workspace space-y-6">
       <div className="dp-workspace-head">
         <div>
@@ -318,6 +320,6 @@ export default function OrganizePdfTool() {
         ))}
       </div>
     </div>
+    </ToolFullscreenPanel>
   );
 }
-

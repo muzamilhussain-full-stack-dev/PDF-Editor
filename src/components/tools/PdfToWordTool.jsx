@@ -18,6 +18,7 @@ import {
   blocksToDocxBlob,
   blocksToPlainText,
 } from "@/lib/pdf-to-word";
+import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 
 export default function PdfToWordTool() {
   const inputRef = useRef(null);
@@ -160,7 +161,7 @@ export default function PdfToWordTool() {
           <h2 className="text-xl font-bold text-ink sm:text-2xl">
             Drop your PDF here to convert it to Word
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Get an editable .docx with headings, paragraphs and bold text
             kept — converted in your browser, with no uploads and no
             watermark.
@@ -181,7 +182,8 @@ export default function PdfToWordTool() {
           </p>
         </div>
       ) : (
-        <div className="dp-workspace space-y-6">
+                <ToolFullscreenPanel title="PDF to Word" subtitle={file.name} onClose={reset}>
+<div className="dp-workspace space-y-6">
           <div className="dp-workspace-head">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
@@ -255,6 +257,13 @@ export default function PdfToWordTool() {
             </p>
           ) : null}
         </div>
+
+      {errorMessage ? (
+        <p className="mt-4 rounded-lg border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-3 text-sm font-medium text-tangerine-dream-600 dark:text-tangerine-dream-400">
+          {errorMessage}
+        </p>
+      ) : null}
+        </ToolFullscreenPanel>
       )}
 
       {errorMessage ? (

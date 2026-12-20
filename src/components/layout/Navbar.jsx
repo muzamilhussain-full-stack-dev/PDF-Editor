@@ -68,11 +68,9 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 focus:outline-none"
+          className="group flex items-center gap-1 focus:outline-none"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-tangerine-dream-500 shadow-lg shadow-tangerine-dream-500/40 transition-transform group-hover:-rotate-6">
-            <FileText className="h-5 w-5 text-white" />
-          </span>
+          <img src="/logo.svg" alt="DocuPulce logo" className="h-11 w-11 -mr-1 rounded-2xl object-contain transition-transform group-hover:-rotate-6" />
           <span className="text-xl font-extrabold tracking-tight text-ink">
             Docu
             <span className="text-tangerine-dream-500 dark:text-tangerine-dream-400">

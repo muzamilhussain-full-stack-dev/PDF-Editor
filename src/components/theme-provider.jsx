@@ -1,6 +1,7 @@
 "use client";
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
+import "@/lib/polyfills";
 
 export function ThemeProvider({ children }) {
   return (

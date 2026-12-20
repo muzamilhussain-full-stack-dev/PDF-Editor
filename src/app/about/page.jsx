@@ -76,7 +76,7 @@ export default function AboutPage() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
                 Because your browser performs the computation rather than
-                expensive cloud processing clusters, we can keep all 15 PDF
+                expensive cloud processing clusters, we can keep all 18 PDF
                 tools free without artificial page caps, login walls, or
                 watermarked exports.
               </p>

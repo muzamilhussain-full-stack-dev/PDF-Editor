@@ -1045,4 +1045,253 @@ export const BLOG_POSTS_PART_2 = [
       },
     ],
   },
+  {
+    slug: "how-to-convert-pdf-to-markdown-online-free",
+    title: "How to Convert PDF to Markdown Online Free (No Uploads)",
+    seoTitle: "PDF to Markdown Free — Step-by-Step Guide",
+    metaDescription:
+      "Learn how to convert PDF to Markdown online free — clean .md with headings, bold text and lists kept for notes, GitHub and AI chats, with no uploads or sign-up.",
+    targetKeyword: "pdf to markdown converter",
+    secondaryKeywords: [
+      "convert pdf to markdown online free",
+      "pdf to md converter no upload",
+      "pdf to markdown for ai chat",
+      "extract markdown from pdf",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-19",
+    readTime: "3 min read",
+    excerpt:
+      "Turn a PDF into clean Markdown in your browser — headings, bold text and lists kept, ready to copy into notes or an AI chat.",
+    relatedToolSlug: "pdf-to-markdown",
+    sections: [
+      {
+        heading: "Why Convert a PDF to Markdown?",
+        paragraphs: [
+          "Markdown is the plain-text format that notes apps like Obsidian and Notion, code platforms like GitHub, and AI assistants all understand natively. A PDF, by contrast, locks its words into a fixed layout — copying text out by hand usually destroys headings, lists and emphasis.",
+          "Converting to Markdown keeps that structure in a form you can edit, search, version-control or paste into an AI chat, without the formatting baggage of a Word document.",
+        ],
+        bullets: [
+          "Feed reports and research papers to an AI assistant as clean text.",
+          "Move PDF notes into Obsidian, Notion or a GitHub repository.",
+          "Turn PDF documentation into editable Markdown for a wiki or website.",
+        ],
+        tip: "Text-based PDFs convert best. Scanned pages are pictures of text and need OCR before any converter can read them.",
+      },
+      {
+        heading: "Step-by-Step: Converting in Your Browser",
+        paragraphs: [
+          "Open the PDF to Markdown tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and converted locally — nothing is uploaded to a server, so private documents stay private.",
+          "Check the Markdown preview and the page, paragraph and word counts. Then either copy the Markdown to your clipboard — ready to paste into notes or an AI chat — or download it as a .md file. Your original PDF is never altered.",
+        ],
+        bullets: [
+          "Step 1: Select or drop the PDF you want to convert.",
+          "Step 2: Review the Markdown preview and counts.",
+          "Step 3: Copy the Markdown, or download the .md file.",
+        ],
+        tip: "Headings become # headings, bold and italic text are kept, lists stay lists, and each PDF page is separated with a horizontal rule. Complex tables and multi-column layouts are simplified into reading-order paragraphs.",
+      },
+      {
+        heading: "When Conversion Finds No Text",
+        paragraphs: [
+          "If the tool reports that no selectable text was found, your PDF is almost certainly a scan or made of images. There is no stored text layer to convert, so the pages first need OCR (optical character recognition) to become editable.",
+          "In the meantime you can still work with the pages as pictures: PDF to PNG keeps text and diagrams sharp, PDF to JPG gives smaller files, and Extract Images from PDF pulls the stored scans out at their original size.",
+        ],
+        bullets: [
+          "Scanned PDFs need OCR before Markdown conversion.",
+          "Image-only PDFs convert to page images instead.",
+          "Text-based PDFs from Word or Google Docs convert cleanly.",
+        ],
+        tip: "Not sure which kind you have? Try selecting text in your PDF reader — if you can highlight words, the PDF has a text layer and will convert.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is converting PDF to Markdown free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up, no email required and no page limits.",
+      },
+      {
+        question: "Will headings and bold text survive conversion?",
+        answer:
+          "Yes. Headings are detected from font size and become # headings, bold and italic runs are kept, lists stay lists, and pages are separated with a horizontal rule.",
+      },
+      {
+        question: "Are my PDF files uploaded when I convert them?",
+        answer:
+          "No. Conversion runs entirely in your browser, so your documents never leave your device.",
+      },
+      {
+        question: "Where can I use the converted Markdown?",
+        answer:
+          "Paste it into Obsidian, Notion, GitHub, a wiki, or an AI assistant chat, or save the .md file and open it in any text editor.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-unlock-pdf-online-free",
+    title: "How to Unlock a PDF Online Free (Remove Its Password)",
+    seoTitle: "Unlock PDF Free — Step-by-Step Guide",
+    metaDescription:
+      "Learn how to unlock a PDF online free — remove the password from a PDF you own using the password you already know, in your browser with no uploads or sign-up.",
+    targetKeyword: "unlock pdf online free",
+    secondaryKeywords: [
+      "remove pdf password online",
+      "unlock pdf with known password",
+      "remove password protection from pdf",
+      "pdf unlocker no upload",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-20",
+    readTime: "3 min read",
+    excerpt:
+      "Remove the password from your own PDF in your browser — bank statements, payslips and contracts that open without asking every time.",
+    relatedToolSlug: "unlock-pdf",
+    sections: [
+      {
+        heading: "Why Unlock Your Own PDFs?",
+        paragraphs: [
+          "Banks, employers and government portals often send statements, payslips and contracts as password-protected PDFs. The protection makes sense in transit, but once the file is safely on your own device, typing the password on every open — and being blocked from printing or copying — is just friction.",
+          "Unlocking saves a copy without the password, so the document opens straight away and works with every other tool. Only do this with PDFs you own or have permission to open, and keep the unlocked copy somewhere private.",
+        ],
+        bullets: [
+          "Open your own bank statements and payslips without a password.",
+          "Archive protected contracts so they stay readable for years.",
+          "Remove printing and copying restrictions from PDFs you own.",
+        ],
+        tip: "This tool removes a password you already know. It cannot guess or recover a forgotten password — for that, ask whoever sent you the PDF.",
+      },
+      {
+        heading: "Step-by-Step: Unlocking in Your Browser",
+        paragraphs: [
+          "Open the Unlock PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and checked for protection locally — nothing is uploaded to a server, so private documents stay private.",
+          "Enter the password you normally use to open the PDF, then click Unlock and download the unlocked copy. If the PDF opens without a password but blocks printing or copying, leave the password box blank — that kind of permissions-only protection uses an empty password. Your original file is never altered.",
+        ],
+        bullets: [
+          "Step 1: Select or drop the password-protected PDF.",
+          "Step 2: Enter the known password (or leave blank for permissions-only files).",
+          "Step 3: Download the unlocked PDF.",
+        ],
+        tip: "Page content is preserved, but bookmarks, fillable form fields and document metadata may not carry over to the unlocked copy.",
+      },
+      {
+        heading: "When Unlocking Does Not Work",
+        paragraphs: [
+          "If the tool says the password is not correct, check for typos, caps lock, or a different password than you remember — some senders use a date of birth or account number format. The tool will never guess for you, by design.",
+          "If the tool says the PDF is not password protected, it already opens freely and there is nothing to remove. And if you have genuinely forgotten the password, the honest route is to ask the sender to reissue the document or tell you the password again.",
+        ],
+        bullets: [
+          "Wrong-password errors mean the password does not match — recheck it.",
+          "Forgotten passwords cannot be recovered by this or any honest tool.",
+          "Only unlock PDFs you own or have permission to open.",
+        ],
+        tip: "Neither your PDF nor its password leaves your browser, so unlocking a sensitive statement here does not expose it to a server.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is unlocking a PDF free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up, no email required and no page limits.",
+      },
+      {
+        question: "Can I unlock a PDF if I forgot its password?",
+        answer:
+          "No. The tool only removes protection when you enter the correct password you already know. It does not crack or recover forgotten passwords.",
+      },
+      {
+        question: "Are my PDF and password uploaded?",
+        answer:
+          "No. Unlocking runs entirely in your browser, so your document and its password never leave your device.",
+      },
+      {
+        question: "What happens to the original file?",
+        answer:
+          "Nothing — the original stays untouched on your device. You download a separate unlocked copy.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-password-protect-pdf-online-free",
+    title: "How to Password Protect a PDF Online Free",
+    seoTitle: "Protect PDF Free — Step-by-Step Guide",
+    metaDescription:
+      "Learn how to password protect a PDF online free — add a password with AES-256 encryption in your browser, with no uploads, watermark or sign-up.",
+    targetKeyword: "protect pdf with password online",
+    secondaryKeywords: [
+      "add password to pdf online free",
+      "encrypt pdf online no upload",
+      "password protect pdf file",
+      "secure pdf with aes-256",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-20",
+    readTime: "3 min read",
+    excerpt:
+      "Add a password to a PDF before you email it — AES-256 encryption in your browser, so only the person who knows the password can open it.",
+    relatedToolSlug: "protect-pdf",
+    sections: [
+      {
+        heading: "Why Password Protect a PDF?",
+        paragraphs: [
+          "Email attachments get forwarded, inboxes get compromised, and cloud links get shared wider than intended. If the PDF inside carries a password, none of that matters as much — whoever ends up with the file still cannot open it without the password.",
+          "That makes password protection a simple, effective step for contracts, payslips, ID scans and financial statements. The encryption used here is AES-256, the current PDF standard, so a strong password makes the file genuinely hard to open without permission.",
+        ],
+        bullets: [
+          "Email contracts and payslips only the recipient can open.",
+          "Protect scanned ID documents stored in cloud drives.",
+          "Share financial statements with an accountant securely.",
+        ],
+        tip: "Send the password through a different channel than the file — for example, the PDF by email and the password by message or phone.",
+      },
+      {
+        heading: "Step-by-Step: Protecting in Your Browser",
+        paragraphs: [
+          "Open the Protect PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and encrypted locally — nothing is uploaded to a server, so private documents stay private.",
+          "Set a password of at least 4 characters (longer is stronger), type it again to confirm, then click Protect and download the protected copy. Your original file is never altered, so keep it somewhere safe as your unprotected master.",
+        ],
+        bullets: [
+          "Step 1: Select or drop the PDF you want to protect.",
+          "Step 2: Set and confirm a strong password.",
+          "Step 3: Download the protected PDF and share the password separately.",
+        ],
+        tip: "A long passphrase you can remember beats a short jumble — length is what makes a password hard to guess.",
+      },
+      {
+        heading: "Passwords: What to Watch Out For",
+        paragraphs: [
+          "A forgotten password cannot be recovered — that is the point of encryption, and no honest tool can open the file for you afterwards. Store the password in a password manager, and test the protected file once before sending it or deleting the original.",
+          "If the PDF is already password protected, remove its current password first with the Unlock PDF tool, then protect the unlocked copy with your new password here. And remember that protection controls opening the file; once someone opens it with your password, they can save or print their own copy.",
+        ],
+        bullets: [
+          "Forgotten passwords are unrecoverable — store yours safely.",
+          "Test the protected PDF before sending it.",
+          "Change a password by unlocking first, then protecting again.",
+        ],
+        tip: "Neither your PDF nor its password leaves your browser, so protecting a sensitive document here does not expose it to a server.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is password protecting a PDF free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up, no email required and no page limits.",
+      },
+      {
+        question: "How strong is the encryption?",
+        answer:
+          "The protected PDF uses AES-256 encryption, the current PDF standard. Its real strength depends on your password, so choose a long one you do not reuse elsewhere.",
+      },
+      {
+        question: "Are my PDF and password uploaded?",
+        answer:
+          "No. Encryption runs entirely in your browser, so your document and its password never leave your device.",
+      },
+      {
+        question: "What if I forget the password?",
+        answer:
+          "It cannot be recovered. Keep the password in a password manager and keep your original unprotected copy until you have confirmed the protected file opens.",
+      },
+    ],
+  },
 ];

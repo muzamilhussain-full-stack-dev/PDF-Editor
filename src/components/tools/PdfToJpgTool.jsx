@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { formatFileSize } from "@/lib/pdf-helpers";
 import { createZipBlob, downloadBlob } from "@/lib/zip-store";
+import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 
 const QUALITY_OPTIONS = [
   { id: "standard", label: "Standard (150 DPI)", scale: 2 },
@@ -179,7 +180,7 @@ export default function PdfToJpgTool() {
           <h2 className="text-xl font-bold text-ink sm:text-2xl">
             Drop your PDF here to convert it to JPG
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Every page becomes a high-quality JPG image you can download
             individually or together as a ZIP file.
           </p>
@@ -199,7 +200,8 @@ export default function PdfToJpgTool() {
           </p>
         </div>
       ) : (
-        <div className="dp-workspace space-y-6">
+                <ToolFullscreenPanel title="PDF to JPG" subtitle={file.name} onClose={reset}>
+<div className="dp-workspace space-y-6">
           {/* Workspace toolbar */}
           <div className="dp-workspace-head">
             <div className="flex min-w-0 items-center gap-3">
@@ -310,6 +312,13 @@ export default function PdfToJpgTool() {
             </p>
           ) : null}
         </div>
+
+      {errorMessage ? (
+        <p className="mt-4 rounded-lg border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-3 text-sm font-medium text-tangerine-dream-600 dark:text-tangerine-dream-400">
+          {errorMessage}
+        </p>
+      ) : null}
+        </ToolFullscreenPanel>
       )}
 
       {errorMessage ? (

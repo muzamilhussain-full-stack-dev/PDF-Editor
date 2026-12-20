@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { downloadPdfBytes, formatFileSize } from "@/lib/pdf-helpers";
+import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 
 const BRAND_COLORS = [
   { label: "Midnight Violet", hex: "#170d12", rgb: [23 / 255, 13 / 255, 18 / 255] },
@@ -162,10 +163,10 @@ export default function WatermarkPdfTool() {
               <Stamp className="h-8 w-8" aria-hidden="true" />
             )}
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Drop a PDF to stamp a watermark
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Add custom text overlays across every page locally in your browser.
           </p>
           <div className="mt-6">
@@ -194,6 +195,7 @@ export default function WatermarkPdfTool() {
   }
 
   return (
+    <ToolFullscreenPanel title="Watermark PDF" subtitle={pdfData.name} onClose={() => { setPdfData(null); setErrorMessage(""); }}>
     <div className="dp-workspace space-y-6">
       <div className="dp-workspace-head">
         <div>
@@ -371,6 +373,6 @@ export default function WatermarkPdfTool() {
         </div>
       </div>
     </div>
+    </ToolFullscreenPanel>
   );
 }
-

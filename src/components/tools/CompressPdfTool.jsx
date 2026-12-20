@@ -11,6 +11,7 @@ import {
   Minimize2,
 } from "lucide-react";
 import { formatFileSize, downloadPdfBytes } from "@/lib/pdf-helpers";
+import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 
 const MODE_OPTIONS = [
   {
@@ -208,7 +209,7 @@ export default function CompressPdfTool() {
           <h2 className="text-xl font-bold text-ink sm:text-2xl">
             Drop your PDF here to compress it
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Shrink a PDF that is too large to email or upload — free, with no
             watermark and no sign-up.
           </p>
@@ -228,7 +229,8 @@ export default function CompressPdfTool() {
           </p>
         </div>
       ) : (
-        <div className="dp-workspace space-y-6">
+                <ToolFullscreenPanel title="Compress PDF" subtitle={file.name} onClose={reset}>
+<div className="dp-workspace space-y-6">
           <div className="dp-workspace-head">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-100 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300">
@@ -345,6 +347,13 @@ export default function CompressPdfTool() {
             )
           ) : null}
         </div>
+
+      {errorMessage ? (
+        <p className="mt-4 rounded-lg border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-3 text-sm font-medium text-tangerine-dream-600 dark:text-tangerine-dream-400">
+          {errorMessage}
+        </p>
+      ) : null}
+        </ToolFullscreenPanel>
       )}
 
       {errorMessage ? (

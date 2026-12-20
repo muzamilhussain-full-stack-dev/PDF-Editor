@@ -54,10 +54,10 @@ export default function ToolDropzone({ tool }) {
 
       {selectedFiles.length === 0 ? (
         <>
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Drop your {tool.slug === "image-to-pdf" ? "images" : "PDF file"} here
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             {allowMultiple
               ? "Select one or multiple files to queue locally in your browser."
               : "Select a file from your computer — processed 100% in browser memory."}

@@ -11,6 +11,7 @@ import {
   ListOrdered,
 } from "lucide-react";
 import { downloadPdfBytes, formatFileSize } from "@/lib/pdf-helpers";
+import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 
 const POSITIONS = [
   { id: "top-left", label: "Top left" },
@@ -223,7 +224,7 @@ export default function PageNumbersTool() {
           <h2 className="text-xl font-bold text-ink sm:text-2xl">
             Drop your PDF here to add page numbers
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Choose the position and style, preview it on your first page, then
             download the numbered PDF.
           </p>
@@ -248,7 +249,8 @@ export default function PageNumbersTool() {
           </p>
         </div>
       ) : (
-        <div className="dp-workspace">
+                <ToolFullscreenPanel title="Add Page Numbers" subtitle={file.name} onClose={reset}>
+<div className="dp-workspace">
           {/* Workspace toolbar */}
           <div className="dp-workspace-head mb-6">
             <div className="flex min-w-0 items-center gap-3">
@@ -425,6 +427,13 @@ export default function PageNumbersTool() {
             </p>
           ) : null}
         </div>
+
+      {errorMessage ? (
+        <p className="mt-4 rounded-lg border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-3 text-sm font-medium text-tangerine-dream-600 dark:text-tangerine-dream-400">
+          {errorMessage}
+        </p>
+      ) : null}
+        </ToolFullscreenPanel>
       )}
 
       {errorMessage ? (

@@ -15,6 +15,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { downloadPdfBytes, formatFileSize } from "@/lib/pdf-helpers";
+import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 
 export default function MergePdfTool() {
   const inputRef = useRef(null);
@@ -168,10 +169,10 @@ export default function MergePdfTool() {
               <Upload className="h-8 w-8" aria-hidden="true" />
             )}
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Drop multiple PDF files to combine
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Select two or more PDFs. Reorder them freely before merging locally
             in your browser.
           </p>
@@ -192,6 +193,7 @@ export default function MergePdfTool() {
           </div>
         </div>
       ) : (
+        <ToolFullscreenPanel title="Merge PDF" onClose={() => { setFiles([]); setErrorMessage(""); setSuccessMessage(""); }}>
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -317,6 +319,20 @@ export default function MergePdfTool() {
             ))}
           </ul>
         </div>
+
+      {successMessage && (
+        <p className="flex items-center gap-2 rounded-xl border border-tea-green-500/40 bg-tea-green-500/10 px-4 py-2.5 text-xs font-medium text-tea-green-700 dark:text-tea-green-300">
+          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{successMessage}</span>
+        </p>
+      )}
+
+      {errorMessage && (
+        <p className="rounded-xl border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-2.5 text-xs font-medium text-tangerine-dream-500">
+          {errorMessage}
+        </p>
+      )}
+        </ToolFullscreenPanel>
       )}
 
       {successMessage && (

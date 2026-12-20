@@ -20,16 +20,19 @@ export default function JsonLd({
       "@type": "WebSite",
       "@id": `${SITE_CONFIG.url}/#website`,
       name: SITE_CONFIG.name,
+      alternateName: ["DocuPulce PDF Tools", "docupulce.dev", "DocuPulse PDF Tools", "docupulse pdf", "free pdf editor", "free pdf merger"],
       url: SITE_CONFIG.url,
       description: SITE_CONFIG.description,
       publisher: {
         "@type": "Organization",
         "@id": `${SITE_CONFIG.url}/#organization`,
         name: SITE_CONFIG.name,
+        alternateName: "DocuPulce PDF Tools",
         url: SITE_CONFIG.url,
+        sameAs: ["https://www.youtube.com/@docupulce", "https://www.instagram.com/docupulce/", "https://www.facebook.com/docupulce"],
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_CONFIG.url}/icon`,
+          url: `${SITE_CONFIG.url}/logo.svg`,
         },
       },
     });
@@ -88,10 +91,12 @@ export default function JsonLd({
         "@type": "Organization",
         "@id": `${SITE_CONFIG.url}/#organization`,
         name: SITE_CONFIG.name,
+        alternateName: "DocuPulce PDF Tools",
         url: SITE_CONFIG.url,
+        sameAs: ["https://www.youtube.com/@docupulce", "https://www.instagram.com/docupulce/", "https://www.facebook.com/docupulce"],
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_CONFIG.url}/icon`,
+          url: `${SITE_CONFIG.url}/logo.svg`,
         },
       },
     });
