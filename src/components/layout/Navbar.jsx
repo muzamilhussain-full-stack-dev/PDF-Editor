@@ -27,6 +27,7 @@ const TOOL_CATEGORIES = [
   { id: "edit-sign", label: "Edit & Sign" },
   { id: "organize", label: "Organize" },
   { id: "convert", label: "Convert" },
+  { id: "protect", label: "Protect" },
 ];
 
 function toolsInCategory(id) {
@@ -106,9 +107,9 @@ export default function Navbar() {
             </button>
 
             {toolsOpen && (
-              <div className="absolute left-1/2 top-full z-50 w-[42rem] max-w-[90vw] -translate-x-1/2 pt-2">
-                <div className="rounded-2xl border border-line bg-card p-5 shadow-[0_24px_60px_-24px_rgba(15,30,58,0.45)]">
-                  <div className="grid grid-cols-3 gap-5">
+              <div className="absolute left-1/2 top-full z-50 w-[56rem] max-w-[94vw] -translate-x-1/2 pt-2">
+                <div className="rounded-2xl border border-line bg-card p-4 shadow-[0_24px_60px_-24px_rgba(15,30,58,0.45)]">
+                  <div className="grid grid-cols-4 gap-4">
                     {TOOL_CATEGORIES.map((category) => (
                       <div key={category.id}>
                         <p className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-ink-muted">
@@ -120,14 +121,14 @@ export default function Navbar() {
                               <Link
                                 href={`/tools/${tool.slug}`}
                                 onClick={() => setToolsOpen(false)}
-                                className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-card-hover"
+                                className="flex items-center gap-2 rounded-lg px-2 py-1 text-[13px] font-medium text-ink transition-colors hover:bg-card-hover"
                               >
                                 <span
-                                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${toolAccentClass(tool.slug)}`}
+                                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${toolAccentClass(tool.slug)}`}
                                 >
-                                  <ToolIcon name={tool.iconName} className="h-4 w-4" />
+                                  <ToolIcon name={tool.iconName} className="h-3.5 w-3.5" />
                                 </span>
-                                {tool.title}
+                                <span className="truncate">{tool.title}</span>
                               </Link>
                             </li>
                           ))}
@@ -138,7 +139,7 @@ export default function Navbar() {
                   <Link
                     href="/tools"
                     onClick={() => setToolsOpen(false)}
-                    className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-card-hover px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-tangerine-dream-500"
+                    className="mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-card-hover px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:text-tangerine-dream-500"
                   >
                     View all tools
                     <ArrowRight className="h-4 w-4" />

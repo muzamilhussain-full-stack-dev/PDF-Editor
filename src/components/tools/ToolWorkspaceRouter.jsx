@@ -88,6 +88,10 @@ const DeletePdfPagesTool = dynamic(
   () => import("@/components/tools/DeletePdfPagesTool"),
   { loading: ToolLoading }
 );
+const VideoLockerTool = dynamic(
+  () => import("@/components/tools/VideoLockerTool"),
+  { loading: ToolLoading }
+);
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -133,6 +137,8 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <WordToPdfTool />;
     case "delete-pdf-pages":
       return <DeletePdfPagesTool />;
+    case "protect-video":
+      return <VideoLockerTool />;
     default:
       return null;
   }

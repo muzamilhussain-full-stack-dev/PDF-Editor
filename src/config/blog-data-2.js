@@ -1543,4 +1543,87 @@ export const BLOG_POSTS_PART_2 = [
       },
     ],
   },
+  {
+    slug: "how-to-protect-video-with-password",
+    title: "How to Protect a Video with a Password (Lock & Unlock Online Free)",
+    seoTitle: "Protect Video with Password — Step-by-Step Guide",
+    metaDescription:
+      "Lock a video with a password free in your browser, then unlock it with the same password. AES-256 encryption, no uploads, no sign-up.",
+    targetKeyword: "protect video with password online free",
+    secondaryKeywords: [
+      "lock video with password",
+      "video locker online",
+      "encrypt video file free",
+      "unlock protected video",
+    ],
+    category: "Privacy & Security",
+    publishedAt: "2026-12-21",
+    readTime: "3 min read",
+    excerpt:
+      "A private recording on a shared phone, a client draft in transit — lock the video with a password so it only opens for whoever knows it.",
+    relatedToolSlug: "protect-video",
+    sections: [
+      {
+        heading: "Why Lock a Video Instead of Just Hiding It",
+        paragraphs: [
+          "Renaming a file or moving it to an obscure folder does not protect it — anyone who finds it can press play. A password-protected video is different: the file itself is encrypted with AES-256, so without the password there is nothing to watch, in any player, on any device.",
+          "The DocuPulce video locker does this entirely in your browser. Your video is never uploaded, the password is never sent anywhere, and unlocking restores the original file byte-for-byte — same name, same quality, no re-encoding.",
+        ],
+        bullets: [
+          "Private family or personal videos on a shared device.",
+          "Client drafts that only the client should open.",
+          "Screen recordings containing sensitive details.",
+        ],
+        tip: "Understand the trade-off first: a locked file is useless without its password, and a forgotten password cannot be recovered by anyone. Keep the password in a password manager.",
+      },
+      {
+        heading: "Lock the Video",
+        paragraphs: [
+          "Open the Protect Video tool and drop your video in — MP4, MOV, WebM and similar formats work. The video previews in the dashboard so you can confirm it is the right one before locking.",
+          "Set a password in the sidebar, type it again to confirm, and press Lock Video. Encryption runs locally with a progress bar for larger files. Download the .docupulce-locked file when it finishes; that locked file is the one you store or send.",
+        ],
+        bullets: [
+          "Use a long password you do not reuse elsewhere.",
+          "Very large videos work best in a desktop browser — keep the tab open while locking.",
+          "Test-unlock the file once before deleting your original.",
+        ],
+        tip: "Send the password through a different channel than the locked file itself — for example, the file by email and the password by message.",
+      },
+      {
+        heading: "Unlock It Again",
+        paragraphs: [
+          "To watch the video, come back to the same Protect Video page and switch to the Unlock Video tab. Choose the .docupulce-locked file, type the password, and press Unlock Video. A wrong password is rejected outright — the file simply does not open.",
+          "On success your original video is restored exactly as it was and previews right in the dashboard. Download it and play it anywhere. The locked copy stays locked, so you can unlock it again whenever you need it.",
+        ],
+        bullets: [
+          "Unlocking needs the same password used to lock — there is no reset.",
+          "The restored video is identical to the original, byte for byte.",
+          "Keep the locked file as your safe copy and delete unlocked copies you no longer need.",
+        ],
+        tip: "For documents instead of videos, Protect PDF and Unlock PDF do the same job for PDF files.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is protecting a video here really free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up and no uploads. Locking and unlocking both run in your browser.",
+      },
+      {
+        question: "Can VLC or my phone play the locked file?",
+        answer:
+          "No. The locked file is encrypted and will not play anywhere. It only opens on the Protect Video page with the correct password.",
+      },
+      {
+        question: "What happens if I forget the password?",
+        answer:
+          "The video cannot be recovered. The password is never stored or transmitted, so nobody — including DocuPulce — can reset it.",
+      },
+      {
+        question: "Does locking reduce video quality?",
+        answer:
+          "No. The file bytes are encrypted as-is and restored exactly on unlock, with no re-encoding.",
+      },
+    ],
+  },
 ];

@@ -1129,7 +1129,7 @@ export const TOOLS_REGISTRY = [
       "remove password protection from pdf",
       "pdf unlocker no upload",
     ],
-    category: "edit-sign",
+    category: "protect",
     isAi: false,
     iconName: "LockOpen",
     guideSlug: "how-to-unlock-pdf-online-free",
@@ -1208,7 +1208,7 @@ export const TOOLS_REGISTRY = [
       "password protect pdf file",
       "secure pdf with aes-256",
     ],
-    category: "edit-sign",
+    category: "protect",
     isAi: false,
     iconName: "LockKeyhole",
     guideSlug: "how-to-password-protect-pdf-online-free",
@@ -1282,7 +1282,7 @@ export const TOOLS_REGISTRY = [
       "pdf redaction tool no upload",
       "redact pdf private no sign up",
     ],
-    category: "edit-sign",
+    category: "protect",
     isAi: false,
     iconName: "EyeOff",
     guideSlug: "how-to-redact-pdf-online-free",
@@ -1492,5 +1492,85 @@ export const TOOLS_REGISTRY = [
       },
     ],
     relatedSlugs: ["split-pdf", "organize-pdf", "merge-pdf"],
+  },
+  {
+    slug: "protect-video",
+    title: "Protect Video",
+    h1: "Protect Video with Password — Lock & Unlock Video Online Free",
+    shortDescription:
+      "Lock a video with a password (AES-256) and unlock it again here — locally, with no uploads.",
+    seoTitle: "Protect Video with Password Online Free — Video Locker",
+    metaDescription:
+      "Lock a video with a password online free, then unlock it here with the same password. AES-256 encryption in your browser — no uploads, no sign-up.",
+    primaryKeyword: "protect video with password online free",
+    secondaryKeywords: [
+      "lock video with password",
+      "video locker online",
+      "encrypt video file free",
+      "unlock protected video",
+      "password protect mp4 no upload",
+    ],
+    category: "protect",
+    isAi: false,
+    iconName: "Clapperboard",
+    guideSlug: "how-to-protect-video-with-password",
+    longDescription:
+      "Some videos are not for everyone — a family recording, a client draft, a screen recording with private details. This free video locker encrypts your video with a password using strong AES-256 encryption, right in your browser. You download a .docupulce-locked file that will not play in any video player; it only opens again on this page when the correct password is entered, restoring your original video exactly as it was, same name and same quality. Be clear about the trade-off before you lock: the locked file is useless without the password, and a forgotten password cannot be recovered by anyone, because your video and password never leave your device. Nothing is uploaded, there is no watermark and no sign-up.",
+    useCases: [
+      "Keep a private family or personal video safe on a shared device",
+      "Send a client video draft that only they can open with the password",
+      "Store sensitive screen recordings so they cannot be played by accident",
+    ],
+    lastModified: "2026-12-21",
+    howToSteps: [
+      {
+        title: "Select Your Video",
+        detail:
+          "Drop or choose your video (MP4, MOV, WebM and similar). It previews locally in your browser — nothing is uploaded.",
+      },
+      {
+        title: "Set a Password and Lock",
+        detail:
+          "Type a password twice and press Lock Video. The video is encrypted with AES-256 in your browser; large videos show a progress bar.",
+      },
+      {
+        title: "Download the Locked File",
+        detail:
+          "Save the .docupulce-locked file and keep the password somewhere safe. To watch the video again, open this page, switch to Unlock Video, choose the locked file and enter the password.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I unlock a protected video?",
+        answer:
+          "Open this same page, switch to the Unlock Video tab, choose your .docupulce-locked file and type the password you locked it with. Your original video is restored exactly and ready to download.",
+      },
+      {
+        question: "Will the locked file play in VLC or my phone's video player?",
+        answer:
+          "No. The locked file is encrypted, so no video player can play it. It only opens here with the correct password — that is what makes it protected.",
+      },
+      {
+        question: "What if I forget the password?",
+        answer:
+          "Then the video cannot be recovered — not by us and not by anyone else. The password is never sent to a server or stored anywhere, so store it somewhere safe before you rely on the locked file.",
+      },
+      {
+        question: "Is my video uploaded to a server?",
+        answer:
+          "No. Locking and unlocking run entirely in your browser with the WebCrypto AES-256 encryption built into it. Your video and password never leave your device.",
+      },
+      {
+        question: "Does locking change my video quality?",
+        answer:
+          "No. The video bytes are encrypted as they are and restored byte-for-byte on unlock — same name, same quality, no re-encoding.",
+      },
+      {
+        question: "How large a video can I lock?",
+        answer:
+          "Locking happens in your browser's memory. Everyday clips work fine; for very large videos (hundreds of megabytes) a desktop browser is recommended, and you should keep the tab open while it works.",
+      },
+    ],
+    relatedSlugs: ["protect-pdf", "unlock-pdf", "redact-pdf"],
   },
 ];

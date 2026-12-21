@@ -10,6 +10,7 @@ const CATEGORIES = [
   { id: "edit-sign", label: "Edit & Sign" },
   { id: "organize", label: "Organize" },
   { id: "convert", label: "Convert" },
+  { id: "protect", label: "Protect" },
 ];
 
 export default function ToolHubGrid({ tools }) {
