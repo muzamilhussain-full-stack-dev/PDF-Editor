@@ -243,7 +243,25 @@ export default function SplitPdfTool() {
         </button>
       </div>)}>
     <div className="dp-workspace space-y-6">
-          <PdfFirstPagePreview bytes={pdfData.bytes} />
+          <PdfFirstPagePreview
+            bytes={pdfData.bytes}
+            layout="cards"
+            pageFooter={(idx) => (
+              <button
+                type="button"
+                disabled={downloadingPage === idx}
+                onClick={() => handleDownloadSinglePage(idx)}
+                className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-cta px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-cta-hover disabled:opacity-50"
+              >
+                {downloadingPage === idx ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>Download Page {idx + 1}</span>
+              </button>
+            )}
+          />
       {/* File Header */}
       
 
@@ -255,36 +273,6 @@ export default function SplitPdfTool() {
         </p>
       )}
 
-      {/* Mode 2: Individual Page Downloads */}
-      <div>
-        <h3 className="mb-3 text-sm font-bold text-ink">
-          Or Download Individual Pages
-        </h3>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6">
-          {Array.from({ length: pdfData.pageCount }, (_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              disabled={downloadingPage === idx}
-              onClick={() => handleDownloadSinglePage(idx)}
-              className="flex items-center justify-between rounded-xl border border-line bg-app px-3.5 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-card-hover disabled:opacity-50"
-            >
-              <span>Page {idx + 1}</span>
-              {downloadingPage === idx ? (
-                <Loader2
-                  className="h-3.5 w-3.5 animate-spin text-pearl-aqua-500"
-                  aria-hidden="true"
-                />
-              ) : (
-                <Download
-                  className="h-3.5 w-3.5 text-pearl-aqua-600 dark:text-pearl-aqua-400"
-                  aria-hidden="true"
-                />
-              )}
-            </button>
-          ))}
-        </div>
-      </div>
     </div>
     </ToolFullscreenPanel>
   );

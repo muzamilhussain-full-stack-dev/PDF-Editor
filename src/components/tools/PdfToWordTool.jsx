@@ -16,8 +16,9 @@ import { downloadBlob } from "@/lib/zip-store";
 import {
   itemsToLines,
   pagesToBlocks,
-  blocksToDocxBlob,
   blocksToPlainText,
+  layoutPagesToDocxBlob,
+  extractGraphics,
 } from "@/lib/pdf-to-word";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 import PdfFirstPagePreview from "@/components/tools/PdfFirstPagePreview";
@@ -46,26 +47,62 @@ export default function PdfToWordTool() {
       const pdf = await pdfjs.getDocument({ data }).promise;
 
       const pagesLines = [];
+      const layoutPages = [];
       for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
         const page = await pdf.getPage(pageNumber);
+        const viewport = page.getViewport({ scale: 1 });
         const textContent = await page.getTextContent();
         // Loading the operator list resolves the page fonts, whose
-        // bold/italic flags the text items alone do not carry.
-        await page.getOperatorList();
+        // bold/italic flags the text items alone do not carry, and
+        // gives us the placed images/vector rules for the layout.
+        const operatorList = await page.getOperatorList();
         const fontFlags = {};
         for (const item of textContent.items) {
           if (!item.fontName || fontFlags[item.fontName]) continue;
           try {
             const font = page.commonObjs.get(item.fontName);
+            const fontName = (font?.name || "").toLowerCase();
             fontFlags[item.fontName] = {
               bold: Boolean(font?.bold || font?.black),
               italic: Boolean(font?.italic),
+              family: /times|serif|roman|georgia|garamond/.test(fontName)
+                ? "Times New Roman"
+                : /courier|mono/.test(fontName)
+                  ? "Courier New"
+                  : "Calibri",
             };
           } catch {
             fontFlags[item.fontName] = { bold: false, italic: false };
           }
         }
-        pagesLines.push(itemsToLines(textContent.items, fontFlags));
+        const lines = itemsToLines(textContent.items, fontFlags);
+        pagesLines.push(lines);
+        const getImage = (name) =>
+          new Promise((resolve) => {
+            try {
+              page.objs.get(name, (img) => resolve(img || null));
+            } catch {
+              try {
+                page.commonObjs.get(name, (img) => resolve(img || null));
+              } catch {
+                resolve(null);
+              }
+            }
+          });
+        const graphics = await extractGraphics(
+          operatorList,
+          pdfjs.OPS,
+          viewport.width,
+          viewport.height,
+          getImage
+        );
+        layoutPages.push({
+          width: viewport.width,
+          height: viewport.height,
+          lines,
+          images: graphics.images,
+          shapes: graphics.shapes,
+        });
         setProgress(Math.round((pageNumber / pdf.numPages) * 100));
       }
 
@@ -81,14 +118,27 @@ export default function PdfToWordTool() {
       }
 
       setResult({
-        blob: blocksToDocxBlob(blocks),
+        blob: layoutPagesToDocxBlob(layoutPages),
+        layoutPreview: layoutPages[0]
+          ? {
+              width: layoutPages[0].width,
+              height: layoutPages[0].height,
+              lines: layoutPages[0].lines,
+              images: layoutPages[0].images.map((image) => ({
+                ...image,
+                url: URL.createObjectURL(
+                  new Blob([image.png], { type: "image/png" })
+                ),
+              })),
+            }
+          : null,
         preview: plainText.slice(0, 1200),
         pages: pdf.numPages,
         paragraphs: blocks.filter((block) => block.style !== "PageBreak").length,
         words: wordCount,
       });
       setSuccessMessage(
-        `Converted ${pdf.numPages} ${pdf.numPages === 1 ? "page" : "pages"} into an editable Word document. Headings and bold text are kept; complex tables and multi-column layouts are simplified into reading-order paragraphs.`
+        `Converted ${pdf.numPages} ${pdf.numPages === 1 ? "page" : "pages"} into an editable Word document that keeps the page layout — text stays editable in place, and stamps, images and lines are carried over where they were.`
       );
     } catch (error) {
       console.error(error);
@@ -239,14 +289,62 @@ export default function PdfToWordTool() {
                 />
               </div>
             </div>
-          ) : result ? (
+          ) : result?.layoutPreview ? (
             <div className="rounded-xl border border-line bg-app p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-                Preview of extracted text
+                Word layout preview — page 1
               </p>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink">
-                {result.preview}
-                {result.preview.length >= 1200 ? "…" : ""}
+              <div
+                className="relative mx-auto mt-3 w-full max-w-xl overflow-hidden rounded-md border border-line bg-white text-black shadow-sm"
+                style={{
+                  aspectRatio: `${result.layoutPreview.width} / ${result.layoutPreview.height}`,
+                  containerType: "inline-size",
+                }}
+              >
+                {result.layoutPreview.images.map((image, index) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={index}
+                    src={image.url}
+                    alt=""
+                    className="absolute"
+                    style={{
+                      left: `${(image.x / result.layoutPreview.width) * 100}%`,
+                      top: `${(image.top / result.layoutPreview.height) * 100}%`,
+                      width: `${(image.width / result.layoutPreview.width) * 100}%`,
+                      height: `${(image.height / result.layoutPreview.height) * 100}%`,
+                    }}
+                  />
+                ))}
+                {result.layoutPreview.lines.map((line, index) => (
+                  <span
+                    key={index}
+                    className="absolute whitespace-nowrap leading-none"
+                    style={{
+                      left: `${(line.x / result.layoutPreview.width) * 100}%`,
+                      top: `${((result.layoutPreview.height - line.y - line.size * 0.92) / result.layoutPreview.height) * 100}%`,
+                      fontSize: `${(line.size / result.layoutPreview.width) * 100}cqw`,
+                    }}
+                  >
+                    {line.runs.map((run, runIndex) => (
+                      <span
+                        key={runIndex}
+                        style={{
+                          fontWeight: run.bold ? 700 : 400,
+                          fontStyle: run.italic ? "italic" : "normal",
+                          fontFamily: run.font || undefined,
+                        }}
+                      >
+                        {run.text}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-ink-muted">
+                Text is editable in Word and stays in place; stamps and
+                images are carried over. Very complex tables may still
+                shift slightly.
               </p>
             </div>
           ) : null}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   Clock, ArrowRight, PenLine, Signature, ShieldCheck, Combine, Scissors,
   LayoutGrid, RotateCw, Stamp, ImagePlus, FileImage, ListOrdered,
-  Minimize2, Crop, Images, FileText, FileCode2, LockOpen, LockKeyhole, BookOpen,
+  Minimize2, Crop, Images, FileText, FileCode2, LockOpen, LockKeyhole, EyeOff, FileUp, Trash2, BookOpen,
 } from "lucide-react";
 
 const BLOG_CATEGORIES = [
@@ -35,6 +35,9 @@ const TOOL_COVERS = {
   "pdf-to-markdown": { icon: FileCode2, gradient: "linear-gradient(135deg,#475569,#334155 55%,#0f172a)" },
   "unlock-pdf": { icon: LockOpen, gradient: "linear-gradient(135deg,#facc15,#eab308 55%,#a16207)" },
   "protect-pdf": { icon: LockKeyhole, gradient: "linear-gradient(135deg,#f43f5e,#be123c 55%,#4c0519)" },
+  "redact-pdf": { icon: EyeOff, gradient: "linear-gradient(135deg,#404040,#171717 55%,#000000)" },
+  "word-to-pdf": { icon: FileUp, gradient: "linear-gradient(135deg,#0ea5e9,#0284c7 55%,#0c4a6e)" },
+  "delete-pdf-pages": { icon: Trash2, gradient: "linear-gradient(135deg,#ef4444,#dc2626 55%,#7f1d1d)" },
 };
 const DEFAULT_COVER = { icon: BookOpen, gradient: "linear-gradient(135deg,#f97316,#ea580c 55%,#7c2d12)" };
 const PRIVACY_COVER = { icon: ShieldCheck, gradient: "linear-gradient(135deg,#0f766e,#115e59 55%,#042f2e)" };

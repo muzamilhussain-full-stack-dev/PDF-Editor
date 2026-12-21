@@ -64,7 +64,7 @@ const HOME_FAQS = [
 const HOW_IT_WORKS = [
   {
     title: "Choose a tool",
-    text: "Pick from our free tools — edit, merge, split, sign, compress, crop, unlock, protect, convert and more. No account needed.",
+    text: "Pick from our free tools — edit, merge, split, sign, compress, crop, unlock, protect, redact, convert and more. No account needed.",
   },
   {
     title: "Add your file",

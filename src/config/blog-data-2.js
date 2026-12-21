@@ -1294,4 +1294,253 @@ export const BLOG_POSTS_PART_2 = [
       },
     ],
   },
+  {
+    slug: "how-to-redact-pdf-online-free",
+    title: "How to Redact a PDF Online Free (Black Out Sensitive Text)",
+    seoTitle: "Redact PDF Free — Step-by-Step Guide",
+    metaDescription:
+      "Learn how to redact a PDF online free — black out account numbers, addresses and other sensitive text and remove them permanently, in your browser with no uploads.",
+    targetKeyword: "redact pdf online free",
+    secondaryKeywords: [
+      "black out text in pdf",
+      "remove sensitive information from pdf",
+      "pdf redaction tool no upload",
+      "redact pdf private no sign up",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-21",
+    readTime: "3 min read",
+    excerpt:
+      "Black out account numbers, addresses and private details before you share a PDF — removed permanently in your browser, never uploaded.",
+    relatedToolSlug: "redact-pdf",
+    sections: [
+      {
+        heading: "Why Redaction Is More Than a Black Box",
+        paragraphs: [
+          "Bank statements, payslips, contracts and ID scans are full of details you may not want to share: account numbers, home addresses, salary figures, signatures. The instinct is to draw a black rectangle over them — but in a normal PDF editor that only covers the words visually. The text underneath is still in the file, and anyone can select it, copy it, or delete the rectangle to read what you meant to hide. News stories about failed redactions usually trace back to exactly this mistake.",
+          "Real redaction removes the covered content from the file itself. The Redact PDF tool does this by flattening every page to a high-resolution image with your boxes painted in, then rebuilding the PDF from those images. The covered text, hidden layers and original metadata do not exist in the output, so there is nothing left to uncover.",
+        ],
+        bullets: [
+          "Black out account numbers on statements before sharing them.",
+          "Remove addresses and ID numbers from scanned documents.",
+          "Hide salary or pricing details in contracts sent to third parties.",
+        ],
+        tip: "Never redact by drawing a shape over text in a regular editor — the words remain selectable underneath. Flattening is what makes redaction safe.",
+      },
+      {
+        heading: "Step-by-Step: Redacting in Your Browser",
+        paragraphs: [
+          "Open the Redact PDF tool and drop your file into the upload area, or click to select it. Every page renders locally in your browser — the unredacted original, the most sensitive version of the document, is never uploaded to a server.",
+          "Drag on any page to draw a box over each detail you want to remove. Drag a box to move it, tap it to select and delete it, and use undo or clear-all in the sidebar if you make a mistake. Black is the standard redaction colour, with grey and white available if you prefer. When every page is covered, download the redacted PDF — your original file is never altered.",
+        ],
+        bullets: [
+          "Step 1: Select or drop the PDF you want to redact.",
+          "Step 2: Drag boxes over every sensitive detail, on every page.",
+          "Step 3: Download the redacted PDF and check it before sharing.",
+        ],
+        tip: "Cover a little more than the text itself — generous boxes catch stray digits, descenders and partial characters at the edges.",
+      },
+      {
+        heading: "Check the Result Before You Share It",
+        paragraphs: [
+          "Because pages are flattened to images, text in the redacted PDF is no longer selectable or searchable. That is the honest trade-off of guaranteed removal, and it is also your verification test: open the downloaded file, try to select text where you redacted, and confirm nothing can be copied. Then read every page once more, including headers, footers and repeated details such as account numbers printed on each page of a statement.",
+          "If the PDF is password protected, remove the password first with the Unlock PDF tool, redact the unlocked copy, and add a password back with Protect PDF if the recipient should still need one to open it. And keep your unredacted original somewhere private — the redacted copy is the only version that should ever be shared.",
+        ],
+        bullets: [
+          "Try selecting redacted areas — nothing should be selectable.",
+          "Check headers, footers and every page for repeated details.",
+          "Share only the redacted copy; keep the original private.",
+        ],
+        tip: "Redaction only removes what your boxes cover. A detail you miss stays fully visible, so the final page-by-page check matters.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is redacting a PDF free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up, no email required and no page limits.",
+      },
+      {
+        question: "Is the blacked-out text really gone?",
+        answer:
+          "Yes. Pages are flattened to images with the boxes painted in, so the covered text and original metadata are not in the output file at all — nothing can be selected, searched or uncovered.",
+      },
+      {
+        question: "Is my PDF uploaded?",
+        answer:
+          "No. Redaction runs entirely in your browser, so your unredacted document never leaves your device.",
+      },
+      {
+        question: "Why can I no longer select text in the redacted PDF?",
+        answer:
+          "Flattening turns every page into an image, which guarantees removal but means remaining text is not selectable or searchable either. Keep the original for your own records.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-convert-word-to-pdf-free",
+    title: "How to Convert Word to PDF Free (DOCX to PDF, No Upload)",
+    seoTitle: "Word to PDF Free — Step-by-Step Guide",
+    metaDescription:
+      "Convert Word DOCX to PDF free in your browser — headings, lists, tables and images kept, no watermark, no sign-up and no uploads. A4 or Letter.",
+    targetKeyword: "word to pdf converter free",
+    secondaryKeywords: [
+      "docx to pdf online no upload",
+      "convert word document to pdf free",
+      "word to pdf no watermark",
+      "private docx to pdf converter",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-21",
+    readTime: "3 min read",
+    excerpt:
+      "Turn a CV, assignment or report into a PDF that looks the same everywhere — converted in your browser, never uploaded.",
+    relatedToolSlug: "word-to-pdf",
+    sections: [
+      {
+        heading: "Why Send a PDF Instead of a Word File?",
+        paragraphs: [
+          "A Word document can look different on every computer: fonts substitute, lines wrap in new places, and a tidy one-page CV spills onto a second page. A PDF fixes the layout exactly as you made it, which is why employers, universities and clients so often ask for one. Converting DOCX to PDF before you send is the simplest way to control what the other person sees.",
+          "Most online converters ask you to upload your document to their server. For a CV with your phone number, a contract, or a private letter, that is worth avoiding. The Word to PDF tool converts entirely in your browser, so the document never leaves your device.",
+        ],
+        bullets: [
+          "CVs and resumes that must keep their layout.",
+          "Assignments and reports submitted as fixed PDFs.",
+          "Contracts and letters that should not be edited.",
+        ],
+        tip: "The PDF keeps your document's own page size and margins, so an A4 document stays A4 and a Letter document stays Letter — nothing shifts.",
+      },
+      {
+        heading: "Step-by-Step: Converting in Your Browser",
+        paragraphs: [
+          "Open the Word to PDF tool and drop your .docx file into the upload area, or click to select it. The document is read locally and a preview appears in the dashboard, with page count and word count in the sidebar.",
+          "Check the page preview and download the PDF. The format does not change: columns, text boxes, headers and footers, coloured headings, shaded tables and embedded images stay exactly where they are in Word. Your original Word file is never altered.",
+        ],
+        bullets: [
+          "Step 1: Select or drop your .docx file.",
+          "Step 2: Check each page in the preview — layout kept as-is.",
+          "Step 3: Download the watermark-free PDF.",
+        ],
+        tip: "Older .doc files are not read directly — open one in Word or Google Docs, save it as .docx, then convert it here.",
+      },
+      {
+        heading: "What to Check Before You Send It",
+        paragraphs: [
+          "Letters, CVs, essays, reports with tables and photos, and complex documents with columns, text boxes and headers all convert with their layout intact. The one thing to watch is fonts: if a font used in the document is not on your device, the closest matching font is substituted, which can nudge line breaks slightly.",
+          "Open the downloaded PDF once and scan each page: headings in place, tables readable, images present, nothing cut off at the edges. If a page needs fixing, adjust the Word file and convert again — it takes seconds and costs nothing.",
+        ],
+        bullets: [
+          "Check headings, tables and images survived the conversion.",
+          "Confirm fonts look right, especially unusual brand fonts.",
+          "Keep the editable .docx; send only the PDF.",
+        ],
+        tip: "Need the reverse later? The PDF to Word tool converts a PDF back into an editable Word document, also without uploading.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is converting Word to PDF free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up, no email required and no page limits.",
+      },
+      {
+        question: "Is my document uploaded?",
+        answer:
+          "No. Conversion runs entirely in your browser, so your Word document never leaves your device.",
+      },
+      {
+        question: "Does it keep tables and images?",
+        answer:
+          "Yes — and the format does not change. Columns, text boxes, headers and footers, coloured headings, shaded tables and images stay exactly in place, at your document's own page size. Only a font missing from your device is substituted with the closest match.",
+      },
+      {
+        question: "Can I convert .doc files?",
+        answer:
+          "Save the file as .docx first (Word and Google Docs both do this), then convert it here.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-delete-pages-from-pdf-free",
+    title: "How to Delete Pages from a PDF Free (Remove Pages Online)",
+    seoTitle: "Delete PDF Pages Free — Step-by-Step Guide",
+    metaDescription:
+      "Delete pages from a PDF free in your browser — tap the pages to remove, download the rest. No watermark, no sign-up and no uploads.",
+    targetKeyword: "delete pages from pdf free",
+    secondaryKeywords: [
+      "remove pages from pdf online",
+      "delete pdf pages no upload",
+      "remove blank pages from pdf",
+      "pdf page remover free",
+    ],
+    category: "Guides",
+    publishedAt: "2026-12-21",
+    readTime: "3 min read",
+    excerpt:
+      "Blank pages, old cover sheets, appendices for someone else — tap the pages to remove and download a clean PDF, without uploading.",
+    relatedToolSlug: "delete-pdf-pages",
+    sections: [
+      {
+        heading: "When You Need Pages Gone",
+        paragraphs: [
+          "PDFs collect extra pages easily: a scanner adds a blank sheet, an export includes a cover page, a merged bundle carries an appendix meant for a different reader. Sending those pages along looks careless at best and leaks information at worst. Deleting pages before you share is a thirty-second fix.",
+          "The visual way is safest. Instead of typing page numbers from memory and hoping, you see every page as a card, tap the ones to remove, and watch them turn red before anything is downloaded.",
+        ],
+        bullets: [
+          "Remove blank or duplicate pages from scans.",
+          "Drop cover sheets and appendices before sharing.",
+          "Trim a file down to fit an upload size limit.",
+        ],
+        tip: "Deleting pages is not redaction — if a page contains sensitive details you must hide within a kept page, use the Redact PDF tool instead.",
+      },
+      {
+        heading: "Step-by-Step: Removing Pages in Your Browser",
+        paragraphs: [
+          "Open the Delete PDF Pages tool and drop your file into the upload area. Every page renders as a card in the dashboard, entirely on your device — nothing is uploaded to a server.",
+          "Tap each page you want to remove; marked pages turn red with a 'Will be deleted' label, and the sidebar counts how many are marked and how many will remain. Tap again to keep a page. When the selection looks right, download the trimmed PDF. Your original file is never altered.",
+        ],
+        bullets: [
+          "Step 1: Select or drop the PDF.",
+          "Step 2: Tap the page cards you want to delete.",
+          "Step 3: Download the PDF with only the kept pages.",
+        ],
+        tip: "You cannot delete every page — keep at least one. The tool warns you if your selection would leave an empty document.",
+      },
+      {
+        heading: "After You Download",
+        paragraphs: [
+          "Open the new PDF and flip through it once: the right pages gone, the order unchanged, nothing else touched. Page content, quality and text are copied exactly — only the removed pages are missing.",
+          "If the PDF is password protected, remove the password first with the Unlock PDF tool, delete the pages, and add protection back with Protect PDF if needed. To keep only a few pages instead of deleting many, Split PDF extracts a range in one step.",
+        ],
+        bullets: [
+          "Verify the kept pages and their order in the download.",
+          "Keep the original file in case you need the removed pages later.",
+          "Use Split PDF when extracting a few pages is faster than deleting many.",
+        ],
+        tip: "Deleting pages also shrinks the file — handy when an upload form rejects your PDF for being too large.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is deleting PDF pages free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up, no email required and no page limits.",
+      },
+      {
+        question: "Is my PDF uploaded?",
+        answer:
+          "No. Pages are rendered and removed entirely in your browser, so your document never leaves your device.",
+      },
+      {
+        question: "Can I remove several pages at once?",
+        answer:
+          "Yes. Tap every page card you want gone, check the count in the sidebar, and delete them all in one download.",
+      },
+      {
+        question: "Does deleting pages change the remaining pages?",
+        answer:
+          "No. Kept pages are copied exactly — same content, quality and order. Only the marked pages are missing.",
+      },
+    ],
+  },
 ];

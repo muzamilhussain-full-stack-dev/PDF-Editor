@@ -76,6 +76,18 @@ const ProtectPdfTool = dynamic(
   () => import("@/components/tools/ProtectPdfTool"),
   { loading: ToolLoading }
 );
+const RedactPdfTool = dynamic(
+  () => import("@/components/tools/RedactPdfTool"),
+  { loading: ToolLoading }
+);
+const WordToPdfTool = dynamic(
+  () => import("@/components/tools/WordToPdfTool"),
+  { loading: ToolLoading }
+);
+const DeletePdfPagesTool = dynamic(
+  () => import("@/components/tools/DeletePdfPagesTool"),
+  { loading: ToolLoading }
+);
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -115,6 +127,12 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <UnlockPdfTool />;
     case "protect-pdf":
       return <ProtectPdfTool />;
+    case "redact-pdf":
+      return <RedactPdfTool />;
+    case "word-to-pdf":
+      return <WordToPdfTool />;
+    case "delete-pdf-pages":
+      return <DeletePdfPagesTool />;
     default:
       return null;
   }

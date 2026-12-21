@@ -17,6 +17,9 @@ import {
   FileCode2,
   LockOpen,
   LockKeyhole,
+  EyeOff,
+  FileUp,
+  Trash2,
   FileText,
 } from "lucide-react";
 
@@ -39,6 +42,9 @@ const ICON_MAP = {
   FileCode2,
   LockOpen,
   LockKeyhole,
+  EyeOff,
+  FileUp,
+  Trash2,
 };
 
 /** Saturated solid identity tile per tool — white icon, recognisable colour. */
@@ -61,6 +67,9 @@ export const TOOL_ACCENT_CLASSES = {
   "pdf-to-markdown": "bg-green-600 text-white shadow-lg shadow-green-600/40",
   "unlock-pdf": "bg-yellow-500 text-white shadow-lg shadow-yellow-500/40",
   "protect-pdf": "bg-zinc-700 text-white shadow-lg shadow-zinc-700/40",
+  "redact-pdf": "bg-neutral-800 text-white shadow-lg shadow-neutral-800/40",
+  "word-to-pdf": "bg-sky-600 text-white shadow-lg shadow-sky-600/40",
+  "delete-pdf-pages": "bg-red-600 text-white shadow-lg shadow-red-600/40",
 };
 
 /** Soft tinted card background per tool, for homepage/related cards. */
@@ -83,6 +92,9 @@ export const TOOL_TINT_CLASSES = {
   "pdf-to-markdown": "bg-green-50 hover:border-green-300 dark:bg-green-500/10 dark:hover:border-green-400/50",
   "unlock-pdf": "bg-yellow-50 hover:border-yellow-300 dark:bg-yellow-500/10 dark:hover:border-yellow-400/50",
   "protect-pdf": "bg-zinc-100 hover:border-zinc-400 dark:bg-zinc-500/10 dark:hover:border-zinc-400/50",
+  "redact-pdf": "bg-neutral-100 hover:border-neutral-400 dark:bg-neutral-500/10 dark:hover:border-neutral-400/50",
+  "word-to-pdf": "bg-sky-50 hover:border-sky-300 dark:bg-sky-500/10 dark:hover:border-sky-400/50",
+  "delete-pdf-pages": "bg-red-50 hover:border-red-300 dark:bg-red-500/10 dark:hover:border-red-400/50",
 };
 
 export function toolTintClass(slug) {

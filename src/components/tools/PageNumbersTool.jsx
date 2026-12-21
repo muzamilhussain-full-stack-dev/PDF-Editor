@@ -43,6 +43,7 @@ export default function PageNumbersTool() {
   const [position, setPosition] = useState("bottom-center");
   const [format, setFormat] = useState("number");
   const [startAt, setStartAt] = useState(1);
+  const [startFromPage, setStartFromPage] = useState(1);
   const [fontSize, setFontSize] = useState(11);
   const [skipFirstPage, setSkipFirstPage] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -67,6 +68,7 @@ export default function PageNumbersTool() {
       const data = new Uint8Array(await pdfFile.arrayBuffer());
       const pdf = await pdfjs.getDocument({ data }).promise;
       setPageCount(pdf.numPages);
+      setStartFromPage(1);
 
       const page = await pdf.getPage(1);
       const viewport = page.getViewport({ scale: 1.2 });
@@ -108,6 +110,17 @@ export default function PageNumbersTool() {
     loadFile(picked);
   };
 
+  // First PDF page (0-based) that receives a number. "Start from page"
+  // supersedes skip-first when it points further into the document.
+  const firstNumberedIndex = Math.max(
+    Math.min(startFromPage, Math.max(pageCount, 1)) - 1,
+    skipFirstPage ? 1 : 0
+  );
+  const numberedCount = Math.max(pageCount - firstNumberedIndex, 0);
+  // For "1 / 10" style, the total is the last number shown, so it stays
+  // consistent when early pages are unnumbered or numbering starts above 1.
+  const lastNumber = startAt + Math.max(numberedCount - 1, 0);
+
   const applyNumbers = async () => {
     if (!file) return;
     setErrorMessage("");
@@ -121,10 +134,15 @@ export default function PageNumbersTool() {
       const pages = pdf.getPages();
       const margin = 36;
 
+      const firstIdx = Math.max(
+        Math.min(startFromPage, pages.length) - 1,
+        skipFirstPage ? 1 : 0
+      );
+      const total = startAt + Math.max(pages.length - firstIdx - 1, 0);
       pages.forEach((page, index) => {
-        if (skipFirstPage && index === 0) return;
-        const number = startAt + index - (skipFirstPage ? 1 : 0);
-        const label = formatLabel(format, number, pages.length);
+        if (index < firstIdx) return;
+        const number = startAt + index - firstIdx;
+        const label = formatLabel(format, number, total);
         const textWidth = font.widthOfTextAtSize(label, fontSize);
         const { width, height } = page.getSize();
         const [vertical, horizontal] = position.split("-");
@@ -150,8 +168,9 @@ export default function PageNumbersTool() {
         .replace(/\.pdf$/i, "")
         .replace(/[^\w-]+/g, "-");
       downloadPdfBytes(output, `${baseName}-numbered.pdf`);
+      const numbered = pages.length - firstIdx;
       setSuccessMessage(
-        `Page numbers added to ${pages.length} ${pages.length === 1 ? "page" : "pages"} — your numbered PDF has downloaded.`
+        `Page numbers added to ${numbered} of ${pages.length} ${pages.length === 1 ? "page" : "pages"} — your numbered PDF has downloaded.`
       );
     } catch (error) {
       console.error(error);
@@ -174,11 +193,6 @@ export default function PageNumbersTool() {
     setSuccessMessage("");
   };
 
-  const previewLabel = formatLabel(
-    format,
-    skipFirstPage ? startAt : startAt,
-    Math.max(pageCount, 1)
-  );
   const overlayPositionClass = {
     "top-left": "left-4 top-3",
     "top-center": "left-1/2 top-3 -translate-x-1/2",
@@ -292,6 +306,18 @@ export default function PageNumbersTool() {
               </div>
 
               <div className="dp-fs-prop">
+                <label htmlFor="pn-from-page" className="dp-fs-prop-label">Start Numbering From Page</label>
+                <input id="pn-from-page" type="number" min="1" max={Math.max(pageCount, 1)} value={startFromPage}
+                  onChange={(e) => setStartFromPage(Math.max(1, Math.min(Math.max(pageCount, 1), Number(e.target.value) || 1)))}
+                  className="w-full rounded-lg border border-line bg-app px-3 py-2.5 text-sm font-medium text-ink" />
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                  Pages before this get no number. For example, choose 3 and
+                  page 3 of your PDF gets the first number ({startAt}), while
+                  pages 1–2 stay blank.
+                </p>
+              </div>
+
+              <div className="dp-fs-prop">
                 <div className="flex items-center justify-between gap-2">
                   <label htmlFor="pn-font" className="dp-fs-prop-label">Font Size</label>
                   <span className="text-xs font-bold text-ink">{fontSize}pt</span>
@@ -328,16 +354,16 @@ export default function PageNumbersTool() {
             ) : null}
             <PdfFirstPagePreview file={file} label="Live preview">
               {(idx) => (
-                skipFirstPage && idx === 0 ? (
+                idx < firstNumberedIndex ? (
                   <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded bg-neutral-800/80 px-2 py-0.5 text-xs font-medium text-white">
-                    First page skipped
+                    No number on this page
                   </span>
                 ) : (
                   <span
                     className={`absolute rounded bg-white/85 px-1.5 py-0.5 font-medium text-neutral-800 ${overlayPositionClass}`}
                     style={{ fontSize: `${(fontSize / 595) * 100}cqw` }}
                   >
-                    {formatLabel(format, startAt + idx - (skipFirstPage ? 1 : 0), Math.max(pageCount, 1))}
+                    {formatLabel(format, startAt + idx - firstNumberedIndex, lastNumber)}
                   </span>
                 )
               )}

@@ -574,7 +574,7 @@
 .dp-fs-props .dp-workspace-head { position: static; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; padding: 0; }
 .dp-fs-props .dp-workspace-head > div { flex-direction: column; align-items: stretch !important; }
 .dp-fs-props .dp-workspace-head select, .dp-fs-props .dp-workspace-head input:not([type="radio"]):not([type="checkbox"]) { width: 100%; }
-.dp-fs-props .dp-workspace-head button { width: 100%; justify-content: center; }
+.dp-fs-props .dp-workspace-head button:not(.absolute) { width: 100%; justify-content: center; }
 
 /* Sidebar overflow guards (all tools): nothing may spill past the rail */
 .dp-fs-editor { max-width: 100vw; overflow: hidden; }
@@ -625,3 +625,24 @@
 @keyframes dp-page-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .dp-page-enter { animation: dp-page-enter .65s cubic-bezier(.22,.61,.36,1) both; }
 @media (prefers-reduced-motion: reduce) { .dp-page-enter { animation: none; } }
+
+/* Tool workspaces are app surfaces, not documents: touching/scrolling a PDF
+   preview on mobile must never start a text selection or long-press callout.
+   Covers every tool (all render inside .dp-fs-editor) plus dropzones.
+   Form fields stay fully editable/selectable. */
+.dp-fs-editor, .dp-dropzone {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dp-fs-editor img, .dp-fs-editor canvas, .dp-dropzone img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+.dp-fs-editor input, .dp-fs-editor textarea, .dp-fs-editor select,
+.dp-fs-editor [contenteditable="true"], .dp-dropzone input {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}

@@ -21,22 +21,22 @@ const MODE_OPTIONS = [
     label: "Balanced (recommended)",
     detail:
       "Re-encodes pages as optimised images. Best for scanned and photo-heavy PDFs that are too large to email or upload.",
-    scale: 1.7,
-    quality: 0.72,
+    scale: 1.5,
+    quality: 0.68,
   },
   {
     id: "strong",
     label: "Strong — smallest file",
     detail:
       "Lower resolution for strict upload limits. Text stays readable on screen but is softer when printed or zoomed.",
-    scale: 1.25,
-    quality: 0.55,
+    scale: 1.1,
+    quality: 0.5,
   },
   {
     id: "keep-text",
     label: "Keep selectable text",
     detail:
-      "Rebuilds the PDF structure and strips metadata without touching page content. Smaller saving, but text stays selectable and searchable.",
+      "Rebuilds the PDF structure and strips metadata without touching page content. Text stays selectable, but saving is usually small — pick Balanced for a much smaller file.",
     scale: null,
     quality: null,
   },
@@ -47,50 +47,53 @@ export default function CompressPdfTool() {
   const [file, setFile] = useState(null);
   const [mode, setMode] = useState("balanced");
   const [result, setResult] = useState(null); // { bytes, pageCount }
+  const [estimates, setEstimates] = useState(null); // modeId -> { bytes, pageCount }
   const [isDragging, setIsDragging] = useState(false);
   const [isCompressing, setIsCompressing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
+  const [resultNote, setResultNote] = useState("");
 
   const compressFile = useCallback(async (pdfFile, modeId) => {
     const option =
       MODE_OPTIONS.find((item) => item.id === modeId) || MODE_OPTIONS[0];
     setErrorMessage("");
     setResult(null);
+    setResultNote("");
     setIsCompressing(true);
     setProgress(0);
 
     try {
       const sourceBytes = new Uint8Array(await pdfFile.arrayBuffer());
       const { PDFDocument } = await import("pdf-lib");
-      let outputBytes;
-      let pageCount;
 
-      if (option.id === "keep-text") {
+      const keepTextBytes = async () => {
         const pdfDoc = await PDFDocument.load(sourceBytes, {
           ignoreEncryption: false,
         });
-        pageCount = pdfDoc.getPageCount();
+        const pageCount = pdfDoc.getPageCount();
         pdfDoc.setTitle("");
         pdfDoc.setAuthor("");
         pdfDoc.setSubject("");
         pdfDoc.setKeywords([]);
         pdfDoc.setProducer("DocuPulce");
         pdfDoc.setCreator("DocuPulce");
-        outputBytes = await pdfDoc.save({ useObjectStreams: true });
+        const bytes = await pdfDoc.save({ useObjectStreams: true });
         setProgress(100);
-      } else {
+        return { bytes, pageCount };
+      };
+
+      const rasterBytes = async (opt) => {
         const pdfjs = await import("pdfjs-dist");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
         const pdf = await pdfjs.getDocument({ data: sourceBytes.slice(0) })
           .promise;
-        pageCount = pdf.numPages;
+        const pageCount = pdf.numPages;
         const outDoc = await PDFDocument.create();
-
         for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
           const page = await pdf.getPage(pageNumber);
           const baseViewport = page.getViewport({ scale: 1 });
-          const viewport = page.getViewport({ scale: option.scale });
+          const viewport = page.getViewport({ scale: opt.scale });
           const canvas = document.createElement("canvas");
           canvas.width = Math.floor(viewport.width);
           canvas.height = Math.floor(viewport.height);
@@ -98,9 +101,8 @@ export default function CompressPdfTool() {
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           await page.render({ canvasContext: ctx, viewport }).promise;
-
           const blob = await new Promise((resolve) =>
-            canvas.toBlob(resolve, "image/jpeg", option.quality)
+            canvas.toBlob(resolve, "image/jpeg", opt.quality)
           );
           if (!blob) throw new Error("A page could not be compressed.");
           const jpg = await outDoc.embedJpg(
@@ -118,14 +120,50 @@ export default function CompressPdfTool() {
           });
           setProgress(Math.round((pageNumber / pdf.numPages) * 100));
         }
-
         outDoc.setProducer("DocuPulce");
         outDoc.setCreator("DocuPulce");
-        outputBytes = await outDoc.save({ useObjectStreams: true });
+        const bytes = await outDoc.save({ useObjectStreams: true });
         pdf.destroy?.();
-      }
+        return { bytes, pageCount };
+      };
 
-      setResult({ bytes: outputBytes, pageCount });
+      const saving = (bytes) => 1 - bytes.length / pdfFile.size;
+      const clamp = (r) =>
+        r.bytes.length >= pdfFile.size
+          ? { bytes: sourceBytes, pageCount: r.pageCount }
+          : r;
+
+      // Honest upfront sizes: actually prepare every level once, so the
+      // sidebar can tell the user exactly how small each level gets —
+      // and switching levels afterwards is instant.
+      const keepText = clamp(await keepTextBytes());
+      const balanced = clamp(await rasterBytes(MODE_OPTIONS[0]));
+      setProgress(0);
+      const strong = clamp(
+        await rasterBytes(MODE_OPTIONS.find((i) => i.id === "strong"))
+      );
+      const all = { balanced, strong, "keep-text": keepText };
+      setEstimates(all);
+
+      let chosenId = option.id;
+      let note = "";
+      if (chosenId === "balanced" && saving(balanced.bytes) < 0.05 && strong.bytes.length < balanced.bytes.length) {
+        chosenId = "strong";
+        setMode("strong");
+        note =
+          "Balanced barely shrank this file, so we automatically picked Strong to get you a smaller result.";
+      }
+      if (chosenId === "keep-text" && saving(keepText.bytes) < 0.05) {
+        note =
+          "Keep-text mode barely shrinks this file. For a much smaller file, use Balanced below — pages become images, so text will not be selectable.";
+      }
+      const bestBytes = Math.min(...Object.values(all).map((r) => r.bytes.length));
+      if (bestBytes >= pdfFile.size) {
+        note =
+          "This PDF is already at its minimum size — no level could make it smaller. Your download is the original file, unchanged.";
+      }
+      setResult(all[chosenId]);
+      setResultNote(note);
     } catch (error) {
       console.error(error);
       setErrorMessage(
@@ -152,12 +190,25 @@ export default function CompressPdfTool() {
 
   const handleModeChange = (nextMode) => {
     setMode(nextMode);
-    if (file) compressFile(file, nextMode);
+    if (estimates && estimates[nextMode]) {
+      setResult(estimates[nextMode]);
+      setResultNote(
+        nextMode === "keep-text" &&
+          file &&
+          1 - estimates[nextMode].bytes.length / file.size < 0.05
+          ? "Keep-text mode barely shrinks this file. For a much smaller file, use Balanced below — pages become images, so text will not be selectable."
+          : ""
+      );
+    } else if (file) {
+      compressFile(file, nextMode);
+    }
   };
 
   const reset = () => {
     setFile(null);
     setResult(null);
+    setEstimates(null);
+    setResultNote("");
     setErrorMessage("");
     setProgress(0);
   };
@@ -249,6 +300,22 @@ export default function CompressPdfTool() {
               </div>
             </div>
 
+          {estimates && !isCompressing ? (
+            <p className="rounded-xl border border-teal-500/40 bg-teal-500/10 px-4 py-3 text-sm font-semibold text-ink">
+              Your PDF is {formatFileSize(file.size)} — we can reduce it to{" "}
+              {formatFileSize(
+                Math.min(
+                  ...Object.values(estimates).map((r) => r.bytes.length)
+                )
+              )}{" "}
+              minimum. Pick a level below.
+            </p>
+          ) : isCompressing ? (
+            <p className="rounded-xl border border-line bg-app px-4 py-3 text-sm font-semibold text-ink">
+              Your PDF is {formatFileSize(file.size)} — checking how small
+              each level can make it…
+            </p>
+          ) : null}
           <fieldset>
             <legend className="text-sm font-bold text-ink">
               Compression level
@@ -278,6 +345,17 @@ export default function CompressPdfTool() {
                   <span className="mt-2 block text-xs leading-relaxed text-ink-muted">
                     {option.detail}
                   </span>
+                  {estimates && estimates[option.id] ? (
+                    <span className="mt-2 block text-xs font-bold text-teal-700 dark:text-teal-300">
+                      → {formatFileSize(estimates[option.id].bytes.length)}
+                      {file &&
+                      Math.round(
+                        (1 - estimates[option.id].bytes.length / file.size) * 100
+                      ) > 0
+                        ? ` (${Math.round((1 - estimates[option.id].bytes.length / file.size) * 100)}% smaller)`
+                        : " (no smaller)"}
+                    </span>
+                  ) : null}
                 </label>
               ))}
             </div>
@@ -289,6 +367,30 @@ export default function CompressPdfTool() {
               </p>
             ) : null}
           </fieldset>
+            {result && !isCompressing ? (
+              <div className="rounded-xl border border-tea-green-500/40 bg-tea-green-500/10 px-4 py-3">
+                <p className="text-sm font-bold text-tea-green-700 dark:text-tea-green-300">
+                  {savedPercent > 0
+                    ? `Compressed ${formatFileSize(file.size)} → ${formatFileSize(result.bytes.length)} (${savedPercent}% smaller)`
+                    : `Ready: ${formatFileSize(result.bytes.length)}`}
+                </p>
+                {resultNote ? (
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                    {resultNote}
+                  </p>
+                ) : null}
+                {mode === "keep-text" && savedPercent < 5 ? (
+                  <button
+                    type="button"
+                    onClick={() => handleModeChange("balanced")}
+                    className="dp-btn-action mt-3 w-full justify-center"
+                  >
+                    <Minimize2 className="h-4 w-4" aria-hidden="true" />
+                    <span>Compress more (Balanced)</span>
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
@@ -322,7 +424,7 @@ export default function CompressPdfTool() {
             <div className="py-10 text-center">
               <BrandedLoader hideLabel />
               <p className="mt-4 text-sm font-medium text-ink">
-                Compressing… {progress}%
+                Checking how small we can make it… {progress}%
               </p>
               <div className="mx-auto mt-3 h-2 w-full max-w-md overflow-hidden rounded-full bg-app">
                 <div
@@ -331,21 +433,6 @@ export default function CompressPdfTool() {
                 />
               </div>
             </div>
-          ) : result ? (
-            savedPercent > 0 ? (
-              <p className="rounded-lg border border-tea-green-500/40 bg-tea-green-500/10 px-4 py-3 text-sm font-medium text-tea-green-700 dark:text-tea-green-300">
-                Done: {formatFileSize(file.size)} →{" "}
-                {formatFileSize(result.bytes.length)} ({savedPercent}% smaller).
-                Download your compressed PDF from the sidebar.
-              </p>
-            ) : (
-              <p className="rounded-lg border border-tangerine-dream-500/40 bg-tangerine-dream-500/10 px-4 py-3 text-sm font-medium text-tangerine-dream-600 dark:text-tangerine-dream-400">
-                This PDF is already well optimised — the compressed version
-                would be {formatFileSize(result.bytes.length)}, no smaller
-                than the original {formatFileSize(file.size)}. Try a stronger
-                level, or keep your original file.
-              </p>
-            )
           ) : null}
         </div>
 

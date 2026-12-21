@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   description:
     "Free, private browser-based PDF editor and document toolkit. Edit, sign, merge, split, compress, and organize PDF files locally without uploading to any server.",
   author: "DocuPulce Editorial Team",
-  lastUpdated: "2026-12-20",
+  lastUpdated: "2026-12-21",
   // Public support inbox shown on the contact page, footer and legal
   // pages. NEXT_PUBLIC_CONTACT_EMAIL can override it in Netlify.
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@docupulce.dev",

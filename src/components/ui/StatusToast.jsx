@@ -17,7 +17,8 @@ export default function StatusToast({ message, type = "success", onClose }) {
   return createPortal(
     <div
       role="status"
-      className={`fixed left-1/2 top-4 z-[95] flex w-[min(92vw,26rem)] -translate-x-1/2 items-start gap-2.5 rounded-2xl border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur dp-toast-in ${
+      style={{ transform: "translateX(-50%)" }}
+      className={`fixed left-1/2 top-4 z-[95] flex w-[min(92vw,26rem)] items-start gap-2.5 rounded-2xl border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur dp-toast-in ${
         success
           ? "border-tea-green-500/40 bg-tea-green-500/15 text-tea-green-800 dark:text-tea-green-200"
           : "border-tangerine-dream-500/40 bg-tangerine-dream-500/15 text-tangerine-dream-700 dark:text-tangerine-dream-300"

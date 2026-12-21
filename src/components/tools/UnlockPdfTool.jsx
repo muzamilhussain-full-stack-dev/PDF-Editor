@@ -218,7 +218,7 @@ export default function UnlockPdfTool() {
                     onChange={(e) => setPassword(e.target.value)}
                     autoComplete="off"
                     placeholder="PDF password"
-                    className="w-full rounded-lg border border-line bg-app px-3 py-2.5 pr-11 text-sm font-medium text-ink"
+                    className="w-full rounded-lg border border-line bg-app py-2.5 pl-3 pr-12 text-sm font-medium text-ink"
                   />
                   <button
                     type="button"
