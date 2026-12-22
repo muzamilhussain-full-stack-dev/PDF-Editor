@@ -11,6 +11,7 @@ const CATEGORIES = [
   { id: "organize", label: "Organize" },
   { id: "convert", label: "Convert" },
   { id: "protect", label: "Protect" },
+  { id: "video", label: "Video" },
 ];
 
 export default function ToolHubGrid({ tools }) {

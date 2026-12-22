@@ -31,11 +31,28 @@ export default function JsonLd({
         alternateName: "DocuPulce PDF Tools",
         url: SITE_CONFIG.url,
         sameAs: ["https://www.youtube.com/@docupulce", "https://www.instagram.com/docupulce/", "https://www.facebook.com/docupulce"],
+        email: SITE_CONFIG.contactEmail,
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: SITE_CONFIG.contactEmail,
+          availableLanguage: ["en"],
+        },
         logo: {
           "@type": "ImageObject",
           url: `${SITE_CONFIG.url}/logo.svg`,
         },
       },
+    });
+    graph.push({
+      "@type": "Organization",
+      "@id": `${SITE_CONFIG.url}/#organization`,
+      name: SITE_CONFIG.name,
+      alternateName: ["DocuPulce PDF Tools", "docupulce.dev"],
+      url: SITE_CONFIG.url,
+      email: SITE_CONFIG.contactEmail,
+      sameAs: ["https://www.youtube.com/@docupulce", "https://www.instagram.com/docupulce/", "https://www.facebook.com/docupulce"],
+      logo: { "@type": "ImageObject", url: `${SITE_CONFIG.url}/logo.svg` },
     });
   }
 

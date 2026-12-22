@@ -17,6 +17,10 @@ function brandedTitle(title) {
  * Per-page Open Graph + Twitter metadata so pages do not inherit the
  * homepage og:url/title from the root layout.
  */
+export function languageAlternates(path) {
+  return { languages: { en: path, "x-default": path } };
+}
+
 export function socialMetadata({ title, description, url, type = "website", extraOpenGraph = {} }) {
   const socialTitle = brandedTitle(title);
   return {

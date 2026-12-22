@@ -18,6 +18,7 @@ export const metadata = {
   // brand suffix is included here exactly once via `absolute`.
   title: { absolute: `${HOME_TITLE} | DocuPulce` },
   description: HOME_DESCRIPTION,
+  keywords: ["free pdf editor","free pdf tools online","pdf merger","merge pdf online free","compress pdf online","pdf to word converter","compress video online free","private pdf tools no upload"],
   alternates: {
     canonical: "/",
   },

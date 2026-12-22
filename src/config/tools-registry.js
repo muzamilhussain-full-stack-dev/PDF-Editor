@@ -169,7 +169,7 @@ export const TOOLS_REGISTRY = [
       "Extract one chapter from an ebook or manual",
       "Pull out a single signed page to share on its own",
     ],
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-22",
     howToSteps: [
       {
         title: "Load Your Source PDF",
@@ -307,7 +307,7 @@ export const TOOLS_REGISTRY = [
       "Remove blank or duplicate pages one by one",
       "Duplicate a cover sheet or checklist page",
     ],
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-22",
     howToSteps: [
       {
         title: "Load PDF Thumbnails",
@@ -376,7 +376,7 @@ export const TOOLS_REGISTRY = [
       "Fix an upside-down page in a mixed document",
       "Make every page of a scan face the same way up",
     ],
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-22",
     howToSteps: [
       {
         title: "Open Your Scanned PDF",
@@ -445,7 +445,7 @@ export const TOOLS_REGISTRY = [
       "Stamp unfinished proposals DRAFT",
       "Label invoices PAID or protect a portfolio with your name",
     ],
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-22",
     howToSteps: [
       {
         title: "Choose Your PDF Document",
@@ -790,7 +790,7 @@ export const TOOLS_REGISTRY = [
       "Trim wide white margins so text reads larger on a phone or e-reader",
       "Crop exported slides or reports to the content area before sharing",
     ],
-    lastModified: "2026-12-15",
+    lastModified: "2026-12-22",
     howToSteps: [
       {
         title: "Select Your PDF",
@@ -997,7 +997,7 @@ export const TOOLS_REGISTRY = [
       "Reuse text from an old report or assignment in a new document",
       "Turn a PDF resume or letter into an editable Word file",
     ],
-    lastModified: "2026-12-18",
+    lastModified: "2026-12-22",
     howToSteps: [
       {
         title: "Select Your PDF",
@@ -1140,7 +1140,7 @@ export const TOOLS_REGISTRY = [
       "Archive a protected contract so it opens without a password later",
       "Remove printing or copying restrictions from a PDF you own",
     ],
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-22",
     howToSteps: [
       {
         title: "Select Your Protected PDF",
@@ -1510,7 +1510,7 @@ export const TOOLS_REGISTRY = [
       "unlock protected video",
       "password protect mp4 no upload",
     ],
-    category: "protect",
+    category: "video",
     isAi: false,
     iconName: "Clapperboard",
     guideSlug: "how-to-protect-video-with-password",
@@ -1572,5 +1572,85 @@ export const TOOLS_REGISTRY = [
       },
     ],
     relatedSlugs: ["protect-pdf", "unlock-pdf", "redact-pdf"],
+  },
+  {
+    slug: "compress-video",
+    title: "Compress Video",
+    h1: "Compress Video Online Free — Reduce Video Size Privately",
+    shortDescription:
+      "Shrink a video for WhatsApp, email or uploads — free, no watermark, and never uploaded.",
+    seoTitle: "Compress Video Online Free — Reduce Video Size",
+    metaDescription:
+      "Compress video online free to reduce file size for WhatsApp and email. No watermark, no sign-up and no uploads — compression runs in your browser.",
+    primaryKeyword: "compress video online free",
+    secondaryKeywords: [
+      "video compressor online free",
+      "reduce video size online",
+      "compress video for whatsapp",
+      "compress video for email",
+      "make video smaller without uploading",
+    ],
+    category: "video",
+    isAi: false,
+    iconName: "Shrink",
+    guideSlug: "how-to-compress-video-online-free",
+    longDescription:
+      "A video that is too large for WhatsApp, email or an upload form is a daily headache — and most online video compressors make you upload your private recording to their server first. This free video compressor works differently: it shrinks your video right in your browser, so the file never leaves your device. Pick WhatsApp / Smallest for the tiniest file, Balanced for 720p with good quality, or High Quality to keep the original resolution at a lower bitrate. You see the original size, duration and resolution up front, an estimated output size for each level, and the exact before-and-after size with the percentage saved before you download. The result is an MP4 that plays everywhere, with no watermark and no sign-up.",
+    useCases: [
+      "Shrink a video to send on WhatsApp or attach to an email",
+      "Reduce a screen recording below an upload size limit",
+      "Make phone videos smaller before backing them up or sharing",
+    ],
+    lastModified: "2026-12-22",
+    howToSteps: [
+      {
+        title: "Select Your Video",
+        detail:
+          "Drop or choose your video (MP4, MOV, WebM, MKV and similar). It previews locally in your browser with its size, duration and resolution — nothing is uploaded.",
+      },
+      {
+        title: "Choose a Compression Level",
+        detail:
+          "WhatsApp / Smallest gives the tiniest 480p file, Balanced keeps 720p quality, and High Quality keeps the original resolution. Each level shows an estimated output size.",
+      },
+      {
+        title: "Compress and Download",
+        detail:
+          "Press Compress Video and watch the progress bar. Preview the result, check the exact size saved, then download your compressed MP4.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the video compressor really free?",
+        answer:
+          "Yes — completely free, with no watermark, no sign-up and no daily limits. The compressed MP4 is yours to use anywhere.",
+      },
+      {
+        question: "Are my videos uploaded to a server?",
+        answer:
+          "No. Compression runs entirely in your browser. The first time you compress, your browser downloads the free compression engine (about 30 MB) once — your video itself is never uploaded anywhere.",
+      },
+      {
+        question: "How much smaller will my video get?",
+        answer:
+          "It depends on the original. Camera and screen recordings often shrink by 50-90% on the WhatsApp and Balanced levels, while a video that is already heavily compressed may barely change. The tool shows an estimate up front and the exact before-and-after size before you download — and if the result would not be smaller, it tells you your original is already optimised instead of giving you a bigger file.",
+      },
+      {
+        question: "Which level should I choose for WhatsApp or email?",
+        answer:
+          "Choose WhatsApp / Smallest. It converts to 480p with a low bitrate, which keeps everyday clips small enough to send while staying clear on a phone screen. Balanced (720p) suits sharing where quality matters more.",
+      },
+      {
+        question: "What formats can I compress, and what do I get back?",
+        answer:
+          "MP4, MOV, WebM, MKV and similar video files are accepted. You always download an MP4 (H.264 video with AAC audio), which plays on phones, WhatsApp, email clients and every common player.",
+      },
+      {
+        question: "How large a video can I compress?",
+        answer:
+          "Compression happens in your browser's memory, so everyday clips work well. For very large videos (250 MB and above) it may be slow or fail, especially on a phone — a desktop browser and the WhatsApp level work best, and you should keep the tab open while it compresses.",
+      },
+    ],
+    relatedSlugs: ["protect-video", "compress-pdf", "pdf-to-jpg"],
   },
 ];

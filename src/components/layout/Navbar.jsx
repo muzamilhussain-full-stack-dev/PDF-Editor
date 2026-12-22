@@ -28,6 +28,7 @@ const TOOL_CATEGORIES = [
   { id: "organize", label: "Organize" },
   { id: "convert", label: "Convert" },
   { id: "protect", label: "Protect" },
+  { id: "video", label: "Video" },
 ];
 
 function toolsInCategory(id) {
@@ -107,9 +108,9 @@ export default function Navbar() {
             </button>
 
             {toolsOpen && (
-              <div className="absolute left-1/2 top-full z-50 w-[56rem] max-w-[94vw] -translate-x-1/2 pt-2">
+              <div className="absolute left-1/2 top-full z-50 w-[64rem] max-w-[94vw] -translate-x-1/2 pt-2">
                 <div className="rounded-2xl border border-line bg-card p-4 shadow-[0_24px_60px_-24px_rgba(15,30,58,0.45)]">
-                  <div className="grid grid-cols-4 gap-4">
+                  <div className="grid grid-cols-5 gap-4">
                     {TOOL_CATEGORIES.map((category) => (
                       <div key={category.id}>
                         <p className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-ink-muted">

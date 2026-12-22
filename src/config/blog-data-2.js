@@ -363,7 +363,7 @@ export const BLOG_POSTS_PART_2 = [
     title: "PDF vs. PDF/A: Which Document Format Should You Use in 2026?",
     seoTitle: "PDF vs. PDF/A: Which Format Should You Use?",
     metaDescription:
-      "Compare standard PDF vs. archival PDF/A formats. Learn when to use standard PDFs for editing and sharing, and when PDF/A is required for long-term archiving.",
+      "Compare standard PDF vs archival PDF/A. Learn when to use standard PDFs for editing and sharing, and when PDF/A is needed for long-term archiving.",
     targetKeyword: "pdf vs pdfa which format to use",
     secondaryKeywords: [
       "difference between pdf and pdf a",
@@ -1050,7 +1050,7 @@ export const BLOG_POSTS_PART_2 = [
     title: "How to Convert PDF to Markdown Online Free (No Uploads)",
     seoTitle: "PDF to Markdown Free — Step-by-Step Guide",
     metaDescription:
-      "Learn how to convert PDF to Markdown online free — clean .md with headings, bold text and lists kept for notes, GitHub and AI chats, with no uploads or sign-up.",
+      "Convert PDF to Markdown online free — clean .md with headings, bold text and lists for notes, GitHub and AI chats. No uploads or sign-up.",
     targetKeyword: "pdf to markdown converter",
     secondaryKeywords: [
       "convert pdf to markdown online free",
@@ -1133,7 +1133,7 @@ export const BLOG_POSTS_PART_2 = [
     title: "How to Unlock a PDF Online Free (Remove Its Password)",
     seoTitle: "Unlock PDF Free — Step-by-Step Guide",
     metaDescription:
-      "Learn how to unlock a PDF online free — remove the password from a PDF you own using the password you already know, in your browser with no uploads or sign-up.",
+      "Unlock a PDF online free — remove the password from a PDF you own with the password you know, in your browser. No uploads or sign-up.",
     targetKeyword: "unlock pdf online free",
     secondaryKeywords: [
       "remove pdf password online",
@@ -1299,7 +1299,7 @@ export const BLOG_POSTS_PART_2 = [
     title: "How to Redact a PDF Online Free (Black Out Sensitive Text)",
     seoTitle: "Redact PDF Free — Step-by-Step Guide",
     metaDescription:
-      "Learn how to redact a PDF online free — black out account numbers, addresses and other sensitive text and remove them permanently, in your browser with no uploads.",
+      "Redact a PDF online free — black out account numbers, addresses and sensitive text and remove them permanently, in your browser. No uploads.",
     targetKeyword: "redact pdf online free",
     secondaryKeywords: [
       "black out text in pdf",
@@ -1623,6 +1623,89 @@ export const BLOG_POSTS_PART_2 = [
         question: "Does locking reduce video quality?",
         answer:
           "No. The file bytes are encrypted as-is and restored exactly on unlock, with no re-encoding.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-compress-video-online-free",
+    title: "How to Compress a Video Online Free (Reduce Video Size for WhatsApp & Email)",
+    seoTitle: "Compress Video Online Free — Step-by-Step Guide",
+    metaDescription:
+      "Reduce video size free in your browser for WhatsApp and email — no watermark, no sign-up and no uploads. Pick a level, compress, download the MP4.",
+    targetKeyword: "compress video online free",
+    secondaryKeywords: [
+      "reduce video size online",
+      "compress video for whatsapp",
+      "video compressor no upload",
+      "make video smaller for email",
+    ],
+    category: "Tutorials",
+    publishedAt: "2026-12-22",
+    readTime: "3 min read",
+    excerpt:
+      "Too large for WhatsApp or email? Shrink the video right in your browser — no upload, no watermark, and you see the exact size saved before downloading.",
+    relatedToolSlug: "compress-video",
+    sections: [
+      {
+        heading: "Why Compress in the Browser Instead of Uploading",
+        paragraphs: [
+          "Most online video compressors work by uploading your video to their server, compressing it there, and letting you download the result. That is slow on a weak connection, and it means a private family recording or a client draft sits on a stranger's computer.",
+          "The DocuPulce video compressor runs entirely in your browser instead. Your video never leaves your device: you pick a compression level, watch the progress bar, preview the result and download a smaller MP4. The only download is the free compression engine itself, fetched once by your browser the first time you compress.",
+        ],
+        bullets: [
+          "No upload wait — compression starts immediately on your device.",
+          "Private recordings stay private; nothing is sent to a server.",
+          "No watermark, no sign-up and no daily limits.",
+        ],
+        tip: "Keep the original video until you have checked the compressed copy. Compression removes data permanently, so the smaller file cannot be turned back into the original quality.",
+      },
+      {
+        heading: "Compress the Video",
+        paragraphs: [
+          "Open the Compress Video tool and drop your video in — MP4, MOV, WebM, MKV and similar formats work. The video previews in the dashboard with its size, duration and resolution, so you can confirm it is the right file before you start.",
+          "Choose a level in the sidebar. WhatsApp / Smallest converts to 480p for the tiniest file, Balanced keeps 720p with good quality, and High Quality keeps the original resolution at a lower bitrate. Each level shows an estimated output size. Press Compress Video, keep the tab open while the progress bar runs, then preview the result and download your MP4 — the exact before-and-after size and percentage saved are shown before you download.",
+        ],
+        bullets: [
+          "WhatsApp or email: choose WhatsApp / Smallest (480p).",
+          "Sharing where quality matters: choose Balanced (720p).",
+          "Already small or already compressed: the tool tells you instead of giving you a bigger file.",
+        ],
+        tip: "Very large videos (250 MB and above) compress best in a desktop browser. On a phone they may be slow or run out of memory — the WhatsApp level is the lightest option.",
+      },
+      {
+        heading: "Get the Best Result",
+        paragraphs: [
+          "How much a video shrinks depends on how it was recorded. Camera and screen recordings are usually stored at a high bitrate, so they often shrink by half or more with no visible difference on a phone screen. A video that WhatsApp or another app already compressed has little left to give, and the tool will say it is already optimised rather than hand back a larger file.",
+          "The output is always an MP4 with H.264 video and AAC audio, which plays on phones, in WhatsApp, in email clients and in every common player. If the compressed video needs to stay private, lock it with a password using Protect Video before you send it.",
+        ],
+        bullets: [
+          "Compare the preview before downloading — check faces and text stay readable.",
+          "Need it even smaller? Compress the original again with the WhatsApp level, not the already-compressed copy.",
+          "For documents instead of videos, Compress PDF does the same job for PDF files.",
+        ],
+        tip: "Resolution is the biggest size lever: dropping from 1080p to 720p or 480p shrinks a video far more than bitrate tweaks alone, and on a phone screen the difference is hard to see.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is compressing a video here really free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up and no uploads. Compression runs in your browser and the MP4 is yours to use anywhere.",
+      },
+      {
+        question: "Will compressing ruin my video quality?",
+        answer:
+          "Balanced and High Quality keep quality close to the original for normal viewing. WhatsApp / Smallest trades some sharpness for the smallest file, which still looks clear on a phone. Preview the result before downloading and keep your original either way.",
+      },
+      {
+        question: "Why did my video barely get smaller?",
+        answer:
+          "It was probably already compressed — for example by WhatsApp or a social app. In that case the tool tells you the original is already optimised instead of giving you a larger file.",
+      },
+      {
+        question: "How large a video can I compress?",
+        answer:
+          "Everyday clips work well in the browser. For videos of 250 MB and above, use a desktop browser and the WhatsApp level, and keep the tab open while it works.",
       },
     ],
   },

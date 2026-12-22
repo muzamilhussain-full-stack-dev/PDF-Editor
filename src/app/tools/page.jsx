@@ -13,6 +13,7 @@ const TOOLS_DESCRIPTION =
 export const metadata = {
   title: TOOLS_TITLE,
   description: TOOLS_DESCRIPTION,
+  keywords: ["free pdf tools online","pdf editor","pdf merger","pdf converter","compress pdf","compress video online","no upload pdf tools"],
   alternates: {
     canonical: "/tools",
   },

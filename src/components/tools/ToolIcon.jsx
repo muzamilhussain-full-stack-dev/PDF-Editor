@@ -21,6 +21,7 @@ import {
   FileUp,
   Trash2,
   Clapperboard,
+  Shrink,
   FileText,
 } from "lucide-react";
 
@@ -47,6 +48,7 @@ const ICON_MAP = {
   FileUp,
   Trash2,
   Clapperboard,
+  Shrink,
 };
 
 /** Saturated solid identity tile per tool — white icon, recognisable colour. */
@@ -73,6 +75,7 @@ export const TOOL_ACCENT_CLASSES = {
   "word-to-pdf": "bg-sky-600 text-white shadow-lg shadow-sky-600/40",
   "delete-pdf-pages": "bg-red-600 text-white shadow-lg shadow-red-600/40",
   "protect-video": "bg-purple-600 text-white shadow-lg shadow-purple-600/40",
+  "compress-video": "bg-orange-600 text-white shadow-lg shadow-orange-600/40",
 };
 
 /** Soft tinted card background per tool, for homepage/related cards. */
@@ -99,6 +102,7 @@ export const TOOL_TINT_CLASSES = {
   "word-to-pdf": "bg-sky-50 hover:border-sky-300 dark:bg-sky-500/10 dark:hover:border-sky-400/50",
   "delete-pdf-pages": "bg-red-50 hover:border-red-300 dark:bg-red-500/10 dark:hover:border-red-400/50",
   "protect-video": "bg-purple-50 hover:border-purple-300 dark:bg-purple-500/10 dark:hover:border-purple-400/50",
+  "compress-video": "bg-orange-50 hover:border-orange-300 dark:bg-orange-500/10 dark:hover:border-orange-400/50",
 };
 
 export function toolTintClass(slug) {

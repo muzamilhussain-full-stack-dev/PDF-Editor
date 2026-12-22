@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FileText } from "lucide-react";
+import Link from "next/link";
+import { FileText, Lock } from "lucide-react";
 import { renderPdfPageCanvases } from "@/lib/pdf-helpers";
 
 const MAX_PAGES = 60;
@@ -16,11 +17,13 @@ export default function PdfFirstPagePreview({ file = null, bytes = null, label =
   const [pages, setPages] = useState(null);
   const [totalPages, setTotalPages] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [locked, setLocked] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     setPages(null);
     setFailed(false);
+    setLocked(false);
     (async () => {
       const data = bytes ?? (file ? new Uint8Array(await file.arrayBuffer()) : null);
       if (!data) return;
@@ -30,11 +33,40 @@ export default function PdfFirstPagePreview({ file = null, bytes = null, label =
       setPages(
         rendered.slice(0, MAX_PAGES).map((r) => r.canvas.toDataURL("image/jpeg", 0.82))
       );
-    })().catch(() => { if (!cancelled) setFailed(true); });
+    })().catch((err) => {
+      if (cancelled) return;
+      // pdf.js cannot render a password-protected PDF without the
+      // password — say so plainly instead of "preview unavailable".
+      if (err?.name === "PasswordException" || /password/i.test(err?.message || "")) {
+        setLocked(true);
+      } else {
+        setFailed(true);
+      }
+    });
     return () => { cancelled = true; };
   }, [file, bytes]);
 
   if (!pages) {
+    if (locked) {
+      return (
+        <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-3 px-6 text-center text-ink-muted">
+          <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+            <Lock className="h-9 w-9" aria-hidden="true" />
+          </span>
+          <p className="text-base font-semibold text-ink">This PDF is password protected</p>
+          <p className="max-w-sm text-sm leading-relaxed">
+            Its pages cannot be previewed here while it is locked. Remove
+            the password first, then bring the unlocked copy back to this tool.
+          </p>
+          <Link
+            href="/tools/unlock-pdf"
+            className="text-sm font-bold text-ink underline underline-offset-2"
+          >
+            Open Unlock PDF
+          </Link>
+        </div>
+      );
+    }
     return (
       <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-3 text-ink-muted">
         <FileText className="h-14 w-14 opacity-50" aria-hidden="true" />

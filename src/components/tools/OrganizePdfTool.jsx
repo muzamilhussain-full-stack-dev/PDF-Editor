@@ -83,7 +83,9 @@ export default function OrganizePdfTool() {
       );
     } catch (err) {
       console.error("Failed to render PDF pages:", err);
-      setErrorMessage("Could not load this PDF file.");
+      setErrorMessage(
+        "Could not load this PDF. If it is password protected, remove the password first with Unlock PDF."
+      );
     } finally {
       setIsLoading(false);
     }

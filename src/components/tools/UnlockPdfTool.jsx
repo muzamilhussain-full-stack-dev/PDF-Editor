@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   FileText,
   RotateCcw,
+  Lock,
   LockOpen,
   Eye,
   EyeOff,
@@ -26,7 +27,7 @@ export default function UnlockPdfTool() {
   const [isEncrypted, setIsEncrypted] = useState(null);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [result, setResult] = useState(null); // { blob, pageCount }
+  const [result, setResult] = useState(null); // { blob, bytes, pageCount }
   const [isDragging, setIsDragging] = useState(false);
   const [isWorking, setIsWorking] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -279,7 +280,26 @@ export default function UnlockPdfTool() {
             </div>
           </div>)}>
 <div className="dp-workspace space-y-6">
-          <PdfFirstPagePreview file={file} />
+          {result ? (
+            /* Preview the unlocked copy — pdf.js cannot render the
+               original encrypted file without the password. */
+            <PdfFirstPagePreview bytes={result.bytes} label="Unlocked PDF pages" />
+          ) : isEncrypted ? (
+            <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-3 px-6 text-center text-ink-muted">
+              <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+                <Lock className="h-9 w-9" aria-hidden="true" />
+              </span>
+              <p className="text-base font-semibold text-ink">
+                This PDF is locked
+              </p>
+              <p className="max-w-sm text-sm leading-relaxed">
+                Enter the password to preview and unlock this PDF. The
+                pages appear here as soon as it is unlocked.
+              </p>
+            </div>
+          ) : isEncrypted === false ? (
+            <PdfFirstPagePreview file={file} />
+          ) : null}
           
 
 

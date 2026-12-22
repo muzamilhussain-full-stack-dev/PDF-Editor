@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   Clock, ArrowRight, PenLine, Signature, ShieldCheck, Combine, Scissors,
   LayoutGrid, RotateCw, Stamp, ImagePlus, FileImage, ListOrdered,
-  Minimize2, Crop, Images, FileText, FileCode2, LockOpen, LockKeyhole, EyeOff, FileUp, Trash2, Clapperboard, BookOpen,
+  Minimize2, Crop, Images, FileText, FileCode2, LockOpen, LockKeyhole, EyeOff, FileUp, Trash2, Clapperboard, Shrink, BookOpen,
 } from "lucide-react";
 
 const BLOG_CATEGORIES = [
@@ -39,6 +39,7 @@ const TOOL_COVERS = {
   "word-to-pdf": { icon: FileUp, gradient: "linear-gradient(135deg,#0ea5e9,#0284c7 55%,#0c4a6e)" },
   "delete-pdf-pages": { icon: Trash2, gradient: "linear-gradient(135deg,#ef4444,#dc2626 55%,#7f1d1d)" },
   "protect-video": { icon: Clapperboard, gradient: "linear-gradient(135deg,#a855f7,#9333ea 55%,#581c87)" },
+  "compress-video": { icon: Shrink, gradient: "linear-gradient(135deg,#fb923c,#ea580c 55%,#7c2d12)" },
 };
 const DEFAULT_COVER = { icon: BookOpen, gradient: "linear-gradient(135deg,#f97316,#ea580c 55%,#7c2d12)" };
 const PRIVACY_COVER = { icon: ShieldCheck, gradient: "linear-gradient(135deg,#0f766e,#115e59 55%,#042f2e)" };

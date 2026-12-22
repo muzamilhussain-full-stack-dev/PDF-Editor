@@ -14,12 +14,77 @@ import {
 import { formatFileSize } from "@/lib/pdf-helpers";
 import { downloadBlob } from "@/lib/zip-store";
 import {
-  itemsToLines,
+  analyzeTextItems,
+  fontInfoFromName,
+  extractTextColors,
+  assignTextColors,
+  detectTables,
+  findCropRegions,
   pagesToBlocks,
   blocksToPlainText,
   layoutPagesToDocxBlob,
   extractGraphics,
 } from "@/lib/pdf-to-word";
+
+/**
+ * Crop regions of the rendered page (stamp lettering, signatures) as
+ * PNG images anchored at the same place. Near-white pixels become
+ * transparent when the crop border is mostly white, so the stamp
+ * blends into the Word page instead of sitting in a white box.
+ */
+async function cropPageRegions(page, regions) {
+  if (!regions.length) return [];
+  const scale = 3;
+  const viewport = page.getViewport({ scale });
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(viewport.width);
+  canvas.height = Math.ceil(viewport.height);
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  await page.render({ canvasContext: context, viewport }).promise;
+  const images = [];
+  for (const region of regions) {
+    const sx = Math.max(0, Math.floor(region.x * scale));
+    const sy = Math.max(0, Math.floor(region.top * scale));
+    const sw = Math.min(canvas.width - sx, Math.ceil(region.width * scale));
+    const sh = Math.min(canvas.height - sy, Math.ceil(region.height * scale));
+    if (sw < 4 || sh < 4) continue;
+    const crop = document.createElement("canvas");
+    crop.width = sw;
+    crop.height = sh;
+    const cropContext = crop.getContext("2d");
+    cropContext.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+    try {
+      const imageData = cropContext.getImageData(0, 0, sw, sh);
+      const data = imageData.data;
+      let borderWhite = 0;
+      let borderTotal = 0;
+      const sample = (x, y) => {
+        const i = (y * sw + x) * 4;
+        borderTotal += 1;
+        if (data[i] > 242 && data[i + 1] > 242 && data[i + 2] > 242) borderWhite += 1;
+      };
+      for (let x = 0; x < sw; x += 4) { sample(x, 0); sample(x, sh - 1); }
+      for (let y = 0; y < sh; y += 4) { sample(0, y); sample(sw - 1, y); }
+      if (borderTotal && borderWhite / borderTotal > 0.7) {
+        for (let i = 0; i < data.length; i += 4) {
+          const min = Math.min(data[i], data[i + 1], data[i + 2]);
+          if (min > 242) data[i + 3] = 0;
+          else if (min > 215) data[i + 3] = Math.round(((242 - min) / 27) * 255);
+        }
+        cropContext.putImageData(imageData, 0, 0);
+      }
+    } catch { /* keep opaque crop */ }
+    const blob = await new Promise((resolve) => crop.toBlob(resolve, "image/png"));
+    if (!blob) continue;
+    images.push({
+      x: region.x, top: region.top, width: region.width, height: region.height,
+      png: new Uint8Array(await blob.arrayBuffer()),
+    });
+  }
+  return images;
+}
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 import PdfFirstPagePreview from "@/components/tools/PdfFirstPagePreview";
 
@@ -59,23 +124,21 @@ export default function PdfToWordTool() {
         const fontFlags = {};
         for (const item of textContent.items) {
           if (!item.fontName || fontFlags[item.fontName]) continue;
+          let font = null;
           try {
-            const font = page.commonObjs.get(item.fontName);
-            const fontName = (font?.name || "").toLowerCase();
-            fontFlags[item.fontName] = {
-              bold: Boolean(font?.bold || font?.black),
-              italic: Boolean(font?.italic),
-              family: /times|serif|roman|georgia|garamond/.test(fontName)
-                ? "Times New Roman"
-                : /courier|mono/.test(fontName)
-                  ? "Courier New"
-                  : "Calibri",
-            };
-          } catch {
-            fontFlags[item.fontName] = { bold: false, italic: false };
-          }
+            font = page.commonObjs.get(item.fontName);
+          } catch { /* fall through to name/style parsing */ }
+          fontFlags[item.fontName] = fontInfoFromName(
+            font?.name || "",
+            textContent.styles?.[item.fontName]?.fontFamily || "",
+            font
+          );
         }
-        const lines = itemsToLines(textContent.items, fontFlags);
+        // Text colour lives in the operator list, not the text items.
+        assignTextColors(textContent.items, extractTextColors(operatorList, pdfjs.OPS));
+        const { lines, rotated } = analyzeTextItems(
+          textContent.items, fontFlags, viewport.height
+        );
         pagesLines.push(lines);
         const getImage = (name) =>
           new Promise((resolve) => {
@@ -96,12 +159,21 @@ export default function PdfToWordTool() {
           viewport.height,
           getImage
         );
+        const pageSize = { width: viewport.width, height: viewport.height };
+        // Real Word tables from the border grid; stamp/signature
+        // regions cropped from the rendered page as images.
+        const tableResult = detectTables(lines, graphics.shapes, pageSize);
+        const cropResult = findCropRegions(
+          rotated, graphics.curves, tableResult.lines, pageSize
+        );
+        const cropImages = await cropPageRegions(page, cropResult.regions);
         layoutPages.push({
           width: viewport.width,
           height: viewport.height,
-          lines,
-          images: graphics.images,
-          shapes: graphics.shapes,
+          lines: cropResult.lines,
+          tables: tableResult.tables,
+          images: [...graphics.images, ...cropImages],
+          shapes: tableResult.shapes,
         });
         setProgress(Math.round((pageNumber / pdf.numPages) * 100));
       }
@@ -124,6 +196,8 @@ export default function PdfToWordTool() {
               width: layoutPages[0].width,
               height: layoutPages[0].height,
               lines: layoutPages[0].lines,
+              tables: layoutPages[0].tables,
+              shapes: layoutPages[0].shapes,
               images: layoutPages[0].images.map((image) => ({
                 ...image,
                 url: URL.createObjectURL(
@@ -138,7 +212,7 @@ export default function PdfToWordTool() {
         words: wordCount,
       });
       setSuccessMessage(
-        `Converted ${pdf.numPages} ${pdf.numPages === 1 ? "page" : "pages"} into an editable Word document that keeps the page layout — text stays editable in place, and stamps, images and lines are carried over where they were.`
+        `Converted ${pdf.numPages} ${pdf.numPages === 1 ? "page" : "pages"} into an editable Word document that keeps the page layout — text stays editable in place with its font, bold and colour, tables stay tables, and stamps, signatures, images and lines are carried over where they were.`
       );
     } catch (error) {
       console.error(error);
@@ -316,6 +390,79 @@ export default function PdfToWordTool() {
                     }}
                   />
                 ))}
+                {(result.layoutPreview.shapes || []).map((shape, index) => (
+                  <span
+                    key={`shape-${index}`}
+                    className="absolute"
+                    style={{
+                      left: `${(shape.x / result.layoutPreview.width) * 100}%`,
+                      top: `${(shape.top / result.layoutPreview.height) * 100}%`,
+                      width: `${(shape.width / result.layoutPreview.width) * 100}%`,
+                      height: `${(shape.height / result.layoutPreview.height) * 100}%`,
+                      backgroundColor: shape.kind === "rect-outline"
+                        ? "transparent"
+                        : `rgb(${shape.color.join(",")})`,
+                      border: shape.kind === "rect-outline"
+                        ? `1px solid rgb(${shape.color.join(",")})`
+                        : undefined,
+                      boxSizing: "border-box",
+                    }}
+                  />
+                ))}
+                {(result.layoutPreview.tables || []).map((table, tableIndex) => (
+                  <span
+                    key={`table-${tableIndex}`}
+                    className="absolute grid"
+                    style={{
+                      left: `${(table.x / result.layoutPreview.width) * 100}%`,
+                      top: `${(table.top / result.layoutPreview.height) * 100}%`,
+                      width: `${(table.width / result.layoutPreview.width) * 100}%`,
+                      height: `${(table.height / result.layoutPreview.height) * 100}%`,
+                      gridTemplateColumns: table.colWidths.map((w) => `${w}fr`).join(" "),
+                      gridTemplateRows: table.rowHeights.map((h) => `${h}fr`).join(" "),
+                      border: `1px solid rgb(${(table.borderColor || [0, 0, 0]).join(",")})`,
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    {table.cells.flatMap((row, r) =>
+                      row.map((cell, c) => (
+                        <span
+                          key={`${r}-${c}`}
+                          className="overflow-hidden"
+                          style={{
+                            borderRight: c < row.length - 1 ? `1px solid rgb(${(table.borderColor || [0, 0, 0]).join(",")})` : undefined,
+                            borderBottom: r < table.cells.length - 1 ? `1px solid rgb(${(table.borderColor || [0, 0, 0]).join(",")})` : undefined,
+                            backgroundColor: cell.shading ? `rgb(${cell.shading.join(",")})` : undefined,
+                            padding: "0.4cqw 0.8cqw",
+                            boxSizing: "border-box",
+                          }}
+                        >
+                          {cell.lines.map((line, lineIndex) => (
+                            <span
+                              key={lineIndex}
+                              className="block whitespace-nowrap leading-tight"
+                              style={{ fontSize: `${(line.size / result.layoutPreview.width) * 100}cqw` }}
+                            >
+                              {line.runs.map((run, runIndex) => (
+                                <span
+                                  key={runIndex}
+                                  style={{
+                                    fontWeight: run.bold ? 700 : 400,
+                                    fontStyle: run.italic ? "italic" : "normal",
+                                    fontFamily: run.font || "Calibri",
+                                    color: run.color ? `rgb(${run.color.join(",")})` : undefined,
+                                  }}
+                                >
+                                  {run.text}
+                                </span>
+                              ))}
+                            </span>
+                          ))}
+                        </span>
+                      ))
+                    )}
+                  </span>
+                ))}
                 {result.layoutPreview.lines.map((line, index) => (
                   <span
                     key={index}
@@ -332,7 +479,8 @@ export default function PdfToWordTool() {
                         style={{
                           fontWeight: run.bold ? 700 : 400,
                           fontStyle: run.italic ? "italic" : "normal",
-                          fontFamily: run.font || undefined,
+                          fontFamily: run.font || "Calibri",
+                          color: run.color ? `rgb(${run.color.join(",")})` : undefined,
                         }}
                       >
                         {run.text}

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import ToolPageShell from "@/components/layout/ToolPageShell";
 import ToolWorkspaceRouter from "@/components/tools/ToolWorkspaceRouter";
-import { socialMetadata } from "@/lib/seo";
+import { socialMetadata, languageAlternates } from "@/lib/seo";
 
 export function generateStaticParams() {
   return TOOLS_REGISTRY.map((tool) => ({ slug: tool.slug }));
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }) {
     keywords: [tool.primaryKeyword, ...tool.secondaryKeywords],
     alternates: {
       canonical: `/tools/${tool.slug}`,
+      ...languageAlternates(`/tools/${tool.slug}`),
     },
     ...socialMetadata({
       title: tool.seoTitle,

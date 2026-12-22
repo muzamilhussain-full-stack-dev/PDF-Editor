@@ -31,7 +31,9 @@ export async function probePdfEncryption(bytes) {
 /**
  * Remove password protection from a PDF whose password is known.
  * Throws an error with message "Password incorrect" for a wrong password.
- * Returns { blob, pageCount } with the unlocked PDF.
+ * Returns { blob, bytes, pageCount } with the unlocked PDF. The raw bytes
+ * let the tool preview the unlocked pages — the original encrypted file
+ * cannot be rendered by pdf.js without the password.
  */
 export async function unlockPdf(bytes, password) {
   const { PDFDocument } = await loadPdfLib();
@@ -48,6 +50,7 @@ export async function unlockPdf(bytes, password) {
   const outBytes = await unlocked.save();
   return {
     blob: new Blob([outBytes], { type: "application/pdf" }),
+    bytes: outBytes,
     pageCount: unlocked.getPageCount(),
   };
 }

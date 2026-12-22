@@ -15,7 +15,7 @@ import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import { BLOG_POSTS, getBlogPostBySlug } from "@/config/blog-posts";
 import JsonLd from "@/components/seo/JsonLd";
-import { socialMetadata } from "@/lib/seo";
+import { socialMetadata, languageAlternates } from "@/lib/seo";
 
 // Phrases that can be linkified to each tool on first in-body mention.
 const TOOL_LINK_PHRASES = {
@@ -37,6 +37,11 @@ const TOOL_LINK_PHRASES = {
   "pdf-to-markdown": ["PDF to Markdown"],
   "unlock-pdf": ["Unlock PDF"],
   "protect-pdf": ["Protect PDF"],
+  "redact-pdf": ["Redact PDF"],
+  "word-to-pdf": ["Word to PDF"],
+  "delete-pdf-pages": ["Delete PDF Pages", "Delete Pages"],
+  "protect-video": ["Protect Video"],
+  "compress-video": ["Compress Video", "video compressor"],
 };
 
 function escapeRegExp(value) {
@@ -146,6 +151,7 @@ export async function generateMetadata({ params }) {
     keywords: [post.targetKeyword, ...post.secondaryKeywords],
     alternates: {
       canonical: `/blog/${post.slug}`,
+      ...languageAlternates(`/blog/${post.slug}`),
     },
     ...socialMetadata({
       title: post.seoTitle,

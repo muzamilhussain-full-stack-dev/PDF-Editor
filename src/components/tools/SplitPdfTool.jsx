@@ -54,7 +54,9 @@ export default function SplitPdfTool() {
       setRangeInput(count > 1 ? `1-${Math.min(2, count)}` : "1");
     } catch (err) {
       console.error("Failed to load PDF:", err);
-      setErrorMessage("Could not load this PDF file.");
+      setErrorMessage(
+        "Could not load this PDF. If it is password protected, remove the password first with Unlock PDF."
+      );
     } finally {
       setIsLoading(false);
     }

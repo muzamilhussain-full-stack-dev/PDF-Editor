@@ -22,6 +22,13 @@ const nextConfig = {
         permanent: true,
       },
       { source: "/convert", destination: "/tools", permanent: true },
+      { source: "/pdf-editor", destination: "/tools/edit-pdf", permanent: true },
+      { source: "/merge-pdf", destination: "/tools/merge-pdf", permanent: true },
+      { source: "/compress-pdf", destination: "/tools/compress-pdf", permanent: true },
+      { source: "/pdf-to-word", destination: "/tools/pdf-to-word", permanent: true },
+      { source: "/compress-video", destination: "/tools/compress-video", permanent: true },
+      { source: "/guides", destination: "/blog", permanent: true },
+      { source: "/guides/:path*", destination: "/blog/:path*", permanent: true },
       { source: "/convert/:path*", destination: "/tools", permanent: true },
     ];
   },

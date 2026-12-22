@@ -92,6 +92,10 @@ const VideoLockerTool = dynamic(
   () => import("@/components/tools/VideoLockerTool"),
   { loading: ToolLoading }
 );
+const CompressVideoTool = dynamic(
+  () => import("@/components/tools/CompressVideoTool"),
+  { loading: ToolLoading }
+);
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -139,6 +143,8 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <DeletePdfPagesTool />;
     case "protect-video":
       return <VideoLockerTool />;
+    case "compress-video":
+      return <CompressVideoTool />;
     default:
       return null;
   }

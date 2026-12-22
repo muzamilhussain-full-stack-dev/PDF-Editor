@@ -7,6 +7,19 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+# Self-hosted ffmpeg.wasm wrapper for the Compress Video tool (the 31 MB
+# core wasm itself loads from CDN as a blob; single-threaded, so no
+# COOP/COEP headers are needed).
+[[headers]]
+  for = "/ffmpeg/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/ffmpeg-util/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
 [[headers]]
   for = "/*"
   [headers.values]

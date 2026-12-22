@@ -123,7 +123,9 @@ export default function CropPdfTool() {
       setHistory([]);
     } catch (err) {
       console.error("Failed to load PDF for cropping:", err);
-      setErrorMessage("Could not load this PDF file.");
+      setErrorMessage(
+        "Could not load this PDF. If it is password protected, remove the password first with Unlock PDF."
+      );
     } finally {
       setIsLoading(false);
     }
