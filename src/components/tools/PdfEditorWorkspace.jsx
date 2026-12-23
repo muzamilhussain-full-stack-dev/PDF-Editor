@@ -704,7 +704,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
       <div className="dp-fs-topbar">
         <div className="flex min-w-0 items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="DocuPulce" className="h-8 w-8 shrink-0 rounded-lg" />
+          <img src="/logo.svg" alt="DocuPulce logo" className="h-8 w-8 shrink-0 rounded-lg" />
           <span className="hidden font-extrabold tracking-tight text-ink sm:inline">
             Docu<span className="text-brand">Pulce</span>
           </span>

@@ -1709,4 +1709,170 @@ export const BLOG_POSTS_PART_2 = [
       },
     ],
   },
+  {
+    slug: "how-to-convert-pdf-to-excel-free",
+    title: "How to Convert PDF to Excel Free (Extract Tables to XLSX, No Upload)",
+    seoTitle: "Convert PDF to Excel Free — Step-by-Step Guide",
+    metaDescription:
+      "Extract tables from a PDF into an editable Excel XLSX free in your browser — numbers stay numbers. No watermark, no sign-up and no uploads.",
+    targetKeyword: "convert pdf to excel online free",
+    secondaryKeywords: [
+      "pdf to excel converter",
+      "pdf to xlsx",
+      "extract table from pdf",
+      "pdf to excel no upload",
+    ],
+    category: "Tutorials",
+    publishedAt: "2026-12-23",
+    readTime: "3 min read",
+    excerpt:
+      "Statement, invoice or price list locked in a PDF? Extract its tables into an editable Excel spreadsheet right in your browser — no upload, no watermark.",
+    relatedToolSlug: "pdf-to-excel",
+    sections: [
+      {
+        heading: "Why Convert in the Browser Instead of Uploading",
+        paragraphs: [
+          "The PDFs people most want in Excel — bank statements, invoices, salary slips, price lists — are exactly the files you should not upload to a stranger's server. Most online PDF to Excel converters work by uploading your document, extracting the tables there, and letting you download the result.",
+          "The DocuPulce PDF to Excel converter runs entirely in your browser instead. Your PDF never leaves your device: the tables are read from the file's own text layer, rebuilt as editable Excel cells, and downloaded as an .xlsx you can open in Microsoft Excel, Google Sheets or LibreOffice. There is no watermark, no sign-up and no page limit.",
+        ],
+        bullets: [
+          "Private financial documents stay on your device — zero uploads.",
+          "Numbers are kept as real Excel numbers, ready to sum and sort.",
+          "Free with no watermark, sign-up or daily limits.",
+        ],
+        tip: "If the PDF is password protected, remove the password first with Unlock PDF, then convert the unlocked copy — a locked file's tables cannot be read.",
+      },
+      {
+        heading: "Convert the PDF to Excel",
+        paragraphs: [
+          "Open the PDF to Excel tool and drop your PDF in. Each bordered table becomes its own sheet (named by page), with the header row bold and shaded, column widths matched to the PDF, and amounts, percentages and totals written as real numbers with sensible formatting — so SUM and sorting work immediately. Text outside the tables, like titles and notes, is kept on its own sheet instead of being dropped.",
+          "Check the spreadsheet preview in the dashboard before downloading: you can flip between sheets and see exactly what will land in Excel. In the sidebar you can switch to one sheet per page, keep numbers as text instead, or leave out the outside text. Then press Download Excel (.xlsx).",
+        ],
+        bullets: [
+          "Bordered tables: rows, columns and headers are detected from the table grid.",
+          "Codes with leading zeros (007) stay text so IDs are not mangled.",
+          "One sheet per table by default; one sheet per page is one click away.",
+        ],
+        tip: "Need the document as editable text rather than a spreadsheet? PDF to Word keeps the page layout, and PDF to Markdown gives clean text for notes and AI chats.",
+      },
+      {
+        heading: "Borderless Tables and Scanned PDFs — Honest Limits",
+        paragraphs: [
+          "Not every table has ruled borders. When a page has no bordered grid, the converter arranges its text into rows and columns by position and tells you plainly which pages used that fallback. Aligned columns — most statements and invoices — usually land in the right cells, but give those sheets a quick check, especially where a cell's text wraps onto two lines.",
+          "Merged cells in the PDF become separate Excel cells with the text in the cell it was drawn in, so a wide merged heading may need a quick merge in Excel. And a scanned, image-only PDF has no text layer to extract at all — it needs OCR first; until then, PDF to PNG or PDF to JPG can save its pages as images.",
+        ],
+        bullets: [
+          "Fallback sheets are labelled in the preview — check them before relying on totals.",
+          "Merged PDF cells come out unmerged; re-merge in Excel if needed.",
+          "Scanned PDFs need OCR; there is no stored text to extract.",
+        ],
+        tip: "After downloading, spot-check one total against the PDF. If a column of amounts sums correctly, the extraction almost certainly read every row.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is converting PDF to Excel here really free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up and no uploads. Conversion runs in your browser and the .xlsx is yours to use anywhere.",
+      },
+      {
+        question: "Will amounts be numbers I can sum in Excel?",
+        answer:
+          "Yes. Clearly numeric cells — amounts, percentages, totals — are written as real Excel numbers with formatting, so formulas, sorting and charts work straight away.",
+      },
+      {
+        question: "What happens to a table split across two pages?",
+        answer:
+          "Each page's table becomes its own sheet (or its own block in one-sheet-per-page mode), so you can copy the rows together in Excel. Headers repeat as they appear in the PDF.",
+      },
+      {
+        question: "Why did my scanned PDF produce no spreadsheet?",
+        answer:
+          "A scan is a picture of a page, not stored text, so there are no cells to extract. It needs OCR first — the tool tells you plainly instead of handing back an empty file.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-convert-heic-to-jpg-free",
+    title: "How to Convert HEIC to JPG Free (iPhone Photos, No Upload)",
+    seoTitle: "Convert HEIC to JPG Free — Step-by-Step Guide",
+    metaDescription:
+      "Convert iPhone HEIC photos to JPG free in your browser, in bulk with ZIP download. No watermark, no sign-up and no uploads — photos stay private.",
+    targetKeyword: "convert heic to jpg online free",
+    secondaryKeywords: [
+      "heic to jpg converter",
+      "iphone photo to jpg",
+      "heif to jpg converter",
+      "open heic file on windows",
+    ],
+    category: "Tutorials",
+    publishedAt: "2026-12-23",
+    readTime: "3 min read",
+    excerpt:
+      "iPhone photo will not open on Windows or a website? Convert HEIC to JPG in bulk right in your browser — no upload, no watermark, ZIP download.",
+    relatedToolSlug: "heic-to-jpg",
+    sections: [
+      {
+        heading: "Why iPhone Photos Arrive as HEIC Files",
+        paragraphs: [
+          "Since iOS 11, iPhones save photos as HEIC files instead of JPG. HEIC keeps the same quality in about half the space, which is great for phone storage — until you move the photos to a Windows PC, attach one to a job application, or upload it to a website, and it simply will not open.",
+          "You do not need to install anything or upload your personal photos to a stranger's server to fix that. The DocuPulce HEIC to JPG converter runs entirely in your browser: your photos never leave your device, there is no watermark or sign-up, and you can convert a whole batch at once.",
+        ],
+        bullets: [
+          "HEIC is Apple's space-saving photo format; JPG opens everywhere.",
+          "Personal photos stay on your device — zero uploads.",
+          "Convert one photo or a whole batch, then download a single ZIP.",
+        ],
+        tip: "On the iPhone itself you can stop HEIC at the source: Settings, Camera, Formats, then Most Compatible makes new photos save as JPG. Existing photos still need converting.",
+      },
+      {
+        heading: "Convert HEIC to JPG in Your Browser",
+        paragraphs: [
+          "Open the HEIC to JPG tool and drop your .heic or .heif photos in — one or many. Each photo appears as a card. Set the JPG quality in the sidebar (92% keeps full photo quality at a sensible size; lower it for smaller files to email), then press Convert. Every card shows a preview of the finished JPG with its new size and dimensions.",
+          "Download each JPG from its card, or press Download All as ZIP to get the whole batch in one file, keeping the original photo names. If you then need the photos as one document, Image to PDF combines JPGs into a single PDF, and Compress PDF can shrink it for a portal size limit.",
+        ],
+        bullets: [
+          "Full resolution is kept — the JPG is the same size in pixels as the HEIC.",
+          "Original filenames are kept, just with a .jpg ending.",
+          "Quality slider trades file size against detail, like any JPG export.",
+        ],
+        tip: "The first conversion downloads a small converter engine once; after that, converting is instant to start and works even on a slow connection.",
+      },
+      {
+        heading: "Honest Limits: Batch Speed and Live Photos",
+        paragraphs: [
+          "Decoding HEIC in the browser is real work for your device, so a large batch of full-resolution iPhone photos takes a little while — longer on a phone than on a desktop. Convert in smaller batches if a very large set feels slow, and keep the tab open while it works.",
+          "A JPG is a still image, so Live Photo motion, depth data and some camera metadata do not carry over. The photo itself, at full resolution, converts exactly. JPG files are also usually a little larger than the HEIC originals, because HEIC compresses more efficiently — that is normal, not a fault.",
+        ],
+        bullets: [
+          "Large batches: convert in groups on phones for a smoother run.",
+          "Live Photo motion and depth do not survive into JPG.",
+          "JPG slightly larger than HEIC is expected.",
+        ],
+        tip: "Keep your original HEIC files as the master copies — they hold the most quality in the least space — and use the JPGs wherever compatibility matters.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is converting HEIC to JPG here really free?",
+        answer:
+          "Yes, completely free with no watermark, no sign-up and no uploads. Conversion runs in your browser and the JPGs are yours to use anywhere.",
+      },
+      {
+        question: "Can I convert many iPhone photos at once?",
+        answer:
+          "Yes. Add the whole batch, convert in one click, and download everything as a single ZIP with the original filenames kept.",
+      },
+      {
+        question: "Will quality drop when I convert HEIC to JPG?",
+        answer:
+          "At the default 92% quality the JPG keeps full resolution and looks the same as the original. Lower quality settings make smaller files with slightly softer detail.",
+      },
+      {
+        question: "Why is the JPG bigger than the HEIC?",
+        answer:
+          "HEIC is a newer, more efficient format, so the same photo takes less space as HEIC than as JPG. The bigger JPG is the price of opening everywhere.",
+      },
+    ],
+  },
 ];

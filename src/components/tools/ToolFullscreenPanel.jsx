@@ -78,7 +78,7 @@ export default function ToolFullscreenPanel({
       <div className="dp-fs-topbar">
         <div className="flex min-w-0 items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="" className="h-8 w-8 shrink-0" />
+          <img src="/logo.svg" alt="DocuPulce logo" className="h-8 w-8 shrink-0" />
           <div className="min-w-0 leading-tight">
             <p className="truncate text-sm font-extrabold text-ink">{title}</p>
             {subtitle ? (

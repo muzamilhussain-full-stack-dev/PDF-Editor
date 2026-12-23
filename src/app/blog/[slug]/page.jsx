@@ -34,6 +34,7 @@ const TOOL_LINK_PHRASES = {
   "pdf-to-png": ["PDF to PNG"],
   "extract-images-from-pdf": ["Extract Images from PDF", "Extract Images"],
   "pdf-to-word": ["PDF to Word"],
+  "pdf-to-excel": ["PDF to Excel"],
   "pdf-to-markdown": ["PDF to Markdown"],
   "unlock-pdf": ["Unlock PDF"],
   "protect-pdf": ["Protect PDF"],
@@ -42,6 +43,7 @@ const TOOL_LINK_PHRASES = {
   "delete-pdf-pages": ["Delete PDF Pages", "Delete Pages"],
   "protect-video": ["Protect Video"],
   "compress-video": ["Compress Video", "video compressor"],
+  "heic-to-jpg": ["HEIC to JPG", "HEIC converter"],
 };
 
 function escapeRegExp(value) {

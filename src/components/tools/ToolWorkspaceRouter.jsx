@@ -64,6 +64,10 @@ const PdfToWordTool = dynamic(
   () => import("@/components/tools/PdfToWordTool"),
   { loading: ToolLoading }
 );
+const PdfToExcelTool = dynamic(
+  () => import("@/components/tools/PdfToExcelTool"),
+  { loading: ToolLoading }
+);
 const PdfToMarkdownTool = dynamic(
   () => import("@/components/tools/PdfToMarkdownTool"),
   { loading: ToolLoading }
@@ -94,6 +98,10 @@ const VideoLockerTool = dynamic(
 );
 const CompressVideoTool = dynamic(
   () => import("@/components/tools/CompressVideoTool"),
+  { loading: ToolLoading }
+);
+const HeicToJpgTool = dynamic(
+  () => import("@/components/tools/HeicToJpgTool"),
   { loading: ToolLoading }
 );
 
@@ -129,6 +137,8 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <ExtractImagesTool />;
     case "pdf-to-word":
       return <PdfToWordTool />;
+    case "pdf-to-excel":
+      return <PdfToExcelTool />;
     case "pdf-to-markdown":
       return <PdfToMarkdownTool />;
     case "unlock-pdf":
@@ -145,6 +155,8 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <VideoLockerTool />;
     case "compress-video":
       return <CompressVideoTool />;
+    case "heic-to-jpg":
+      return <HeicToJpgTool />;
     default:
       return null;
   }

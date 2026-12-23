@@ -15,6 +15,7 @@ import {
   Images,
   FileType2,
   FileCode2,
+  FileSpreadsheet,
   LockOpen,
   LockKeyhole,
   EyeOff,
@@ -22,6 +23,7 @@ import {
   Trash2,
   Clapperboard,
   Shrink,
+  Camera,
   FileText,
 } from "lucide-react";
 
@@ -42,6 +44,7 @@ const ICON_MAP = {
   Images,
   FileType2,
   FileCode2,
+  FileSpreadsheet,
   LockOpen,
   LockKeyhole,
   EyeOff,
@@ -49,6 +52,7 @@ const ICON_MAP = {
   Trash2,
   Clapperboard,
   Shrink,
+  Camera,
 };
 
 /** Saturated solid identity tile per tool — white icon, recognisable colour. */
@@ -68,6 +72,7 @@ export const TOOL_ACCENT_CLASSES = {
   "pdf-to-png": "bg-pink-600 text-white shadow-lg shadow-pink-600/40",
   "extract-images-from-pdf": "bg-lime-600 text-white shadow-lg shadow-lime-600/40",
   "pdf-to-word": "bg-blue-600 text-white shadow-lg shadow-blue-600/40",
+  "pdf-to-excel": "bg-green-700 text-white shadow-lg shadow-green-700/40",
   "pdf-to-markdown": "bg-green-600 text-white shadow-lg shadow-green-600/40",
   "unlock-pdf": "bg-yellow-500 text-white shadow-lg shadow-yellow-500/40",
   "protect-pdf": "bg-zinc-700 text-white shadow-lg shadow-zinc-700/40",
@@ -76,6 +81,7 @@ export const TOOL_ACCENT_CLASSES = {
   "delete-pdf-pages": "bg-red-600 text-white shadow-lg shadow-red-600/40",
   "protect-video": "bg-purple-600 text-white shadow-lg shadow-purple-600/40",
   "compress-video": "bg-orange-600 text-white shadow-lg shadow-orange-600/40",
+  "heic-to-jpg": "bg-indigo-500 text-white shadow-lg shadow-indigo-500/40",
 };
 
 /** Soft tinted card background per tool, for homepage/related cards. */
@@ -95,6 +101,7 @@ export const TOOL_TINT_CLASSES = {
   "pdf-to-png": "bg-pink-50 hover:border-pink-300 dark:bg-pink-500/10 dark:hover:border-pink-400/50",
   "extract-images-from-pdf": "bg-lime-50 hover:border-lime-300 dark:bg-lime-500/10 dark:hover:border-lime-400/50",
   "pdf-to-word": "bg-blue-50 hover:border-blue-300 dark:bg-blue-500/10 dark:hover:border-blue-400/50",
+  "pdf-to-excel": "bg-green-50 hover:border-green-300 dark:bg-green-500/10 dark:hover:border-green-400/50",
   "pdf-to-markdown": "bg-green-50 hover:border-green-300 dark:bg-green-500/10 dark:hover:border-green-400/50",
   "unlock-pdf": "bg-yellow-50 hover:border-yellow-300 dark:bg-yellow-500/10 dark:hover:border-yellow-400/50",
   "protect-pdf": "bg-zinc-100 hover:border-zinc-400 dark:bg-zinc-500/10 dark:hover:border-zinc-400/50",
@@ -103,6 +110,7 @@ export const TOOL_TINT_CLASSES = {
   "delete-pdf-pages": "bg-red-50 hover:border-red-300 dark:bg-red-500/10 dark:hover:border-red-400/50",
   "protect-video": "bg-purple-50 hover:border-purple-300 dark:bg-purple-500/10 dark:hover:border-purple-400/50",
   "compress-video": "bg-orange-50 hover:border-orange-300 dark:bg-orange-500/10 dark:hover:border-orange-400/50",
+  "heic-to-jpg": "bg-indigo-50 hover:border-indigo-300 dark:bg-indigo-500/10 dark:hover:border-indigo-400/50",
 };
 
 export function toolTintClass(slug) {

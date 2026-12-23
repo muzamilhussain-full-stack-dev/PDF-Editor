@@ -122,7 +122,7 @@ export default function Navbar() {
                               <Link
                                 href={`/tools/${tool.slug}`}
                                 onClick={() => setToolsOpen(false)}
-                                className="flex items-center gap-2 rounded-lg px-2 py-1 text-[13px] font-medium text-ink transition-colors hover:bg-card-hover"
+                                className="flex items-center gap-2 rounded-lg px-2 py-[2px] text-[13px] font-medium text-ink transition-colors hover:bg-card-hover"
                               >
                                 <span
                                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${toolAccentClass(tool.slug)}`}

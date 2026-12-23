@@ -8,7 +8,7 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhm
 
 export default function Icon() {
   return new ImageResponse(
-    <img src={LOGO} width={180} height={180} alt="" />,
+    <img src={LOGO} width={180} height={180} alt="DocuPulce logo" />,
     { ...size }
   );
 }

@@ -380,7 +380,7 @@ export default function PdfToWordTool() {
                   <img
                     key={index}
                     src={image.url}
-                    alt=""
+                    alt={`Image ${index + 1} from your PDF`}
                     className="absolute"
                     style={{
                       left: `${(image.x / result.layoutPreview.width) * 100}%`,
