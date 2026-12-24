@@ -5,6 +5,7 @@ import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import JsonLd from "@/components/seo/JsonLd";
 import ToolIcon, { toolAccentClass, toolTintClass } from "@/components/tools/ToolIcon";
 import { getBlogPostBySlug } from "@/config/blog-posts";
+import FeedbackCta from "@/components/layout/FeedbackCta";
 
 export default function ToolPageShell({ tool, children }) {
   const relatedTools = (tool.relatedSlugs || [])
@@ -227,6 +228,10 @@ export default function ToolPageShell({ tool, children }) {
           ))}
         </div>
       </section>
+
+      <div className="mb-12">
+        <FeedbackCta context={tool.title} />
+      </div>
 
       {guide ? (
         <section aria-label="Related guide" className="mb-12">

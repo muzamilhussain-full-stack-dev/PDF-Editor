@@ -15,6 +15,7 @@ import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import { BLOG_POSTS, getBlogPostBySlug, isTrendingBlog } from "@/config/blog-posts";
 import JsonLd from "@/components/seo/JsonLd";
+import FeedbackCta from "@/components/layout/FeedbackCta";
 import { socialMetadata, languageAlternates } from "@/lib/seo";
 
 // Phrases that can be linkified to each tool on first in-body mention.
@@ -53,8 +54,9 @@ function escapeRegExp(value) {
 }
 
 /**
- * Plan in-body internal links: the first mention of the related tool and
- * the first mention of one other tool mentioned in the article.
+ * Plan in-body internal links: blue links on the first mention of every
+ * relevant tool named in the article (owner likes these), related tool
+ * and Edit PDF first, capped so the text never looks spammy.
  * Returns a Map keyed by block id ("p-<section>-<index>", "b-...", "t-...")
  * with [{ start, end, slug }] sorted by position.
  */
@@ -103,15 +105,22 @@ function planBodyLinks(post) {
     }
   };
 
-  addLink(firstMention(post.relatedToolSlug));
-
+  const priority = [post.relatedToolSlug, "edit-pdf"];
+  let linked = 0;
+  for (const slug of priority) {
+    if (firstMention(slug)) { addLink(firstMention(slug)); linked += 1; }
+  }
   const otherMentions = TOOLS_REGISTRY.filter(
-    (tool) => tool.slug !== post.relatedToolSlug
+    (tool) => !priority.includes(tool.slug)
   )
     .map((tool) => firstMention(tool.slug))
     .filter(Boolean)
     .sort((a, b) => a.blockIndex - b.blockIndex || a.start - b.start);
-  addLink(otherMentions[0]);
+  for (const mention of otherMentions) {
+    if (linked >= 6) break;
+    addLink(mention);
+    linked += 1;
+  }
 
   return plan;
 }
@@ -196,6 +205,16 @@ async function BlogPostContent({ params }) {
     .slice(0, 3)
     .map((entry) => entry.post);
   const bodyLinks = planBodyLinks(post);
+  const editTool = TOOLS_REGISTRY.find((t) => t.slug === "edit-pdf");
+  const mentionedSlugs = [
+    ...new Set([
+      post.relatedToolSlug,
+      ...[...bodyLinks.values()].flat().map((l) => l.slug),
+    ]),
+  ].filter((slug) => slug && slug !== "edit-pdf");
+  const mentionedTools = mentionedSlugs
+    .map((slug) => TOOLS_REGISTRY.find((t) => t.slug === slug))
+    .filter(Boolean);
   const hub = isTrendingBlog(post)
     ? { name: "Blogs", item: "/blogs" }
     : { name: "Guides", item: "/guides" };
@@ -272,6 +291,30 @@ async function BlogPostContent({ params }) {
         </div>
       </header>
 
+      {/* Edit PDF first: editable text is the headline feature, so its
+          mention and link sit high in every blog. Other relevant tools
+          are listed lower down, after the article. */}
+      {isTrendingBlog(post) && editTool && (
+        <div className="mb-8 flex flex-col justify-between gap-3 rounded-2xl border border-tangerine-dream-500/40 bg-tangerine-dream-500/5 p-5 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-tangerine-dream-600 dark:text-tangerine-dream-300">
+              Edit PDF text free
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+              Need to change a word in your PDF? Click any existing text and
+              retype it in place, free here while big editors charge for it.
+            </p>
+          </div>
+          <Link
+            href="/tools/edit-pdf"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover"
+          >
+            <span>Open Edit PDF</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      )}
+
       {/* Table of Contents */}
       <nav
         aria-label="Table of contents"
@@ -294,30 +337,6 @@ async function BlogPostContent({ params }) {
           ))}
         </ol>
       </nav>
-
-      {/* Related tool */}
-      {relatedTool && (
-        <div className="mb-10 flex flex-col justify-between gap-4 rounded-2xl border border-tangerine-dream-500/40 bg-card p-6 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-tangerine-dream-500">
-              Related tool
-            </p>
-            <h2 className="mt-1 text-lg font-bold text-ink">
-              {relatedTool.title}
-            </h2>
-            <p className="mt-1 text-sm text-ink-muted">
-              {relatedTool.shortDescription}
-            </p>
-          </div>
-          <Link
-            href={`/tools/${relatedTool.slug}`}
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover"
-          >
-            <span>Open {relatedTool.title}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-      )}
 
       {/* Article Sections */}
       <div className="space-y-10">
@@ -369,6 +388,48 @@ async function BlogPostContent({ params }) {
         ))}
       </div>
 
+      {/* Relevant tools, lower down: related tool first, then blue links
+          to every other usable tool mentioned in the article. */}
+      {(mentionedTools.length > 0 || relatedTool) && (
+        <section aria-labelledby="tools-mentioned-heading" className="mt-14">
+          <h2 id="tools-mentioned-heading" className="mb-4 text-2xl font-bold tracking-tight text-ink">
+            Tools Mentioned in This Article
+          </h2>
+          {relatedTool && relatedTool.slug !== "edit-pdf" && (
+            <div className="mb-4 flex flex-col justify-between gap-4 rounded-2xl border border-line bg-card p-6 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-pearl-aqua-600 dark:text-pearl-aqua-400">
+                  Related tool
+                </p>
+                <h3 className="mt-1 text-lg font-bold text-ink">{relatedTool.title}</h3>
+                <p className="mt-1 text-sm text-ink-muted">{relatedTool.shortDescription}</p>
+              </div>
+              <Link href={`/tools/${relatedTool.slug}`}
+                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover">
+                <span>Open {relatedTool.title}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          )}
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {mentionedTools.map((tool) => (
+              <li key={tool.slug}>
+                <Link href={`/tools/${tool.slug}`}
+                  className="font-medium text-pearl-aqua-600 underline decoration-pearl-aqua-500/40 underline-offset-2 transition-colors hover:text-pearl-aqua-500 dark:text-pearl-aqua-400">
+                  {tool.title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/tools/edit-pdf"
+                className="font-medium text-pearl-aqua-600 underline decoration-pearl-aqua-500/40 underline-offset-2 transition-colors hover:text-pearl-aqua-500 dark:text-pearl-aqua-400">
+                Edit PDF
+              </Link>
+            </li>
+          </ul>
+        </section>
+      )}
+
       {/* FAQ Section */}
       {Array.isArray(post.faqs) && post.faqs.length > 0 && (
         <section aria-labelledby="guide-faq-heading" className="mt-14">
@@ -398,6 +459,10 @@ async function BlogPostContent({ params }) {
           </div>
         </section>
       )}
+
+      <div className="mt-14">
+        <FeedbackCta context={post.title} />
+      </div>
 
       {/* Related Blogs & Guides */}
       <section aria-labelledby="related-guides-heading" className="mt-14">

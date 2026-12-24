@@ -7,18 +7,19 @@ import { BLOG_POSTS } from "@/config/blog-posts";
 import JsonLd from "@/components/seo/JsonLd";
 import ToolHubGrid from "@/components/tools/ToolHubGrid";
 import HeroHeadline from "@/components/HeroHeadline";
+import FeedbackCta from "@/components/layout/FeedbackCta";
 import { socialMetadata } from "@/lib/seo";
 
 const HOME_TITLE = "Free PDF Editor & Online PDF Tools, No Uploads";
 const HOME_DESCRIPTION =
-  "Free PDF editor and PDF merger that run in your browser: edit, merge, split, sign and convert. No sign-up, watermark or uploads, files stay private.";
+  "Edit the actual text in your PDF free, click a word and retype it. Paid elsewhere, free here. Plus merge, split, sign and convert, no sign-up or uploads.";
 
 export const metadata = {
   // The layout title template does not apply to the root segment, so the
   // brand suffix is included here exactly once via `absolute`.
   title: { absolute: `${HOME_TITLE} | DocuPulce` },
   description: HOME_DESCRIPTION,
-  keywords: ["free pdf editor","free pdf tools online","pdf merger","merge pdf online free","compress pdf online","pdf to word converter","compress video online free","private pdf tools no upload"],
+  keywords: ["free pdf editor","edit pdf text free","free pdf tools online","pdf merger","merge pdf online free","compress pdf online","pdf to word converter","compress video online free","private pdf tools no upload"],
   alternates: {
     canonical: "/",
   },
@@ -34,6 +35,11 @@ const HOME_FAQS = [
     question: "Is DocuPulce really free?",
     answer:
       "Yes. All our PDF tools are completely free to use, with no sign-up, no subscription and no watermark added to your files. The site currently shows no ads either.",
+  },
+  {
+    question: "Can I edit the existing text in a PDF for free?",
+    answer:
+      "Yes. Open Edit PDF, choose Edit Text, and click any existing word or line to retype it in place, keeping the font, size and layout. Most big editors charge for this, on DocuPulce it is free with no watermark. Scanned pages need OCR PDF first, and very complex or rotated text is left untouched so the layout never breaks.",
   },
   {
     question: "Are my files uploaded to a server?",
@@ -92,6 +98,11 @@ const COMPARISON_ROWS = [
     feature: "File Size & Page Limits",
     local: "No artificial paywalls or daily task caps",
     cloud: "Often capped after a few tasks, or limited by strict MB limits",
+  },
+  {
+    feature: "Editing Existing PDF Text",
+    local: "Free: click any word and retype it in place",
+    cloud: "Usually locked behind a paid plan or trial",
   },
   {
     feature: "Cost & Watermarks",
@@ -156,10 +167,10 @@ export default function HomePage() {
           </p>
           <HeroHeadline />
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:mt-6 text-ink-muted sm:text-xl">
-            Edit, merge, split, sign, organize, rotate and watermark PDFs,
-            convert images to PDF, convert PDF pages to JPG, or add page
-            numbers, without uploading a single file. Your documents stay on
-            your own device, always.
+            Click any word in your PDF and retype it, free. Editing real
+            PDF text is paid on most big editors, here it costs nothing.
+            Plus merge, split, sign, convert and more, without uploading a
+            single file.
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -194,7 +205,7 @@ export default function HomePage() {
       <section aria-label="Why DocuPulce" className="bg-midnight-violet-900 text-white">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:grid-cols-2 sm:px-6 sm:py-12 lg:grid-cols-4 lg:px-8">
         {[
-          { icon: Wallet, title: "Completely free", text: "Every tool is free to use, with zero watermarks on your files." },
+          { icon: Wallet, title: "Completely free", text: "Even editing existing PDF text, a paid feature elsewhere, is free here. Zero watermarks." },
           { icon: UserX, title: "No sign-up", text: "Open a tool and start working, no account, no email." },
           { icon: ShieldCheck, title: "Private by design", text: "Files are processed in your browser and never uploaded." },
           { icon: Zap, title: "Instant results", text: "No upload queues, your device does the work in seconds." },
@@ -406,6 +417,10 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="py-10">
+        <FeedbackCta />
       </section>
       </div>
     </>

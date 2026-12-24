@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShieldCheck, FileText, Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
+import FeedbackCta from "@/components/layout/FeedbackCta";
 
 const TRUST_LINKS = [
   { href: "/about", label: "About Us" },
@@ -109,6 +110,8 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+
+        <FeedbackCta variant="footer" />
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs sm:flex-row sm:items-center">
           <p>

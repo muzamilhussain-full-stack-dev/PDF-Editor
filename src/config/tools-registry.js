@@ -2,17 +2,19 @@ export const TOOLS_REGISTRY = [
   {
     slug: "edit-pdf",
     title: "Edit PDF",
-    h1: "Free Online PDF Editor, Edit Text & Annotations Privately",
+    h1: "Edit PDF Text Free Online, Click Any Word and Retype It",
     shortDescription:
-      "Click existing text to edit it in place, or add text, highlights and annotations, directly in your browser with zero server uploads.",
-    seoTitle: "Edit PDF Online Free | No Watermark, No Upload",
+      "Click any existing word in your PDF and retype it in place, free. Most editors charge for this, here it costs nothing and your file is never uploaded.",
+    seoTitle: "Edit PDF Text Free Online | No Watermark, No Upload",
     metaDescription:
-      "Edit PDF online free in your browser, click existing text to change it, add highlights and annotations, no watermark, no sign-up. Files never leave your device.",
+      "Edit the actual text in your PDF free: click a word, retype it, keep the layout. Paid elsewhere, free here, no watermark, no sign-up, no upload.",
     primaryKeyword: "free online pdf editor",
     secondaryKeywords: [
       "edit pdf in browser without uploading",
       "private client side pdf editor 2026",
       "add text to pdf free no watermark",
+      "edit pdf text free online",
+      "change text in pdf without paying",
       "offline browser pdf annotation tool",
     ],
     category: "edit-sign",
@@ -20,13 +22,14 @@ export const TOOLS_REGISTRY = [
     iconName: "FilePenLine",
     guideSlug: "how-to-edit-pdf-online-without-uploading",
     longDescription:
-      "Need to cover a typo, fill in a form, or mark up a contract? This free online PDF editor lets you add text, highlights, shapes and freehand annotations to any PDF, then download a clean copy, no watermark and no sign-up. Because editing happens entirely in your browser, even confidential documents never leave your device.",
+      "Wrong name on a certificate, old date on a letter, typo in a CV? Click the existing text in your PDF and retype it right where it sits, keeping the font, size, colour and layout. Editing real PDF text is a paid feature on most big editors, on DocuPulce it is completely free, with no watermark and no sign-up. You can also add text, highlights, shapes and freehand annotations. Because editing happens entirely in your browser, even confidential documents never leave your device. Small print: scanned pages have no real text to click, run them through OCR PDF first, and very complex or rotated text is left untouched so your layout never breaks.",
     useCases: [
+      "Fix a wrong name, date or typo in existing PDF text",
       "Fill in names, dates and answers on PDF forms",
       "Highlight key clauses before signing a contract",
       "Add notes and annotations to a draft for review",
     ],
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-24",
     howToSteps: [
       {
         title: "Open Your PDF Locally",
@@ -34,9 +37,9 @@ export const TOOLS_REGISTRY = [
           "Drop or select any PDF from your device. It loads straight into browser memory without leaving your computer.",
       },
       {
-        title: "Add Text, Shapes, or Highlights",
+        title: "Click Existing Text, or Add Your Own",
         detail:
-          "Use the toolbar to place custom text, draw freehand annotations, or highlight key sections on any page.",
+          "Choose Edit Text and click any existing word or line to retype it in place. Or use Add Text, Draw and Highlight to mark up the page.",
       },
       {
         title: "Download Your Updated PDF",
@@ -63,7 +66,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Can I change or retype the existing text in a PDF?",
         answer:
-          "No, the editor cannot retype text that is already part of the PDF. Instead, you add new text, highlights, shapes and annotations on top of the page, which is ideal for filling forms, adding notes, or covering a small mistake.",
+          "Yes. Choose the Edit Text tool and click any existing word or line, then type your correction. The font, size and colour are kept so the page layout stays the same. Scanned PDFs have no real text layer, run those through OCR PDF first, and very complex or rotated text is left untouched rather than breaking your document.",
       },
       {
         question: "What happens to my edits if I refresh the browser tab?",

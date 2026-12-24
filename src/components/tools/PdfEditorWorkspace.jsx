@@ -21,6 +21,7 @@ import {
   TextCursorInput,
 } from "lucide-react";
 import SignatureModal from "@/components/tools/SignatureModal";
+import GuidedTour from "@/components/tools/GuidedTour";
 import {
   fontInfoFromName,
   extractTextColors,
@@ -916,6 +917,31 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-2">
+          <GuidedTour
+            tourId="edit-pdf"
+            steps={[
+              {
+                selector: ".dp-fs-rail",
+                title: "Tools are here",
+                text: "Pick a tool from this bar: Edit Text changes existing words, Add Text places new text, Draw and Highlight mark the page, Sign adds your signature.",
+              },
+              {
+                selector: ".dp-fs-canvas",
+                title: "Your PDF is in the middle",
+                text: "Click on the page to use the selected tool. With Edit Text, click any existing word or line and type to change it in place.",
+              },
+              {
+                selector: ".dp-fs-props, [aria-label='Toggle properties panel']",
+                title: "Colour, size and font",
+                text: "Change colour, text size, font style and zoom in the side panel. On a phone, tap the sliders button at the top to open it.",
+              },
+              {
+                selector: ".dp-fs-props .dp-btn-action, .dp-fs-topbar .dp-btn-action",
+                title: "Download when ready",
+                text: "When you are happy, download your edited PDF with this button. Your file never leaves your browser.",
+              },
+            ]}
+          />
           <button type="button" onClick={() => setShowProps((v) => !v)}
             className="dp-fs-iconbtn md:hidden" aria-label="Toggle properties panel">
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -946,6 +972,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
             const isActive = activeTool === btn.id;
             return (
               <button key={btn.id} type="button" onClick={() => setActiveTool(btn.id)}
+                aria-pressed={isActive}
                 className={`dp-fs-tool ${isActive ? "dp-fs-tool-active" : ""}`}>
                 <Icon className="h-5 w-5" aria-hidden="true" />
                 <span>{btn.label.replace(" / Move", "").replace("Freehand ", "")}</span>
