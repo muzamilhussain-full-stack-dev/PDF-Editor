@@ -205,7 +205,7 @@ export default function SplitPdfTool() {
         <p className="mt-1 text-xs text-ink-muted">
           Enter page numbers or ranges separated by commas (e.g.{" "}
           <code className="font-mono text-ink">1-3, 5, 8-10</code>). Valid
-          range: 1–{pdfData.pageCount}.
+          range: 1-{pdfData.pageCount}.
         </p>
         <div className="mt-2 flex flex-col gap-2">
           <input

@@ -104,6 +104,13 @@ const HeicToJpgTool = dynamic(
   () => import("@/components/tools/HeicToJpgTool"),
   { loading: ToolLoading }
 );
+const CompressImageTool = dynamic(
+  () => import("@/components/tools/CompressImageTool"),
+  { loading: ToolLoading }
+);
+const OcrPdfTool = dynamic(() => import("@/components/tools/OcrPdfTool"), {
+  loading: ToolLoading,
+});
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -157,6 +164,10 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <CompressVideoTool />;
     case "heic-to-jpg":
       return <HeicToJpgTool />;
+    case "compress-image":
+      return <CompressImageTool />;
+    case "ocr-pdf":
+      return <OcrPdfTool />;
     default:
       return null;
   }

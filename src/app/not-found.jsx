@@ -25,7 +25,7 @@ export default function NotFound() {
       </h1>
       <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-muted">
         Sorry, the page you are looking for does not exist or may have moved.
-        Your PDFs are still safe — here is where to go next.
+        Your PDFs are still safe, here is where to go next.
       </p>
 
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -41,7 +41,7 @@ export default function NotFound() {
           <span>Browse All PDF Tools</span>
         </Link>
         <Link
-          href="/blog"
+          href="/guides"
           className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink/15 bg-white/80 px-8 py-4 text-base font-bold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-ink/30 dark:bg-white/10 sm:w-auto"
         >
           <BookOpen className="h-5 w-5" aria-hidden="true" />

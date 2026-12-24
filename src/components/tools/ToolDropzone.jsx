@@ -60,7 +60,7 @@ export default function ToolDropzone({ tool }) {
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             {allowMultiple
               ? "Select one or multiple files to queue locally in your browser."
-              : "Select a file from your computer — processed 100% in browser memory."}
+              : "Select a file from your computer, processed 100% in browser memory."}
           </p>
         </>
       ) : (

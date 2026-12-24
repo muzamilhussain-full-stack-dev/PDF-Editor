@@ -184,7 +184,7 @@ export default function PdfToWordTool() {
 
       if (wordCount === 0) {
         setSuccessMessage(
-          "No selectable text was found in this PDF — it is probably a scanned document or made of images, which needs OCR before it can become editable Word text. You can still save its pages as images with PDF to PNG or PDF to JPG."
+          "No selectable text was found in this PDF, it is probably a scanned document or made of images, which needs OCR before it can become editable Word text. You can still save its pages as images with PDF to PNG or PDF to JPG."
         );
         return;
       }
@@ -212,7 +212,7 @@ export default function PdfToWordTool() {
         words: wordCount,
       });
       setSuccessMessage(
-        `Converted ${pdf.numPages} ${pdf.numPages === 1 ? "page" : "pages"} into an editable Word document that keeps the page layout — text stays editable in place with its font, bold and colour, tables stay tables, and stamps, signatures, images and lines are carried over where they were.`
+        `Converted ${pdf.numPages} ${pdf.numPages === 1 ? "page" : "pages"} into an editable Word document that keeps the page layout, text stays editable in place with its font, bold and colour, tables stay tables, and stamps, signatures, images and lines are carried over where they were.`
       );
     } catch (error) {
       console.error(error);
@@ -289,7 +289,7 @@ export default function PdfToWordTool() {
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Get an editable .docx with headings, paragraphs and bold text
-            kept — converted in your browser, with no uploads and no
+            kept, converted in your browser, with no uploads and no
             watermark.
           </p>
           <div className="mt-7">
@@ -304,7 +304,7 @@ export default function PdfToWordTool() {
           </div>
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
-            <span>Zero uploads — conversion happens in your browser</span>
+            <span>Zero uploads, conversion happens in your browser</span>
           </p>
         </div>
       ) : (
@@ -366,7 +366,7 @@ export default function PdfToWordTool() {
           ) : result?.layoutPreview ? (
             <div className="rounded-xl border border-line bg-app p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-                Word layout preview — page 1
+                Word layout preview, page 1
               </p>
               <div
                 className="relative mx-auto mt-3 w-full max-w-xl overflow-hidden rounded-md border border-line bg-white text-black shadow-sm"

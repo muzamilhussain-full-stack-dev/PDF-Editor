@@ -98,7 +98,7 @@ export default function PdfToExcelTool() {
       setExtracted({ pages, pageCount: pdf.numPages, hasText });
       if (!hasText) {
         setSuccessMessage(
-          "No selectable text was found in this PDF — it is probably a scanned document or made of images, which needs OCR before its tables can become Excel cells. You can still save its pages as images with PDF to PNG or PDF to JPG."
+          "No selectable text was found in this PDF, it is probably a scanned document or made of images, which needs OCR before its tables can become Excel cells. You can still save its pages as images with PDF to PNG or PDF to JPG."
         );
       }
     } catch (error) {
@@ -141,7 +141,7 @@ export default function PdfToExcelTool() {
     }
     if (stats.fallbackPages) {
       parts.push(
-        `${stats.fallbackPages} ${stats.fallbackPages === 1 ? "page" : "pages"} had no bordered table, so its text was arranged into rows and columns by position — check those sheets before relying on them`
+        `${stats.fallbackPages} ${stats.fallbackPages === 1 ? "page" : "pages"} had no bordered table, so its text was arranged into rows and columns by position, check those sheets before relying on them`
       );
     }
     if (stats.textSheets) {
@@ -219,7 +219,7 @@ export default function PdfToExcelTool() {
             Drop your PDF here to convert it to Excel
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
-            Extract tables into an editable .xlsx spreadsheet — converted
+            Extract tables into an editable .xlsx spreadsheet, converted
             in your browser, with no uploads and no watermark.
           </p>
           <div className="mt-7">
@@ -234,7 +234,7 @@ export default function PdfToExcelTool() {
           </div>
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
-            <span>Zero uploads — conversion happens in your browser</span>
+            <span>Zero uploads, conversion happens in your browser</span>
           </p>
         </div>
       ) : (
@@ -293,7 +293,7 @@ export default function PdfToExcelTool() {
                     Keep numbers as numbers
                     <span className="block text-xs leading-relaxed text-ink-muted">
                       Amounts, percentages and totals become real Excel
-                      numbers you can sum — not text.
+                      numbers you can sum, not text.
                     </span>
                   </span>
                 </label>
@@ -319,7 +319,7 @@ export default function PdfToExcelTool() {
                 ) : null}
                 <p className="flex items-start gap-1.5 text-xs leading-relaxed text-ink-muted">
                   <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-safe" aria-hidden="true" />
-                  100% private — your PDF is converted in your browser and
+                  100% private, your PDF is converted in your browser and
                   never uploaded.
                 </p>
               </div>
@@ -339,7 +339,7 @@ export default function PdfToExcelTool() {
                   onClick={() => {
                     downloadBlob(blob, `${baseName}.xlsx`);
                     setSuccessMessage(
-                      `Downloaded ${baseName}.xlsx — open it in Microsoft Excel, Google Sheets or LibreOffice.`
+                      `Downloaded ${baseName}.xlsx, open it in Microsoft Excel, Google Sheets or LibreOffice.`
                     );
                   }}
                   className="dp-btn-action disabled:cursor-not-allowed disabled:opacity-50"
@@ -370,7 +370,7 @@ export default function PdfToExcelTool() {
                 <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-muted">
                   <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
                   Excel preview
-                  {activeSheet.fallback ? " — arranged by text position" : ""}
+                  {activeSheet.fallback ? ", arranged by text position" : ""}
                 </p>
                 {sheets.length > 1 ? (
                   <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Spreadsheet sheets">
@@ -423,14 +423,14 @@ export default function PdfToExcelTool() {
                     : ""}
                   Every cell is editable in Excel. Merged cells in the PDF
                   become separate cells, and borderless tables are
-                  approximated from text positions — give the sheet a quick
+                  approximated from text positions, give the sheet a quick
                   check after downloading.
                 </p>
               </div>
             ) : extracted && !extracted.hasText ? (
               <p className="mx-auto max-w-xl rounded-lg border border-line bg-card px-4 py-3 text-center text-sm leading-relaxed text-ink-muted">
                 No selectable text was found, so there is nothing to put in
-                a spreadsheet yet. Scanned PDFs need OCR first — or save
+                a spreadsheet yet. Scanned PDFs need OCR first, or save
                 the pages as images with{" "}
                 <Link href="/tools/pdf-to-png" className="font-bold text-ink underline underline-offset-2">
                   PDF to PNG

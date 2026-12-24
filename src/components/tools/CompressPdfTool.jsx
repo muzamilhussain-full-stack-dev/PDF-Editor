@@ -26,7 +26,7 @@ const MODE_OPTIONS = [
   },
   {
     id: "strong",
-    label: "Strong — smallest file",
+    label: "Strong: smallest file",
     detail:
       "Lower resolution for strict upload limits. Text stays readable on screen but is softer when printed or zoomed.",
     scale: 1.1,
@@ -36,7 +36,7 @@ const MODE_OPTIONS = [
     id: "keep-text",
     label: "Keep selectable text",
     detail:
-      "Rebuilds the PDF structure and strips metadata without touching page content. Text stays selectable, but saving is usually small — pick Balanced for a much smaller file.",
+      "Rebuilds the PDF structure and strips metadata without touching page content. Text stays selectable, but saving is usually small, pick Balanced for a much smaller file.",
     scale: null,
     quality: null,
   },
@@ -134,7 +134,7 @@ export default function CompressPdfTool() {
           : r;
 
       // Honest upfront sizes: actually prepare every level once, so the
-      // sidebar can tell the user exactly how small each level gets —
+      // sidebar can tell the user exactly how small each level gets,
       // and switching levels afterwards is instant.
       const keepText = clamp(await keepTextBytes());
       const balanced = clamp(await rasterBytes(MODE_OPTIONS[0]));
@@ -155,12 +155,12 @@ export default function CompressPdfTool() {
       }
       if (chosenId === "keep-text" && saving(keepText.bytes) < 0.05) {
         note =
-          "Keep-text mode barely shrinks this file. For a much smaller file, use Balanced below — pages become images, so text will not be selectable.";
+          "Keep-text mode barely shrinks this file. For a much smaller file, use Balanced below, pages become images, so text will not be selectable.";
       }
       const bestBytes = Math.min(...Object.values(all).map((r) => r.bytes.length));
       if (bestBytes >= pdfFile.size) {
         note =
-          "This PDF is already at its minimum size — no level could make it smaller. Your download is the original file, unchanged.";
+          "This PDF is already at its minimum size, no level could make it smaller. Your download is the original file, unchanged.";
       }
       setResult(all[chosenId]);
       setResultNote(note);
@@ -196,7 +196,7 @@ export default function CompressPdfTool() {
         nextMode === "keep-text" &&
           file &&
           1 - estimates[nextMode].bytes.length / file.size < 0.05
-          ? "Keep-text mode barely shrinks this file. For a much smaller file, use Balanced below — pages become images, so text will not be selectable."
+          ? "Keep-text mode barely shrinks this file. For a much smaller file, use Balanced below, pages become images, so text will not be selectable."
           : ""
       );
     } else if (file) {
@@ -263,7 +263,7 @@ export default function CompressPdfTool() {
             Drop your PDF here to compress it
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
-            Shrink a PDF that is too large to email or upload — free, with no
+            Shrink a PDF that is too large to email or upload, free, with no
             watermark and no sign-up.
           </p>
           <div className="mt-7">
@@ -278,7 +278,7 @@ export default function CompressPdfTool() {
           </div>
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
-            <span>Zero uploads — compression happens in your browser</span>
+            <span>Zero uploads, compression happens in your browser</span>
           </p>
         </div>
       ) : (
@@ -302,7 +302,7 @@ export default function CompressPdfTool() {
 
           {estimates && !isCompressing ? (
             <p className="rounded-xl border border-teal-500/40 bg-teal-500/10 px-4 py-3 text-sm font-semibold text-ink">
-              Your PDF is {formatFileSize(file.size)} — we can reduce it to{" "}
+              Your PDF is {formatFileSize(file.size)}, we can reduce it to{" "}
               {formatFileSize(
                 Math.min(
                   ...Object.values(estimates).map((r) => r.bytes.length)
@@ -312,7 +312,7 @@ export default function CompressPdfTool() {
             </p>
           ) : isCompressing ? (
             <p className="rounded-xl border border-line bg-app px-4 py-3 text-sm font-semibold text-ink">
-              Your PDF is {formatFileSize(file.size)} — checking how small
+              Your PDF is {formatFileSize(file.size)}, checking how small
               each level can make it…
             </p>
           ) : null}

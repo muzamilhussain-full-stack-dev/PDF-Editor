@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
-import { BLOG_POSTS, getBlogPostBySlug } from "@/config/blog-posts";
+import { BLOG_POSTS, getBlogPostBySlug, isTrendingBlog } from "@/config/blog-posts";
 import JsonLd from "@/components/seo/JsonLd";
 import { socialMetadata, languageAlternates } from "@/lib/seo";
 
@@ -44,6 +44,8 @@ const TOOL_LINK_PHRASES = {
   "protect-video": ["Protect Video"],
   "compress-video": ["Compress Video", "video compressor"],
   "heic-to-jpg": ["HEIC to JPG", "HEIC converter"],
+  "compress-image": ["Compress Image", "image compressor"],
+  "ocr-pdf": ["OCR PDF", "scanned PDF to text"],
 };
 
 function escapeRegExp(value) {
@@ -194,6 +196,9 @@ async function BlogPostContent({ params }) {
     .slice(0, 3)
     .map((entry) => entry.post);
   const bodyLinks = planBodyLinks(post);
+  const hub = isTrendingBlog(post)
+    ? { name: "Blogs", item: "/blogs" }
+    : { name: "Guides", item: "/guides" };
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
@@ -210,7 +215,7 @@ async function BlogPostContent({ params }) {
         faqs={post.faqs}
         breadcrumbs={[
           { name: "Home", item: "/" },
-          { name: "Guides", item: "/blog" },
+          hub,
           { name: post.title, item: `/blog/${post.slug}` },
         ]}
       />
@@ -228,10 +233,10 @@ async function BlogPostContent({ params }) {
         </Link>
         <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <Link
-          href="/blog"
+          href={hub.item}
           className="transition-colors hover:text-pearl-aqua-600 dark:hover:text-pearl-aqua-400"
         >
-          Guides
+          {hub.name}
         </Link>
         <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span className="truncate font-medium text-ink">{post.title}</span>
@@ -290,15 +295,15 @@ async function BlogPostContent({ params }) {
         </ol>
       </nav>
 
-      {/* Try the Free Tool Banner */}
+      {/* Related tool */}
       {relatedTool && (
         <div className="mb-10 flex flex-col justify-between gap-4 rounded-2xl border border-tangerine-dream-500/40 bg-card p-6 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-tangerine-dream-500">
-              Free Browser Tool
+              Related tool
             </p>
             <h2 className="mt-1 text-lg font-bold text-ink">
-              Try {relatedTool.title} — 100% Local &amp; Private
+              {relatedTool.title}
             </h2>
             <p className="mt-1 text-sm text-ink-muted">
               {relatedTool.shortDescription}
@@ -394,13 +399,13 @@ async function BlogPostContent({ params }) {
         </section>
       )}
 
-      {/* Related Guides */}
+      {/* Related Blogs & Guides */}
       <section aria-labelledby="related-guides-heading" className="mt-14">
         <h2
           id="related-guides-heading"
           className="mb-5 text-2xl font-bold tracking-tight text-ink"
         >
-          Related Guides
+          Related Blogs & Guides
         </h2>
         <div className="grid gap-5 sm:grid-cols-3">
           {relatedPosts.map((rel) => (

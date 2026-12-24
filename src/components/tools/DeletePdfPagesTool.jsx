@@ -74,7 +74,7 @@ export default function DeletePdfPagesTool() {
   const handleDelete = async () => {
     if (!pdfData || marked.size === 0) return;
     if (remaining < 1) {
-      setErrorMessage("You cannot delete every page — keep at least one page.");
+      setErrorMessage("You cannot delete every page, keep at least one page.");
       return;
     }
     setErrorMessage("");
@@ -95,7 +95,7 @@ export default function DeletePdfPagesTool() {
         .replace(/[^\w-]+/g, "-");
       downloadPdfBytes(outBytes, `${baseName}-pages-removed.pdf`);
       setSuccessMessage(
-        `Removed ${marked.size} ${marked.size === 1 ? "page" : "pages"} — your PDF now has ${remaining} ${remaining === 1 ? "page" : "pages"}.`
+        `Removed ${marked.size} ${marked.size === 1 ? "page" : "pages"}, your PDF now has ${remaining} ${remaining === 1 ? "page" : "pages"}.`
       );
     } catch (err) {
       console.error("Delete pages failed:", err);
@@ -150,7 +150,7 @@ export default function DeletePdfPagesTool() {
             Drop your PDF here to delete pages
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
-            Tap the pages you want to remove and download the rest — free, in
+            Tap the pages you want to remove and download the rest, free, in
             your browser, with no uploads and no watermark.
           </p>
           <div className="mt-7">
@@ -166,7 +166,7 @@ export default function DeletePdfPagesTool() {
           </div>
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
-            <span>Zero uploads — your file never leaves your browser</span>
+            <span>Zero uploads, your file never leaves your browser</span>
           </p>
         </div>
         {errorMessage && (
@@ -246,7 +246,7 @@ export default function DeletePdfPagesTool() {
           </div>
           {remaining < 1 && marked.size > 0 && (
             <p className="text-xs font-medium text-tangerine-dream-500">
-              Keep at least one page — unmark a page to continue.
+              Keep at least one page, unmark a page to continue.
             </p>
           )}
         </div>

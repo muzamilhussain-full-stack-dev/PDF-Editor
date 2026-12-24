@@ -33,7 +33,7 @@ export default function ToolHubGrid({ tools }) {
             Every tool you need to work with PDFs
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
-            Pick a tool and start right away — everything runs in your
+            Pick a tool and start right away, everything runs in your
             browser, so your files are never uploaded anywhere.
           </p>
         </div>

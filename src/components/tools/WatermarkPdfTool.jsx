@@ -292,7 +292,7 @@ export default function WatermarkPdfTool() {
             {errorMessage}
           </p>
         )}
-        <PdfFirstPagePreview bytes={pdfData.bytes} label="Live preview — first page">
+        <PdfFirstPagePreview bytes={pdfData.bytes} label="Live preview: first page">
           <span
             style={{
               color: colorHex,

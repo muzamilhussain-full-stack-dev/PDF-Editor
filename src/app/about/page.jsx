@@ -3,7 +3,7 @@ import { ShieldCheck, Cpu, HeartHandshake, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
 import { socialMetadata } from "@/lib/seo";
 
-const ABOUT_TITLE = "About Us — Privacy-First Browser PDF Toolkit";
+const ABOUT_TITLE = "About Us, Privacy-First Browser PDF Toolkit";
 const ABOUT_DESCRIPTION = `Learn about ${SITE_CONFIG.name}'s mission to deliver fast, free, and 100% client-side PDF editing and document tools without server uploads.`;
 
 export const metadata = {
@@ -146,7 +146,7 @@ export default function AboutPage() {
         </p>
         <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
           {SITE_CONFIG.name} is an independent project, built and maintained
-          as a small, focused toolkit rather than a large software company —
+          as a small, focused toolkit rather than a large software company,
           which is exactly why it can stay simple, free and private.
         </p>
       </header>

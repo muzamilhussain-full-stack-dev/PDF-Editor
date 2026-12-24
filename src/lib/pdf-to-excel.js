@@ -7,7 +7,7 @@ import { createZipBlob } from "./zip-store.js";
  * (shared with PDF to Word, unchanged) and become real Excel sheets
  * with editable cells. Pages without a bordered grid fall back to
  * grouping the text layer into rows/columns by position, so the user
- * still gets an editable sheet — the UI says plainly when that
+ * still gets an editable sheet, the UI says plainly when that
  * fallback was used. The .xlsx is written directly (inline strings +
  * the shared store-only zip builder), so no spreadsheet dependency is
  * added to the bundle.
@@ -205,7 +205,7 @@ function linesToUnit(lines, keepNumbers, detectHeader = true) {
 
   // Header guess: a row spanning the columns that is all bold, or
   // text-only above numeric rows. A lone title line above the table
-  // (one segment, one column) is not a header — scan the first two
+  // (one segment, one column) is not a header, scan the first two
   // rows so the real header under a title still gets styled.
   let headerRow = -1;
   if (detectHeader) {
@@ -260,7 +260,7 @@ function sanitizeSheetName(name, used) {
  * pages: [{ pageNumber, tables, lines }] where tables/lines come from
  * detectTables() (lines = text outside the tables).
  * options: { keepNumbers, includeOutsideText, sheetMode: "table"|"page" }
- * Returns { sheets, stats } — sheets: [{ name, rows, colWidths,
+ * Returns { sheets, stats }, sheets: [{ name, rows, colWidths,
  * bordered, headerDetected, fallback }].
  */
 export function pagesToSheets(pages, options = {}) {

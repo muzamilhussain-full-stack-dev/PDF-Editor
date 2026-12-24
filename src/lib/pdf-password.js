@@ -6,7 +6,7 @@
 // dynamically so only these two tool pages download it.
 //
 // Honest limits: unlocking only works when the correct password is
-// supplied — nothing here guesses or cracks passwords. Unlocking rebuilds
+// supplied, nothing here guesses or cracks passwords. Unlocking rebuilds
 // the document from its pages, so bookmarks, form fields and document
 // metadata of the original may not carry over.
 
@@ -32,7 +32,7 @@ export async function probePdfEncryption(bytes) {
  * Remove password protection from a PDF whose password is known.
  * Throws an error with message "Password incorrect" for a wrong password.
  * Returns { blob, bytes, pageCount } with the unlocked PDF. The raw bytes
- * let the tool preview the unlocked pages — the original encrypted file
+ * let the tool preview the unlocked pages, the original encrypted file
  * cannot be rendered by pdf.js without the password.
  */
 export async function unlockPdf(bytes, password) {

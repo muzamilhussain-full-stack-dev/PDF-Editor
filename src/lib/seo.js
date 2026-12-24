@@ -4,7 +4,7 @@ export const OG_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: `${SITE_CONFIG.name} — Free Online PDF Tools`,
+  alt: `${SITE_CONFIG.name} | Free Online PDF Tools`,
 };
 
 function brandedTitle(title) {

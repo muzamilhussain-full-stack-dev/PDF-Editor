@@ -30,7 +30,7 @@ export const BLOG_POSTS_PART_2 = [
           "Verify cover pages, tables of contents, and appendices before exporting.",
           "Keep track of original page numbers alongside new output positions.",
         ],
-        tip: "Duplex scanners often insert empty pages between double-sided sheets—deleting them reduces file size and makes reading smoother.",
+        tip: "Duplex scanners often insert empty pages between double-sided sheets, deleting them reduces file size and makes reading smoother.",
       },
       {
         heading: "Reordering, Duplicating, and Deleting Pages Safely",
@@ -113,7 +113,7 @@ export const BLOG_POSTS_PART_2 = [
         heading: "Temporary Viewer Rotation vs. Permanent PDF Rotation",
         paragraphs: [
           "Many browser PDF viewers include a Rotate button in their toolbar, but clicking it only changes how the document looks on your screen right now. The moment you email the file to a colleague or reopen it tomorrow, it snaps back to sideways or upside-down.",
-          "Permanent rotation updates the underlying /Rotate attribute inside each page's PDF dictionary. Once saved, every viewer—Adobe Acrobat, Chrome, Edge, macOS Preview, and mobile Files apps—opens your pages right-side up automatically.",
+          "Permanent rotation updates the underlying /Rotate attribute inside each page's PDF dictionary. Once saved, every viewer, Adobe Acrobat, Chrome, Edge, macOS Preview, and mobile Files apps, opens your pages right-side up automatically.",
         ],
         bullets: [
           "Temporary view rotation: Resets as soon as you close the tab.",
@@ -151,7 +151,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Why Local Rotation Keeps Scans Crisp and Private",
         paragraphs: [
-          "Because updating page rotation metadata requires zero image re-encoding, your scanned receipts, blueprints, and signed forms retain 100% of their original DPI and sharpness—while never leaving your device.",
+          "Because updating page rotation metadata requires zero image re-encoding, your scanned receipts, blueprints, and signed forms retain 100% of their original DPI and sharpness, while never leaving your device.",
         ],
         bullets: [
           "Zero quality degradation on text or scanned photos.",
@@ -210,7 +210,7 @@ export const BLOG_POSTS_PART_2 = [
           "Stamp CONFIDENTIAL or recipient names on sensitive pitch decks.",
           "Label sample portfolios or water-marked proofs cleanly.",
         ],
-        tip: "Include a recipient name or date in your watermark (e.g., CONFIDENTIAL — ACME REVIEW) for extra accountability.",
+        tip: "Include a recipient name or date in your watermark (e.g., CONFIDENTIAL, ACME REVIEW) for extra accountability.",
       },
       {
         heading: "Choosing the Right Opacity, Angle, and Color",
@@ -219,16 +219,16 @@ export const BLOG_POSTS_PART_2 = [
           "Diagonal 45° or -45° placement spans cleanly across the center of both portrait and landscape pages. For formal contracts, choose Midnight Violet ink; for urgent review drafts, Tangerine Dream or Vintage Berry stands out immediately.",
         ],
         bullets: [
-          "Opacity 20%–35%: Ideal balance of visibility and text legibility.",
+          "Opacity 20%-35%: Ideal balance of visibility and text legibility.",
           "45° / -45° diagonal angle: Covers the page center naturally.",
-          "Font size 48px–64px: Fits standard Letter and A4 pages cleanly.",
+          "Font size 48px-64px: Fits standard Letter and A4 pages cleanly.",
         ],
         tip: "Watch the Live Page Preview card as you adjust sliders so you can fine-tune readability before exporting.",
       },
       {
         heading: "Step-by-Step: Stamping Every Page in Your Browser",
         paragraphs: [
-          "Open Watermark PDF and drop your document into the workspace. Enter your custom watermark text (defaulting to CONFIDENTIAL), adjust the font size (24px–96px) and opacity (10%–80%) sliders, pick your rotation angle (-45°, 0°, or 45°), and select a brand color swatch.",
+          "Open Watermark PDF and drop your document into the workspace. Enter your custom watermark text (defaulting to CONFIDENTIAL), adjust the font size (24px-96px) and opacity (10%-80%) sliders, pick your rotation angle (-45°, 0°, or 45°), and select a brand color swatch.",
           "Click Add Watermark & Download to embed Helvetica Bold text centered mathematically on every page using pdf-lib, saving watermarked-document.pdf directly to your device.",
         ],
         bullets: [
@@ -241,7 +241,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Watermarking vs. Encryption: Knowing the Difference",
         paragraphs: [
-          "A visual text watermark is a deterrent and status indicator—it does not encrypt the file or prevent someone with a full PDF editor from removing vector text overlays. For maximum protection on sensitive distributions, combine clear watermarking with your organization's secure sharing channels.",
+          "A visual text watermark is a deterrent and status indicator, it does not encrypt the file or prevent someone with a full PDF editor from removing vector text overlays. For maximum protection on sensitive distributions, combine clear watermarking with your organization's secure sharing channels.",
         ],
         bullets: [
           "Watermarks communicate document status (Draft, Confidential, Copy).",
@@ -255,7 +255,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Will my watermark cover up underlying text so it can't be read?",
         answer:
-          "No, as long as you keep opacity around 20%–40%. The live preview lets you verify readability before downloading.",
+          "No, as long as you keep opacity around 20%-40%. The live preview lets you verify readability before downloading.",
       },
       {
         question: "Does the watermark apply to every page automatically?",
@@ -318,7 +318,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "How WebP Images Are Handled Privately in the Browser",
         paragraphs: [
-          "Standard PDF specifications natively embed JPEG and PNG byte streams rather than WebP. To support WebP without uploading your files, DocuPulce decodes WebP (and PNG) images onto a local offscreen HTML5 canvas, exports lossless PNG bytes in browser memory, and embeds them cleanly via pdf-lib—while embedding JPEGs directly for maximum speed.",
+          "Standard PDF specifications natively embed JPEG and PNG byte streams rather than WebP. To support WebP without uploading your files, DocuPulce decodes WebP (and PNG) images onto a local offscreen HTML5 canvas, exports lossless PNG bytes in browser memory, and embeds them cleanly via pdf-lib, while embedding JPEGs directly for maximum speed.",
         ],
         bullets: [
           "JPEG files embed directly via embedJpg() with zero re-encoding.",
@@ -383,7 +383,7 @@ export const BLOG_POSTS_PART_2 = [
         heading: "What Makes Standard PDF So Versatile",
         paragraphs: [
           "Standard PDF (ISO 32000) is designed for universal visual fidelity across operating systems, printers, and browsers. It supports interactive form fields, JavaScript actions, multimedia embeds, transparency layers, hyperlinks, and optional external font references.",
-          "For everyday business workflows—signing contracts, filling out onboarding packets, merging invoices, or marking up study guides—standard PDF is the fastest, most compatible choice.",
+          "For everyday business workflows, signing contracts, filling out onboarding packets, merging invoices, or marking up study guides, standard PDF is the fastest, most compatible choice.",
         ],
         bullets: [
           "Supports interactive forms, annotations, and digital signatures.",
@@ -420,8 +420,8 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "How to Tell Which Format Your File Is",
         paragraphs: [
-          "You cannot tell PDF from PDF/A by the file extension — both end in .pdf. The difference lives in the document's internal metadata: PDF/A files carry an XMP identification entry declaring their conformance level (such as PDF/A-1b, PDF/A-2u or PDF/A-3), and desktop tools like Adobe Acrobat show this in the document properties or a standards banner when the file opens.",
-          "In practice, most PDFs you receive by email or download from websites are standard PDFs. You will usually only meet PDF/A when an institution asks for it explicitly — a court e-filing portal, a university thesis archive, a patent office or a government records system. If nobody has asked for PDF/A by name, standard PDF is almost certainly what you need, and it is also the format everyday tools like the DocuPulce Edit PDF and Merge PDF tools are designed to work with.",
+          "You cannot tell PDF from PDF/A by the file extension, both end in .pdf. The difference lives in the document's internal metadata: PDF/A files carry an XMP identification entry declaring their conformance level (such as PDF/A-1b, PDF/A-2u or PDF/A-3), and desktop tools like Adobe Acrobat show this in the document properties or a standards banner when the file opens.",
+          "In practice, most PDFs you receive by email or download from websites are standard PDFs. You will usually only meet PDF/A when an institution asks for it explicitly, a court e-filing portal, a university thesis archive, a patent office or a government records system. If nobody has asked for PDF/A by name, standard PDF is almost certainly what you need, and it is also the format everyday tools like the DocuPulce Edit PDF and Merge PDF tools are designed to work with.",
           "One more practical point: because PDF/A embeds every font and colour profile, archival files are often noticeably larger than the same document as a standard PDF. That extra size is the price of guaranteeing the file renders identically decades from now, without relying on fonts installed on the reader's computer.",
         ],
         bullets: [
@@ -429,12 +429,12 @@ export const BLOG_POSTS_PART_2 = [
           "Institutions that require PDF/A will say so explicitly in their submission rules.",
           "Expect PDF/A files to be larger because fonts and colour profiles are embedded.",
         ],
-        tip: "If a portal rejects your upload for not being PDF/A, finish all editing first, then convert the final copy with a dedicated PDF/A converter — editing afterwards can break compliance.",
+        tip: "If a portal rejects your upload for not being PDF/A, finish all editing first, then convert the final copy with a dedicated PDF/A converter, editing afterwards can break compliance.",
       },
       {
         heading: "Best Practices for Future-Proofing Your Documents",
         paragraphs: [
-          "Whether you use standard PDF or PDF/A, keeping clean document hygiene makes files easier to search and store. Avoid printing and re-scanning digital PDFs whenever possible—electronic signing and local browser editing preserve crisp vector text so your files stay searchable for years.",
+          "Whether you use standard PDF or PDF/A, keeping clean document hygiene makes files easier to search and store. Avoid printing and re-scanning digital PDFs whenever possible, electronic signing and local browser editing preserve crisp vector text so your files stay searchable for years.",
         ],
         bullets: [
           "Keep digital text selectable instead of flattening pages to images.",
@@ -453,7 +453,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Does editing a PDF/A file break its archival status?",
         answer:
-          "Often yes—modifying a PDF/A document with standard annotation tools can alter metadata or transparency rules, so it is best to finish all edits before final PDF/A export.",
+          "Often yes, modifying a PDF/A document with standard annotation tools can alter metadata or transparency rules, so it is best to finish all edits before final PDF/A export.",
       },
       {
         question: "Which format should I use for email attachments and contracts?",
@@ -465,7 +465,7 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-convert-pdf-to-jpg-online-free",
     title: "How to Convert PDF to JPG Online Free (No Uploads, No Watermark)",
-    seoTitle: "Convert PDF to JPG Online Free — Step by Step",
+    seoTitle: "Convert PDF to JPG Online Free | Step by Step",
     metaDescription:
       "Convert PDF pages to JPG images online free, without uploading your files. Choose standard or high resolution and download pages individually or as a ZIP.",
     targetKeyword: "convert pdf to jpg online free",
@@ -479,7 +479,7 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-13",
     readTime: "3 min read",
     excerpt:
-      "Turn every PDF page into a crisp JPG image for presentations, chats and websites — free, in your browser, with no uploads and no watermark.",
+      "Turn every PDF page into a crisp JPG image for presentations, chats and websites, free, in your browser, with no uploads and no watermark.",
     relatedToolSlug: "pdf-to-jpg",
     sections: [
       {
@@ -498,7 +498,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Step-by-Step: PDF to JPG in Your Browser",
         paragraphs: [
-          "Open the PDF to JPG tool and drop your file into the upload area. Every page is rendered locally in your browser and appears as a preview thumbnail — nothing is uploaded to a server, so confidential documents stay private.",
+          "Open the PDF to JPG tool and drop your file into the upload area. Every page is rendered locally in your browser and appears as a preview thumbnail, nothing is uploaded to a server, so confidential documents stay private.",
           "Choose standard quality for quick sharing or high quality for printing, then download pages one by one, or use Download all to get every page together in a single ZIP file.",
         ],
         bullets: [
@@ -512,12 +512,12 @@ export const BLOG_POSTS_PART_2 = [
         heading: "Quality, File Size and Privacy Tips",
         paragraphs: [
           "Higher resolution means larger files. Standard quality is plenty for screens, chats and websites, while high quality suits printing and detailed diagrams. If a portal rejects your image for being too large, re-convert at standard quality.",
-          "Because conversion happens entirely on your device, there are no upload queues, no daily limits and no watermark stamped across your pages — unlike many free converters that hold quality or pages hostage behind a subscription.",
+          "Because conversion happens entirely on your device, there are no upload queues, no daily limits and no watermark stamped across your pages, unlike many free converters that hold quality or pages hostage behind a subscription.",
         ],
         bullets: [
           "Standard quality: smaller files, perfect for sharing online.",
           "High quality: sharp text and graphics for print.",
-          "No uploads, no sign-up, no watermark — ever.",
+          "No uploads, no sign-up, no watermark, ever.",
         ],
         tip: "Going the other way? Use Image to PDF to combine JPG photos back into one tidy document.",
       },
@@ -548,7 +548,7 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-add-page-numbers-to-pdf-online-free",
     title: "How to Add Page Numbers to a PDF Online Free (No Uploads)",
-    seoTitle: "Add Page Numbers to PDF Online Free — Guide",
+    seoTitle: "Add Page Numbers to PDF Online Free | Guide",
     metaDescription:
       "Learn how to add page numbers to a PDF online free: choose position and format, skip the cover page, set a starting number and download with no uploads.",
     targetKeyword: "add page numbers to pdf online free",
@@ -562,13 +562,13 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-13",
     readTime: "5 min read",
     excerpt:
-      "Stamp clean page numbers on a report, thesis or contract in your browser — choose the position and format, skip the cover page, and download free with no uploads.",
+      "Stamp clean page numbers on a report, thesis or contract in your browser, choose the position and format, skip the cover page, and download free with no uploads.",
     relatedToolSlug: "add-page-numbers",
     sections: [
       {
         heading: "Why Page Numbers Matter More Than You Think",
         paragraphs: [
-          "A long PDF without page numbers is surprisingly hard to use. Readers cannot reference a specific page in an email or meeting, printed copies fall out of order with no way to reassemble them, and reviewers end up writing vague comments like \u201Cthe table near the end\u201D instead of \u201Cthe table on page 14\u201D. For theses, reports, contracts and manuals, page numbers are not decoration — they are how people navigate and cite your document.",
+          "A long PDF without page numbers is surprisingly hard to use. Readers cannot reference a specific page in an email or meeting, printed copies fall out of order with no way to reassemble them, and reviewers end up writing vague comments like \u201Cthe table near the end\u201D instead of \u201Cthe table on page 14\u201D. For theses, reports, contracts and manuals, page numbers are not decoration, they are how people navigate and cite your document.",
           "The problem is that many PDFs are born without numbers: documents exported from word processors with numbering switched off, scanned paper files, or PDFs assembled by merging several smaller files together. Rebuilding the original document just to add numbers is slow, and heavyweight desktop software is overkill for such a small job. That is exactly what the Add Page Numbers tool is for: it stamps tidy numbers onto the PDF you already have, directly in your browser.",
         ],
         bullets: [
@@ -582,11 +582,11 @@ export const BLOG_POSTS_PART_2 = [
         heading: "Step-by-Step: Numbering Your PDF in the Browser",
         paragraphs: [
           "Open the Add Page Numbers tool and drop your PDF into the upload area, or click to select it from your device. A preview of the first page appears straight away, showing exactly where the number will sit. Nothing is uploaded: the file is read into your browser's memory and processed on your own device, so confidential reports and contracts stay private.",
-          "Next, choose where the numbers should go. You can place them at the top or bottom of the page, aligned left, centre or right — bottom centre is the classic choice for reports, while bottom right suits documents that will be printed and bound. Then pick a format: a plain number (1, 2, 3), a labelled style (Page 1, Page 2), or a total-pages style (1 / 10, 2 / 10) that tells readers how far through the document they are. Adjust the font size so the numbers match your document's body text, and watch the preview update as you change settings.",
+          "Next, choose where the numbers should go. You can place them at the top or bottom of the page, aligned left, centre or right, bottom centre is the classic choice for reports, while bottom right suits documents that will be printed and bound. Then pick a format: a plain number (1, 2, 3), a labelled style (Page 1, Page 2), or a total-pages style (1 / 10, 2 / 10) that tells readers how far through the document they are. Adjust the font size so the numbers match your document's body text, and watch the preview update as you change settings.",
           "Finally, click to apply the numbers and download your finished PDF. The download is completely free, with no watermark stamped over your pages and no sign-up required. Your original file is untouched, so you can re-run the tool with different settings if the first attempt does not look right.",
         ],
         bullets: [
-          "Step 1: Select or drop your PDF — a first-page preview appears instantly.",
+          "Step 1: Select or drop your PDF, a first-page preview appears instantly.",
           "Step 2: Choose position (top/bottom, left/centre/right) and number format.",
           "Step 3: Set the starting number and font size, then check the preview.",
           "Step 4: Apply and download your numbered, watermark-free PDF.",
@@ -639,16 +639,16 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Can numbering start from a number other than 1?",
         answer:
-          "Yes. Set any starting number you like — useful when your PDF is one chapter or appendix of a larger document.",
+          "Yes. Set any starting number you like, useful when your PDF is one chapter or appendix of a larger document.",
       },
     ],
   },
   {
     slug: "how-to-compress-pdf-online-free",
     title: "How to Compress a PDF Online Free (No Uploads, No Watermark)",
-    seoTitle: "Compress PDF Online Free — Reduce File Size Guide",
+    seoTitle: "Compress PDF Online Free | Reduce File Size Guide",
     metaDescription:
-      "Learn how to compress a PDF online free to reduce file size for email and uploads — balanced, strong or keep-text modes, with no uploads or watermark.",
+      "Learn how to compress a PDF online free to reduce file size for email and uploads, balanced, strong or keep-text modes, with no uploads or watermark.",
     targetKeyword: "compress pdf online free",
     secondaryKeywords: [
       "reduce pdf file size free",
@@ -660,18 +660,18 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-14",
     readTime: "4 min read",
     excerpt:
-      "Shrink a PDF that is too large to email or upload — free in your browser, with balanced, strong and keep-text modes and no uploads.",
+      "Shrink a PDF that is too large to email or upload, free in your browser, with balanced, strong and keep-text modes and no uploads.",
     relatedToolSlug: "compress-pdf",
     sections: [
       {
         heading: "Why PDFs Get Too Large to Send",
         paragraphs: [
-          "Most oversized PDFs have the same culprit: images. Scanned pages saved at full resolution, phone photos pasted into a report, or a presentation exported with uncompressed graphics can easily push a document past 10 or 25 MB — beyond what email and many application portals accept.",
+          "Most oversized PDFs have the same culprit: images. Scanned pages saved at full resolution, phone photos pasted into a report, or a presentation exported with uncompressed graphics can easily push a document past 10 or 25 MB, beyond what email and many application portals accept.",
           "Compressing the PDF re-encodes those page images at a sensible resolution and quality, which is where nearly all the saving comes from. A scanned contract or photo-heavy report can shrink dramatically, while a plain text document is already tiny and will barely change.",
         ],
         bullets: [
           "Scanned pages and phone photos are the biggest cause of large PDFs.",
-          "Email and portal limits are commonly 10–25 MB per file.",
+          "Email and portal limits are commonly 10-25 MB per file.",
           "Image-heavy files compress far more than text-only files.",
         ],
         tip: "Only need part of a huge document? Split the PDF first, then compress just the pages you are sending.",
@@ -679,21 +679,21 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Step-by-Step: Compressing a PDF in Your Browser",
         paragraphs: [
-          "Open the Compress PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and processed on your own device — it is never uploaded to a server, so confidential documents stay private.",
-          "Compression starts at the Balanced level, which suits most files. When it finishes you see the exact before-and-after size and the percentage saved, so you know immediately whether the result fits your email or upload limit. Download the compressed PDF, or switch level and re-run — your original file is never altered.",
+          "Open the Compress PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and processed on your own device, it is never uploaded to a server, so confidential documents stay private.",
+          "Compression starts at the Balanced level, which suits most files. When it finishes you see the exact before-and-after size and the percentage saved, so you know immediately whether the result fits your email or upload limit. Download the compressed PDF, or switch level and re-run, your original file is never altered.",
         ],
         bullets: [
           "Step 1: Select or drop the PDF that is too large.",
           "Step 2: Pick Balanced, Strong, or Keep selectable text.",
           "Step 3: Check the before-and-after size and download.",
         ],
-        tip: "If the result is still too large for a strict portal limit, re-run at Strong — it trades some sharpness for the smallest possible file.",
+        tip: "If the result is still too large for a strict portal limit, re-run at Strong, it trades some sharpness for the smallest possible file.",
       },
       {
         heading: "Choosing the Right Compression Level",
         paragraphs: [
           "Balanced re-encodes pages at a resolution that stays crisp on screen and acceptable in print, and is the right default for emailing scans and reports. Strong goes further for hard size caps; text remains readable but softer when zoomed or printed.",
-          "One honest trade-off: Balanced and Strong rebuild each page as an image, so text in the result is no longer selectable or searchable. If you need searchable text — for a contract, thesis or archived report — choose Keep selectable text instead. It rebuilds the file structure and strips metadata for a smaller saving without touching page content.",
+          "One honest trade-off: Balanced and Strong rebuild each page as an image, so text in the result is no longer selectable or searchable. If you need searchable text, for a contract, thesis or archived report, choose Keep selectable text instead. It rebuilds the file structure and strips metadata for a smaller saving without touching page content.",
         ],
         bullets: [
           "Balanced: best everyday trade-off for scans and reports.",
@@ -729,9 +729,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-crop-pdf-online-free",
     title: "How to Crop a PDF Online Free (Trim Margins, No Uploads)",
-    seoTitle: "Crop PDF Online Free — Trim Margins Guide",
+    seoTitle: "Crop PDF Online Free | Trim Margins Guide",
     metaDescription:
-      "Learn how to crop a PDF online free to trim white margins and scanner borders from every page — with a live preview, no uploads and no watermark.",
+      "Learn how to crop a PDF online free to trim white margins and scanner borders from every page, with a live preview, no uploads and no watermark.",
     targetKeyword: "crop pdf online free",
     secondaryKeywords: [
       "trim pdf margins online",
@@ -743,13 +743,13 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-15",
     readTime: "3 min read",
     excerpt:
-      "Trim white margins and dark scanner borders from every page of a PDF — free in your browser, with a live preview and no uploads.",
+      "Trim white margins and dark scanner borders from every page of a PDF, free in your browser, with a live preview and no uploads.",
     relatedToolSlug: "crop-pdf",
     sections: [
       {
         heading: "Why PDFs End Up With Margins Worth Trimming",
         paragraphs: [
-          "Scanners rarely frame a page perfectly: the result is a dark border on one side, a sliver of the desk, or a wide white frame around the actual content. Exported reports and slides have the opposite problem — generous built-in margins that shrink the text when the file is read on a phone or e-reader.",
+          "Scanners rarely frame a page perfectly: the result is a dark border on one side, a sliver of the desk, or a wide white frame around the actual content. Exported reports and slides have the opposite problem, generous built-in margins that shrink the text when the file is read on a phone or e-reader.",
           "Cropping trims those margins from every page at once, so the content fills the page again. The document becomes easier to read on small screens and looks cleaner when shared or printed.",
         ],
         bullets: [
@@ -757,12 +757,12 @@ export const BLOG_POSTS_PART_2 = [
           "Text displays larger on phones, tablets and e-readers.",
           "Slides and reports crop neatly to their content area.",
         ],
-        tip: "If pages are also sideways, rotate them first, then crop — the margins will line up with the upright page.",
+        tip: "If pages are also sideways, rotate them first, then crop, the margins will line up with the upright page.",
       },
       {
         heading: "Step-by-Step: Cropping a PDF in Your Browser",
         paragraphs: [
-          "Open the Crop PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and the first page is previewed locally — nothing is uploaded to a server, so private documents stay private.",
+          "Open the Crop PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and the first page is previewed locally, nothing is uploaded to a server, so private documents stay private.",
           "Drag the top, bottom, left and right margin sliders. The shaded area in the preview shows exactly what will be trimmed, and the same margins are applied to every page when you click Crop & Download. Your original file is never altered.",
         ],
         bullets: [
@@ -770,18 +770,18 @@ export const BLOG_POSTS_PART_2 = [
           "Step 2: Set each margin with the sliders, watching the preview.",
           "Step 3: Click Crop & Download to save the trimmed PDF.",
         ],
-        tip: "Leave a small margin — around 2–3% — so text near the edge is never clipped by a printer.",
+        tip: "Leave a small margin, around 2-3%, so text near the edge is never clipped by a printer.",
       },
       {
         heading: "What Cropping Does and Does Not Do",
         paragraphs: [
           "Cropping changes the visible page area; it does not delete the content outside it. Text or images in the trimmed margins can still exist inside the file and may be recoverable with other tools.",
-          "That makes cropping perfect for presentation — cleaner pages, bigger text, no scanner borders — but the wrong tool for hiding sensitive information. For that, the content itself must be permanently removed with redaction.",
+          "That makes cropping perfect for presentation, cleaner pages, bigger text, no scanner borders, but the wrong tool for hiding sensitive information. For that, the content itself must be permanently removed with redaction.",
         ],
         bullets: [
           "Crop for readability and presentation, not for secrecy.",
           "The same margins apply to all pages, suiting uniform documents.",
-          "Selectable text and quality are untouched — only the page frame changes.",
+          "Selectable text and quality are untouched, only the page frame changes.",
         ],
         tip: "Cropping a scanned book chapter for an e-reader? Trim generously, then compress the result if the file is large.",
       },
@@ -812,9 +812,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-convert-pdf-to-png-online-free",
     title: "How to Convert PDF to PNG Online Free (No Uploads, No Watermark)",
-    seoTitle: "PDF to PNG Online Free — Conversion Guide",
+    seoTitle: "PDF to PNG Online Free | Conversion Guide",
     metaDescription:
-      "Learn how to convert PDF to PNG online free — every page becomes a crisp, lossless image with no uploads, no watermark and no sign-up.",
+      "Learn how to convert PDF to PNG online free, every page becomes a crisp, lossless image with no uploads, no watermark and no sign-up.",
     targetKeyword: "pdf to png online free",
     secondaryKeywords: [
       "convert pdf pages to png images",
@@ -826,7 +826,7 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-16",
     readTime: "3 min read",
     excerpt:
-      "Turn every PDF page into a crisp, lossless PNG image — free in your browser, with no uploads and no watermark.",
+      "Turn every PDF page into a crisp, lossless PNG image, free in your browser, with no uploads and no watermark.",
     relatedToolSlug: "pdf-to-png",
     sections: [
       {
@@ -836,7 +836,7 @@ export const BLOG_POSTS_PART_2 = [
           "That makes PNG the better choice for certificates, screenshots of reports, charts for slides, and any page you plan to zoom into or print. The trade-off is larger files, which rarely matters for a page or two.",
         ],
         bullets: [
-          "Text and diagrams stay perfectly sharp — no compression blur.",
+          "Text and diagrams stay perfectly sharp, no compression blur.",
           "Ideal for certificates, charts, slides and website images.",
           "Use JPG instead for photo-heavy pages where small size matters more.",
         ],
@@ -845,7 +845,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Step-by-Step: Converting a PDF to PNG in Your Browser",
         paragraphs: [
-          "Open the PDF to PNG tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and every page is rendered locally — nothing is uploaded to a server, so private documents stay private.",
+          "Open the PDF to PNG tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and every page is rendered locally, nothing is uploaded to a server, so private documents stay private.",
           "Pick standard or high quality, then download pages individually or all together in one ZIP file. Your original PDF is never altered.",
         ],
         bullets: [
@@ -853,7 +853,7 @@ export const BLOG_POSTS_PART_2 = [
           "Step 2: Choose standard (150 DPI) or high (300 DPI) quality.",
           "Step 3: Download single pages as PNG, or every page in one ZIP.",
         ],
-        tip: "Only need one page? Convert the whole file anyway and download just that page — it takes seconds and needs no splitting first.",
+        tip: "Only need one page? Convert the whole file anyway and download just that page, it takes seconds and needs no splitting first.",
       },
     ],
     faqs: [
@@ -863,7 +863,7 @@ export const BLOG_POSTS_PART_2 = [
           "Yes, completely free with no watermark, no sign-up and no page limits.",
       },
       {
-        question: "PNG or JPG — which should I pick for PDF pages?",
+        question: "PNG or JPG, which should I pick for PDF pages?",
         answer:
           "PNG for sharp text, diagrams and certificates; JPG for photographs or when you need the smallest possible file size.",
       },
@@ -882,9 +882,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-extract-images-from-pdf-online-free",
     title: "How to Extract Images from a PDF Online Free (No Uploads)",
-    seoTitle: "Extract Images from PDF Free — Step-by-Step Guide",
+    seoTitle: "Extract Images from PDF Free | Step-by-Step Guide",
     metaDescription:
-      "Learn how to extract images from a PDF online free — save embedded photos, logos and scans at their stored size as PNG, with no uploads or watermark.",
+      "Learn how to extract images from a PDF online free, save embedded photos, logos and scans at their stored size as PNG, with no uploads or watermark.",
     targetKeyword: "extract images from pdf online free",
     secondaryKeywords: [
       "save images from pdf without uploading",
@@ -896,13 +896,13 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-17",
     readTime: "3 min read",
     excerpt:
-      "Pull the photos, logos and scans stored inside a PDF out as PNG images — free in your browser, with no uploads and no watermark.",
+      "Pull the photos, logos and scans stored inside a PDF out as PNG images, free in your browser, with no uploads and no watermark.",
     relatedToolSlug: "extract-images-from-pdf",
     sections: [
       {
         heading: "The Pictures Inside a PDF Are Still There",
         paragraphs: [
-          "When a photo, logo or scan is placed in a PDF, the file keeps it as a separate image stored inside the document. So when the original pictures are lost but the report, catalogue or presentation survives, the images can be pulled back out at the size they were stored — far better than taking screenshots of pages.",
+          "When a photo, logo or scan is placed in a PDF, the file keeps it as a separate image stored inside the document. So when the original pictures are lost but the report, catalogue or presentation survives, the images can be pulled back out at the size they were stored, far better than taking screenshots of pages.",
           "This is different from converting pages to images. Extraction saves just the pictures, without the surrounding text and layout; page conversion renders the whole page exactly as it looks.",
         ],
         bullets: [
@@ -915,7 +915,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Step-by-Step: Extracting Images in Your Browser",
         paragraphs: [
-          "Open the Extract Images from PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and scanned locally — nothing is uploaded to a server, so private documents stay private.",
+          "Open the Extract Images from PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and scanned locally, nothing is uploaded to a server, so private documents stay private.",
           "Every embedded image is listed with its page number and stored pixel size. Download the ones you need individually as PNG files, or grab them all together in one ZIP file. Your original PDF is never altered.",
         ],
         bullets: [
@@ -923,13 +923,13 @@ export const BLOG_POSTS_PART_2 = [
           "Step 2: Review the images found, with page numbers and sizes.",
           "Step 3: Download single PNGs, or every image in one ZIP.",
         ],
-        tip: "Images are saved at their stored size — if a photo was placed small in the PDF, the extracted file is that stored image, not an enlarged version.",
+        tip: "Images are saved at their stored size, if a photo was placed small in the PDF, the extracted file is that stored image, not an enlarged version.",
       },
       {
         heading: "When No Images Are Found",
         paragraphs: [
           "Some PDFs contain no stored pictures at all: the pages are live text plus vector drawings such as charts, lines and logos drawn with shapes. Those look like images on screen but are not stored as image files, so there is nothing to extract.",
-          "In that case, save the whole page as an image instead — PDF to PNG keeps text and diagrams sharp, while PDF to JPG gives smaller files for photo-heavy pages.",
+          "In that case, save the whole page as an image instead, PDF to PNG keeps text and diagrams sharp, while PDF to JPG gives smaller files for photo-heavy pages.",
         ],
         bullets: [
           "Text-only PDFs have no embedded images to extract.",
@@ -946,9 +946,9 @@ export const BLOG_POSTS_PART_2 = [
           "Yes, completely free with no watermark, no sign-up and no page limits.",
       },
       {
-        question: "Extract images or PDF to PNG — which should I use?",
+        question: "Extract images or PDF to PNG, which should I use?",
         answer:
-          "Extract when you want the original pictures at their stored size. Use PDF to PNG when you want each whole page — text and layout included — as one image.",
+          "Extract when you want the original pictures at their stored size. Use PDF to PNG when you want each whole page, text and layout included, as one image.",
       },
       {
         question: "Are my PDF files uploaded when I extract images?",
@@ -965,9 +965,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-convert-pdf-to-word-online-free",
     title: "How to Convert PDF to Word Online Free (No Uploads)",
-    seoTitle: "PDF to Word Free — Step-by-Step Guide",
+    seoTitle: "PDF to Word Free | Step-by-Step Guide",
     metaDescription:
-      "Learn how to convert PDF to Word online free — get an editable DOCX with headings and paragraphs kept, with no uploads, watermark or sign-up.",
+      "Learn how to convert PDF to Word online free, get an editable DOCX with headings and paragraphs kept, with no uploads, watermark or sign-up.",
     targetKeyword: "pdf to word online free",
     secondaryKeywords: [
       "convert pdf to docx without uploading",
@@ -979,14 +979,14 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-18",
     readTime: "3 min read",
     excerpt:
-      "Turn a PDF into an editable Word document in your browser — headings and paragraphs kept, no uploads and no watermark.",
+      "Turn a PDF into an editable Word document in your browser, headings and paragraphs kept, no uploads and no watermark.",
     relatedToolSlug: "pdf-to-word",
     sections: [
       {
         heading: "Why Convert a PDF to Word?",
         paragraphs: [
           "PDFs are made for sharing, not editing. When a contract, assignment, resume or report arrives as a PDF and you need to change the text, retyping it wastes time and invites mistakes. Converting to Word (.docx) gives you the same words as fully editable paragraphs.",
-          "A good converter keeps the structure you can see — headings stay headings, bold text stays bold, and each PDF page ends where the original page ended — instead of dumping one unformatted block of text.",
+          "A good converter keeps the structure you can see, headings stay headings, bold text stays bold, and each PDF page ends where the original page ended, instead of dumping one unformatted block of text.",
         ],
         bullets: [
           "Edit agreements and letters sent to you as PDFs.",
@@ -998,7 +998,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Step-by-Step: Converting in Your Browser",
         paragraphs: [
-          "Open the PDF to Word tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and converted locally — nothing is uploaded to a server, so private documents stay private.",
+          "Open the PDF to Word tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and converted locally, nothing is uploaded to a server, so private documents stay private.",
           "Check the preview and the page, paragraph and word counts, then download the .docx. It opens in Microsoft Word, Google Docs and LibreOffice Writer, ready to edit. Your original PDF is never altered.",
         ],
         bullets: [
@@ -1006,7 +1006,7 @@ export const BLOG_POSTS_PART_2 = [
           "Step 2: Review the extracted-text preview and counts.",
           "Step 3: Download the editable Word (.docx) file.",
         ],
-        tip: "Complex tables and multi-column layouts are simplified into reading-order paragraphs — the words stay editable instead of being locked inside text boxes.",
+        tip: "Complex tables and multi-column layouts are simplified into reading-order paragraphs, the words stay editable instead of being locked inside text boxes.",
       },
       {
         heading: "When Conversion Finds No Text",
@@ -1019,7 +1019,7 @@ export const BLOG_POSTS_PART_2 = [
           "Image-only PDFs convert to page images instead.",
           "Text-based PDFs from Word or Google Docs convert cleanly.",
         ],
-        tip: "Not sure which kind you have? Try selecting text in your PDF reader — if you can highlight words, the PDF has a text layer and will convert.",
+        tip: "Not sure which kind you have? Try selecting text in your PDF reader, if you can highlight words, the PDF has a text layer and will convert.",
       },
     ],
     faqs: [
@@ -1048,9 +1048,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-convert-pdf-to-markdown-online-free",
     title: "How to Convert PDF to Markdown Online Free (No Uploads)",
-    seoTitle: "PDF to Markdown Free — Step-by-Step Guide",
+    seoTitle: "PDF to Markdown Free | Step-by-Step Guide",
     metaDescription:
-      "Convert PDF to Markdown online free — clean .md with headings, bold text and lists for notes, GitHub and AI chats. No uploads or sign-up.",
+      "Convert PDF to Markdown online free, clean .md with headings, bold text and lists for notes, GitHub and AI chats. No uploads or sign-up.",
     targetKeyword: "pdf to markdown converter",
     secondaryKeywords: [
       "convert pdf to markdown online free",
@@ -1062,13 +1062,13 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-19",
     readTime: "3 min read",
     excerpt:
-      "Turn a PDF into clean Markdown in your browser — headings, bold text and lists kept, ready to copy into notes or an AI chat.",
+      "Turn a PDF into clean Markdown in your browser, headings, bold text and lists kept, ready to copy into notes or an AI chat.",
     relatedToolSlug: "pdf-to-markdown",
     sections: [
       {
         heading: "Why Convert a PDF to Markdown?",
         paragraphs: [
-          "Markdown is the plain-text format that notes apps like Obsidian and Notion, code platforms like GitHub, and AI assistants all understand natively. A PDF, by contrast, locks its words into a fixed layout — copying text out by hand usually destroys headings, lists and emphasis.",
+          "Markdown is the plain-text format that notes apps like Obsidian and Notion, code platforms like GitHub, and AI assistants all understand natively. A PDF, by contrast, locks its words into a fixed layout, copying text out by hand usually destroys headings, lists and emphasis.",
           "Converting to Markdown keeps that structure in a form you can edit, search, version-control or paste into an AI chat, without the formatting baggage of a Word document.",
         ],
         bullets: [
@@ -1081,8 +1081,8 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Step-by-Step: Converting in Your Browser",
         paragraphs: [
-          "Open the PDF to Markdown tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and converted locally — nothing is uploaded to a server, so private documents stay private.",
-          "Check the Markdown preview and the page, paragraph and word counts. Then either copy the Markdown to your clipboard — ready to paste into notes or an AI chat — or download it as a .md file. Your original PDF is never altered.",
+          "Open the PDF to Markdown tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and converted locally, nothing is uploaded to a server, so private documents stay private.",
+          "Check the Markdown preview and the page, paragraph and word counts. Then either copy the Markdown to your clipboard, ready to paste into notes or an AI chat, or download it as a .md file. Your original PDF is never altered.",
         ],
         bullets: [
           "Step 1: Select or drop the PDF you want to convert.",
@@ -1102,7 +1102,7 @@ export const BLOG_POSTS_PART_2 = [
           "Image-only PDFs convert to page images instead.",
           "Text-based PDFs from Word or Google Docs convert cleanly.",
         ],
-        tip: "Not sure which kind you have? Try selecting text in your PDF reader — if you can highlight words, the PDF has a text layer and will convert.",
+        tip: "Not sure which kind you have? Try selecting text in your PDF reader, if you can highlight words, the PDF has a text layer and will convert.",
       },
     ],
     faqs: [
@@ -1131,9 +1131,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-unlock-pdf-online-free",
     title: "How to Unlock a PDF Online Free (Remove Its Password)",
-    seoTitle: "Unlock PDF Free — Step-by-Step Guide",
+    seoTitle: "Unlock PDF Free | Step-by-Step Guide",
     metaDescription:
-      "Unlock a PDF online free — remove the password from a PDF you own with the password you know, in your browser. No uploads or sign-up.",
+      "Unlock a PDF online free, remove the password from a PDF you own with the password you know, in your browser. No uploads or sign-up.",
     targetKeyword: "unlock pdf online free",
     secondaryKeywords: [
       "remove pdf password online",
@@ -1145,13 +1145,13 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-20",
     readTime: "3 min read",
     excerpt:
-      "Remove the password from your own PDF in your browser — bank statements, payslips and contracts that open without asking every time.",
+      "Remove the password from your own PDF in your browser, bank statements, payslips and contracts that open without asking every time.",
     relatedToolSlug: "unlock-pdf",
     sections: [
       {
         heading: "Why Unlock Your Own PDFs?",
         paragraphs: [
-          "Banks, employers and government portals often send statements, payslips and contracts as password-protected PDFs. The protection makes sense in transit, but once the file is safely on your own device, typing the password on every open — and being blocked from printing or copying — is just friction.",
+          "Banks, employers and government portals often send statements, payslips and contracts as password-protected PDFs. The protection makes sense in transit, but once the file is safely on your own device, typing the password on every open, and being blocked from printing or copying, is just friction.",
           "Unlocking saves a copy without the password, so the document opens straight away and works with every other tool. Only do this with PDFs you own or have permission to open, and keep the unlocked copy somewhere private.",
         ],
         bullets: [
@@ -1159,13 +1159,13 @@ export const BLOG_POSTS_PART_2 = [
           "Archive protected contracts so they stay readable for years.",
           "Remove printing and copying restrictions from PDFs you own.",
         ],
-        tip: "This tool removes a password you already know. It cannot guess or recover a forgotten password — for that, ask whoever sent you the PDF.",
+        tip: "This tool removes a password you already know. It cannot guess or recover a forgotten password, for that, ask whoever sent you the PDF.",
       },
       {
         heading: "Step-by-Step: Unlocking in Your Browser",
         paragraphs: [
-          "Open the Unlock PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and checked for protection locally — nothing is uploaded to a server, so private documents stay private.",
-          "Enter the password you normally use to open the PDF, then click Unlock and download the unlocked copy. If the PDF opens without a password but blocks printing or copying, leave the password box blank — that kind of permissions-only protection uses an empty password. Your original file is never altered.",
+          "Open the Unlock PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and checked for protection locally, nothing is uploaded to a server, so private documents stay private.",
+          "Enter the password you normally use to open the PDF, then click Unlock and download the unlocked copy. If the PDF opens without a password but blocks printing or copying, leave the password box blank, that kind of permissions-only protection uses an empty password. Your original file is never altered.",
         ],
         bullets: [
           "Step 1: Select or drop the password-protected PDF.",
@@ -1177,11 +1177,11 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "When Unlocking Does Not Work",
         paragraphs: [
-          "If the tool says the password is not correct, check for typos, caps lock, or a different password than you remember — some senders use a date of birth or account number format. The tool will never guess for you, by design.",
+          "If the tool says the password is not correct, check for typos, caps lock, or a different password than you remember, some senders use a date of birth or account number format. The tool will never guess for you, by design.",
           "If the tool says the PDF is not password protected, it already opens freely and there is nothing to remove. And if you have genuinely forgotten the password, the honest route is to ask the sender to reissue the document or tell you the password again.",
         ],
         bullets: [
-          "Wrong-password errors mean the password does not match — recheck it.",
+          "Wrong-password errors mean the password does not match, recheck it.",
           "Forgotten passwords cannot be recovered by this or any honest tool.",
           "Only unlock PDFs you own or have permission to open.",
         ],
@@ -1207,16 +1207,16 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "What happens to the original file?",
         answer:
-          "Nothing — the original stays untouched on your device. You download a separate unlocked copy.",
+          "Nothing, the original stays untouched on your device. You download a separate unlocked copy.",
       },
     ],
   },
   {
     slug: "how-to-password-protect-pdf-online-free",
     title: "How to Password Protect a PDF Online Free",
-    seoTitle: "Protect PDF Free — Step-by-Step Guide",
+    seoTitle: "Protect PDF Free | Step-by-Step Guide",
     metaDescription:
-      "Learn how to password protect a PDF online free — add a password with AES-256 encryption in your browser, with no uploads, watermark or sign-up.",
+      "Learn how to password protect a PDF online free, add a password with AES-256 encryption in your browser, with no uploads, watermark or sign-up.",
     targetKeyword: "protect pdf with password online",
     secondaryKeywords: [
       "add password to pdf online free",
@@ -1228,13 +1228,13 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-20",
     readTime: "3 min read",
     excerpt:
-      "Add a password to a PDF before you email it — AES-256 encryption in your browser, so only the person who knows the password can open it.",
+      "Add a password to a PDF before you email it, AES-256 encryption in your browser, so only the person who knows the password can open it.",
     relatedToolSlug: "protect-pdf",
     sections: [
       {
         heading: "Why Password Protect a PDF?",
         paragraphs: [
-          "Email attachments get forwarded, inboxes get compromised, and cloud links get shared wider than intended. If the PDF inside carries a password, none of that matters as much — whoever ends up with the file still cannot open it without the password.",
+          "Email attachments get forwarded, inboxes get compromised, and cloud links get shared wider than intended. If the PDF inside carries a password, none of that matters as much, whoever ends up with the file still cannot open it without the password.",
           "That makes password protection a simple, effective step for contracts, payslips, ID scans and financial statements. The encryption used here is AES-256, the current PDF standard, so a strong password makes the file genuinely hard to open without permission.",
         ],
         bullets: [
@@ -1242,12 +1242,12 @@ export const BLOG_POSTS_PART_2 = [
           "Protect scanned ID documents stored in cloud drives.",
           "Share financial statements with an accountant securely.",
         ],
-        tip: "Send the password through a different channel than the file — for example, the PDF by email and the password by message or phone.",
+        tip: "Send the password through a different channel than the file, for example, the PDF by email and the password by message or phone.",
       },
       {
         heading: "Step-by-Step: Protecting in Your Browser",
         paragraphs: [
-          "Open the Protect PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and encrypted locally — nothing is uploaded to a server, so private documents stay private.",
+          "Open the Protect PDF tool and drop your file into the upload area, or click to select it. The file is read into your browser's memory and encrypted locally, nothing is uploaded to a server, so private documents stay private.",
           "Set a password of at least 4 characters (longer is stronger), type it again to confirm, then click Protect and download the protected copy. Your original file is never altered, so keep it somewhere safe as your unprotected master.",
         ],
         bullets: [
@@ -1255,16 +1255,16 @@ export const BLOG_POSTS_PART_2 = [
           "Step 2: Set and confirm a strong password.",
           "Step 3: Download the protected PDF and share the password separately.",
         ],
-        tip: "A long passphrase you can remember beats a short jumble — length is what makes a password hard to guess.",
+        tip: "A long passphrase you can remember beats a short jumble, length is what makes a password hard to guess.",
       },
       {
         heading: "Passwords: What to Watch Out For",
         paragraphs: [
-          "A forgotten password cannot be recovered — that is the point of encryption, and no honest tool can open the file for you afterwards. Store the password in a password manager, and test the protected file once before sending it or deleting the original.",
+          "A forgotten password cannot be recovered, that is the point of encryption, and no honest tool can open the file for you afterwards. Store the password in a password manager, and test the protected file once before sending it or deleting the original.",
           "If the PDF is already password protected, remove its current password first with the Unlock PDF tool, then protect the unlocked copy with your new password here. And remember that protection controls opening the file; once someone opens it with your password, they can save or print their own copy.",
         ],
         bullets: [
-          "Forgotten passwords are unrecoverable — store yours safely.",
+          "Forgotten passwords are unrecoverable, store yours safely.",
           "Test the protected PDF before sending it.",
           "Change a password by unlocking first, then protecting again.",
         ],
@@ -1297,9 +1297,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-redact-pdf-online-free",
     title: "How to Redact a PDF Online Free (Black Out Sensitive Text)",
-    seoTitle: "Redact PDF Free — Step-by-Step Guide",
+    seoTitle: "Redact PDF Free | Step-by-Step Guide",
     metaDescription:
-      "Redact a PDF online free — black out account numbers, addresses and sensitive text and remove them permanently, in your browser. No uploads.",
+      "Redact a PDF online free, black out account numbers, addresses and sensitive text and remove them permanently, in your browser. No uploads.",
     targetKeyword: "redact pdf online free",
     secondaryKeywords: [
       "black out text in pdf",
@@ -1311,13 +1311,13 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-21",
     readTime: "3 min read",
     excerpt:
-      "Black out account numbers, addresses and private details before you share a PDF — removed permanently in your browser, never uploaded.",
+      "Black out account numbers, addresses and private details before you share a PDF, removed permanently in your browser, never uploaded.",
     relatedToolSlug: "redact-pdf",
     sections: [
       {
         heading: "Why Redaction Is More Than a Black Box",
         paragraphs: [
-          "Bank statements, payslips, contracts and ID scans are full of details you may not want to share: account numbers, home addresses, salary figures, signatures. The instinct is to draw a black rectangle over them — but in a normal PDF editor that only covers the words visually. The text underneath is still in the file, and anyone can select it, copy it, or delete the rectangle to read what you meant to hide. News stories about failed redactions usually trace back to exactly this mistake.",
+          "Bank statements, payslips, contracts and ID scans are full of details you may not want to share: account numbers, home addresses, salary figures, signatures. The instinct is to draw a black rectangle over them, but in a normal PDF editor that only covers the words visually. The text underneath is still in the file, and anyone can select it, copy it, or delete the rectangle to read what you meant to hide. News stories about failed redactions usually trace back to exactly this mistake.",
           "Real redaction removes the covered content from the file itself. The Redact PDF tool does this by flattening every page to a high-resolution image with your boxes painted in, then rebuilding the PDF from those images. The covered text, hidden layers and original metadata do not exist in the output, so there is nothing left to uncover.",
         ],
         bullets: [
@@ -1325,29 +1325,29 @@ export const BLOG_POSTS_PART_2 = [
           "Remove addresses and ID numbers from scanned documents.",
           "Hide salary or pricing details in contracts sent to third parties.",
         ],
-        tip: "Never redact by drawing a shape over text in a regular editor — the words remain selectable underneath. Flattening is what makes redaction safe.",
+        tip: "Never redact by drawing a shape over text in a regular editor, the words remain selectable underneath. Flattening is what makes redaction safe.",
       },
       {
         heading: "Step-by-Step: Redacting in Your Browser",
         paragraphs: [
-          "Open the Redact PDF tool and drop your file into the upload area, or click to select it. Every page renders locally in your browser — the unredacted original, the most sensitive version of the document, is never uploaded to a server.",
-          "Drag on any page to draw a box over each detail you want to remove. Drag a box to move it, tap it to select and delete it, and use undo or clear-all in the sidebar if you make a mistake. Black is the standard redaction colour, with grey and white available if you prefer. When every page is covered, download the redacted PDF — your original file is never altered.",
+          "Open the Redact PDF tool and drop your file into the upload area, or click to select it. Every page renders locally in your browser, the unredacted original, the most sensitive version of the document, is never uploaded to a server.",
+          "Drag on any page to draw a box over each detail you want to remove. Drag a box to move it, tap it to select and delete it, and use undo or clear-all in the sidebar if you make a mistake. Black is the standard redaction colour, with grey and white available if you prefer. When every page is covered, download the redacted PDF, your original file is never altered.",
         ],
         bullets: [
           "Step 1: Select or drop the PDF you want to redact.",
           "Step 2: Drag boxes over every sensitive detail, on every page.",
           "Step 3: Download the redacted PDF and check it before sharing.",
         ],
-        tip: "Cover a little more than the text itself — generous boxes catch stray digits, descenders and partial characters at the edges.",
+        tip: "Cover a little more than the text itself, generous boxes catch stray digits, descenders and partial characters at the edges.",
       },
       {
         heading: "Check the Result Before You Share It",
         paragraphs: [
           "Because pages are flattened to images, text in the redacted PDF is no longer selectable or searchable. That is the honest trade-off of guaranteed removal, and it is also your verification test: open the downloaded file, try to select text where you redacted, and confirm nothing can be copied. Then read every page once more, including headers, footers and repeated details such as account numbers printed on each page of a statement.",
-          "If the PDF is password protected, remove the password first with the Unlock PDF tool, redact the unlocked copy, and add a password back with Protect PDF if the recipient should still need one to open it. And keep your unredacted original somewhere private — the redacted copy is the only version that should ever be shared.",
+          "If the PDF is password protected, remove the password first with the Unlock PDF tool, redact the unlocked copy, and add a password back with Protect PDF if the recipient should still need one to open it. And keep your unredacted original somewhere private, the redacted copy is the only version that should ever be shared.",
         ],
         bullets: [
-          "Try selecting redacted areas — nothing should be selectable.",
+          "Try selecting redacted areas, nothing should be selectable.",
           "Check headers, footers and every page for repeated details.",
           "Share only the redacted copy; keep the original private.",
         ],
@@ -1363,7 +1363,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Is the blacked-out text really gone?",
         answer:
-          "Yes. Pages are flattened to images with the boxes painted in, so the covered text and original metadata are not in the output file at all — nothing can be selected, searched or uncovered.",
+          "Yes. Pages are flattened to images with the boxes painted in, so the covered text and original metadata are not in the output file at all, nothing can be selected, searched or uncovered.",
       },
       {
         question: "Is my PDF uploaded?",
@@ -1380,9 +1380,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-convert-word-to-pdf-free",
     title: "How to Convert Word to PDF Free (DOCX to PDF, No Upload)",
-    seoTitle: "Word to PDF Free — Step-by-Step Guide",
+    seoTitle: "Word to PDF Free | Step-by-Step Guide",
     metaDescription:
-      "Convert Word DOCX to PDF free in your browser — headings, lists, tables and images kept, no watermark, no sign-up and no uploads. A4 or Letter.",
+      "Convert Word DOCX to PDF free in your browser, headings, lists, tables and images kept, no watermark, no sign-up and no uploads. A4 or Letter.",
     targetKeyword: "word to pdf converter free",
     secondaryKeywords: [
       "docx to pdf online no upload",
@@ -1394,7 +1394,7 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-21",
     readTime: "3 min read",
     excerpt:
-      "Turn a CV, assignment or report into a PDF that looks the same everywhere — converted in your browser, never uploaded.",
+      "Turn a CV, assignment or report into a PDF that looks the same everywhere, converted in your browser, never uploaded.",
     relatedToolSlug: "word-to-pdf",
     sections: [
       {
@@ -1408,7 +1408,7 @@ export const BLOG_POSTS_PART_2 = [
           "Assignments and reports submitted as fixed PDFs.",
           "Contracts and letters that should not be edited.",
         ],
-        tip: "The PDF keeps your document's own page size and margins, so an A4 document stays A4 and a Letter document stays Letter — nothing shifts.",
+        tip: "The PDF keeps your document's own page size and margins, so an A4 document stays A4 and a Letter document stays Letter, nothing shifts.",
       },
       {
         heading: "Step-by-Step: Converting in Your Browser",
@@ -1418,16 +1418,16 @@ export const BLOG_POSTS_PART_2 = [
         ],
         bullets: [
           "Step 1: Select or drop your .docx file.",
-          "Step 2: Check each page in the preview — layout kept as-is.",
+          "Step 2: Check each page in the preview, layout kept as-is.",
           "Step 3: Download the watermark-free PDF.",
         ],
-        tip: "Older .doc files are not read directly — open one in Word or Google Docs, save it as .docx, then convert it here.",
+        tip: "Older .doc files are not read directly, open one in Word or Google Docs, save it as .docx, then convert it here.",
       },
       {
         heading: "What to Check Before You Send It",
         paragraphs: [
           "Letters, CVs, essays, reports with tables and photos, and complex documents with columns, text boxes and headers all convert with their layout intact. The one thing to watch is fonts: if a font used in the document is not on your device, the closest matching font is substituted, which can nudge line breaks slightly.",
-          "Open the downloaded PDF once and scan each page: headings in place, tables readable, images present, nothing cut off at the edges. If a page needs fixing, adjust the Word file and convert again — it takes seconds and costs nothing.",
+          "Open the downloaded PDF once and scan each page: headings in place, tables readable, images present, nothing cut off at the edges. If a page needs fixing, adjust the Word file and convert again, it takes seconds and costs nothing.",
         ],
         bullets: [
           "Check headings, tables and images survived the conversion.",
@@ -1451,7 +1451,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Does it keep tables and images?",
         answer:
-          "Yes — and the format does not change. Columns, text boxes, headers and footers, coloured headings, shaded tables and images stay exactly in place, at your document's own page size. Only a font missing from your device is substituted with the closest match.",
+          "Yes, and the format does not change. Columns, text boxes, headers and footers, coloured headings, shaded tables and images stay exactly in place, at your document's own page size. Only a font missing from your device is substituted with the closest match.",
       },
       {
         question: "Can I convert .doc files?",
@@ -1463,9 +1463,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-delete-pages-from-pdf-free",
     title: "How to Delete Pages from a PDF Free (Remove Pages Online)",
-    seoTitle: "Delete PDF Pages Free — Step-by-Step Guide",
+    seoTitle: "Delete PDF Pages Free | Step-by-Step Guide",
     metaDescription:
-      "Delete pages from a PDF free in your browser — tap the pages to remove, download the rest. No watermark, no sign-up and no uploads.",
+      "Delete pages from a PDF free in your browser, tap the pages to remove, download the rest. No watermark, no sign-up and no uploads.",
     targetKeyword: "delete pages from pdf free",
     secondaryKeywords: [
       "remove pages from pdf online",
@@ -1477,7 +1477,7 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-21",
     readTime: "3 min read",
     excerpt:
-      "Blank pages, old cover sheets, appendices for someone else — tap the pages to remove and download a clean PDF, without uploading.",
+      "Blank pages, old cover sheets, appendices for someone else, tap the pages to remove and download a clean PDF, without uploading.",
     relatedToolSlug: "delete-pdf-pages",
     sections: [
       {
@@ -1491,12 +1491,12 @@ export const BLOG_POSTS_PART_2 = [
           "Drop cover sheets and appendices before sharing.",
           "Trim a file down to fit an upload size limit.",
         ],
-        tip: "Deleting pages is not redaction — if a page contains sensitive details you must hide within a kept page, use the Redact PDF tool instead.",
+        tip: "Deleting pages is not redaction, if a page contains sensitive details you must hide within a kept page, use the Redact PDF tool instead.",
       },
       {
         heading: "Step-by-Step: Removing Pages in Your Browser",
         paragraphs: [
-          "Open the Delete PDF Pages tool and drop your file into the upload area. Every page renders as a card in the dashboard, entirely on your device — nothing is uploaded to a server.",
+          "Open the Delete PDF Pages tool and drop your file into the upload area. Every page renders as a card in the dashboard, entirely on your device, nothing is uploaded to a server.",
           "Tap each page you want to remove; marked pages turn red with a 'Will be deleted' label, and the sidebar counts how many are marked and how many will remain. Tap again to keep a page. When the selection looks right, download the trimmed PDF. Your original file is never altered.",
         ],
         bullets: [
@@ -1504,12 +1504,12 @@ export const BLOG_POSTS_PART_2 = [
           "Step 2: Tap the page cards you want to delete.",
           "Step 3: Download the PDF with only the kept pages.",
         ],
-        tip: "You cannot delete every page — keep at least one. The tool warns you if your selection would leave an empty document.",
+        tip: "You cannot delete every page, keep at least one. The tool warns you if your selection would leave an empty document.",
       },
       {
         heading: "After You Download",
         paragraphs: [
-          "Open the new PDF and flip through it once: the right pages gone, the order unchanged, nothing else touched. Page content, quality and text are copied exactly — only the removed pages are missing.",
+          "Open the new PDF and flip through it once: the right pages gone, the order unchanged, nothing else touched. Page content, quality and text are copied exactly, only the removed pages are missing.",
           "If the PDF is password protected, remove the password first with the Unlock PDF tool, delete the pages, and add protection back with Protect PDF if needed. To keep only a few pages instead of deleting many, Split PDF extracts a range in one step.",
         ],
         bullets: [
@@ -1517,7 +1517,7 @@ export const BLOG_POSTS_PART_2 = [
           "Keep the original file in case you need the removed pages later.",
           "Use Split PDF when extracting a few pages is faster than deleting many.",
         ],
-        tip: "Deleting pages also shrinks the file — handy when an upload form rejects your PDF for being too large.",
+        tip: "Deleting pages also shrinks the file, handy when an upload form rejects your PDF for being too large.",
       },
     ],
     faqs: [
@@ -1539,14 +1539,14 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Does deleting pages change the remaining pages?",
         answer:
-          "No. Kept pages are copied exactly — same content, quality and order. Only the marked pages are missing.",
+          "No. Kept pages are copied exactly, same content, quality and order. Only the marked pages are missing.",
       },
     ],
   },
   {
     slug: "how-to-protect-video-with-password",
     title: "How to Protect a Video with a Password (Lock & Unlock Online Free)",
-    seoTitle: "Protect Video with Password — Step-by-Step Guide",
+    seoTitle: "Protect Video with Password | Step-by-Step Guide",
     metaDescription:
       "Lock a video with a password free in your browser, then unlock it with the same password. AES-256 encryption, no uploads, no sign-up.",
     targetKeyword: "protect video with password online free",
@@ -1560,14 +1560,14 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-21",
     readTime: "3 min read",
     excerpt:
-      "A private recording on a shared phone, a client draft in transit — lock the video with a password so it only opens for whoever knows it.",
+      "A private recording on a shared phone, a client draft in transit, lock the video with a password so it only opens for whoever knows it.",
     relatedToolSlug: "protect-video",
     sections: [
       {
         heading: "Why Lock a Video Instead of Just Hiding It",
         paragraphs: [
-          "Renaming a file or moving it to an obscure folder does not protect it — anyone who finds it can press play. A password-protected video is different: the file itself is encrypted with AES-256, so without the password there is nothing to watch, in any player, on any device.",
-          "The DocuPulce video locker does this entirely in your browser. Your video is never uploaded, the password is never sent anywhere, and unlocking restores the original file byte-for-byte — same name, same quality, no re-encoding.",
+          "Renaming a file or moving it to an obscure folder does not protect it, anyone who finds it can press play. A password-protected video is different: the file itself is encrypted with AES-256, so without the password there is nothing to watch, in any player, on any device.",
+          "The DocuPulce video locker does this entirely in your browser. Your video is never uploaded, the password is never sent anywhere, and unlocking restores the original file byte-for-byte, same name, same quality, no re-encoding.",
         ],
         bullets: [
           "Private family or personal videos on a shared device.",
@@ -1579,24 +1579,24 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Lock the Video",
         paragraphs: [
-          "Open the Protect Video tool and drop your video in — MP4, MOV, WebM and similar formats work. The video previews in the dashboard so you can confirm it is the right one before locking.",
+          "Open the Protect Video tool and drop your video in, MP4, MOV, WebM and similar formats work. The video previews in the dashboard so you can confirm it is the right one before locking.",
           "Set a password in the sidebar, type it again to confirm, and press Lock Video. Encryption runs locally with a progress bar for larger files. Download the .docupulce-locked file when it finishes; that locked file is the one you store or send.",
         ],
         bullets: [
           "Use a long password you do not reuse elsewhere.",
-          "Very large videos work best in a desktop browser — keep the tab open while locking.",
+          "Very large videos work best in a desktop browser, keep the tab open while locking.",
           "Test-unlock the file once before deleting your original.",
         ],
-        tip: "Send the password through a different channel than the locked file itself — for example, the file by email and the password by message.",
+        tip: "Send the password through a different channel than the locked file itself, for example, the file by email and the password by message.",
       },
       {
         heading: "Unlock It Again",
         paragraphs: [
-          "To watch the video, come back to the same Protect Video page and switch to the Unlock Video tab. Choose the .docupulce-locked file, type the password, and press Unlock Video. A wrong password is rejected outright — the file simply does not open.",
+          "To watch the video, come back to the same Protect Video page and switch to the Unlock Video tab. Choose the .docupulce-locked file, type the password, and press Unlock Video. A wrong password is rejected outright, the file simply does not open.",
           "On success your original video is restored exactly as it was and previews right in the dashboard. Download it and play it anywhere. The locked copy stays locked, so you can unlock it again whenever you need it.",
         ],
         bullets: [
-          "Unlocking needs the same password used to lock — there is no reset.",
+          "Unlocking needs the same password used to lock, there is no reset.",
           "The restored video is identical to the original, byte for byte.",
           "Keep the locked file as your safe copy and delete unlocked copies you no longer need.",
         ],
@@ -1617,7 +1617,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "What happens if I forget the password?",
         answer:
-          "The video cannot be recovered. The password is never stored or transmitted, so nobody — including DocuPulce — can reset it.",
+          "The video cannot be recovered. The password is never stored or transmitted, so nobody, including DocuPulce | can reset it.",
       },
       {
         question: "Does locking reduce video quality?",
@@ -1629,9 +1629,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-compress-video-online-free",
     title: "How to Compress a Video Online Free (Reduce Video Size for WhatsApp & Email)",
-    seoTitle: "Compress Video Online Free — Step-by-Step Guide",
+    seoTitle: "Compress Video Online Free | Step-by-Step Guide",
     metaDescription:
-      "Reduce video size free in your browser for WhatsApp and email — no watermark, no sign-up and no uploads. Pick a level, compress, download the MP4.",
+      "Reduce video size free in your browser for WhatsApp and email, no watermark, no sign-up and no uploads. Pick a level, compress, download the MP4.",
     targetKeyword: "compress video online free",
     secondaryKeywords: [
       "reduce video size online",
@@ -1643,7 +1643,7 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-22",
     readTime: "3 min read",
     excerpt:
-      "Too large for WhatsApp or email? Shrink the video right in your browser — no upload, no watermark, and you see the exact size saved before downloading.",
+      "Too large for WhatsApp or email? Shrink the video right in your browser, no upload, no watermark, and you see the exact size saved before downloading.",
     relatedToolSlug: "compress-video",
     sections: [
       {
@@ -1653,7 +1653,7 @@ export const BLOG_POSTS_PART_2 = [
           "The DocuPulce video compressor runs entirely in your browser instead. Your video never leaves your device: you pick a compression level, watch the progress bar, preview the result and download a smaller MP4. The only download is the free compression engine itself, fetched once by your browser the first time you compress.",
         ],
         bullets: [
-          "No upload wait — compression starts immediately on your device.",
+          "No upload wait, compression starts immediately on your device.",
           "Private recordings stay private; nothing is sent to a server.",
           "No watermark, no sign-up and no daily limits.",
         ],
@@ -1662,15 +1662,15 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Compress the Video",
         paragraphs: [
-          "Open the Compress Video tool and drop your video in — MP4, MOV, WebM, MKV and similar formats work. The video previews in the dashboard with its size, duration and resolution, so you can confirm it is the right file before you start.",
-          "Choose a level in the sidebar. WhatsApp / Smallest converts to 480p for the tiniest file, Balanced keeps 720p with good quality, and High Quality keeps the original resolution at a lower bitrate. Each level shows an estimated output size. Press Compress Video, keep the tab open while the progress bar runs, then preview the result and download your MP4 — the exact before-and-after size and percentage saved are shown before you download.",
+          "Open the Compress Video tool and drop your video in, MP4, MOV, WebM, MKV and similar formats work. The video previews in the dashboard with its size, duration and resolution, so you can confirm it is the right file before you start.",
+          "Choose a level in the sidebar. WhatsApp / Smallest converts to 480p for the tiniest file, Balanced keeps 720p with good quality, and High Quality keeps the original resolution at a lower bitrate. Each level shows an estimated output size. Press Compress Video, keep the tab open while the progress bar runs, then preview the result and download your MP4, the exact before-and-after size and percentage saved are shown before you download.",
         ],
         bullets: [
           "WhatsApp or email: choose WhatsApp / Smallest (480p).",
           "Sharing where quality matters: choose Balanced (720p).",
           "Already small or already compressed: the tool tells you instead of giving you a bigger file.",
         ],
-        tip: "Very large videos (250 MB and above) compress best in a desktop browser. On a phone they may be slow or run out of memory — the WhatsApp level is the lightest option.",
+        tip: "Very large videos (250 MB and above) compress best in a desktop browser. On a phone they may be slow or run out of memory, the WhatsApp level is the lightest option.",
       },
       {
         heading: "Get the Best Result",
@@ -1679,7 +1679,7 @@ export const BLOG_POSTS_PART_2 = [
           "The output is always an MP4 with H.264 video and AAC audio, which plays on phones, in WhatsApp, in email clients and in every common player. If the compressed video needs to stay private, lock it with a password using Protect Video before you send it.",
         ],
         bullets: [
-          "Compare the preview before downloading — check faces and text stay readable.",
+          "Compare the preview before downloading, check faces and text stay readable.",
           "Need it even smaller? Compress the original again with the WhatsApp level, not the already-compressed copy.",
           "For documents instead of videos, Compress PDF does the same job for PDF files.",
         ],
@@ -1700,7 +1700,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Why did my video barely get smaller?",
         answer:
-          "It was probably already compressed — for example by WhatsApp or a social app. In that case the tool tells you the original is already optimised instead of giving you a larger file.",
+          "It was probably already compressed, for example by WhatsApp or a social app. In that case the tool tells you the original is already optimised instead of giving you a larger file.",
       },
       {
         question: "How large a video can I compress?",
@@ -1712,9 +1712,9 @@ export const BLOG_POSTS_PART_2 = [
   {
     slug: "how-to-convert-pdf-to-excel-free",
     title: "How to Convert PDF to Excel Free (Extract Tables to XLSX, No Upload)",
-    seoTitle: "Convert PDF to Excel Free — Step-by-Step Guide",
+    seoTitle: "Convert PDF to Excel Free | Step-by-Step Guide",
     metaDescription:
-      "Extract tables from a PDF into an editable Excel XLSX free in your browser — numbers stay numbers. No watermark, no sign-up and no uploads.",
+      "Extract tables from a PDF into an editable Excel XLSX free in your browser, numbers stay numbers. No watermark, no sign-up and no uploads.",
     targetKeyword: "convert pdf to excel online free",
     secondaryKeywords: [
       "pdf to excel converter",
@@ -1726,26 +1726,26 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-23",
     readTime: "3 min read",
     excerpt:
-      "Statement, invoice or price list locked in a PDF? Extract its tables into an editable Excel spreadsheet right in your browser — no upload, no watermark.",
+      "Statement, invoice or price list locked in a PDF? Extract its tables into an editable Excel spreadsheet right in your browser, no upload, no watermark.",
     relatedToolSlug: "pdf-to-excel",
     sections: [
       {
         heading: "Why Convert in the Browser Instead of Uploading",
         paragraphs: [
-          "The PDFs people most want in Excel — bank statements, invoices, salary slips, price lists — are exactly the files you should not upload to a stranger's server. Most online PDF to Excel converters work by uploading your document, extracting the tables there, and letting you download the result.",
+          "The PDFs people most want in Excel, bank statements, invoices, salary slips, price lists, are exactly the files you should not upload to a stranger's server. Most online PDF to Excel converters work by uploading your document, extracting the tables there, and letting you download the result.",
           "The DocuPulce PDF to Excel converter runs entirely in your browser instead. Your PDF never leaves your device: the tables are read from the file's own text layer, rebuilt as editable Excel cells, and downloaded as an .xlsx you can open in Microsoft Excel, Google Sheets or LibreOffice. There is no watermark, no sign-up and no page limit.",
         ],
         bullets: [
-          "Private financial documents stay on your device — zero uploads.",
+          "Private financial documents stay on your device, zero uploads.",
           "Numbers are kept as real Excel numbers, ready to sum and sort.",
           "Free with no watermark, sign-up or daily limits.",
         ],
-        tip: "If the PDF is password protected, remove the password first with Unlock PDF, then convert the unlocked copy — a locked file's tables cannot be read.",
+        tip: "If the PDF is password protected, remove the password first with Unlock PDF, then convert the unlocked copy, a locked file's tables cannot be read.",
       },
       {
         heading: "Convert the PDF to Excel",
         paragraphs: [
-          "Open the PDF to Excel tool and drop your PDF in. Each bordered table becomes its own sheet (named by page), with the header row bold and shaded, column widths matched to the PDF, and amounts, percentages and totals written as real numbers with sensible formatting — so SUM and sorting work immediately. Text outside the tables, like titles and notes, is kept on its own sheet instead of being dropped.",
+          "Open the PDF to Excel tool and drop your PDF in. Each bordered table becomes its own sheet (named by page), with the header row bold and shaded, column widths matched to the PDF, and amounts, percentages and totals written as real numbers with sensible formatting, so SUM and sorting work immediately. Text outside the tables, like titles and notes, is kept on its own sheet instead of being dropped.",
           "Check the spreadsheet preview in the dashboard before downloading: you can flip between sheets and see exactly what will land in Excel. In the sidebar you can switch to one sheet per page, keep numbers as text instead, or leave out the outside text. Then press Download Excel (.xlsx).",
         ],
         bullets: [
@@ -1756,13 +1756,13 @@ export const BLOG_POSTS_PART_2 = [
         tip: "Need the document as editable text rather than a spreadsheet? PDF to Word keeps the page layout, and PDF to Markdown gives clean text for notes and AI chats.",
       },
       {
-        heading: "Borderless Tables and Scanned PDFs — Honest Limits",
+        heading: "Borderless Tables and Scanned PDFs: Honest Limits",
         paragraphs: [
-          "Not every table has ruled borders. When a page has no bordered grid, the converter arranges its text into rows and columns by position and tells you plainly which pages used that fallback. Aligned columns — most statements and invoices — usually land in the right cells, but give those sheets a quick check, especially where a cell's text wraps onto two lines.",
-          "Merged cells in the PDF become separate Excel cells with the text in the cell it was drawn in, so a wide merged heading may need a quick merge in Excel. And a scanned, image-only PDF has no text layer to extract at all — it needs OCR first; until then, PDF to PNG or PDF to JPG can save its pages as images.",
+          "Not every table has ruled borders. When a page has no bordered grid, the converter arranges its text into rows and columns by position and tells you plainly which pages used that fallback. Aligned columns, most statements and invoices, usually land in the right cells, but give those sheets a quick check, especially where a cell's text wraps onto two lines.",
+          "Merged cells in the PDF become separate Excel cells with the text in the cell it was drawn in, so a wide merged heading may need a quick merge in Excel. And a scanned, image-only PDF has no text layer to extract at all, it needs OCR first; until then, PDF to PNG or PDF to JPG can save its pages as images.",
         ],
         bullets: [
-          "Fallback sheets are labelled in the preview — check them before relying on totals.",
+          "Fallback sheets are labelled in the preview, check them before relying on totals.",
           "Merged PDF cells come out unmerged; re-merge in Excel if needed.",
           "Scanned PDFs need OCR; there is no stored text to extract.",
         ],
@@ -1778,7 +1778,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Will amounts be numbers I can sum in Excel?",
         answer:
-          "Yes. Clearly numeric cells — amounts, percentages, totals — are written as real Excel numbers with formatting, so formulas, sorting and charts work straight away.",
+          "Yes. Clearly numeric cells, amounts, percentages, totals, are written as real Excel numbers with formatting, so formulas, sorting and charts work straight away.",
       },
       {
         question: "What happens to a table split across two pages?",
@@ -1788,16 +1788,16 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Why did my scanned PDF produce no spreadsheet?",
         answer:
-          "A scan is a picture of a page, not stored text, so there are no cells to extract. It needs OCR first — the tool tells you plainly instead of handing back an empty file.",
+          "A scan is a picture of a page, not stored text, so there are no cells to extract. It needs OCR first, the tool tells you plainly instead of handing back an empty file.",
       },
     ],
   },
   {
     slug: "how-to-convert-heic-to-jpg-free",
     title: "How to Convert HEIC to JPG Free (iPhone Photos, No Upload)",
-    seoTitle: "Convert HEIC to JPG Free — Step-by-Step Guide",
+    seoTitle: "Convert HEIC to JPG Free | Step-by-Step Guide",
     metaDescription:
-      "Convert iPhone HEIC photos to JPG free in your browser, in bulk with ZIP download. No watermark, no sign-up and no uploads — photos stay private.",
+      "Convert iPhone HEIC photos to JPG free in your browser, in bulk with ZIP download. No watermark, no sign-up and no uploads, photos stay private.",
     targetKeyword: "convert heic to jpg online free",
     secondaryKeywords: [
       "heic to jpg converter",
@@ -1809,18 +1809,18 @@ export const BLOG_POSTS_PART_2 = [
     publishedAt: "2026-12-23",
     readTime: "3 min read",
     excerpt:
-      "iPhone photo will not open on Windows or a website? Convert HEIC to JPG in bulk right in your browser — no upload, no watermark, ZIP download.",
+      "iPhone photo will not open on Windows or a website? Convert HEIC to JPG in bulk right in your browser, no upload, no watermark, ZIP download.",
     relatedToolSlug: "heic-to-jpg",
     sections: [
       {
         heading: "Why iPhone Photos Arrive as HEIC Files",
         paragraphs: [
-          "Since iOS 11, iPhones save photos as HEIC files instead of JPG. HEIC keeps the same quality in about half the space, which is great for phone storage — until you move the photos to a Windows PC, attach one to a job application, or upload it to a website, and it simply will not open.",
+          "Since iOS 11, iPhones save photos as HEIC files instead of JPG. HEIC keeps the same quality in about half the space, which is great for phone storage, until you move the photos to a Windows PC, attach one to a job application, or upload it to a website, and it simply will not open.",
           "You do not need to install anything or upload your personal photos to a stranger's server to fix that. The DocuPulce HEIC to JPG converter runs entirely in your browser: your photos never leave your device, there is no watermark or sign-up, and you can convert a whole batch at once.",
         ],
         bullets: [
           "HEIC is Apple's space-saving photo format; JPG opens everywhere.",
-          "Personal photos stay on your device — zero uploads.",
+          "Personal photos stay on your device, zero uploads.",
           "Convert one photo or a whole batch, then download a single ZIP.",
         ],
         tip: "On the iPhone itself you can stop HEIC at the source: Settings, Camera, Formats, then Most Compatible makes new photos save as JPG. Existing photos still need converting.",
@@ -1828,11 +1828,11 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Convert HEIC to JPG in Your Browser",
         paragraphs: [
-          "Open the HEIC to JPG tool and drop your .heic or .heif photos in — one or many. Each photo appears as a card. Set the JPG quality in the sidebar (92% keeps full photo quality at a sensible size; lower it for smaller files to email), then press Convert. Every card shows a preview of the finished JPG with its new size and dimensions.",
+          "Open the HEIC to JPG tool and drop your .heic or .heif photos in, one or many. Each photo appears as a card. Set the JPG quality in the sidebar (92% keeps full photo quality at a sensible size; lower it for smaller files to email), then press Convert. Every card shows a preview of the finished JPG with its new size and dimensions.",
           "Download each JPG from its card, or press Download All as ZIP to get the whole batch in one file, keeping the original photo names. If you then need the photos as one document, Image to PDF combines JPGs into a single PDF, and Compress PDF can shrink it for a portal size limit.",
         ],
         bullets: [
-          "Full resolution is kept — the JPG is the same size in pixels as the HEIC.",
+          "Full resolution is kept, the JPG is the same size in pixels as the HEIC.",
           "Original filenames are kept, just with a .jpg ending.",
           "Quality slider trades file size against detail, like any JPG export.",
         ],
@@ -1841,15 +1841,15 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Honest Limits: Batch Speed and Live Photos",
         paragraphs: [
-          "Decoding HEIC in the browser is real work for your device, so a large batch of full-resolution iPhone photos takes a little while — longer on a phone than on a desktop. Convert in smaller batches if a very large set feels slow, and keep the tab open while it works.",
-          "A JPG is a still image, so Live Photo motion, depth data and some camera metadata do not carry over. The photo itself, at full resolution, converts exactly. JPG files are also usually a little larger than the HEIC originals, because HEIC compresses more efficiently — that is normal, not a fault.",
+          "Decoding HEIC in the browser is real work for your device, so a large batch of full-resolution iPhone photos takes a little while, longer on a phone than on a desktop. Convert in smaller batches if a very large set feels slow, and keep the tab open while it works.",
+          "A JPG is a still image, so Live Photo motion, depth data and some camera metadata do not carry over. The photo itself, at full resolution, converts exactly. JPG files are also usually a little larger than the HEIC originals, because HEIC compresses more efficiently, that is normal, not a fault.",
         ],
         bullets: [
           "Large batches: convert in groups on phones for a smoother run.",
           "Live Photo motion and depth do not survive into JPG.",
           "JPG slightly larger than HEIC is expected.",
         ],
-        tip: "Keep your original HEIC files as the master copies — they hold the most quality in the least space — and use the JPGs wherever compatibility matters.",
+        tip: "Keep your original HEIC files as the master copies, they hold the most quality in the least space, and use the JPGs wherever compatibility matters.",
       },
     ],
     faqs: [
@@ -1872,6 +1872,90 @@ export const BLOG_POSTS_PART_2 = [
         question: "Why is the JPG bigger than the HEIC?",
         answer:
           "HEIC is a newer, more efficient format, so the same photo takes less space as HEIC than as JPG. The bigger JPG is the price of opening everywhere.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-compress-image-online-free",
+    title: "How to Compress an Image to 20KB, 50KB or 100KB Free (No Upload)",
+    seoTitle: "Compress Image to 20KB, 50KB or 100KB Free",
+    metaDescription:
+      "Compress JPG, PNG and WebP images to exactly 20KB, 50KB or 100KB for exam forms, job portals and email, free in your browser, no watermark, no uploads.",
+    targetKeyword: "compress image online free",
+    secondaryKeywords: [
+      "compress image to 20kb",
+      "compress image to 50kb",
+      "compress image to 100kb",
+      "reduce photo size for online form",
+      "compress jpg without uploading",
+    ],
+    category: "Tutorials",
+    publishedAt: "2026-12-23",
+    readTime: "3 min read",
+    excerpt:
+      "Form says photo must be under 50 KB and yours is 4 MB? Compress it to an exact target size in your browser, batch, ZIP download, zero uploads.",
+    relatedToolSlug: "compress-image",
+    sections: [
+      {
+        heading: "Why Forms Reject Your Photo (and What Size They Want)",
+        paragraphs: [
+          "A modern phone photo is 3-5 MB. Exam boards, government job portals, university admissions and visa forms, on the other hand, usually cap a passport photo at 20 KB or 50 KB and scanned documents or signatures at 100 KB or 200 KB, so the upload fails with a size error even though the photo itself is perfect.",
+          "You do not need to upload your photo or ID scan to a stranger's server to fix that. The DocuPulce image compressor runs entirely in your browser: your images never leave your device, there is no watermark or sign-up, and you can compress a whole batch at once. Re-encoding also strips EXIF data, including the GPS location stored in many phone photos.",
+        ],
+        bullets: [
+          "Passport-style photos: usually 20 KB or 50 KB maximum.",
+          "Signatures and scanned documents: usually 100 KB or 200 KB.",
+          "Email and websites: 100-300 KB per image keeps things fast.",
+        ],
+        tip: "Read the exact limit on your form first, then pick that target, compressing further than needed only loses quality.",
+      },
+      {
+        heading: "Compress to an Exact Size in Your Browser",
+        paragraphs: [
+          "Open the Compress Image tool and drop your JPG, PNG or WebP images in, one or many. Each appears as a card showing its size and dimensions. In the sidebar pick a target size (20 KB, 50 KB, 100 KB, 200 KB or your own number) and press Compress. The tool lowers quality first and only reduces dimensions if that is not enough, so the result lands at or under your limit with the best quality that fits.",
+          "No fixed limit? Use the quality slider instead, 80% looks the same as the original for most photos at a much smaller size, and optionally cap the max width, which is the single biggest size saver for website images. Download each image from its card, or press Download All as ZIP for the whole batch. If your photo is an iPhone HEIC file, convert it with HEIC to JPG first, then compress the JPG; and if several compressed images need to become one document, Image to PDF combines them, after which Compress PDF can shrink the result.",
+        ],
+        bullets: [
+          "Target mode hits your KB limit automatically, no trial and error.",
+          "Every card shows before-and-after size and the percentage saved.",
+          "Changing a setting resets the cards, so you never download stale results.",
+        ],
+        tip: "For a form photo, crop tightly to head and shoulders before compressing, fewer background pixels means more quality left for the face at the same KB.",
+      },
+      {
+        heading: "JPG vs WebP vs PNG, and Honest Limits",
+        paragraphs: [
+          "JPG is the right default for photos and form uploads: smallest sensible size and it opens everywhere, though transparent areas become white. WebP is typically 25-35% smaller than JPG at the same quality and keeps transparency, but some older portals still demand JPG. PNG is lossless and keeps transparency, yet it ignores the quality slider and a re-encoded PNG photo can be larger than the original, for PNG, shrink the dimensions or use a target size, and the card warns you if the result grew.",
+          "A very small target has real limits: squeezing a detailed document scan into 20 KB forces small dimensions and soft text, no matter the tool. When a target truly cannot be reached, the card says so and gives you the smallest version possible instead of pretending. Always open the compressed image and check it is readable before submitting it.",
+        ],
+        bullets: [
+          "Photos and portals: JPG. Websites: WebP. Logos and transparency: PNG.",
+          "20 KB suits a small portrait photo, not a full-page document scan.",
+          "Keep your original file, compression cannot be undone.",
+        ],
+        tip: "If a scan will not fit its limit readably, re-scan it in black-and-white or greyscale at 150-200 DPI; that source file starts far smaller than a colour photo of the page.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I compress a photo to 50 KB for an online form?",
+        answer:
+          "Add the photo to the Compress Image tool, pick the 50 KB target, and press Compress. Download the result from its card, it will be at or under 50 KB, in JPG unless you choose otherwise.",
+      },
+      {
+        question: "Is compressing images here really free and private?",
+        answer:
+          "Yes. It is free with no watermark or sign-up, and compression runs in your browser, so photos and ID scans are never uploaded anywhere.",
+      },
+      {
+        question: "Why did my PNG get bigger after compression?",
+        answer:
+          "PNG is lossless, so quality settings do not shrink it and re-encoding can add size. Convert photos to JPG or WebP, or reduce the PNG's dimensions with the max-width option or a target size.",
+      },
+      {
+        question: "Can I compress many images at once?",
+        answer:
+          "Yes. Add the whole batch, compress with one set of settings, and download everything as a single ZIP with each card showing its own size saving.",
       },
     ],
   },

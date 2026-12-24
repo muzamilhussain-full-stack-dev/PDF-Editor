@@ -1,7 +1,7 @@
 /**
  * Minimal ZIP archive builder (store method, no compression).
  * Used to bundle converted JPG pages into one download without
- * adding a compression library — JPEG data barely compresses anyway.
+ * adding a compression library, JPEG data barely compresses anyway.
  */
 
 const CRC_TABLE = (() => {

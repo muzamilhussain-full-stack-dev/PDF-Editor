@@ -2,12 +2,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "edit-pdf",
     title: "Edit PDF",
-    h1: "Free Online PDF Editor — Edit Text & Annotations Privately",
+    h1: "Free Online PDF Editor, Edit Text & Annotations Privately",
     shortDescription:
-      "Add text, highlights, shapes, and annotations to any PDF directly in your browser with zero server uploads.",
-    seoTitle: "Edit PDF Online Free — No Watermark, No Upload",
+      "Click existing text to edit it in place, or add text, highlights and annotations, directly in your browser with zero server uploads.",
+    seoTitle: "Edit PDF Online Free | No Watermark, No Upload",
     metaDescription:
-      "Edit PDF online free in your browser — add text, highlights and annotations with no watermark and no sign-up. Your files never leave your device.",
+      "Edit PDF online free in your browser, click existing text to change it, add highlights and annotations, no watermark, no sign-up. Files never leave your device.",
     primaryKeyword: "free online pdf editor",
     secondaryKeywords: [
       "edit pdf in browser without uploading",
@@ -20,7 +20,7 @@ export const TOOLS_REGISTRY = [
     iconName: "FilePenLine",
     guideSlug: "how-to-edit-pdf-online-without-uploading",
     longDescription:
-      "Need to cover a typo, fill in a form, or mark up a contract? This free online PDF editor lets you add text, highlights, shapes and freehand annotations to any PDF, then download a clean copy — no watermark and no sign-up. Because editing happens entirely in your browser, even confidential documents never leave your device.",
+      "Need to cover a typo, fill in a form, or mark up a contract? This free online PDF editor lets you add text, highlights, shapes and freehand annotations to any PDF, then download a clean copy, no watermark and no sign-up. Because editing happens entirely in your browser, even confidential documents never leave your device.",
     useCases: [
       "Fill in names, dates and answers on PDF forms",
       "Highlight key clauses before signing a contract",
@@ -63,7 +63,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Can I change or retype the existing text in a PDF?",
         answer:
-          "No — the editor cannot retype text that is already part of the PDF. Instead, you add new text, highlights, shapes and annotations on top of the page, which is ideal for filling forms, adding notes, or covering a small mistake.",
+          "No, the editor cannot retype text that is already part of the PDF. Instead, you add new text, highlights, shapes and annotations on top of the page, which is ideal for filling forms, adding notes, or covering a small mistake.",
       },
       {
         question: "What happens to my edits if I refresh the browser tab?",
@@ -76,12 +76,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "merge-pdf",
     title: "Merge PDF",
-    h1: "Merge PDF Files Online — Combine Documents Locally",
+    h1: "Merge PDF Files Online, Combine Documents Locally",
     shortDescription:
       "Combine multiple PDFs into a single ordered document in seconds, processed entirely on your device.",
-    seoTitle: "Merge PDF Online Free — No Watermark, No Upload",
+    seoTitle: "Merge PDF Online Free | No Watermark, No Upload",
     metaDescription:
-      "Merge PDF files online free with no watermark and no sign-up. Combine and reorder PDFs in your browser — files are never uploaded to a server.",
+      "Merge PDF files online free with no watermark and no sign-up. Combine and reorder PDFs in your browser, files are never uploaded to a server.",
     primaryKeyword: "merge pdf files online free",
     secondaryKeywords: [
       "combine pdf documents locally",
@@ -94,7 +94,7 @@ export const TOOLS_REGISTRY = [
     iconName: "Combine",
     guideSlug: "how-to-merge-pdf-files-free-on-windows-and-mac",
     longDescription:
-      "Combining invoices, chapters or scanned pages into one document takes seconds with this free PDF merger. Add as many files as you need, put them in the right order, and download a single tidy PDF. There is no watermark and no file-size paywall, and your documents are merged locally — never uploaded to a server.",
+      "Combining invoices, chapters or scanned pages into one document takes seconds with this free PDF merger. Add as many files as you need, put them in the right order, and download a single tidy PDF. There is no watermark and no file-size paywall, and your documents are merged locally, never uploaded to a server.",
     useCases: [
       "Combine invoices and receipts into one file for expenses",
       "Assemble report chapters and appendices in order",
@@ -145,12 +145,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "split-pdf",
     title: "Split PDF",
-    h1: "Split PDF Pages — Extract Specific Pages Privately",
+    h1: "Split PDF Pages, Extract Specific Pages Privately",
     shortDescription:
       "Extract individual pages or custom page ranges from a large PDF into separate files right in your browser.",
-    seoTitle: "Split PDF & Extract Pages Free — No Watermark",
+    seoTitle: "Split PDF & Extract Pages Free | No Watermark",
     metaDescription:
-      "Split a PDF online free and extract only the pages you need. No watermark, no sign-up and no uploads — splitting happens entirely in your browser.",
+      "Split a PDF online free and extract only the pages you need. No watermark, no sign-up and no uploads, splitting happens entirely in your browser.",
     primaryKeyword: "split pdf pages online free",
     secondaryKeywords: [
       "extract pages from pdf locally",
@@ -214,12 +214,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "sign-pdf",
     title: "Sign PDF",
-    h1: "Sign PDF Online — Draw or Type Signatures Locally",
+    h1: "Sign PDF Online, Draw or Type Signatures Locally",
     shortDescription:
       "Create handwritten or typed signatures and place them cleanly on contracts and forms without cloud storage.",
-    seoTitle: "Sign PDF Online Free — Draw or Type Signature",
+    seoTitle: "Sign PDF Online Free | Draw or Type Signature",
     metaDescription:
-      "Sign PDF documents online free by drawing or typing your signature. No watermark, no sign-up, no uploads — your contracts stay on your device.",
+      "Sign PDF documents online free by drawing or typing your signature. No watermark, no sign-up, no uploads, your contracts stay on your device.",
     primaryKeyword: "sign pdf online free",
     secondaryKeywords: [
       "add signature to pdf without uploading",
@@ -232,7 +232,7 @@ export const TOOLS_REGISTRY = [
     iconName: "Signature",
     guideSlug: "how-to-sign-a-pdf-electronically-without-printing",
     longDescription:
-      "Print, sign, scan, email — that old routine is gone. Draw your signature with a mouse or finger, or type it in a handwriting style, place it on the page and download the signed PDF. It is free, takes under a minute, and your contract is never uploaded anywhere.",
+      "Print, sign, scan, email, that old routine is gone. Draw your signature with a mouse or finger, or type it in a handwriting style, place it on the page and download the signed PDF. It is free, takes under a minute, and your contract is never uploaded anywhere.",
     useCases: [
       "Sign contracts and tenancy agreements without printing",
       "Complete job onboarding and HR forms",
@@ -283,10 +283,10 @@ export const TOOLS_REGISTRY = [
   {
     slug: "organize-pdf",
     title: "Organize PDF",
-    h1: "Organize PDF Pages — Reorder & Delete Pages Locally",
+    h1: "Organize PDF Pages, Reorder & Delete Pages Locally",
     shortDescription:
       "Rearrange page order, remove unwanted blank pages, and clean up multi-page PDFs in one visual grid.",
-    seoTitle: "Organize PDF Free — Reorder & Delete Pages",
+    seoTitle: "Organize PDF Free | Reorder & Delete Pages",
     metaDescription:
       "Reorder, rearrange and delete PDF pages online free. Organize documents visually in your browser with no watermark, no sign-up and zero uploads.",
     primaryKeyword: "organize pdf pages online",
@@ -344,7 +344,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "What if I delete a page by mistake?",
         answer:
-          "There is no per-page undo. Use Reset File to clear the workspace and load your original PDF again, then redo your changes before downloading — your original file on disk is never altered.",
+          "There is no per-page undo. Use Reset File to clear the workspace and load your original PDF again, then redo your changes before downloading, your original file on disk is never altered.",
       },
     ],
     relatedSlugs: ["merge-pdf", "split-pdf", "crop-pdf"],
@@ -352,12 +352,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "rotate-pdf",
     title: "Rotate PDF",
-    h1: "Rotate PDF Pages — Fix Upside-Down Scans Instantly",
+    h1: "Rotate PDF Pages, Fix Upside-Down Scans Instantly",
     shortDescription:
       "Rotate individual PDF pages or entire documents 90°, 180°, or 270° and save the corrected orientation.",
-    seoTitle: "Rotate PDF Online Free — Fix Page Orientation",
+    seoTitle: "Rotate PDF Online Free | Fix Page Orientation",
     metaDescription:
-      "Rotate PDF pages online free — turn sideways or upside-down scans 90, 180 or 270 degrees and save. No watermark, no uploads, files stay in your browser.",
+      "Rotate PDF pages online free, turn sideways or upside-down scans 90, 180 or 270 degrees and save. No watermark, no uploads, files stay in your browser.",
     primaryKeyword: "rotate pdf pages online free",
     secondaryKeywords: [
       "fix upside down pdf scan locally",
@@ -421,12 +421,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "watermark-pdf",
     title: "Watermark PDF",
-    h1: "Watermark PDF — Stamp Custom Text Overlays Locally",
+    h1: "Watermark PDF, Stamp Custom Text Overlays Locally",
     shortDescription:
       "Add customizable diagonal or centered text watermarks like CONFIDENTIAL or DRAFT to every page.",
-    seoTitle: "Add Watermark to PDF Online Free — No Sign-Up",
+    seoTitle: "Add Watermark to PDF Online Free | No Sign-Up",
     metaDescription:
-      "Add a CONFIDENTIAL, DRAFT or custom text watermark to PDF pages online free. Set opacity, angle and colour in your browser — no sign-up, no uploads.",
+      "Add a CONFIDENTIAL, DRAFT or custom text watermark to PDF pages online free. Set opacity, angle and colour in your browser, no sign-up, no uploads.",
     primaryKeyword: "add watermark to pdf free",
     secondaryKeywords: [
       "stamp confidential watermark pdf locally",
@@ -439,7 +439,7 @@ export const TOOLS_REGISTRY = [
     iconName: "Stamp",
     guideSlug: "how-to-add-confidential-watermark-to-pdf-documents",
     longDescription:
-      "Mark a sensitive draft CONFIDENTIAL before you share it, stamp an unfinished proposal DRAFT so nobody mistakes it for the final version, label invoices PAID, or protect your portfolio with your name across every page. Choose the watermark text, opacity, angle and colour, preview the result, and download the stamped PDF — completely free, without sign-up, and without ever uploading the document to a server.",
+      "Mark a sensitive draft CONFIDENTIAL before you share it, stamp an unfinished proposal DRAFT so nobody mistakes it for the final version, label invoices PAID, or protect your portfolio with your name across every page. Choose the watermark text, opacity, angle and colour, preview the result, and download the stamped PDF, completely free, without sign-up, and without ever uploading the document to a server.",
     useCases: [
       "Mark sensitive drafts CONFIDENTIAL before sharing",
       "Stamp unfinished proposals DRAFT",
@@ -490,12 +490,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "image-to-pdf",
     title: "Image to PDF",
-    h1: "Convert Images to PDF — JPG & PNG to PDF Locally",
+    h1: "Convert Images to PDF, JPG & PNG to PDF Locally",
     shortDescription:
       "Turn JPG, PNG, or WebP photos and scans into a crisp, multi-page PDF right in your browser.",
-    seoTitle: "JPG to PDF Online Free — Image to PDF Converter",
+    seoTitle: "JPG to PDF Online Free | Image to PDF Converter",
     metaDescription:
-      "Convert JPG, PNG and WebP images to PDF online free. Arrange photos in order and build a clean multi-page PDF in your browser — no watermark, no uploads.",
+      "Convert JPG, PNG and WebP images to PDF online free. Arrange photos in order and build a clean multi-page PDF in your browser, no watermark, no uploads.",
     primaryKeyword: "image to pdf converter free",
     secondaryKeywords: [
       "convert jpg to pdf without uploading",
@@ -559,12 +559,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "pdf-to-jpg",
     title: "PDF to JPG",
-    h1: "Convert PDF to JPG Online — Every Page as an Image",
+    h1: "Convert PDF to JPG Online, Every Page as an Image",
     shortDescription:
       "Turn each PDF page into a high-quality JPG image, ready to download individually or as a ZIP.",
-    seoTitle: "PDF to JPG Converter Free — No Watermark",
+    seoTitle: "PDF to JPG Converter Free | No Watermark",
     metaDescription:
-      "Convert PDF to JPG online free — every page becomes a high-quality image. No watermark, no sign-up and no uploads; conversion happens in your browser.",
+      "Convert PDF to JPG online free, every page becomes a high-quality image. No watermark, no sign-up and no uploads; conversion happens in your browser.",
     primaryKeyword: "pdf to jpg online free",
     secondaryKeywords: [
       "convert pdf pages to jpg images",
@@ -577,7 +577,7 @@ export const TOOLS_REGISTRY = [
     iconName: "ImageDown",
     guideSlug: "how-to-convert-pdf-to-jpg-online-free",
     longDescription:
-      "Need a PDF page as a picture for a presentation, a chat message, or a website? This free PDF to JPG converter renders every page as a crisp JPG image at standard or high resolution. Download pages one by one or grab them all in a single ZIP file — no watermark, no sign-up, and your document is never uploaded to a server.",
+      "Need a PDF page as a picture for a presentation, a chat message, or a website? This free PDF to JPG converter renders every page as a crisp JPG image at standard or high resolution. Download pages one by one or grab them all in a single ZIP file, no watermark, no sign-up, and your document is never uploaded to a server.",
     useCases: [
       "Share a single PDF page as a photo in a chat",
       "Drop a document page into slides or a website",
@@ -628,12 +628,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "add-page-numbers",
     title: "Add Page Numbers",
-    h1: "Add Page Numbers to PDF Online — Free & Private",
+    h1: "Add Page Numbers to PDF Online, Free & Private",
     shortDescription:
       "Stamp clean page numbers on every page in the position and style you choose.",
-    seoTitle: "Add Page Numbers to PDF Free — No Watermark",
+    seoTitle: "Add Page Numbers to PDF Free | No Watermark",
     metaDescription:
-      "Add page numbers to a PDF online free — choose position, format and starting number, skip the cover page, and download. No watermark, no uploads.",
+      "Add page numbers to a PDF online free, choose position, format and starting number, skip the cover page, and download. No watermark, no uploads.",
     primaryKeyword: "add page numbers to pdf online free",
     secondaryKeywords: [
       "insert page numbers in pdf",
@@ -646,7 +646,7 @@ export const TOOLS_REGISTRY = [
     iconName: "ListOrdered",
     guideSlug: "how-to-add-page-numbers-to-pdf-online-free",
     longDescription:
-      "Reports, theses and contracts look unfinished without page numbers — and readers get lost referencing pages. This free tool stamps tidy numbers on every page in the position and format you choose, with the option to skip the cover page or start counting from any number. Preview the result on your first page, then download; your document never leaves your browser.",
+      "Reports, theses and contracts look unfinished without page numbers, and readers get lost referencing pages. This free tool stamps tidy numbers on every page in the position and format you choose, with the option to skip the cover page or start counting from any number. Preview the result on your first page, then download; your document never leaves your browser.",
     useCases: [
       "Number the pages of a thesis or long report",
       "Make contract pages easy to reference in discussion",
@@ -679,7 +679,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Can numbering start from a number other than 1?",
         answer:
-          "Yes. Set any starting number — useful when your PDF is one chapter of a larger document.",
+          "Yes. Set any starting number, useful when your PDF is one chapter of a larger document.",
       },
       {
         question: "Is adding page numbers free, without watermarks?",
@@ -697,12 +697,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "compress-pdf",
     title: "Compress PDF",
-    h1: "Compress PDF Online — Reduce PDF File Size Free",
+    h1: "Compress PDF Online, Reduce PDF File Size Free",
     shortDescription:
       "Shrink a PDF that is too large to email or upload, right in your browser with no watermark.",
-    seoTitle: "Compress PDF Online Free — Reduce File Size",
+    seoTitle: "Compress PDF Online Free | Reduce File Size",
     metaDescription:
-      "Compress PDF online free to reduce file size for email and uploads. No watermark, no sign-up and no uploads — compression happens in your browser.",
+      "Compress PDF online free to reduce file size for email and uploads. No watermark, no sign-up and no uploads, compression happens in your browser.",
     primaryKeyword: "compress pdf online free",
     secondaryKeywords: [
       "reduce pdf file size free",
@@ -726,7 +726,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Select Your PDF",
         detail:
-          "Drop or choose the PDF that is too large. It loads directly into your browser memory — nothing is uploaded.",
+          "Drop or choose the PDF that is too large. It loads directly into your browser memory, nothing is uploaded.",
       },
       {
         title: "Choose a Compression Level",
@@ -758,7 +758,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Is the PDF compressor free, without watermarks?",
         answer:
-          "Yes — completely free, with no watermark, no sign-up and no daily limits.",
+          "Yes, completely free, with no watermark, no sign-up and no daily limits.",
       },
     ],
     relatedSlugs: ["merge-pdf", "split-pdf", "pdf-to-jpg"],
@@ -766,12 +766,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "crop-pdf",
     title: "Crop PDF",
-    h1: "Crop PDF Online — Trim Page Margins Free",
+    h1: "Crop PDF Online, Trim Page Margins Free",
     shortDescription:
       "Trim white margins and scanner borders from every PDF page, right in your browser with no watermark.",
-    seoTitle: "Crop PDF Online Free — Trim Margins",
+    seoTitle: "Crop PDF Online Free | Trim Margins",
     metaDescription:
-      "Crop PDF online free to trim white margins and scanner borders from all pages. No watermark, no sign-up and no uploads — cropping happens in your browser.",
+      "Crop PDF online free to trim white margins and scanner borders from all pages. No watermark, no sign-up and no uploads, cropping happens in your browser.",
     primaryKeyword: "crop pdf online free",
     secondaryKeywords: [
       "trim pdf margins online",
@@ -795,7 +795,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Select Your PDF",
         detail:
-          "Drop or choose the PDF with margins to trim. It loads directly into your browser memory — nothing is uploaded.",
+          "Drop or choose the PDF with margins to trim. It loads directly into your browser memory, nothing is uploaded.",
       },
       {
         title: "Set the Margins",
@@ -812,7 +812,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Does cropping delete the content in the margins?",
         answer:
-          "No — cropping hides the trimmed area rather than deleting it, and the hidden content can still exist inside the file. Do not use cropping to hide sensitive information; use redaction for that.",
+          "No, cropping hides the trimmed area rather than deleting it, and the hidden content can still exist inside the file. Do not use cropping to hide sensitive information; use redaction for that.",
       },
       {
         question: "Does the crop apply to every page?",
@@ -827,7 +827,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Is the PDF cropper free, without watermarks?",
         answer:
-          "Yes — completely free, with no watermark, no sign-up and no daily limits.",
+          "Yes, completely free, with no watermark, no sign-up and no daily limits.",
       },
     ],
     relatedSlugs: ["rotate-pdf", "organize-pdf", "compress-pdf"],
@@ -835,12 +835,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "pdf-to-png",
     title: "PDF to PNG",
-    h1: "Convert PDF to PNG Online — Crisp Page Images",
+    h1: "Convert PDF to PNG Online, Crisp Page Images",
     shortDescription:
       "Turn each PDF page into a crisp, lossless PNG image, ready to download individually or as a ZIP.",
-    seoTitle: "PDF to PNG Converter Free — No Watermark",
+    seoTitle: "PDF to PNG Converter Free | No Watermark",
     metaDescription:
-      "Convert PDF to PNG online free — every page becomes a crisp, lossless image. No watermark, no sign-up and no uploads; conversion happens in your browser.",
+      "Convert PDF to PNG online free, every page becomes a crisp, lossless image. No watermark, no sign-up and no uploads; conversion happens in your browser.",
     primaryKeyword: "pdf to png online free",
     secondaryKeywords: [
       "convert pdf pages to png images",
@@ -853,7 +853,7 @@ export const TOOLS_REGISTRY = [
     iconName: "FileImage",
     guideSlug: "how-to-convert-pdf-to-png-online-free",
     longDescription:
-      "PNG keeps text and line art perfectly sharp, which makes it the right format for screenshots of documents, diagrams, certificates and slides. This free PDF to PNG converter renders every page as a lossless PNG image at standard or high resolution. Download pages one by one or grab them all in a single ZIP file — no watermark, no sign-up, and your document is never uploaded to a server.",
+      "PNG keeps text and line art perfectly sharp, which makes it the right format for screenshots of documents, diagrams, certificates and slides. This free PDF to PNG converter renders every page as a lossless PNG image at standard or high resolution. Download pages one by one or grab them all in a single ZIP file, no watermark, no sign-up, and your document is never uploaded to a server.",
     useCases: [
       "Turn a certificate or diagram page into a sharp PNG image",
       "Drop a document page into slides or a website without blurry text",
@@ -886,7 +886,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Should I choose PNG or JPG for my PDF pages?",
         answer:
-          "Choose PNG when sharp text, diagrams or screenshots matter — it is lossless, so edges stay crisp. Choose JPG for photos or when you need smaller file sizes.",
+          "Choose PNG when sharp text, diagrams or screenshots matter, it is lossless, so edges stay crisp. Choose JPG for photos or when you need smaller file sizes.",
       },
       {
         question: "Are my PDF files uploaded to a server?",
@@ -904,12 +904,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "extract-images-from-pdf",
     title: "Extract Images from PDF",
-    h1: "Extract Images from PDF Online — Save Photos & Logos",
+    h1: "Extract Images from PDF Online, Save Photos & Logos",
     shortDescription:
       "Pull every photo, logo and scan stored inside a PDF out as PNG images, individually or as a ZIP.",
-    seoTitle: "Extract Images from PDF Free — No Upload",
+    seoTitle: "Extract Images from PDF Free | No Upload",
     metaDescription:
-      "Extract images from PDF online free — save photos, logos and scans at their stored size as PNG. No watermark, no sign-up and no uploads.",
+      "Extract images from PDF online free, save photos, logos and scans at their stored size as PNG. No watermark, no sign-up and no uploads.",
     primaryKeyword: "extract images from pdf online free",
     secondaryKeywords: [
       "save images from pdf without uploading",
@@ -922,7 +922,7 @@ export const TOOLS_REGISTRY = [
     iconName: "Images",
     guideSlug: "how-to-extract-images-from-pdf-online-free",
     longDescription:
-      "When the original photos are lost but the PDF report, catalogue or presentation survives, the pictures are still stored inside the file. This free extractor pulls every embedded photo, logo and scan out at its stored size and saves it as a PNG — no screenshots, no watermark and no sign-up. Everything runs in your browser, so your document is never uploaded to a server.",
+      "When the original photos are lost but the PDF report, catalogue or presentation survives, the pictures are still stored inside the file. This free extractor pulls every embedded photo, logo and scan out at its stored size and saves it as a PNG, no screenshots, no watermark and no sign-up. Everything runs in your browser, so your document is never uploaded to a server.",
     useCases: [
       "Recover product photos from a PDF catalogue or report",
       "Save a logo or diagram out of a presentation PDF",
@@ -950,12 +950,12 @@ export const TOOLS_REGISTRY = [
       {
         question: "Is extracting images from a PDF free?",
         answer:
-          "Yes — completely free, with no watermark, no sign-up and no page limits.",
+          "Yes, completely free, with no watermark, no sign-up and no page limits.",
       },
       {
         question: "What is the difference between extracting images and PDF to PNG?",
         answer:
-          "Extracting saves the pictures stored inside the PDF at their original stored size, without the surrounding text. PDF to PNG renders each whole page — text, layout and all — as one image.",
+          "Extracting saves the pictures stored inside the PDF at their original stored size, without the surrounding text. PDF to PNG renders each whole page, text, layout and all, as one image.",
       },
       {
         question: "Why were no images found in my PDF?",
@@ -973,12 +973,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "pdf-to-word",
     title: "PDF to Word",
-    h1: "Convert PDF to Word Online — Editable DOCX",
+    h1: "Convert PDF to Word Online, Editable DOCX",
     shortDescription:
       "Turn a PDF into an editable Word document (.docx) with headings, paragraphs and bold text kept.",
-    seoTitle: "PDF to Word Converter Free — No Watermark",
+    seoTitle: "PDF to Word Converter Free | No Watermark",
     metaDescription:
-      "Convert PDF to Word online free — get an editable DOCX with headings kept. No watermark, no sign-up, no uploads; it runs in your browser.",
+      "Convert PDF to Word online free, get an editable DOCX with headings kept. No watermark, no sign-up, no uploads; it runs in your browser.",
     primaryKeyword: "pdf to word online free",
     secondaryKeywords: [
       "convert pdf to docx without uploading",
@@ -991,7 +991,7 @@ export const TOOLS_REGISTRY = [
     iconName: "FileType2",
     guideSlug: "how-to-convert-pdf-to-word-online-free",
     longDescription:
-      "Need to edit a contract, assignment or report that only exists as a PDF? This free PDF to Word converter reads the text stored inside your PDF and rebuilds it as an editable Word document (.docx) — headings, paragraphs, bold and italic text are kept, and each PDF page becomes a page in Word. Everything runs in your browser, so your document is never uploaded to a server, and there is no watermark, sign-up or page limit.",
+      "Need to edit a contract, assignment or report that only exists as a PDF? This free PDF to Word converter reads the text stored inside your PDF and rebuilds it as an editable Word document (.docx), headings, paragraphs, bold and italic text are kept, and each PDF page becomes a page in Word. Everything runs in your browser, so your document is never uploaded to a server, and there is no watermark, sign-up or page limit.",
     useCases: [
       "Edit a contract or agreement that was sent to you as a PDF",
       "Reuse text from an old report or assignment in a new document",
@@ -1029,7 +1029,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Why is no text found in my PDF?",
         answer:
-          "Scanned documents and image-only PDFs have no stored text to convert — they need OCR first. If your PDF is a scan, you can save its pages as images with PDF to PNG or PDF to JPG instead.",
+          "Scanned documents and image-only PDFs have no stored text to convert, they need OCR first. If your PDF is a scan, you can save its pages as images with PDF to PNG or PDF to JPG instead.",
       },
       {
         question: "Are my PDF files uploaded to a server?",
@@ -1037,17 +1037,17 @@ export const TOOLS_REGISTRY = [
           "No. Conversion runs entirely in your browser, so your documents never leave your device.",
       },
     ],
-    relatedSlugs: ["pdf-to-excel", "edit-pdf", "pdf-to-png"],
+    relatedSlugs: ["pdf-to-excel", "ocr-pdf", "edit-pdf"],
   },
   {
     slug: "pdf-to-excel",
     title: "PDF to Excel",
-    h1: "Convert PDF to Excel Online — Extract Tables to XLSX",
+    h1: "Convert PDF to Excel Online, Extract Tables to XLSX",
     shortDescription:
       "Extract tables from a PDF into an editable Excel spreadsheet (.xlsx) with numbers kept as real numbers.",
-    seoTitle: "PDF to Excel Converter Free — No Upload, No Watermark",
+    seoTitle: "PDF to Excel Converter Free | No Upload, No Watermark",
     metaDescription:
-      "Convert PDF to Excel online free — extract tables into an editable XLSX with numbers kept as numbers. No watermark, no sign-up, no uploads.",
+      "Convert PDF to Excel online free, extract tables into an editable XLSX with numbers kept as numbers. No watermark, no sign-up, no uploads.",
     primaryKeyword: "pdf to excel converter",
     secondaryKeywords: [
       "convert pdf to excel online free",
@@ -1061,7 +1061,7 @@ export const TOOLS_REGISTRY = [
     iconName: "FileSpreadsheet",
     guideSlug: "how-to-convert-pdf-to-excel-free",
     longDescription:
-      "Bank statements, invoices, price lists and reports often arrive as PDFs, but the numbers inside them are locked away — you cannot sort, filter or total them. This free PDF to Excel converter extracts the tables from your PDF into an editable Excel spreadsheet (.xlsx): each bordered table becomes its own sheet with real cells, header rows stay bold and shaded, and amounts, percentages and totals are kept as real Excel numbers you can sum, not text. Text outside the tables is kept on its own sheet, and pages without ruled table borders are arranged into rows and columns by text position. Everything runs in your browser with no upload, so financial documents never leave your device — and there is no watermark, sign-up or page limit.",
+      "Bank statements, invoices, price lists and reports often arrive as PDFs, but the numbers inside them are locked away, you cannot sort, filter or total them. This free PDF to Excel converter extracts the tables from your PDF into an editable Excel spreadsheet (.xlsx): each bordered table becomes its own sheet with real cells, header rows stay bold and shaded, and amounts, percentages and totals are kept as real Excel numbers you can sum, not text. Text outside the tables is kept on its own sheet, and pages without ruled table borders are arranged into rows and columns by text position. Everything runs in your browser with no upload, so financial documents never leave your device, and there is no watermark, sign-up or page limit.",
     useCases: [
       "Turn a bank or card statement PDF into a spreadsheet you can total and categorise",
       "Extract an invoice or price-list table to reuse the figures in Excel",
@@ -1072,7 +1072,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Select Your PDF",
         detail:
-          "Drop or choose the PDF with the table you need. It loads directly into your browser memory — nothing is uploaded.",
+          "Drop or choose the PDF with the table you need. It loads directly into your browser memory, nothing is uploaded.",
       },
       {
         title: "Check the Spreadsheet Preview",
@@ -1082,7 +1082,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Download Your Excel File",
         detail:
-          "Save the editable .xlsx and open it in Microsoft Excel, Google Sheets or LibreOffice — cells, numbers and headers are ready to work with.",
+          "Save the editable .xlsx and open it in Microsoft Excel, Google Sheets or LibreOffice, cells, numbers and headers are ready to work with.",
       },
     ],
     faqs: [
@@ -1094,7 +1094,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Will the numbers be real Excel numbers I can sum?",
         answer:
-          "Yes — amounts, percentages, totals and other clearly numeric cells are written as real Excel numbers with sensible formatting, so SUM, sorting and charts work straight away. Codes with leading zeros (like 007) are kept as text so they are not mangled. You can switch this off in the sidebar if you prefer everything as text.",
+          "Yes, amounts, percentages, totals and other clearly numeric cells are written as real Excel numbers with sensible formatting, so SUM, sorting and charts work straight away. Codes with leading zeros (like 007) are kept as text so they are not mangled. You can switch this off in the sidebar if you prefer everything as text.",
       },
       {
         question: "What if my PDF table has no borders or lines?",
@@ -1104,7 +1104,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Why is no text found in my PDF?",
         answer:
-          "Scanned documents and image-only PDFs have no stored text to extract — they need OCR first. If your PDF is a scan, you can save its pages as images with PDF to PNG or PDF to JPG instead.",
+          "Scanned documents and image-only PDFs have no stored text to extract, they need OCR first. If your PDF is a scan, you can save its pages as images with PDF to PNG or PDF to JPG instead.",
       },
       {
         question: "Are my PDF files uploaded to a server?",
@@ -1117,12 +1117,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "pdf-to-markdown",
     title: "PDF to Markdown",
-    h1: "Convert PDF to Markdown Online — Clean .md File",
+    h1: "Convert PDF to Markdown Online, Clean .md File",
     shortDescription:
-      "Turn a PDF into clean Markdown with headings, bold text and lists kept — copy it or download the .md file.",
-    seoTitle: "PDF to Markdown Converter Free — No Upload",
+      "Turn a PDF into clean Markdown with headings, bold text and lists kept, copy it or download the .md file.",
+    seoTitle: "PDF to Markdown Converter Free | No Upload",
     metaDescription:
-      "Convert PDF to Markdown online free — clean .md with headings and lists kept, for notes, GitHub or AI chats. No watermark or uploads.",
+      "Convert PDF to Markdown online free, clean .md with headings and lists kept, for notes, GitHub or AI chats. No watermark or uploads.",
     primaryKeyword: "pdf to markdown converter",
     secondaryKeywords: [
       "convert pdf to markdown online free",
@@ -1135,7 +1135,7 @@ export const TOOLS_REGISTRY = [
     iconName: "FileCode2",
     guideSlug: "how-to-convert-pdf-to-markdown-online-free",
     longDescription:
-      "Markdown is the format notes apps, GitHub and AI assistants understand best — but most documents arrive as PDFs. This free PDF to Markdown converter reads the text stored inside your PDF and rebuilds it as clean Markdown: headings become # headings, bold and italic text are kept, lists stay lists, and each PDF page is separated with a rule. Copy the result straight into Notion, Obsidian, GitHub or an AI chat, or download it as a .md file. Everything runs in your browser, so your document is never uploaded to a server, and there is no watermark, sign-up or page limit.",
+      "Markdown is the format notes apps, GitHub and AI assistants understand best, but most documents arrive as PDFs. This free PDF to Markdown converter reads the text stored inside your PDF and rebuilds it as clean Markdown: headings become # headings, bold and italic text are kept, lists stay lists, and each PDF page is separated with a rule. Copy the result straight into Notion, Obsidian, GitHub or an AI chat, or download it as a .md file. Everything runs in your browser, so your document is never uploaded to a server, and there is no watermark, sign-up or page limit.",
     useCases: [
       "Feed a PDF report or paper into an AI assistant as clean Markdown",
       "Move PDF notes into Obsidian, Notion or a GitHub repository",
@@ -1168,7 +1168,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Why convert a PDF to Markdown instead of plain text?",
         answer:
-          "Markdown keeps the document structure — headings, bold text and lists — in a format notes apps, GitHub and AI assistants can use directly. Plain text loses that structure, so headings and emphasis disappear.",
+          "Markdown keeps the document structure, headings, bold text and lists, in a format notes apps, GitHub and AI assistants can use directly. Plain text loses that structure, so headings and emphasis disappear.",
       },
       {
         question: "Will tables and multi-column layouts convert perfectly?",
@@ -1178,7 +1178,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Why is no text found in my PDF?",
         answer:
-          "Scanned documents and image-only PDFs have no stored text to convert — they need OCR first. If your PDF is a scan, you can save its pages as images with PDF to PNG or PDF to JPG instead.",
+          "Scanned documents and image-only PDFs have no stored text to convert, they need OCR first. If your PDF is a scan, you can save its pages as images with PDF to PNG or PDF to JPG instead.",
       },
       {
         question: "Are my PDF files uploaded to a server?",
@@ -1186,17 +1186,17 @@ export const TOOLS_REGISTRY = [
           "No. Conversion runs entirely in your browser, so your documents never leave your device.",
       },
     ],
-    relatedSlugs: ["pdf-to-word", "edit-pdf", "extract-images-from-pdf"],
+    relatedSlugs: ["pdf-to-word", "ocr-pdf", "extract-images-from-pdf"],
   },
   {
     slug: "unlock-pdf",
     title: "Unlock PDF",
-    h1: "Unlock PDF Online — Remove a Password You Know",
+    h1: "Unlock PDF Online, Remove a Password You Know",
     shortDescription:
       "Remove password protection from your own PDF using its known password, entirely in your browser.",
-    seoTitle: "Unlock PDF Online Free — Remove PDF Password",
+    seoTitle: "Unlock PDF Online Free | Remove PDF Password",
     metaDescription:
-      "Unlock PDF online free — remove the password from a PDF you own with the password you know. No uploads; file and password stay in your browser.",
+      "Unlock PDF online free, remove the password from a PDF you own with the password you know. No uploads; file and password stay in your browser.",
     primaryKeyword: "unlock pdf online free",
     secondaryKeywords: [
       "remove pdf password online",
@@ -1209,7 +1209,7 @@ export const TOOLS_REGISTRY = [
     iconName: "LockOpen",
     guideSlug: "how-to-unlock-pdf-online-free",
     longDescription:
-      "Bank statements, payslips and contracts often arrive password protected, and typing the password every time you open them gets old fast. This free PDF unlocker removes the password from a PDF you own — you enter the password you already know, and the tool saves an unlocked copy that opens straight away. Everything happens in your browser, so neither the document nor its password is ever uploaded to a server, and there is no watermark, sign-up or page limit. It cannot guess or recover a forgotten password, and it should only be used on PDFs you own or have permission to open.",
+      "Bank statements, payslips and contracts often arrive password protected, and typing the password every time you open them gets old fast. This free PDF unlocker removes the password from a PDF you own, you enter the password you already know, and the tool saves an unlocked copy that opens straight away. Everything happens in your browser, so neither the document nor its password is ever uploaded to a server, and there is no watermark, sign-up or page limit. It cannot guess or recover a forgotten password, and it should only be used on PDFs you own or have permission to open.",
     useCases: [
       "Stop typing the password on your own bank statements and payslips",
       "Archive a protected contract so it opens without a password later",
@@ -1247,7 +1247,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Is it legal to unlock a PDF?",
         answer:
-          "Unlocking a PDF you own, or one you have permission to open, is fine. Only use this tool on your own documents — removing protection from someone else's PDF without permission may break the law or the terms under which it was shared.",
+          "Unlocking a PDF you own, or one you have permission to open, is fine. Only use this tool on your own documents, removing protection from someone else's PDF without permission may break the law or the terms under which it was shared.",
       },
       {
         question: "My PDF opens without a password but will not print or copy. Can this help?",
@@ -1270,12 +1270,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "protect-pdf",
     title: "Protect PDF",
-    h1: "Protect PDF Online — Add a Password to Your PDF",
+    h1: "Protect PDF Online, Add a Password to Your PDF",
     shortDescription:
       "Add a password with AES-256 encryption so only people who know it can open your PDF.",
-    seoTitle: "Protect PDF Online Free — Add PDF Password",
+    seoTitle: "Protect PDF Online Free | Add PDF Password",
     metaDescription:
-      "Protect PDF online free — add a password with AES-256 encryption in your browser. No uploads or sign-up; your file never leaves your device.",
+      "Protect PDF online free, add a password with AES-256 encryption in your browser. No uploads or sign-up; your file never leaves your device.",
     primaryKeyword: "protect pdf with password online",
     secondaryKeywords: [
       "add password to pdf online free",
@@ -1288,7 +1288,7 @@ export const TOOLS_REGISTRY = [
     iconName: "LockKeyhole",
     guideSlug: "how-to-password-protect-pdf-online-free",
     longDescription:
-      "Sending a contract, payslip or ID document by email? Adding a password means only the person who knows it can open the file, even if the email is forwarded or the attachment leaks. This free PDF protector encrypts your document with AES-256 — the same standard used by banks — using a password you choose. Everything runs in your browser, so neither the document nor its password is ever uploaded to a server, and there is no watermark, sign-up or page limit. Keep the password somewhere safe and share it through a different channel than the file itself, because a forgotten password cannot be recovered.",
+      "Sending a contract, payslip or ID document by email? Adding a password means only the person who knows it can open the file, even if the email is forwarded or the attachment leaks. This free PDF protector encrypts your document with AES-256, the same standard used by banks, using a password you choose. Everything runs in your browser, so neither the document nor its password is ever uploaded to a server, and there is no watermark, sign-up or page limit. Keep the password somewhere safe and share it through a different channel than the file itself, because a forgotten password cannot be recovered.",
     useCases: [
       "Email a contract or payslip that only the recipient can open",
       "Protect scanned ID documents stored in cloud drives",
@@ -1304,7 +1304,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Set and Confirm a Password",
         detail:
-          "Choose a password of at least 4 characters — longer is stronger — and type it again to confirm.",
+          "Choose a password of at least 4 characters, longer is stronger, and type it again to confirm.",
       },
       {
         title: "Download the Protected PDF",
@@ -1326,7 +1326,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "What if I forget the password?",
         answer:
-          "The password cannot be recovered — that is the point of encryption. Keep it in a password manager or another safe place, and keep your original unprotected copy until you have confirmed the protected file opens.",
+          "The password cannot be recovered, that is the point of encryption. Keep it in a password manager or another safe place, and keep your original unprotected copy until you have confirmed the protected file opens.",
       },
       {
         question: "Can I change the password on an already protected PDF?",
@@ -1344,12 +1344,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "redact-pdf",
     title: "Redact PDF",
-    h1: "Redact PDF Online — Black Out Sensitive Text for Free",
+    h1: "Redact PDF Online, Black Out Sensitive Text for Free",
     shortDescription:
-      "Draw black boxes over names, account numbers and private details and remove them permanently — no uploads.",
-    seoTitle: "Redact PDF Online Free — Black Out Text in PDF",
+      "Draw black boxes over names, account numbers and private details and remove them permanently, no uploads.",
+    seoTitle: "Redact PDF Online Free | Black Out Text in PDF",
     metaDescription:
-      "Redact PDF online free — black out sensitive text and remove it permanently, not just cover it. Private, no-upload PDF redaction tool in your browser.",
+      "Redact PDF online free, black out sensitive text and remove it permanently, not just cover it. Private, no-upload PDF redaction tool in your browser.",
     primaryKeyword: "redact pdf online free",
     secondaryKeywords: [
       "black out text in pdf",
@@ -1362,7 +1362,7 @@ export const TOOLS_REGISTRY = [
     iconName: "EyeOff",
     guideSlug: "how-to-redact-pdf-online-free",
     longDescription:
-      "Sharing a bank statement, payslip, contract or ID scan often means hiding a few details first — an account number, a home address, a salary figure. Drawing a black rectangle over text in a normal editor is not enough, because the words underneath stay selectable and anyone can copy or uncover them. This free PDF redaction tool does it properly: you draw boxes over the sensitive areas, and on download every page is flattened to a high-resolution image with the boxes painted in, so the covered text, hidden layers and original metadata simply do not exist in the output file. Everything runs in your browser, so the unredacted original is never uploaded to a server, and there is no watermark, sign-up or page limit. Because pages become images, text in the redacted PDF is no longer selectable or searchable — always open the result and check every page before you share it.",
+      "Sharing a bank statement, payslip, contract or ID scan often means hiding a few details first, an account number, a home address, a salary figure. Drawing a black rectangle over text in a normal editor is not enough, because the words underneath stay selectable and anyone can copy or uncover them. This free PDF redaction tool does it properly: you draw boxes over the sensitive areas, and on download every page is flattened to a high-resolution image with the boxes painted in, so the covered text, hidden layers and original metadata simply do not exist in the output file. Everything runs in your browser, so the unredacted original is never uploaded to a server, and there is no watermark, sign-up or page limit. Because pages become images, text in the redacted PDF is no longer selectable or searchable, always open the result and check every page before you share it.",
     useCases: [
       "Black out account numbers on a bank statement before sharing it",
       "Remove your home address or ID number from a scanned document",
@@ -1373,7 +1373,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Select Your PDF",
         detail:
-          "Drop or choose the PDF. It loads directly into your browser memory and every page is rendered locally — nothing is uploaded.",
+          "Drop or choose the PDF. It loads directly into your browser memory and every page is rendered locally, nothing is uploaded.",
       },
       {
         title: "Draw Redaction Boxes",
@@ -1395,7 +1395,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Is the covered text really removed, or just hidden?",
         answer:
-          "Really removed. On download, each page is flattened to a high-resolution image with your boxes painted in, and the PDF is rebuilt from those images. The covered text, hidden layers and original document metadata are not in the output file at all, so nobody can select, copy, search or uncover them. This is the safe way to redact — unlike drawing a black rectangle over live text in a normal editor.",
+          "Really removed. On download, each page is flattened to a high-resolution image with your boxes painted in, and the PDF is rebuilt from those images. The covered text, hidden layers and original document metadata are not in the output file at all, so nobody can select, copy, search or uncover them. This is the safe way to redact, unlike drawing a black rectangle over live text in a normal editor.",
       },
       {
         question: "Why is text in my redacted PDF no longer selectable?",
@@ -1405,7 +1405,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Is my PDF uploaded to a server?",
         answer:
-          "No. Redaction runs entirely in your browser, so your unredacted document — the most sensitive version — never leaves your device. That matters more for redaction than almost any other task.",
+          "No. Redaction runs entirely in your browser, so your unredacted document, the most sensitive version, never leaves your device. That matters more for redaction than almost any other task.",
       },
       {
         question: "Can I redact a password-protected PDF?",
@@ -1415,7 +1415,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "What should I check before sharing a redacted PDF?",
         answer:
-          "Open the downloaded file and look at every page: confirm each box fully covers what you meant to hide, including headers, footers and repeated details on later pages. Try selecting text where you redacted — nothing should be selectable. Redaction only removes what your boxes cover, so a missed detail stays visible.",
+          "Open the downloaded file and look at every page: confirm each box fully covers what you meant to hide, including headers, footers and repeated details on later pages. Try selecting text where you redacted, nothing should be selectable. Redaction only removes what your boxes cover, so a missed detail stays visible.",
       },
     ],
     relatedSlugs: ["protect-pdf", "edit-pdf", "unlock-pdf"],
@@ -1423,12 +1423,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "word-to-pdf",
     title: "Word to PDF",
-    h1: "Word to PDF Converter — Convert DOCX to PDF Free",
+    h1: "Word to PDF Converter, Convert DOCX to PDF Free",
     shortDescription:
-      "Convert Word DOCX documents to PDF in your browser with the layout kept exactly — columns, text boxes, headers, tables and images, no uploads.",
-    seoTitle: "Word to PDF Online Free — DOCX Converter, No Upload",
+      "Convert Word DOCX documents to PDF in your browser with the layout kept exactly, columns, text boxes, headers, tables and images, no uploads.",
+    seoTitle: "Word to PDF Online Free | DOCX Converter, No Upload",
     metaDescription:
-      "Convert Word to PDF online free — DOCX to PDF in your browser with your layout kept exactly, no watermark, no sign-up, and files never uploaded.",
+      "Convert Word to PDF online free, DOCX to PDF in your browser with your layout kept exactly, no watermark, no sign-up, and files never uploaded.",
     primaryKeyword: "word to pdf converter free",
     secondaryKeywords: [
       "docx to pdf online no upload",
@@ -1441,7 +1441,7 @@ export const TOOLS_REGISTRY = [
     iconName: "FileUp",
     guideSlug: "how-to-convert-word-to-pdf-free",
     longDescription:
-      "Sending a CV, assignment or report as a Word file risks the layout shifting on someone else's computer — a PDF looks the same everywhere. This free Word to PDF converter turns DOCX documents into clean PDFs entirely in your browser: headings, bold and italic text, alignment, bullet and numbered lists, tables and embedded images are carried over with the format unchanged: the PDF uses your document's own page size and margins, and columns, text boxes, headers and footers and shaded tables stay exactly where they are in Word. Because conversion happens locally, your document is never uploaded to a server, and there is no watermark, sign-up or page limit. The only caveat is fonts — if a font used in the document is not on your device, the closest matching font is substituted, so give the result a quick check before you send it.",
+      "Sending a CV, assignment or report as a Word file risks the layout shifting on someone else's computer, a PDF looks the same everywhere. This free Word to PDF converter turns DOCX documents into clean PDFs entirely in your browser: headings, bold and italic text, alignment, bullet and numbered lists, tables and embedded images are carried over with the format unchanged: the PDF uses your document's own page size and margins, and columns, text boxes, headers and footers and shaded tables stay exactly where they are in Word. Because conversion happens locally, your document is never uploaded to a server, and there is no watermark, sign-up or page limit. The only caveat is fonts, if a font used in the document is not on your device, the closest matching font is substituted, so give the result a quick check before you send it.",
     useCases: [
       "Turn a CV or resume into a PDF that looks right everywhere",
       "Submit assignments and reports as fixed-layout PDFs",
@@ -1452,12 +1452,12 @@ export const TOOLS_REGISTRY = [
       {
         title: "Select Your Word Document",
         detail:
-          "Drop or choose a .docx file. It is read directly in your browser — nothing is uploaded to a server.",
+          "Drop or choose a .docx file. It is read directly in your browser, nothing is uploaded to a server.",
       },
       {
         title: "Check the Page Preview",
         detail:
-          "See each page exactly as it will look in the PDF — layout, columns, text boxes, headers and tables kept in place.",
+          "See each page exactly as it will look in the PDF, layout, columns, text boxes, headers and tables kept in place.",
       },
       {
         title: "Download Your PDF",
@@ -1474,22 +1474,22 @@ export const TOOLS_REGISTRY = [
       {
         question: "Is my Word document uploaded to a server?",
         answer:
-          "No. Conversion runs entirely in your browser, so your document never leaves your device — safe for CVs, contracts and private letters.",
+          "No. Conversion runs entirely in your browser, so your document never leaves your device, safe for CVs, contracts and private letters.",
       },
       {
         question: "Does it keep my formatting, tables and images?",
         answer:
-          "Yes — the format does not change. The PDF keeps your document's own page size and margins, and columns, text boxes, headers and footers, coloured headings, shaded tables and images stay exactly in place. Only fonts can differ: if a font in the document is not on your device, the closest match is used. Pages are rendered exactly as previewed, so text in the PDF is not selectable.",
+          "Yes, the format does not change. The PDF keeps your document's own page size and margins, and columns, text boxes, headers and footers, coloured headings, shaded tables and images stay exactly in place. Only fonts can differ: if a font in the document is not on your device, the closest match is used. Pages are rendered exactly as previewed, so text in the PDF is not selectable.",
       },
       {
         question: "Can I convert older .doc files?",
         answer:
-          "Not directly — this tool reads the modern .docx format. Open a .doc file in Word or Google Docs, save it as .docx, then convert it here.",
+          "Not directly, this tool reads the modern .docx format. Open a .doc file in Word or Google Docs, save it as .docx, then convert it here.",
       },
       {
         question: "What page size will the PDF be?",
         answer:
-          "The same size as your Word document — A4, Letter or a custom size — with the same margins, so nothing shifts or reflows.",
+          "The same size as your Word document, A4, Letter or a custom size, with the same margins, so nothing shifts or reflows.",
       },
     ],
     relatedSlugs: ["pdf-to-word", "image-to-pdf", "merge-pdf"],
@@ -1497,12 +1497,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "heic-to-jpg",
     title: "HEIC to JPG",
-    h1: "Convert HEIC to JPG Online — iPhone Photos to JPG",
+    h1: "Convert HEIC to JPG Online, iPhone Photos to JPG",
     shortDescription:
-      "Convert iPhone HEIC and HEIF photos to JPG in bulk, right in your browser — no upload, no watermark.",
-    seoTitle: "HEIC to JPG Converter Free — No Upload, No Watermark",
+      "Convert iPhone HEIC and HEIF photos to JPG in bulk, right in your browser, no upload, no watermark.",
+    seoTitle: "HEIC to JPG Converter Free | No Upload, No Watermark",
     metaDescription:
-      "Convert HEIC to JPG online free — batch convert iPhone HEIC/HEIF photos to JPG in your browser. No watermark, no sign-up, no uploads.",
+      "Convert HEIC to JPG online free, batch convert iPhone HEIC/HEIF photos to JPG in your browser. No watermark, no sign-up, no uploads.",
     primaryKeyword: "heic to jpg converter",
     secondaryKeywords: [
       "convert heic to jpg online free",
@@ -1516,7 +1516,7 @@ export const TOOLS_REGISTRY = [
     iconName: "Camera",
     guideSlug: "how-to-convert-heic-to-jpg-free",
     longDescription:
-      "iPhones save photos as HEIC files, which Windows, many websites, job portals and older apps refuse to open. This free HEIC to JPG converter turns your iPhone HEIC and HEIF photos into standard JPG images that open everywhere: add one photo or a whole batch, pick the JPG quality, convert them all in one click, then download each JPG or grab the lot as a single ZIP. Conversion runs entirely in your browser, so your personal photos are never uploaded to a server — and there is no watermark, sign-up or photo limit. Full resolution is kept, so the JPG looks just like the original.",
+      "iPhones save photos as HEIC files, which Windows, many websites, job portals and older apps refuse to open. This free HEIC to JPG converter turns your iPhone HEIC and HEIF photos into standard JPG images that open everywhere: add one photo or a whole batch, pick the JPG quality, convert them all in one click, then download each JPG or grab the lot as a single ZIP. Conversion runs entirely in your browser, so your personal photos are never uploaded to a server, and there is no watermark, sign-up or photo limit. Full resolution is kept, so the JPG looks just like the original.",
     useCases: [
       "Open iPhone photos on a Windows PC that cannot read HEIC files",
       "Upload a photo to a job portal, form or website that only accepts JPG",
@@ -1527,7 +1527,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Select Your HEIC Photos",
         detail:
-          "Drop or choose one or many .heic / .heif photos from your iPhone. They load directly into your browser memory — nothing is uploaded.",
+          "Drop or choose one or many .heic / .heif photos from your iPhone. They load directly into your browser memory, nothing is uploaded.",
       },
       {
         title: "Pick the JPG Quality",
@@ -1549,7 +1549,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Why will my iPhone photos not open on Windows?",
         answer:
-          "iPhones save photos in Apple's HEIC format, which Windows and many websites cannot open without extra software. Converting them to JPG — the universal photo format — makes them open everywhere, at the same resolution.",
+          "iPhones save photos in Apple's HEIC format, which Windows and many websites cannot open without extra software. Converting them to JPG, the universal photo format, makes them open everywhere, at the same resolution.",
       },
       {
         question: "Are my photos uploaded to a server?",
@@ -1564,20 +1564,103 @@ export const TOOLS_REGISTRY = [
       {
         question: "Can I convert many HEIC photos at once?",
         answer:
-          "Yes — add a whole batch, convert them all in one click, and download everything as a single ZIP. A large batch of full-resolution photos can take a little while, especially on a phone, so keep the tab open while it works.",
+          "Yes, add a whole batch, convert them all in one click, and download everything as a single ZIP. A large batch of full-resolution photos can take a little while, especially on a phone, so keep the tab open while it works.",
       },
     ],
     relatedSlugs: ["image-to-pdf", "pdf-to-jpg", "compress-pdf"],
   },
   {
+    slug: "compress-image",
+    title: "Compress Image",
+    h1: "Compress Image Online Free, To 20KB, 50KB or 100KB",
+    shortDescription:
+      "Compress JPG, PNG and WebP images to an exact target size in your browser, no upload, no watermark.",
+    seoTitle: "Compress Image Online Free | To 20KB, 50KB, 100KB",
+    metaDescription:
+      "Compress image online free to 20KB, 50KB or 100KB for exam forms, job portals and email. Batch JPG/PNG/WebP compression in your browser, no uploads.",
+    primaryKeyword: "compress image online free",
+    secondaryKeywords: [
+      "compress image to 20kb",
+      "compress image to 50kb",
+      "compress image to 100kb",
+      "reduce image size online",
+      "compress jpg online free",
+      "compress png online",
+      "image compressor no upload",
+      "photo size reducer for online form",
+    ],
+    category: "convert",
+    isAi: false,
+    iconName: "ImageMinus",
+    guideSlug: "how-to-compress-image-online-free",
+    longDescription:
+      "Exam forms, job portals, visa applications and email all reject images that are too large, a phone photo is often 3-5 MB when the limit is 50 KB. This free image compressor shrinks JPG, PNG and WebP images right in your browser, so your photos and ID scans are never uploaded to a server. Pick an exact target size (20 KB, 50 KB, 100 KB, 200 KB or your own number) and the tool adjusts quality first, then dimensions if needed, to land at or under your limit; or use the quality slider and max-width resize for websites and email. Compress one image or a whole batch, see the before-and-after size and percentage saved on every card, then download each image or everything as one ZIP, with no watermark and no sign-up.",
+    useCases: [
+      "Shrink a passport photo to 20 KB or 50 KB for an exam, job or visa form",
+      "Reduce scanned documents and signatures under a portal upload limit",
+      "Make website, blog and email images load faster without losing sharpness",
+    ],
+    lastModified: "2026-12-23",
+    howToSteps: [
+      {
+        title: "Select Your Images",
+        detail:
+          "Drop or choose one or many JPG, PNG or WebP images. Each appears as a card with its size and dimensions, nothing is uploaded.",
+      },
+      {
+        title: "Pick a Target Size or Quality",
+        detail:
+          "Choose 20 KB, 50 KB, 100 KB, 200 KB or a custom target for form limits, or set the quality slider and an optional max width. JPG suits photos, WebP is smaller still, PNG keeps transparency.",
+      },
+      {
+        title: "Compress and Download",
+        detail:
+          "Press Compress and check the new size on every card, then download each image or all of them together as a ZIP.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I compress an image to 20KB, 50KB or 100KB?",
+        answer:
+          "Add your image, pick the 20 KB, 50 KB or 100 KB target in the sidebar (or enter a custom size), and press Compress. The tool lowers quality first and only reduces dimensions if that is not enough, aiming to land at or under your target. If a target is truly unreachable for a detailed image, the card tells you plainly and gives you the smallest version possible.",
+      },
+      {
+        question: "Is the image compressor really free?",
+        answer:
+          "Yes, completely free, with no watermark, no sign-up, no email required and no limit on how many images you compress.",
+      },
+      {
+        question: "Are my images uploaded to a server?",
+        answer:
+          "No. Compression runs entirely in your browser, so your photos, ID scans and signatures never leave your device. Re-encoding also strips EXIF data, including the GPS location many phone photos carry.",
+      },
+      {
+        question: "JPG, WebP or PNG, which should I choose?",
+        answer:
+          "JPG is the safest for photos, exam forms and job portals because it opens everywhere, but transparent areas become white. WebP is usually smaller than JPG at the same quality and keeps transparency, though some older portals still insist on JPG. PNG is lossless and keeps transparency, but it ignores the quality slider and can end up larger than the original, shrink its dimensions or pick a target size instead.",
+      },
+      {
+        question: "Will my image still look good after compression?",
+        answer:
+          "At 80% quality most photos look the same as the original at a fraction of the size. Very small targets like 20 KB force stronger compression and smaller dimensions, so fine text in a document scan can soften, check the preview card before you submit it anywhere.",
+      },
+      {
+        question: "Can I compress many images at once?",
+        answer:
+          "Yes, add a whole batch, compress them all with the same settings in one click, and download everything as a single ZIP. Each card shows its own before-and-after size.",
+      },
+    ],
+    relatedSlugs: ["heic-to-jpg", "image-to-pdf", "compress-pdf"],
+  },
+  {
     slug: "delete-pdf-pages",
     title: "Delete PDF Pages",
-    h1: "Delete Pages from PDF — Remove Pages Online Free",
+    h1: "Delete Pages from PDF, Remove Pages Online Free",
     shortDescription:
-      "Remove unwanted pages from a PDF by tapping page cards, then download the rest — locally, with no uploads.",
-    seoTitle: "Delete PDF Pages Online Free — Remove Pages, No Upload",
+      "Remove unwanted pages from a PDF by tapping page cards, then download the rest, locally, with no uploads.",
+    seoTitle: "Delete PDF Pages Online Free | Remove Pages, No Upload",
     metaDescription:
-      "Delete pages from a PDF online free — tap the pages to remove and download the rest, in your browser with no watermark, no sign-up and no uploads.",
+      "Delete pages from a PDF online free, tap the pages to remove and download the rest, in your browser with no watermark, no sign-up and no uploads.",
     primaryKeyword: "delete pages from pdf free",
     secondaryKeywords: [
       "remove pages from pdf online",
@@ -1590,7 +1673,7 @@ export const TOOLS_REGISTRY = [
     iconName: "Trash2",
     guideSlug: "how-to-delete-pages-from-pdf-free",
     longDescription:
-      "Scanned bundles, exported reports and merged files often carry pages you do not want to share — a blank page, an old cover sheet, an appendix meant for someone else. This free tool lets you delete pages from a PDF visually: every page appears as a card, you tap the ones to remove, they turn red so there is no guessing, and you download a clean PDF with only the pages you kept. The original file is never altered, nothing is uploaded to a server, and there is no watermark, sign-up or page limit. It is the quickest way to trim a document down before emailing or uploading it.",
+      "Scanned bundles, exported reports and merged files often carry pages you do not want to share, a blank page, an old cover sheet, an appendix meant for someone else. This free tool lets you delete pages from a PDF visually: every page appears as a card, you tap the ones to remove, they turn red so there is no guessing, and you download a clean PDF with only the pages you kept. The original file is never altered, nothing is uploaded to a server, and there is no watermark, sign-up or page limit. It is the quickest way to trim a document down before emailing or uploading it.",
     useCases: [
       "Remove blank or duplicate pages from a scanned PDF",
       "Drop a cover sheet or appendix before sharing a report",
@@ -1601,7 +1684,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Select Your PDF",
         detail:
-          "Drop or choose the PDF. Every page renders as a card locally in your browser — nothing is uploaded.",
+          "Drop or choose the PDF. Every page renders as a card locally in your browser, nothing is uploaded.",
       },
       {
         title: "Tap Pages to Delete",
@@ -1628,7 +1711,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Can I delete several pages at once?",
         answer:
-          "Yes. Tap as many page cards as you like — the sidebar counts how many are marked and how many will remain — then delete them all in one download.",
+          "Yes. Tap as many page cards as you like, the sidebar counts how many are marked and how many will remain, then delete them all in one download.",
       },
       {
         question: "What if I mark a page by mistake?",
@@ -1646,12 +1729,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "protect-video",
     title: "Protect Video",
-    h1: "Protect Video with Password — Lock & Unlock Video Online Free",
+    h1: "Protect Video with Password, Lock & Unlock Video Online Free",
     shortDescription:
-      "Lock a video with a password (AES-256) and unlock it again here — locally, with no uploads.",
-    seoTitle: "Protect Video with Password Online Free — Video Locker",
+      "Lock a video with a password (AES-256) and unlock it again here, locally, with no uploads.",
+    seoTitle: "Protect Video with Password Online Free | Video Locker",
     metaDescription:
-      "Lock a video with a password online free, then unlock it here with the same password. AES-256 encryption in your browser — no uploads, no sign-up.",
+      "Lock a video with a password online free, then unlock it here with the same password. AES-256 encryption in your browser, no uploads, no sign-up.",
     primaryKeyword: "protect video with password online free",
     secondaryKeywords: [
       "lock video with password",
@@ -1665,7 +1748,7 @@ export const TOOLS_REGISTRY = [
     iconName: "Clapperboard",
     guideSlug: "how-to-protect-video-with-password",
     longDescription:
-      "Some videos are not for everyone — a family recording, a client draft, a screen recording with private details. This free video locker encrypts your video with a password using strong AES-256 encryption, right in your browser. You download a .docupulce-locked file that will not play in any video player; it only opens again on this page when the correct password is entered, restoring your original video exactly as it was, same name and same quality. Be clear about the trade-off before you lock: the locked file is useless without the password, and a forgotten password cannot be recovered by anyone, because your video and password never leave your device. Nothing is uploaded, there is no watermark and no sign-up.",
+      "Some videos are not for everyone, a family recording, a client draft, a screen recording with private details. This free video locker encrypts your video with a password using strong AES-256 encryption, right in your browser. You download a .docupulce-locked file that will not play in any video player; it only opens again on this page when the correct password is entered, restoring your original video exactly as it was, same name and same quality. Be clear about the trade-off before you lock: the locked file is useless without the password, and a forgotten password cannot be recovered by anyone, because your video and password never leave your device. Nothing is uploaded, there is no watermark and no sign-up.",
     useCases: [
       "Keep a private family or personal video safe on a shared device",
       "Send a client video draft that only they can open with the password",
@@ -1676,7 +1759,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Select Your Video",
         detail:
-          "Drop or choose your video (MP4, MOV, WebM and similar). It previews locally in your browser — nothing is uploaded.",
+          "Drop or choose your video (MP4, MOV, WebM and similar). It previews locally in your browser, nothing is uploaded.",
       },
       {
         title: "Set a Password and Lock",
@@ -1698,12 +1781,12 @@ export const TOOLS_REGISTRY = [
       {
         question: "Will the locked file play in VLC or my phone's video player?",
         answer:
-          "No. The locked file is encrypted, so no video player can play it. It only opens here with the correct password — that is what makes it protected.",
+          "No. The locked file is encrypted, so no video player can play it. It only opens here with the correct password, that is what makes it protected.",
       },
       {
         question: "What if I forget the password?",
         answer:
-          "Then the video cannot be recovered — not by us and not by anyone else. The password is never sent to a server or stored anywhere, so store it somewhere safe before you rely on the locked file.",
+          "Then the video cannot be recovered, not by us and not by anyone else. The password is never sent to a server or stored anywhere, so store it somewhere safe before you rely on the locked file.",
       },
       {
         question: "Is my video uploaded to a server?",
@@ -1713,7 +1796,7 @@ export const TOOLS_REGISTRY = [
       {
         question: "Does locking change my video quality?",
         answer:
-          "No. The video bytes are encrypted as they are and restored byte-for-byte on unlock — same name, same quality, no re-encoding.",
+          "No. The video bytes are encrypted as they are and restored byte-for-byte on unlock, same name, same quality, no re-encoding.",
       },
       {
         question: "How large a video can I lock?",
@@ -1726,12 +1809,12 @@ export const TOOLS_REGISTRY = [
   {
     slug: "compress-video",
     title: "Compress Video",
-    h1: "Compress Video Online Free — Reduce Video Size Privately",
+    h1: "Compress Video Online Free, Reduce Video Size Privately",
     shortDescription:
-      "Shrink a video for WhatsApp, email or uploads — free, no watermark, and never uploaded.",
-    seoTitle: "Compress Video Online Free — Reduce Video Size",
+      "Shrink a video for WhatsApp, email or uploads, free, no watermark, and never uploaded.",
+    seoTitle: "Compress Video Online Free | Reduce Video Size",
     metaDescription:
-      "Compress video online free to reduce file size for WhatsApp and email. No watermark, no sign-up and no uploads — compression runs in your browser.",
+      "Compress video online free to reduce file size for WhatsApp and email. No watermark, no sign-up and no uploads, compression runs in your browser.",
     primaryKeyword: "compress video online free",
     secondaryKeywords: [
       "video compressor online free",
@@ -1745,7 +1828,7 @@ export const TOOLS_REGISTRY = [
     iconName: "Shrink",
     guideSlug: "how-to-compress-video-online-free",
     longDescription:
-      "A video that is too large for WhatsApp, email or an upload form is a daily headache — and most online video compressors make you upload your private recording to their server first. This free video compressor works differently: it shrinks your video right in your browser, so the file never leaves your device. Pick WhatsApp / Smallest for the tiniest file, Balanced for 720p with good quality, or High Quality to keep the original resolution at a lower bitrate. You see the original size, duration and resolution up front, an estimated output size for each level, and the exact before-and-after size with the percentage saved before you download. The result is an MP4 that plays everywhere, with no watermark and no sign-up.",
+      "A video that is too large for WhatsApp, email or an upload form is a daily headache, and most online video compressors make you upload your private recording to their server first. This free video compressor works differently: it shrinks your video right in your browser, so the file never leaves your device. Pick WhatsApp / Smallest for the tiniest file, Balanced for 720p with good quality, or High Quality to keep the original resolution at a lower bitrate. You see the original size, duration and resolution up front, an estimated output size for each level, and the exact before-and-after size with the percentage saved before you download. The result is an MP4 that plays everywhere, with no watermark and no sign-up.",
     useCases: [
       "Shrink a video to send on WhatsApp or attach to an email",
       "Reduce a screen recording below an upload size limit",
@@ -1756,7 +1839,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Select Your Video",
         detail:
-          "Drop or choose your video (MP4, MOV, WebM, MKV and similar). It previews locally in your browser with its size, duration and resolution — nothing is uploaded.",
+          "Drop or choose your video (MP4, MOV, WebM, MKV and similar). It previews locally in your browser with its size, duration and resolution, nothing is uploaded.",
       },
       {
         title: "Choose a Compression Level",
@@ -1773,17 +1856,17 @@ export const TOOLS_REGISTRY = [
       {
         question: "Is the video compressor really free?",
         answer:
-          "Yes — completely free, with no watermark, no sign-up and no daily limits. The compressed MP4 is yours to use anywhere.",
+          "Yes, completely free, with no watermark, no sign-up and no daily limits. The compressed MP4 is yours to use anywhere.",
       },
       {
         question: "Are my videos uploaded to a server?",
         answer:
-          "No. Compression runs entirely in your browser. The first time you compress, your browser downloads the free compression engine (about 30 MB) once — your video itself is never uploaded anywhere.",
+          "No. Compression runs entirely in your browser. The first time you compress, your browser downloads the free compression engine (about 30 MB) once, your video itself is never uploaded anywhere.",
       },
       {
         question: "How much smaller will my video get?",
         answer:
-          "It depends on the original. Camera and screen recordings often shrink by 50-90% on the WhatsApp and Balanced levels, while a video that is already heavily compressed may barely change. The tool shows an estimate up front and the exact before-and-after size before you download — and if the result would not be smaller, it tells you your original is already optimised instead of giving you a bigger file.",
+          "It depends on the original. Camera and screen recordings often shrink by 50-90% on the WhatsApp and Balanced levels, while a video that is already heavily compressed may barely change. The tool shows an estimate up front and the exact before-and-after size before you download, and if the result would not be smaller, it tells you your original is already optimised instead of giving you a bigger file.",
       },
       {
         question: "Which level should I choose for WhatsApp or email?",
@@ -1798,9 +1881,90 @@ export const TOOLS_REGISTRY = [
       {
         question: "How large a video can I compress?",
         answer:
-          "Compression happens in your browser's memory, so everyday clips work well. For very large videos (250 MB and above) it may be slow or fail, especially on a phone — a desktop browser and the WhatsApp level work best, and you should keep the tab open while it compresses.",
+          "Compression happens in your browser's memory, so everyday clips work well. For very large videos (250 MB and above) it may be slow or fail, especially on a phone, a desktop browser and the WhatsApp level work best, and you should keep the tab open while it compresses.",
       },
     ],
     relatedSlugs: ["protect-video", "compress-pdf", "pdf-to-jpg"],
+  },
+  {
+    slug: "ocr-pdf",
+    title: "OCR PDF",
+    h1: "OCR PDF Online Free, Scanned PDF to Searchable Text",
+    shortDescription:
+      "Make scanned PDFs searchable and copyable with free OCR in your browser, English, Urdu, Hindi and Arabic, no upload.",
+    seoTitle: "OCR PDF Online Free | Scanned PDF to Text",
+    metaDescription:
+      "OCR PDF online free: turn scanned PDFs into searchable, copyable text in English, Urdu, Hindi or Arabic. Runs in your browser, files are never uploaded.",
+    primaryKeyword: "ocr pdf online free",
+    secondaryKeywords: [
+      "scanned pdf to text",
+      "make pdf searchable online",
+      "ocr pdf to text converter",
+      "urdu ocr online free",
+      "extract text from scanned pdf",
+      "image pdf to text no upload",
+    ],
+    category: "convert",
+    isAi: false,
+    iconName: "ScanText",
+    guideSlug: "how-to-ocr-scanned-pdf-to-searchable-text-free",
+    longDescription:
+      "A scanned PDF is just a picture of a page, you cannot search it, copy a paragraph, or quote a number from it. This free OCR tool reads the printed text on every page and gives it back three ways: copyable text on screen, a plain text file, and a searchable PDF that looks like your scan but lets you find and select words. It reads English, Urdu, Hindi and Arabic, including mixed English/Urdu documents, and it all runs in your browser, so contracts, certificates and ID scans are never uploaded to a server. The first run downloads the OCR engine once; after that, clear straight scans read in seconds per page.",
+    useCases: [
+      "Make a scanned contract or certificate searchable so you can find names and dates",
+      "Copy text out of a scanned book chapter, notice or newspaper cutting",
+      "Turn Urdu or Hindi scanned documents into copyable text for editing",
+    ],
+    lastModified: "2026-12-24",
+    howToSteps: [
+      {
+        title: "Select Your Scanned PDF",
+        detail:
+          "Drop or choose the scanned PDF. Every page appears as a card so you can check the scan quality before reading it.",
+      },
+      {
+        title: "Pick the Document Language",
+        detail:
+          "Choose English, Urdu, Hindi, Arabic, or English + Urdu for mixed documents. Matching the language to the print makes a big accuracy difference.",
+      },
+      {
+        title: "Run OCR and Download",
+        detail:
+          "Press Run OCR and watch each page being read. Then copy the text, download it as a .txt file, or download a searchable PDF with the text hidden behind the scan.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What does OCR do to my scanned PDF?",
+        answer:
+          "OCR (optical character recognition) reads the printed letters in the scan and turns them into real text. You get copyable text plus a searchable PDF that looks identical to your scan but supports Find (Ctrl+F) and text selection.",
+      },
+      {
+        question: "Is my PDF uploaded for OCR?",
+        answer:
+          "No. The OCR engine runs in your browser after a one-time download of the engine itself. Your document never leaves your device, which matters for contracts, certificates and ID scans.",
+      },
+      {
+        question: "Which languages does the OCR read?",
+        answer:
+          "English, Urdu, Hindi and Arabic, plus a combined English + Urdu mode for documents that mix both scripts. Pick the language that matches the printed page for the best accuracy.",
+      },
+      {
+        question: "How accurate is the recognised text?",
+        answer:
+          "Clear, straight, high-contrast scans usually read very accurately, and the tool shows an average confidence score. Blurry photos, skewed pages, tiny print and handwriting will contain mistakes, so proofread names, dates and numbers before you rely on them.",
+      },
+      {
+        question: "Why is the first OCR run slower?",
+        answer:
+          "The first run downloads the OCR engine and language data (a few megabytes) into your browser. After that it is cached, and each page typically takes a few seconds depending on your device.",
+      },
+      {
+        question: "My PDF already has selectable text, do I need OCR?",
+        answer:
+          "No. If you can already select and copy text, use PDF to Word, PDF to Excel or PDF to Markdown instead. OCR is for scanned pages and photos of documents where the text is only a picture.",
+      },
+    ],
+    relatedSlugs: ["pdf-to-word", "pdf-to-markdown", "compress-pdf"],
   },
 ];

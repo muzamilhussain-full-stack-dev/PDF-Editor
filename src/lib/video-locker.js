@@ -1,5 +1,5 @@
 /**
- * Video Locker — password-protect a video file entirely in the browser.
+ * Video Locker, password-protect a video file entirely in the browser.
  *
  * Locked file format (.docupulce-locked):
  *   magic "DPLK" (4 bytes) | version (1 byte) | salt (16) | base IV (12)

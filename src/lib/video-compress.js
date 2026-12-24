@@ -4,7 +4,7 @@
 // lazily from a CDN only when a user actually compresses on this tool page,
 // so other pages download nothing extra and no COOP/COEP headers are
 // needed (the multi-threaded core would require cross-origin isolation).
-// The video itself is processed entirely in the browser — the only network
+// The video itself is processed entirely in the browser, the only network
 // fetch is the ffmpeg engine, never the user's file.
 //
 // Honest limits: single-threaded wasm encoding is slower than a server,
@@ -18,7 +18,7 @@ export const COMPRESSION_PRESETS = [
   {
     id: "whatsapp",
     label: "WhatsApp / Smallest",
-    detail: "480p, smallest size — ideal for WhatsApp, email and slow connections.",
+    detail: "480p, smallest size, ideal for WhatsApp, email and slow connections.",
     maxHeight: 480,
     crf: 30,
     audioKbps: 96,
@@ -27,7 +27,7 @@ export const COMPRESSION_PRESETS = [
   {
     id: "balanced",
     label: "Balanced",
-    detail: "720p with good quality — the best size-versus-quality trade-off for most videos.",
+    detail: "720p with good quality, the best size-versus-quality trade-off for most videos.",
     maxHeight: 720,
     crf: 26,
     audioKbps: 128,
@@ -36,7 +36,7 @@ export const COMPRESSION_PRESETS = [
   {
     id: "high",
     label: "High Quality",
-    detail: "Keeps the original resolution, lowers the bitrate — smallest quality loss.",
+    detail: "Keeps the original resolution, lowers the bitrate, smallest quality loss.",
     maxHeight: null,
     crf: 23,
     audioKbps: 160,
@@ -84,7 +84,7 @@ async function loadFfmpeg(onProgress) {
 
 /**
  * Rough expected output size for a preset, from duration and a typical
- * bitrate for that resolution/CRF. Only an estimate — the exact size is
+ * bitrate for that resolution/CRF. Only an estimate, the exact size is
  * shown after compression. Returns null when duration is unknown.
  */
 export function estimateOutputBytes(preset, durationSeconds, width, height) {
@@ -102,7 +102,7 @@ export function estimateOutputBytes(preset, durationSeconds, width, height) {
 
 /**
  * Compress a video File with the given preset.
- * Returns { blob, size } — an MP4 (H.264/AAC) Blob.
+ * Returns { blob, size }, an MP4 (H.264/AAC) Blob.
  * onProgress receives 0..1. onStage receives "loading" | "compressing".
  */
 export async function compressVideo(file, preset, { onProgress, onStage } = {}) {

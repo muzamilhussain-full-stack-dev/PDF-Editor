@@ -56,7 +56,7 @@ export default function UnlockPdfTool() {
       setIsEncrypted(probe.isEncrypted);
       if (!probe.isEncrypted) {
         setSuccessMessage(
-          "This PDF is not password protected, so there is nothing to unlock — it already opens without a password. Choose another file if you meant a different document."
+          "This PDF is not password protected, so there is nothing to unlock, it already opens without a password. Choose another file if you meant a different document."
         );
       }
     } catch (error) {
@@ -83,13 +83,13 @@ export default function UnlockPdfTool() {
       setSuccessMessage(
         `Password removed from ${unlocked.pageCount} ${
           unlocked.pageCount === 1 ? "page" : "pages"
-        }. Download the unlocked PDF — it will open without a password. Bookmarks, form fields and document metadata from the original may not carry over.`
+        }. Download the unlocked PDF, it will open without a password. Bookmarks, form fields and document metadata from the original may not carry over.`
       );
     } catch (error) {
       console.error(error);
       if (/password incorrect/i.test(error?.message || "")) {
         setErrorMessage(
-          "That password is not correct for this PDF. Check for typos or caps lock and try again — this tool can only remove a password you already know, it cannot guess or recover a forgotten one."
+          "That password is not correct for this PDF. Check for typos or caps lock and try again, this tool can only remove a password you already know, it cannot guess or recover a forgotten one."
         );
       } else {
         setErrorMessage(
@@ -153,7 +153,7 @@ export default function UnlockPdfTool() {
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Remove the password from a PDF you own, using the password you
-            already know — so it opens without asking every time. Done in
+            already know, so it opens without asking every time. Done in
             your browser, with no uploads and no watermark.
           </p>
           <div className="mt-7">
@@ -169,7 +169,7 @@ export default function UnlockPdfTool() {
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
             <span>
-              Zero uploads — your file and its password never leave your
+              Zero uploads, your file and its password never leave your
               browser
             </span>
           </p>
@@ -281,7 +281,7 @@ export default function UnlockPdfTool() {
           </div>)}>
 <div className="dp-workspace space-y-6">
           {result ? (
-            /* Preview the unlocked copy — pdf.js cannot render the
+            /* Preview the unlocked copy, pdf.js cannot render the
                original encrypted file without the password. */
             <PdfFirstPagePreview bytes={result.bytes} label="Unlocked PDF pages" />
           ) : isEncrypted ? (

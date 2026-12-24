@@ -6,9 +6,9 @@ import ToolIcon, { toolAccentClass, toolTintClass } from "@/components/tools/Too
 import JsonLd from "@/components/seo/JsonLd";
 import { socialMetadata } from "@/lib/seo";
 
-const TOOLS_TITLE = "All Free PDF Tools Online — No Uploads";
+const TOOLS_TITLE = "All Free PDF Tools Online, No Uploads";
 const TOOLS_DESCRIPTION =
-  "Browse free PDF tools online — PDF editor, PDF merger, split, sign, compress, crop, unlock, protect, redact and convert to Word, Markdown, JPG or PNG. No uploads.";
+  "Browse free PDF tools online, PDF editor, PDF merger, split, sign, compress, crop, unlock, protect, redact and convert to Word, Markdown, JPG or PNG. No uploads.";
 
 export const metadata = {
   title: TOOLS_TITLE,
@@ -57,7 +57,7 @@ export default function ToolsIndexPage() {
         </h1>
         <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
           Every {SITE_CONFIG.name} tool runs entirely in your browser, so your
-          files are never uploaded to a server. Pick a tool below — no
+          files are never uploaded to a server. Pick a tool below, no
           account, no watermark, no daily limits.
         </p>
       </header>
@@ -99,7 +99,7 @@ export default function ToolsIndexPage() {
           converting PDFs privately in your browser.
         </p>
         <Link
-          href="/blog"
+          href="/guides"
           className="mt-5 inline-flex items-center gap-2 rounded-xl bg-cta px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cta-hover"
         >
           <span>Browse PDF Guides</span>

@@ -37,10 +37,10 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p>
             {SITE_CONFIG.name} is engineered as a 100% client-side document
-            toolkit. All tools — editing, merging, splitting, signing,
+            toolkit. All tools, editing, merging, splitting, signing,
             organizing, rotating, watermarking, compressing and cropping PDFs,
             unlocking, password-protecting and redacting PDFs, converting images to
-            PDF, converting PDF pages to JPG and PNG, converting PDFs to Word and Markdown, extracting images from PDFs, and adding page numbers — run
+            PDF, converting PDF pages to JPG and PNG, converting PDFs to Word and Markdown, extracting images from PDFs, and adding page numbers, run
             exclusively inside your web browser&apos;s local memory.
           </p>
           <p>
@@ -64,8 +64,8 @@ export default function PrivacyPolicyPage() {
           </p>
           <p>
             Like most websites, our hosting provider may automatically log
-            standard technical information when your browser requests a page
-            — such as your IP address, browser type, the page requested,
+            standard technical information when your browser requests a page,
+           such as your IP address, browser type, the page requested,
             referring page and the time of the request. These logs are used
             for security, reliability and abuse prevention, never include
             document contents, and we do not sell personal information.
@@ -124,7 +124,7 @@ export default function PrivacyPolicyPage() {
             6. Changes to This Policy
           </h2>
           <p>
-            We may update this Privacy Policy from time to time — for
+            We may update this Privacy Policy from time to time, for
             example if tools, hosting or advertising arrangements change.
             Any changes will be posted on this page with a revised
             &ldquo;Last updated&rdquo; date, and material changes (such as

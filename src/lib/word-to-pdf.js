@@ -2,8 +2,8 @@
  * Word (.docx) to PDF, entirely in the browser.
  *
  * Primary path (docxToPdfLayout, bottom of file): docx-preview renders the
- * document with its real layout — page size, margins, columns, text boxes,
- * headers/footers, shaded tables, colours — each page is captured at high
+ * document with its real layout, page size, margins, columns, text boxes,
+ * headers/footers, shaded tables, colours, each page is captured at high
  * resolution and placed on a same-size PDF page, so the format does not
  * change. Fonts that are not on the device are substituted with the closest
  * available match.

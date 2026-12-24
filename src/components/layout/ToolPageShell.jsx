@@ -18,7 +18,7 @@ export default function ToolPageShell({ tool, children }) {
     <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
       <JsonLd
         softwareApp={{
-          name: `${tool.title} — ${SITE_CONFIG.name}`,
+          name: `${tool.title} | ${SITE_CONFIG.name}`,
           description: tool.metaDescription,
           url: toolUrl,
           dateModified: tool.lastModified,
@@ -72,7 +72,7 @@ export default function ToolPageShell({ tool, children }) {
           <p className="hidden font-semibold text-tea-green-700 dark:text-tea-green-300 sm:mt-1 sm:inline-flex sm:items-center sm:gap-1.5 sm:text-xs">
             <ShieldCheck className="sm:h-3.5 sm:w-3.5" aria-hidden="true" />
             <span>
-              100% private — files are processed in your browser and never
+              100% private, files are processed in your browser and never
               uploaded
             </span>
           </p>
@@ -192,7 +192,7 @@ export default function ToolPageShell({ tool, children }) {
                 Instant Local Execution
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                Skip network upload queues and file size paywalls—your CPU
+                Skip network upload queues and file size paywalls, your CPU
                 processes pages immediately with no watermarks.
               </p>
             </div>

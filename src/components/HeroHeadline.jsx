@@ -9,7 +9,7 @@ const HERO_WORDS = ["Free", "PDF", "Tools", "Online", "Right", "in", "Your", "Br
  * single colour cycle (colour appears, holds, then fades back to the
  * resting ink colour) with a bounce,.
  * The effect is triggered on mouseenter only, so while the cursor stays
- * on one letter nothing retriggers — a new cycle needs the cursor to
+ * on one letter nothing retriggers, a new cycle needs the cursor to
  * leave and come back. Moving across letters triggers each newly
  * entered letter once.
  */
@@ -19,7 +19,7 @@ export default function HeroHeadline() {
   const play = (el, className) => {
     if (!el) return;
     // A neighbour lift must never replace a letter's own ~2s active
-    // cycle — that would cut its colour short and kill the fading
+    // cycle, that would cut its colour short and kill the fading
     // trail behind the cursor.
     if (
       className === "dp-letter-neighbour" &&
@@ -38,7 +38,7 @@ export default function HeroHeadline() {
   };
 
   const handleEnter = (event) => {
-    // Only the hovered letter animates — neighbours stay still.
+    // Only the hovered letter animates, neighbours stay still.
     play(event.currentTarget, "dp-letter-active");
   };
 

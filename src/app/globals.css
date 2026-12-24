@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Pearl Aqua — Primary Brand & Interactive Controls */
+  /* Pearl Aqua, Primary Brand & Interactive Controls */
   --color-pearl-aqua-50: #eff6ff;
   --color-pearl-aqua-100: #dbeafe;
   --color-pearl-aqua-200: #bfdbfe;
@@ -15,7 +15,7 @@
   --color-pearl-aqua-900: #172554;
   --color-pearl-aqua-950: #0b1226;
 
-  /* Tea Green — Privacy, Security & Success States */
+  /* Tea Green, Privacy, Security & Success States */
   --color-tea-green-50: #f3faea;
   --color-tea-green-100: #e7f5d6;
   --color-tea-green-200: #cfecac;
@@ -28,7 +28,7 @@
   --color-tea-green-900: #1b290a;
   --color-tea-green-950: #131d07;
 
-  /* Tangerine Dream — High-Contrast CTAs, Upload Zones & Highlights */
+  /* Tangerine Dream, High-Contrast CTAs, Upload Zones & Highlights */
   --color-tangerine-dream-50: #fff1f0;
   --color-tangerine-dream-100: #ffe0dc;
   --color-tangerine-dream-200: #ffc4bc;
@@ -41,7 +41,7 @@
   --color-tangerine-dream-900: #5f130d;
   --color-tangerine-dream-950: #3d0b07;
 
-  /* Vintage Berry — AI Tools, Pro Badges & Special Accents */
+  /* Vintage Berry, AI Tools, Pro Badges & Special Accents */
   --color-vintage-berry-50: #f8edf1;
   --color-vintage-berry-100: #f1dae3;
   --color-vintage-berry-200: #e3b5c7;
@@ -54,7 +54,7 @@
   --color-vintage-berry-900: #250e17;
   --color-vintage-berry-950: #1a0a10;
 
-  /* Midnight Violet — Deep Dark Surfaces & Rich Light-Mode Ink */
+  /* Midnight Violet, Deep Dark Surfaces & Rich Light-Mode Ink */
   --color-midnight-violet-50: #eef2f9;
   --color-midnight-violet-100: #dbe4f2;
   --color-midnight-violet-200: #b9c9e2;
@@ -152,7 +152,7 @@
 /* ---- DocuPulce design system: vibrant brand, tool workspace ---- */
 @layer components {
   /* Full-bleed hero: the dotted gradient design is the section background
-     itself, edge to edge, fading into the page background at the bottom —
+     itself, edge to edge, fading into the page background at the bottom,
      no card, border or rounded box around it. */
   .dp-hero {
     position: relative;
@@ -191,7 +191,7 @@
      full strength until ~1s and fades gradually back to ink over
      1s-2s. Moving across letters lights each new one while previous
      letters keep fading behind it, forming a trail. It never loops
-     or retriggers while the cursor stays on the letter — classes are
+     or retriggers while the cursor stays on the letter, classes are
      added on mouseenter by HeroHeadline and removed on animation
      end, so a new cycle needs leave + re-enter. Neighbours lift a
      little with a softer tint over ~1.2s, also one-shot, and never
@@ -219,7 +219,7 @@
     /* Return journey (the no-JS persistence mechanism): when the
        cursor leaves a letter, its colour HOLDS at full strength
        for ~1s (the transition delay), then fades back to ink over
-       ~1s — ~2s total after leaving, no JS needed. The :hover
+       ~1s, ~2s total after leaving, no JS needed. The :hover
        rule below overrides the transition so the colour arrives
        instantly on entry. A :hover *animation* cannot do this: it
        is removed the moment hover ends and the colour dies with
@@ -280,7 +280,7 @@
 /* ---- DocuPulce design system: vibrant brand, tool workspace ---- */
 @layer components {
   /* Full-bleed hero: the dotted gradient design is the section background
-     itself, edge to edge, fading into the page background at the bottom —
+     itself, edge to edge, fading into the page background at the bottom,
      no card, border or rounded box around it. */
   .dp-hero {
     position: relative;
@@ -319,7 +319,7 @@
      full strength until ~1s and fades gradually back to ink over
      1s-2s. Moving across letters lights each new one while previous
      letters keep fading behind it, forming a trail. It never loops
-     or retriggers while the cursor stays on the letter — classes are
+     or retriggers while the cursor stays on the letter, classes are
      added on mouseenter by HeroHeadline and removed on animation
      end, so a new cycle needs leave + re-enter. Neighbours lift a
      little with a softer tint over ~1.2s, also one-shot, and never
@@ -347,7 +347,7 @@
     /* Return journey (the no-JS persistence mechanism): when the
        cursor leaves a letter, its colour HOLDS at full strength
        for ~1s (the transition delay), then fades back to ink over
-       ~1s — ~2s total after leaving, no JS needed. The :hover
+       ~1s, ~2s total after leaving, no JS needed. The :hover
        rule below overrides the transition so the colour arrives
        instantly on entry. A :hover *animation* cannot do this: it
        is removed the moment hover ends and the colour dies with

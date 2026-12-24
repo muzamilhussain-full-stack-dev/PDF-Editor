@@ -170,7 +170,7 @@ export default function PageNumbersTool() {
       downloadPdfBytes(output, `${baseName}-numbered.pdf`);
       const numbered = pages.length - firstIdx;
       setSuccessMessage(
-        `Page numbers added to ${numbered} of ${pages.length} ${pages.length === 1 ? "page" : "pages"} — your numbered PDF has downloaded.`
+        `Page numbers added to ${numbered} of ${pages.length} ${pages.length === 1 ? "page" : "pages"}, your numbered PDF has downloaded.`
       );
     } catch (error) {
       console.error(error);
@@ -260,7 +260,7 @@ export default function PageNumbersTool() {
           </div>
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
-            <span>Zero uploads — numbering happens in your browser</span>
+            <span>Zero uploads, numbering happens in your browser</span>
           </p>
         </div>
       ) : (
@@ -313,7 +313,7 @@ export default function PageNumbersTool() {
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
                   Pages before this get no number. For example, choose 3 and
                   page 3 of your PDF gets the first number ({startAt}), while
-                  pages 1–2 stay blank.
+                  pages 1-2 stay blank.
                 </p>
               </div>
 

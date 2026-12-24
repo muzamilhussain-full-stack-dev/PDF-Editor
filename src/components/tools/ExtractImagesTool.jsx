@@ -278,7 +278,7 @@ export default function ExtractImagesTool() {
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Every photo, logo and scan stored inside the PDF is pulled out at
-            its stored size — download individually or together as a ZIP.
+            its stored size, download individually or together as a ZIP.
           </p>
           <div className="mt-7">
             <button
@@ -292,7 +292,7 @@ export default function ExtractImagesTool() {
           </div>
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
-            <span>Zero uploads — extraction happens in your browser</span>
+            <span>Zero uploads, extraction happens in your browser</span>
           </p>
         </div>
       ) : (

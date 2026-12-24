@@ -24,6 +24,8 @@ import {
   Clapperboard,
   Shrink,
   Camera,
+  ImageMinus,
+  ScanText,
   FileText,
 } from "lucide-react";
 
@@ -53,9 +55,11 @@ const ICON_MAP = {
   Clapperboard,
   Shrink,
   Camera,
+  ImageMinus,
+  ScanText,
 };
 
-/** Saturated solid identity tile per tool — white icon, recognisable colour. */
+/** Saturated solid identity tile per tool, white icon, recognisable colour. */
 export const TOOL_ACCENT_CLASSES = {
   "edit-pdf": "bg-red-500 text-white shadow-lg shadow-red-500/40",
   "merge-pdf": "bg-orange-500 text-white shadow-lg shadow-orange-500/40",
@@ -82,6 +86,8 @@ export const TOOL_ACCENT_CLASSES = {
   "protect-video": "bg-purple-600 text-white shadow-lg shadow-purple-600/40",
   "compress-video": "bg-orange-600 text-white shadow-lg shadow-orange-600/40",
   "heic-to-jpg": "bg-indigo-500 text-white shadow-lg shadow-indigo-500/40",
+  "compress-image": "bg-teal-500 text-white shadow-lg shadow-teal-500/40",
+  "ocr-pdf": "bg-cyan-700 text-white shadow-lg shadow-cyan-700/40",
 };
 
 /** Soft tinted card background per tool, for homepage/related cards. */
@@ -111,6 +117,8 @@ export const TOOL_TINT_CLASSES = {
   "protect-video": "bg-purple-50 hover:border-purple-300 dark:bg-purple-500/10 dark:hover:border-purple-400/50",
   "compress-video": "bg-orange-50 hover:border-orange-300 dark:bg-orange-500/10 dark:hover:border-orange-400/50",
   "heic-to-jpg": "bg-indigo-50 hover:border-indigo-300 dark:bg-indigo-500/10 dark:hover:border-indigo-400/50",
+  "compress-image": "bg-teal-50 hover:border-teal-300 dark:bg-teal-500/10 dark:hover:border-teal-400/50",
+  "ocr-pdf": "bg-cyan-50 hover:border-cyan-300 dark:bg-cyan-500/10 dark:hover:border-cyan-400/50",
 };
 
 export function toolTintClass(slug) {

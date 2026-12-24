@@ -156,7 +156,7 @@ export default function MergePdfTool() {
       const mergedBytes = await mergedPdf.save();
       downloadPdfBytes(mergedBytes, "merged-document.pdf");
       setSuccessMessage(
-        `Merged ${files.length} PDFs (${mergedPdf.getPageCount()} pages) — download started.`
+        `Merged ${files.length} PDFs (${mergedPdf.getPageCount()} pages), download started.`
       );
     } catch (err) {
       console.error("Merge failed:", err);

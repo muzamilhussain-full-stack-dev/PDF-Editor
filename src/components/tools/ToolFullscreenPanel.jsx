@@ -123,7 +123,7 @@ export default function ToolFullscreenPanel({
             <p className="dp-fs-prop-label">Privacy</p>
             <p className="flex items-start gap-1.5 text-sm leading-relaxed text-ink-muted">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-safe" aria-hidden="true" />
-              100% private — your file is processed in your browser and never
+              100% private, your file is processed in your browser and never
               uploaded.
             </p>
           </div>

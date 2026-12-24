@@ -66,7 +66,7 @@ export default function TermsPage() {
             You retain all ownership and intellectual property rights in the
             documents and images you process with {SITE_CONFIG.name}, and in
             the files you download from it. We claim no rights over your
-            content — because processing happens entirely in your browser,
+            content, because processing happens entirely in your browser,
             your files are never uploaded to us in the first place.
           </p>
         </section>

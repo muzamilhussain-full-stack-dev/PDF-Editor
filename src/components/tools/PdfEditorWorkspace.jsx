@@ -18,8 +18,14 @@ import {
   ZoomIn,
   X,
   SlidersHorizontal,
+  TextCursorInput,
 } from "lucide-react";
 import SignatureModal from "@/components/tools/SignatureModal";
+import {
+  fontInfoFromName,
+  extractTextColors,
+  assignTextColors,
+} from "@/lib/pdf-to-word";
 
 const COLOR_SWATCHES = [
   { label: "Midnight Violet", value: "#170d12" },
@@ -62,6 +68,8 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
   const fabricInstancesRef = useRef([]);
   const fabricModuleRef = useRef(null);
   const activePageRef = useRef(0);
+  const textSegmentsRef = useRef({}); // pageIdx -> editable text segments
+  const editedSegmentsRef = useRef(new Map()); // segKey -> fabric IText
   const isDirtyRef = useRef(false);
   const markDirty = useCallback(() => { isDirtyRef.current = true; setIsDirty(true); }, []);
   const clearDirty = useCallback(() => { isDirtyRef.current = false; setIsDirty(false); }, []);
@@ -108,6 +116,7 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
   const [isItalic, setIsItalic] = useState(false);
   const [hasSelection, setHasSelection] = useState(false);
   const [showLeavePopup, setShowLeavePopup] = useState(false);
+  const [editHint, setEditHint] = useState("");
 
   const currentSize = SIZE_OPTIONS[sizeIndex] || SIZE_OPTIONS[1];
 
@@ -170,6 +179,9 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
     setPageSizes([]);
     setErrorMessage("");
     setZoom(1);
+    textSegmentsRef.current = {};
+    editedSegmentsRef.current = new Map();
+    setEditHint("");
     clearDirty();
     setShowLeavePopup(false);
   }, [disposeFabricInstances, clearDirty]);
@@ -359,6 +371,169 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
     };
   }, [pageCount, pageSizes, scale]);
 
+  // ---- Edit existing PDF text -------------------------------------------
+  // Click a word/line with the Edit Text tool: the original glyphs are
+  // covered with a background-matched rectangle and an editable text
+  // box in the same position/font/size/colour sits on top. Export
+  // already rasterises the Fabric overlay over the original page, so
+  // the cover hides the old text and the new text prints in its place.
+  // Rotated/vertical/complex text is left untouched rather than broken.
+  const loadTextSegments = useCallback(async (pageIdx) => {
+    if (textSegmentsRef.current[pageIdx]) return textSegmentsRef.current[pageIdx];
+    const pdf = pdfDocRef.current;
+    const base = pageSizes[pageIdx];
+    if (!pdf || !base) return [];
+    const page = await pdf.getPage(pageIdx + 1);
+    const textContent = await page.getTextContent();
+    const items = textContent.items.filter((it) => it.str && it.str.trim());
+    try {
+      const pdfjs = await import("pdfjs-dist");
+      const opList = await page.getOperatorList();
+      assignTextColors(items, extractTextColors(opList, pdfjs.OPS));
+    } catch { /* colour stays default black */ }
+    const norm = [];
+    for (const it of items) {
+      const t = it.transform;
+      const fontSize = Math.hypot(t[2], t[3]) || it.height || 12;
+      // Skip rotated / vertical text: editing it would break structure.
+      if (Math.abs(t[1]) > 0.01 || Math.abs(t[2]) > fontSize * 0.35) continue;
+      if (!it.width || it.width < 4) continue;
+      const style = textContent.styles?.[it.fontName] || {};
+      const info = fontInfoFromName(it.fontName, style.fontFamily);
+      norm.push({
+        str: it.str,
+        x: t[4],
+        baseline: base.height - t[5],
+        width: it.width,
+        fontSize,
+        family: info.family,
+        bold: info.bold,
+        italic: info.italic,
+        color: it.color || [0, 0, 0],
+      });
+    }
+    // Merge same-line fragments (same baseline/font, small gap) into
+    // one editable segment so a whole line edits as one piece.
+    norm.sort((a, b) => a.baseline - b.baseline || a.x - b.x);
+    const segments = [];
+    for (const it of norm) {
+      const prev = segments[segments.length - 1];
+      const gap = prev ? it.x - (prev.x + prev.width) : Infinity;
+      if (
+        prev &&
+        Math.abs(prev.baseline - it.baseline) < 2 &&
+        Math.abs(prev.fontSize - it.fontSize) < 1 &&
+        prev.family === it.family && prev.bold === it.bold &&
+        gap > -2 && gap < it.fontSize * 1.2
+      ) {
+        prev.str += (gap > it.fontSize * 0.25 && !prev.str.endsWith(" ") && !it.str.startsWith(" ") ? " " : "") + it.str;
+        prev.width = it.x + it.width - prev.x;
+      } else {
+        segments.push({ ...it });
+      }
+    }
+    segments.forEach((seg, i) => { seg.key = `${pageIdx}:${i}`; });
+    textSegmentsRef.current[pageIdx] = segments;
+    return segments;
+  }, [pageSizes]);
+
+  const sampleBackground = useCallback((pageIdx, seg) => {
+    try {
+      const canvas = pdfCanvasRefs.current[pageIdx];
+      const base = pageSizes[pageIdx];
+      if (!canvas || !base) return "#ffffff";
+      const sx = canvas.width / base.width;
+      const sy = canvas.height / base.height;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const pts = [];
+      const x0 = Math.max(0, (seg.x - 3) * sx), x1 = Math.min(canvas.width - 1, (seg.x + seg.width + 3) * sx);
+      const y0 = Math.max(0, (seg.baseline - seg.fontSize - 3) * sy), y1 = Math.min(canvas.height - 1, (seg.baseline + 3) * sy);
+      for (let i = 0; i <= 8; i += 1) {
+        pts.push([x0 + ((x1 - x0) * i) / 8, y0], [x0 + ((x1 - x0) * i) / 8, y1]);
+      }
+      pts.push([x0, (y0 + y1) / 2], [x1, (y0 + y1) / 2]);
+      const cols = pts.map(([x, y]) => {
+        const d = ctx.getImageData(Math.round(x), Math.round(y), 1, 1).data;
+        return [d[0], d[1], d[2]];
+      });
+      const med = [0, 1, 2].map((c) => cols.map((col) => col[c]).sort((a, b) => a - b)[Math.floor(cols.length / 2)]);
+      return `#${med.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+    } catch { return "#ffffff"; }
+  }, [pageSizes]);
+
+  const editExistingTextAt = useCallback(async (pageIdx, pointer) => {
+    const fc = fabricInstancesRef.current[pageIdx];
+    const fabricMod = fabricModuleRef.current;
+    if (!fc || !fabricMod) return;
+    const segments = await loadTextSegments(pageIdx);
+    const seg = segments.find(
+      (sg) =>
+        pointer.x >= sg.x - 4 && pointer.x <= sg.x + sg.width + 4 &&
+        pointer.y >= sg.baseline - sg.fontSize - 4 && pointer.y <= sg.baseline + sg.fontSize * 0.35
+    );
+    if (!seg) {
+      setEditHint("No editable text there, click directly on a word or line. Scanned/image text cannot be edited.");
+      return;
+    }
+    setEditHint("");
+    const existing = editedSegmentsRef.current.get(seg.key);
+    if (existing && fc.getObjects().includes(existing)) {
+      fc.setActiveObject(existing);
+      existing.enterEditing();
+      fc.renderAll();
+      return;
+    }
+    const { IText, Rect } = fabricMod;
+    const cover = new Rect({
+      left: seg.x - 2,
+      top: seg.baseline - seg.fontSize - 2,
+      width: seg.width + 4,
+      height: seg.fontSize * 1.35,
+      fill: sampleBackground(pageIdx, seg),
+      originX: "left",
+      originY: "top",
+      selectable: false,
+      evented: false,
+    });
+    cover.dpEditCoverFor = seg.key;
+    const familyMap = {
+      Arial: "Helvetica, Arial, sans-serif",
+      Calibri: "Calibri, Arial, sans-serif",
+      "Times New Roman": "'Times New Roman', Times, serif",
+      "Courier New": "'Courier New', Courier, monospace",
+    };
+    const textBox = new IText(seg.str, {
+      left: seg.x,
+      top: seg.baseline - seg.fontSize,
+      fill: `#${seg.color.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("")}`,
+      fontSize: seg.fontSize,
+      fontFamily: familyMap[seg.family] || "Helvetica, Arial, sans-serif",
+      fontWeight: seg.bold ? "bold" : "normal",
+      fontStyle: seg.italic ? "italic" : "normal",
+      originX: "left",
+      originY: "top",
+      lockMovementX: true,
+      lockMovementY: true,
+      lockRotation: true,
+      hasControls: false,
+    });
+    textBox.dpEditKey = seg.key;
+    textBox.dpOriginalText = seg.str;
+    fc.add(cover);
+    fc.add(textBox);
+    // Match original line width so layout does not shift.
+    if (textBox.width > 0) {
+      const ratio = seg.width / textBox.width;
+      if (ratio > 0.65 && ratio < 1.4) textBox.set("scaleX", ratio);
+    }
+    editedSegmentsRef.current.set(seg.key, textBox);
+    fc.setActiveObject(textBox);
+    textBox.enterEditing();
+    textBox.selectAll();
+    fc.renderAll();
+    markDirty();
+  }, [loadTextSegments, sampleBackground, markDirty]);
+
   // Sync activeTool, activeColor, and size to all Fabric canvases
   useEffect(() => {
     const fabricMod = fabricModuleRef.current;
@@ -382,6 +557,12 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
 
       const handleMouseDown = (opt) => {
         activePageRef.current = pageIdx;
+        if (activeTool === "editText") {
+          if (opt.target?.dpEditKey) return; // already-editable text handles itself
+          const pointer = fc.getScenePoint ? fc.getScenePoint(opt.e) : fc.getPointer(opt.e);
+          editExistingTextAt(pageIdx, pointer);
+          return;
+        }
         if (opt.target) return;
 
         const pointer = fc.getScenePoint
@@ -422,16 +603,24 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
         }
       };
 
+      const handleDblClick = (opt) => {
+        if (opt.target) return;
+        const pointer = fc.getScenePoint ? fc.getScenePoint(opt.e) : fc.getPointer(opt.e);
+        editExistingTextAt(pageIdx, pointer);
+      };
       fc.on("mouse:down", handleMouseDown);
+      fc.on("mouse:dblclick", handleDblClick);
       return () => {
         fc.off("mouse:down", handleMouseDown);
+        fc.off("mouse:dblclick", handleDblClick);
       };
     });
 
     return () => {
       cleanups.forEach((fn) => fn());
     };
-  }, [activeTool, activeColor, currentSize, pageCount, fabricReady, fontSize, fontFamily, isBold, isItalic]);
+  }, [activeTool, activeColor, currentSize, pageCount, fabricReady, fontSize, fontFamily, isBold, isItalic, editExistingTextAt]);
+
 
   const applyToSelected = useCallback((apply) => {
     let changed = false;
@@ -481,7 +670,15 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
       const isEditingText = activeObjects.some((obj) => obj.isEditing);
       if (isEditingText) return;
 
-      activeObjects.forEach((obj) => fc.remove(obj));
+      activeObjects.forEach((obj) => {
+        fc.remove(obj);
+        if (obj.dpEditKey) {
+          editedSegmentsRef.current.delete(obj.dpEditKey);
+          fc.getObjects()
+            .filter((o) => o.dpEditCoverFor === obj.dpEditKey)
+            .forEach((cover) => fc.remove(cover));
+        }
+      });
       fc.discardActiveObject();
       fc.renderAll();
     });
@@ -554,6 +751,10 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
 
         if (fc.getObjects().length === 0) continue;
 
+        fc.getObjects().forEach((obj) => {
+          if (obj.isEditing) obj.exitEditing();
+          obj.set({ borderColor: "transparent", editingBorderColor: "transparent" });
+        });
         fc.discardActiveObject();
         fc.setDimensions({ width: base.width, height: base.height });
         fc.setZoom(1);
@@ -684,18 +885,20 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
 
   const TOOL_BUTTONS = [
     { id: "select", label: "Select / Move", icon: MousePointer2 },
+    { id: "editText", label: "Edit Text", icon: TextCursorInput },
     { id: "text", label: "Add Text", icon: Type },
     { id: "draw", label: "Freehand Draw", icon: PenLine },
     { id: "highlight", label: "Highlight", icon: Highlighter },
   ];
 
-  // Active Editor State — full-screen Photoshop-style panel overlay.
+  // Active Editor State, full-screen Photoshop-style panel overlay.
   // Page (intro/guide/SEO) stays in the DOM behind it.
   const hint =
-    activeTool === "text" ? "Click anywhere on a page to place text"
+    activeTool === "editText" ? (editHint || "Click an existing word or line to edit it in place, font, size and colour are kept. Complex/rotated text is left untouched.")
+    : activeTool === "text" ? "Click anywhere on a page to place text"
     : activeTool === "draw" ? "Drag to draw freehand annotations"
     : activeTool === "highlight" ? "Click on a page to place a highlight"
-    : "Click objects to move, resize, or press Delete";
+    : "Click objects to move or press Delete. Double-click existing text to edit it.";
 
   // Portal to <body> so no transformed ancestor can shrink the fixed overlay
   return createPortal(

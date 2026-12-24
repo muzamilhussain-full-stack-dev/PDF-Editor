@@ -18,14 +18,16 @@ import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import ToolIcon, { toolAccentClass } from "@/components/tools/ToolIcon";
 
 const NAV_LINKS = [
-  { href: "/blog", label: "Guides" },
+  { href: "/guides", label: "Guides" },
+  { href: "/blogs", label: "Blogs" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
-// Balanced 5 x 5 mega-menu groups (menu-only grouping; registry
-// categories still drive the tools hub filters). Every tool appears
-// exactly once, so no column is taller than the others.
+// Mega-menu groups (menu-only grouping; registry categories still
+// drive the tools hub filters). Every tool appears exactly once.
+// Columns are 5/6/6/5/5 with 27 tools (OCR PDF in Convert PDF,
+// Compress PDF moved to Organize so no column runs long).
 const TOOL_CATEGORIES = [
   {
     id: "edit-sign",
@@ -35,17 +37,17 @@ const TOOL_CATEGORIES = [
   {
     id: "organize",
     label: "Organize",
-    slugs: ["merge-pdf", "split-pdf", "organize-pdf", "rotate-pdf", "delete-pdf-pages"],
+    slugs: ["merge-pdf", "split-pdf", "organize-pdf", "rotate-pdf", "delete-pdf-pages", "compress-pdf"],
   },
   {
     id: "convert-pdf",
     label: "Convert PDF",
-    slugs: ["pdf-to-word", "pdf-to-excel", "pdf-to-jpg", "pdf-to-png", "pdf-to-markdown"],
+    slugs: ["pdf-to-word", "pdf-to-excel", "ocr-pdf", "pdf-to-jpg", "pdf-to-png", "pdf-to-markdown"],
   },
   {
     id: "files-images",
     label: "Files & Images",
-    slugs: ["image-to-pdf", "word-to-pdf", "heic-to-jpg", "extract-images-from-pdf", "compress-pdf"],
+    slugs: ["image-to-pdf", "word-to-pdf", "heic-to-jpg", "compress-image", "extract-images-from-pdf"],
   },
   {
     id: "protect-video",
@@ -181,7 +183,7 @@ export default function Navbar() {
                   >
                     <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
                       <ShieldCheck className="h-3.5 w-3.5 text-tea-green-600 dark:text-tea-green-400" />
-                      100% private — files never leave your browser
+                      100% private, files never leave your browser
                     </span>
                     <span className="flex items-center gap-1.5 text-sm font-bold text-tangerine-dream-600 dark:text-tangerine-dream-400">
                       View all tools
@@ -245,10 +247,10 @@ export default function Navbar() {
           className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-4.25rem)] flex-col overflow-hidden border-b border-line bg-card shadow-[0_24px_40px_-24px_rgba(15,30,58,0.45)] md:hidden"
         >
           <div className="overflow-y-auto px-3 py-3">
-            <div className="mb-3 grid grid-cols-3 gap-2">
+            <div className="mb-3 grid grid-cols-4 gap-2">
               {NAV_LINKS.map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)}
-                  className="rounded-xl bg-card-hover px-3 py-2 text-center text-sm font-semibold text-ink transition-colors active:bg-tangerine-dream-500/15">
+                  className="rounded-xl bg-card-hover px-1 py-2 text-center text-[13px] font-semibold text-ink transition-colors active:bg-tangerine-dream-500/15">
                   {link.label}
                 </Link>
               ))}
@@ -263,14 +265,14 @@ export default function Navbar() {
                       className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left">
                       <span className="h-1.5 w-1.5 rounded-full bg-tangerine-dream-500" />
                       <span className="flex-1 text-[13px] font-extrabold uppercase tracking-[0.1em] text-ink">{category.label}</span>
-                      <span className="rounded-full bg-card-hover px-2 py-0.5 text-[11px] font-bold text-ink-muted">5</span>
+                      <span className="rounded-full bg-card-hover px-2 py-0.5 text-[11px] font-bold text-ink-muted">{category.slugs.length}</span>
                       <ChevronDown className={`h-4 w-4 text-ink-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
                     </button>
                     <div className={`grid transition-all duration-200 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                       <div className="overflow-hidden">
                         <ul className="grid grid-cols-2 gap-1.5 px-2.5 pb-2.5">
-                          {toolsInCategory(category).map((tool, i) => (
-                            <li key={tool.slug} className={i === 4 ? "col-span-2" : ""}>
+                          {toolsInCategory(category).map((tool, i, groupTools) => (
+                            <li key={tool.slug} className={i === groupTools.length - 1 && groupTools.length % 2 === 1 ? "col-span-2" : ""}>
                               <Link href={`/tools/${tool.slug}`} onClick={() => setMobileOpen(false)}
                                 className="flex items-center gap-2 rounded-xl bg-card px-2.5 py-2 text-[13px] font-semibold text-ink ring-1 ring-line/80 transition-colors active:bg-tangerine-dream-500/12">
                                 <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg shadow-sm ring-1 ring-black/5 dark:ring-white/10 ${toolAccentClass(tool.slug)}`}>

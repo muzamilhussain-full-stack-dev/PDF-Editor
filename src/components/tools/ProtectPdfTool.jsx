@@ -78,7 +78,7 @@ export default function ProtectPdfTool() {
     if (!file) return;
     if (password.length < 4) {
       setErrorMessage(
-        "Choose a password of at least 4 characters — longer is stronger."
+        "Choose a password of at least 4 characters, longer is stronger."
       );
       return;
     }
@@ -99,7 +99,7 @@ export default function ProtectPdfTool() {
       setSuccessMessage(
         `Password protection added to ${protectedPdf.pageCount} ${
           protectedPdf.pageCount === 1 ? "page" : "pages"
-        } with AES-256 encryption. Download the protected PDF and keep the password somewhere safe — it cannot be recovered if you forget it.`
+        } with AES-256 encryption. Download the protected PDF and keep the password somewhere safe, it cannot be recovered if you forget it.`
       );
     } catch (error) {
       console.error(error);
@@ -211,7 +211,7 @@ export default function ProtectPdfTool() {
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
             <span>
-              Zero uploads — your file and its password never leave your
+              Zero uploads, your file and its password never leave your
               browser
             </span>
           </p>
@@ -259,7 +259,7 @@ export default function ProtectPdfTool() {
               )}
               <p className="text-xs leading-relaxed text-ink-muted">
                 Anyone opening the protected PDF will need this password.
-                Store it somewhere safe — if you forget it, the file cannot
+                Store it somewhere safe, if you forget it, the file cannot
                 be opened again.
               </p>
               <button

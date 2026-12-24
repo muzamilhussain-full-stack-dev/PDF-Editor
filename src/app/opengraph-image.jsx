@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "DocuPulce — Free Online PDF Editor & Browser Toolkit";
+export const alt = "DocuPulce | Free Online PDF Editor & Browser Toolkit";
 
 export const size = {
   width: 1200,
@@ -119,7 +119,7 @@ export default function OpenGraphImage() {
             }}
           >
             Edit, sign, merge, split, rotate, watermark, convert and add page
-            numbers — locally in your browser.
+            numbers, locally in your browser.
           </div>
         </div>
 

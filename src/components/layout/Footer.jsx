@@ -82,10 +82,18 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/blog"
+                  href="/guides"
                   className="transition-colors hover:text-pearl-aqua-600 dark:hover:text-pearl-aqua-400"
                 >
-                  Guides &amp; Tutorials
+                  PDF Guides
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blogs"
+                  className="transition-colors hover:text-pearl-aqua-600 dark:hover:text-pearl-aqua-400"
+                >
+                  Blogs
                 </Link>
               </li>
               {TRUST_LINKS.map((item) => (

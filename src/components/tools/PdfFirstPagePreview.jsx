@@ -10,7 +10,7 @@ const MAX_PAGES = 60;
 /**
  * Real preview of the user's PDF pages (rendered locally with pdf.js),
  * stacked and scrollable in the dashboard center. `children` renders as a
- * live overlay on every page — pass a node, or a function (pageIndex) => node
+ * live overlay on every page, pass a node, or a function (pageIndex) => node
  * for per-page overlays (e.g. page numbers). Accepts a File or raw bytes.
  */
 export default function PdfFirstPagePreview({ file = null, bytes = null, label = "Your PDF pages", children = null, layout = "stack", pageFooter = null }) {
@@ -36,7 +36,7 @@ export default function PdfFirstPagePreview({ file = null, bytes = null, label =
     })().catch((err) => {
       if (cancelled) return;
       // pdf.js cannot render a password-protected PDF without the
-      // password — say so plainly instead of "preview unavailable".
+      // password, say so plainly instead of "preview unavailable".
       if (err?.name === "PasswordException" || /password/i.test(err?.message || "")) {
         setLocked(true);
       } else {

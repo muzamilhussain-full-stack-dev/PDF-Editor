@@ -8,7 +8,7 @@ import { createZipBlob } from "./zip-store.js";
  * Headings are detected from font size relative to the body text, bold
  * runs are kept, and each PDF page ends with a page break. Complex
  * layouts (multi-column, tables) are simplified into reading-order
- * paragraphs — this is a text-focused converter, not a layout clone.
+ * paragraphs, this is a text-focused converter, not a layout clone.
  */
 
 function escapeXml(text) {
@@ -113,7 +113,7 @@ export function assignTextColors(items, shown) {
     let matched = 0;
     for (const ch of chars) {
       // Advance to the next occurrence of this character, but do not
-      // scan unboundedly — a mismatch means the streams diverged.
+      // scan unboundedly, a mismatch means the streams diverged.
       let probe = cursor;
       while (probe < stream.length && probe < cursor + 40 && stream[probe].ch !== ch) probe += 1;
       if (probe >= stream.length || probe >= cursor + 40) break;
@@ -138,7 +138,7 @@ function normalizeText(text) {
 /**
  * Group pdfjs text items of one page into lines.
  * Item: { str, transform: [a,b,c,d,e,f], width, height, fontName, color? }
- * Returns { lines, rotated } — lines top-to-bottom
+ * Returns { lines, rotated }, lines top-to-bottom
  * { y, x, width, size, runs: [{ text, bold, italic, font, size, color }] },
  * rotated = items drawn at an angle (stamp circular text etc.) with
  * their page bbox { x, top, width, height, text } in points, top
@@ -146,7 +146,7 @@ function normalizeText(text) {
  *
  * Parts on the same baseline but separated by a wide horizontal gap
  * (table cells, columns, a heading beside a boxed label) become
- * separate lines at their own x — joining them into one frame is what
+ * separate lines at their own x, joining them into one frame is what
  * used to collapse table cells on top of each other.
  */
 export function analyzeTextItems(items, fontFlags = {}, pageHeight = 0, options = {}) {
@@ -472,7 +472,7 @@ function imageXml(image, relId) {
 function shapeXml(shape) {
   const fill = hexColor(shape.color);
   // A stroked rectangle (boxed label, cell border) is an outline with
-  // no fill — filling it used to paint a solid block over the cell.
+  // no fill, filling it used to paint a solid block over the cell.
   const paint = shape.kind === "rect-outline"
     ? `<a:noFill/><a:ln w="${Math.max(1, Math.round((shape.lineWidth || 0.8) * EMU_PER_PT))}"><a:solidFill><a:srgbClr val="${fill}"/></a:solidFill></a:ln>`
     : `<a:solidFill><a:srgbClr val="${fill}"/></a:solidFill><a:ln><a:noFill/></a:ln>`;
@@ -885,7 +885,7 @@ export async function extractGraphics(operatorList, OPS, pageWidth, pageHeight, 
             if (!current) { current = { type: "curve", points: [], segments: 0 }; path.push(current); }
             current.type = "curve";
             current.segments = (current.segments || 0) + 1;
-            // Sample the Bézier so the bbox hugs the ink — control
+            // Sample the Bézier so the bbox hugs the ink, control
             // points overshoot and would swallow neighbouring text.
             const start = currentPoint || [coords[0], coords[1]];
             const pts = [];
@@ -977,7 +977,7 @@ export async function extractGraphics(operatorList, OPS, pageWidth, pageHeight, 
         break;
     }
   }
-  // Drop pure-white fills (page/cell backgrounds — invisible in Word
+  // Drop pure-white fills (page/cell backgrounds, invisible in Word
   // and they only clutter), and exact duplicates (borders are often
   // drawn twice).
   const seen = new Set();
@@ -1155,7 +1155,7 @@ export function detectTables(lines, shapes, page) {
         outsideShapes.push(shape);
       }
       // Border lines / cell outlines inside the grid are drawn by
-      // the table itself — drop them.
+      // the table itself, drop them.
     }
 
     const borderSegs = segments.filter((s) => {

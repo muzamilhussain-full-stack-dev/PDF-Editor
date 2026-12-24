@@ -1,15 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Clock, ArrowRight, PenLine, Signature, ShieldCheck, Combine, Scissors,
+  Clock, ArrowRight, Search, PenLine, Signature, ShieldCheck, Combine, Scissors,
   LayoutGrid, RotateCw, Stamp, ImagePlus, FileImage, ListOrdered,
   Minimize2, Crop, Images, FileText, FileCode2, LockOpen, LockKeyhole, EyeOff, FileUp, Trash2, Clapperboard, Shrink, BookOpen,
 } from "lucide-react";
 
-const BLOG_CATEGORIES = [
-  "All Guides",
+const CATEGORY_ORDER = [
+  "Trending Tips",
+  "Guides",
   "Tutorials",
   "Privacy & Security",
   "Productivity",
@@ -39,6 +40,10 @@ const TOOL_COVERS = {
   "word-to-pdf": { icon: FileUp, gradient: "linear-gradient(135deg,#0ea5e9,#0284c7 55%,#0c4a6e)" },
   "delete-pdf-pages": { icon: Trash2, gradient: "linear-gradient(135deg,#ef4444,#dc2626 55%,#7f1d1d)" },
   "protect-video": { icon: Clapperboard, gradient: "linear-gradient(135deg,#a855f7,#9333ea 55%,#581c87)" },
+  "compress-image": { icon: Minimize2, gradient: "linear-gradient(135deg,#f59e0b,#ea580c 55%,#7c2d12)" },
+  "ocr-pdf": { icon: FileText, gradient: "linear-gradient(135deg,#0f766e,#0d9488 55%,#042f2e)" },
+  "pdf-to-excel": { icon: FileText, gradient: "linear-gradient(135deg,#16a34a,#15803d 55%,#052e16)" },
+  "heic-to-jpg": { icon: FileImage, gradient: "linear-gradient(135deg,#db2777,#be185d 55%,#500724)" },
   "compress-video": { icon: Shrink, gradient: "linear-gradient(135deg,#fb923c,#ea580c 55%,#7c2d12)" },
 };
 const DEFAULT_COVER = { icon: BookOpen, gradient: "linear-gradient(135deg,#f97316,#ea580c 55%,#7c2d12)" };
@@ -79,23 +84,62 @@ function GuideCover({ post }) {
   );
 }
 
-export default function BlogDirectoryGrid({ posts }) {
-  const [activeCategory, setActiveCategory] = useState("All Guides");
+export default function BlogDirectoryGrid({
+  posts,
+  allLabel = "All Blogs",
+  searchPlaceholder = "Search blogs: try OCR, compress, WhatsApp, exam form…",
+  readLabel = "Read blog",
+  emptyText = "{emptyText}",
+}) {
+  const [activeCategory, setActiveCategory] = useState(allLabel);
+  const [query, setQuery] = useState("");
 
-  const filteredPosts =
-    activeCategory === "All Guides"
-      ? posts
-      : posts.filter((post) => post.category === activeCategory);
+  const categories = useMemo(() => {
+    const present = new Set(posts.map((post) => post.category));
+    return [
+      allLabel,
+      ...CATEGORY_ORDER.filter((category) => present.has(category)),
+      ...[...present].filter((category) => !CATEGORY_ORDER.includes(category)),
+    ];
+  }, [posts, allLabel]);
+
+  const filteredPosts = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return [...posts]
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+      .filter(
+        (post) =>
+          activeCategory === allLabel || post.category === activeCategory
+      )
+      .filter(
+        (post) =>
+          !needle ||
+          `${post.title} ${post.excerpt} ${post.category} ${post.targetKeyword || ""}`
+            .toLowerCase()
+            .includes(needle)
+      );
+  }, [posts, activeCategory, query, allLabel]);
 
   return (
     <div>
-      {/* Category Filter Pills */}
+      {/* Search + Category Filter Pills */}
+      <label className="mb-5 flex max-w-xl items-center gap-2 rounded-2xl border border-line bg-card px-4 py-3 shadow-sm focus-within:border-pearl-aqua-500">
+        <Search className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+        <span className="sr-only">Search</span>
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={searchPlaceholder}
+          className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"
+        />
+      </label>
       <div
         role="tablist"
-        aria-label="Filter guides by category"
+        aria-label="Filter by category"
         className="mb-8 flex flex-wrap gap-2"
       >
-        {BLOG_CATEGORIES.map((category) => {
+        {categories.map((category) => {
           const isActive = activeCategory === category;
           return (
             <button
@@ -135,7 +179,7 @@ export default function BlogDirectoryGrid({ posts }) {
               <div className="mt-auto flex items-center justify-between border-t border-line pt-4 text-xs">
                 <span className="font-medium text-ink-muted">{post.publishedAt}</span>
                 <span className="inline-flex items-center gap-1 font-bold text-pearl-aqua-600 dark:text-pearl-aqua-400">
-                  <span>Read guide</span>
+                  <span>{readLabel}</span>
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
                     aria-hidden="true"
@@ -146,6 +190,11 @@ export default function BlogDirectoryGrid({ posts }) {
           </Link>
         ))}
       </div>
+      {filteredPosts.length === 0 && (
+        <p className="rounded-2xl border border-line bg-card p-6 text-sm text-ink-muted">
+          {emptyText}
+        </p>
+      )}
     </div>
   );
 }

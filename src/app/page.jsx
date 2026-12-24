@@ -9,9 +9,9 @@ import ToolHubGrid from "@/components/tools/ToolHubGrid";
 import HeroHeadline from "@/components/HeroHeadline";
 import { socialMetadata } from "@/lib/seo";
 
-const HOME_TITLE = "Free PDF Editor & Online PDF Tools — No Uploads";
+const HOME_TITLE = "Free PDF Editor & Online PDF Tools, No Uploads";
 const HOME_DESCRIPTION =
-  "Free PDF editor and PDF merger that run in your browser: edit, merge, split, sign and convert. No sign-up, watermark or uploads — files stay private.";
+  "Free PDF editor and PDF merger that run in your browser: edit, merge, split, sign and convert. No sign-up, watermark or uploads, files stay private.";
 
 export const metadata = {
   // The layout title template does not apply to the root segment, so the
@@ -58,14 +58,14 @@ const HOME_FAQS = [
   {
     question: "Is there a file size limit?",
     answer:
-      "There is no artificial file size cap or daily task limit. Because processing happens on your device, very large files are limited by your device's available memory and speed — if a huge document struggles, try splitting it into smaller parts first.",
+      "There is no artificial file size cap or daily task limit. Because processing happens on your device, very large files are limited by your device's available memory and speed, if a huge document struggles, try splitting it into smaller parts first.",
   },
 ];
 
 const HOW_IT_WORKS = [
   {
     title: "Choose a tool",
-    text: "Pick from our free tools — edit, merge, split, sign, compress, crop, unlock, protect, redact, convert and more. No account needed.",
+    text: "Pick from our free tools, edit, merge, split, sign, compress, crop, unlock, protect, redact, convert and more. No account needed.",
   },
   {
     title: "Add your file",
@@ -73,7 +73,7 @@ const HOW_IT_WORKS = [
   },
   {
     title: "Download the result",
-    text: "Save your finished file straight to your device — clean, with no watermark added.",
+    text: "Save your finished file straight to your device, clean, with no watermark added.",
   },
 ];
 
@@ -121,13 +121,13 @@ export default function HomePage() {
         ]}
       />
 
-      {/* Hero Section — full-bleed: the dotted gradient design is the
+      {/* Hero Section, full-bleed: the dotted gradient design is the
           section background itself, edge to edge with no box around it */}
       <section className="dp-hero dp-rise pb-12 pt-10 sm:pb-16 sm:pt-14 text-center sm:pb-20 sm:pt-20">
         <div className="dp-hero-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-        {/* Floating tool icons — bare coloured glyphs, no boxes,
+        {/* Floating tool icons, bare coloured glyphs, no boxes,
             scattered around the headline instead of pinned to corners.
-            No background shapes behind them — simple icons only. */}
+            No background shapes behind them, simple icons only. */}
         <div className="pointer-events-none absolute left-[11%] top-24 hidden lg:block" aria-hidden="true">
           <span className="dp-float relative inline-block text-orange-500" style={{ "--dp-rot": "-10deg", filter: "drop-shadow(0 10px 16px rgba(249,115,22,.35))" }}>
             <ToolIcon name="Combine" className="h-12 w-12" />
@@ -158,7 +158,7 @@ export default function HomePage() {
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:mt-6 text-ink-muted sm:text-xl">
             Edit, merge, split, sign, organize, rotate and watermark PDFs,
             convert images to PDF, convert PDF pages to JPG, or add page
-            numbers — without uploading a single file. Your documents stay on
+            numbers, without uploading a single file. Your documents stay on
             your own device, always.
           </p>
 
@@ -190,14 +190,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Trust strip — full-width section, edge to edge, no rounded box */}
+      {/* Trust strip, full-width section, edge to edge, no rounded box */}
       <section aria-label="Why DocuPulce" className="bg-midnight-violet-900 text-white">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:grid-cols-2 sm:px-6 sm:py-12 lg:grid-cols-4 lg:px-8">
         {[
           { icon: Wallet, title: "Completely free", text: "Every tool is free to use, with zero watermarks on your files." },
-          { icon: UserX, title: "No sign-up", text: "Open a tool and start working — no account, no email." },
+          { icon: UserX, title: "No sign-up", text: "Open a tool and start working, no account, no email." },
           { icon: ShieldCheck, title: "Private by design", text: "Files are processed in your browser and never uploaded." },
-          { icon: Zap, title: "Instant results", text: "No upload queues — your device does the work in seconds." },
+          { icon: Zap, title: "Instant results", text: "No upload queues, your device does the work in seconds." },
         ].map(({ icon: Icon, title, text }) => (
           <div key={title} className="flex items-start gap-3.5">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
@@ -227,7 +227,7 @@ export default function HomePage() {
             How It Works
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
-            Three simple steps — and your files never leave your device.
+            Three simple steps, and your files never leave your device.
           </p>
         </div>
         <ol className="grid gap-5 md:grid-cols-3">
@@ -356,7 +356,7 @@ export default function HomePage() {
               id="latest-guides-heading"
               className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
             >
-              Latest PDF Guides &amp; Tutorials
+              Latest Blogs &amp; PDF Guides
             </h2>
             <p className="mt-1 text-sm text-ink-muted">
               Step-by-step walkthroughs for editing, signing, and protecting
@@ -364,10 +364,10 @@ export default function HomePage() {
             </p>
           </div>
           <Link
-            href="/blog"
+            href="/blogs"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-pearl-aqua-600 transition-colors hover:text-pearl-aqua-500 dark:text-pearl-aqua-400"
           >
-            <span>View All Guides</span>
+            <span>View All Blogs</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -397,7 +397,7 @@ export default function HomePage() {
                 </p>
               </div>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-pearl-aqua-600 dark:text-pearl-aqua-400">
-                <span>Read guide</span>
+                <span>Read blog</span>
                 <ArrowRight
                   className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"

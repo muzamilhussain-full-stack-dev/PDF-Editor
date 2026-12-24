@@ -8,7 +8,8 @@ export default function sitemap() {
   const staticPages = [
     { path: "", changeFrequency: "weekly", priority: 1 },
     { path: "/tools", changeFrequency: "weekly", priority: 0.9 },
-    { path: "/blog", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/guides", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/blogs", changeFrequency: "daily", priority: 0.85 },
     { path: "/about", changeFrequency: "monthly", priority: 0.5 },
     { path: "/contact", changeFrequency: "monthly", priority: 0.5 },
     { path: "/privacy-policy", changeFrequency: "monthly", priority: 0.4 },

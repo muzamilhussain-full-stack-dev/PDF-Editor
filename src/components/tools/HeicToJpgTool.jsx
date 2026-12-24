@@ -140,7 +140,7 @@ export default function HeicToJpgTool() {
     if (done > 0) {
       setSuccessMessage(
         `Converted ${done} photo${done === 1 ? "" : "s"} to JPG${
-          failed ? ` — ${failed} could not be converted` : ""
+          failed ? `, ${failed} could not be converted` : ""
         }. Download them one by one or all together as a ZIP.`
       );
     } else if (failed > 0) {
@@ -211,7 +211,7 @@ export default function HeicToJpgTool() {
             Drop iPhone HEIC photos here
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
-            Convert HEIC and HEIF photos to JPG that opens everywhere —
+            Convert HEIC and HEIF photos to JPG that opens everywhere,
             Windows, websites and older apps. Add as many photos as you
             like; conversion happens in your browser, nothing is uploaded.
           </p>
@@ -267,7 +267,7 @@ export default function HeicToJpgTool() {
               <p className="text-xs leading-relaxed text-ink-muted">
                 {doneCount > 0
                   ? `${doneCount} of ${items.length} converted. Download each JPG from its card, or grab them all as one ZIP.`
-                  : "Photos stay on your device — the converter runs in your browser. A large batch can take a little while."}
+                  : "Photos stay on your device, the converter runs in your browser. A large batch can take a little while."}
               </p>
               {progress ? (
                 <p className="text-xs font-semibold text-ink">

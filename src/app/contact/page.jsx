@@ -3,7 +3,7 @@ import { socialMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/config/site-config";
 import ContactForm from "@/components/legal/ContactForm";
 
-const CONTACT_TITLE = "Contact Us — Support & Feedback";
+const CONTACT_TITLE = "Contact Us, Support & Feedback";
 const CONTACT_DESCRIPTION =
   "Contact DocuPulce for support, bug reports, feature requests or privacy questions about our free browser-based PDF tools and how they work.";
 
@@ -54,7 +54,7 @@ export default function ContactPage() {
           ) : (
             <p className="mt-1 text-xs text-ink-muted">
               A direct support inbox is not set up yet. The form below helps
-              you prepare your message on this page — it does not send
+              you prepare your message on this page, it does not send
               anything by itself.
             </p>
           )}
@@ -68,8 +68,8 @@ export default function ContactPage() {
             What to Include
           </h2>
           <p className="mt-1 text-xs text-ink-muted">
-            For bug reports, mention the tool, your browser and what happened
-            — that helps us reproduce and fix the problem faster.
+            For bug reports, mention the tool, your browser and what happened,
+           that helps us reproduce and fix the problem faster.
           </p>
         </div>
         <div className="rounded-2xl border border-line bg-card p-5">

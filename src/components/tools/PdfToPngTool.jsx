@@ -197,7 +197,7 @@ export default function PdfToPngTool() {
           </div>
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
-            <span>Zero uploads — conversion happens in your browser</span>
+            <span>Zero uploads, conversion happens in your browser</span>
           </p>
         </div>
       ) : (

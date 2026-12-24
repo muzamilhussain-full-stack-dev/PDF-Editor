@@ -126,7 +126,7 @@ export default function WordToPdfTool() {
       setResult({ ...converted, imageUrls });
       setSuccessMessage(
         converted.layoutPreserved
-          ? `Converted to a ${converted.pageCount}-page PDF — layout kept exactly as in Word.`
+          ? `Converted to a ${converted.pageCount}-page PDF, layout kept exactly as in Word.`
           : `Converted to a ${converted.pageCount}-page PDF. Headings, bold text, lists, tables and images are kept.`
       );
     } catch (err) {
@@ -198,7 +198,7 @@ export default function WordToPdfTool() {
             Drop your Word document here to make a PDF
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
-            Convert DOCX to PDF free in your browser — your layout, columns,
+            Convert DOCX to PDF free in your browser, your layout, columns,
             text boxes, headers and tables stay exactly in place, with no
             uploads and no watermark.
           </p>
@@ -214,7 +214,7 @@ export default function WordToPdfTool() {
           </div>
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
-            <span>Zero uploads — your document never leaves your browser</span>
+            <span>Zero uploads, your document never leaves your browser</span>
           </p>
         </div>
         {errorMessage && (
@@ -250,13 +250,13 @@ export default function WordToPdfTool() {
           <div className="dp-fs-prop">
             <h3 className="text-sm font-bold text-ink">Layout kept as-is</h3>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-              Your document is converted exactly as it looks in Word — page
+              Your document is converted exactly as it looks in Word, page
               size, margins, columns, text boxes, headers and footers,
               coloured headings, shaded tables and images all stay in place.
               If a font in the document is not on this device, the closest
               matching font is used, so give the PDF a quick check before
               sharing. Pages are rendered exactly as previewed, so text in
-              the PDF is not selectable — keep your .docx for editing.
+              the PDF is not selectable, keep your .docx for editing.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">

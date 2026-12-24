@@ -172,7 +172,7 @@ export default function PdfToMarkdownTool() {
 
       if (wordCount === 0) {
         setSuccessMessage(
-          "No selectable text was found in this PDF — it is probably a scanned document or made of images, which needs OCR before it can become Markdown text. You can still save its pages as images with PDF to PNG or PDF to JPG."
+          "No selectable text was found in this PDF, it is probably a scanned document or made of images, which needs OCR before it can become Markdown text. You can still save its pages as images with PDF to PNG or PDF to JPG."
         );
         return;
       }
@@ -223,7 +223,7 @@ export default function PdfToMarkdownTool() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setErrorMessage("Copy was blocked by the browser — download the .md file instead.");
+      setErrorMessage("Copy was blocked by the browser, download the .md file instead.");
     }
   };
 
@@ -274,7 +274,7 @@ export default function PdfToMarkdownTool() {
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Get clean Markdown (.md) with headings, bold text and lists
-            kept — ready for notes, GitHub or an AI chat. Converted in
+            kept, ready for notes, GitHub or an AI chat. Converted in
             your browser, with no uploads and no watermark.
           </p>
           <div className="mt-7">
@@ -289,7 +289,7 @@ export default function PdfToMarkdownTool() {
           </div>
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
-            <span>Zero uploads — conversion happens in your browser</span>
+            <span>Zero uploads, conversion happens in your browser</span>
           </p>
         </div>
       ) : (

@@ -195,7 +195,7 @@ export default function ContactForm({ contactEmail = "support@docupulce.dev" }) 
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us how we can help—please never include confidential PDF contents."
+          placeholder="Tell us how we can help, please never include confidential PDF contents."
           className="w-full rounded-xl border border-line bg-app px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:outline-none"
         />
       </div>
@@ -225,7 +225,7 @@ export default function ContactForm({ contactEmail = "support@docupulce.dev" }) 
 
       <p className="text-xs leading-relaxed text-ink-muted">
         Submitting sends your message to {contactEmail}. We only use the
-        details you provide here to reply to you — never include
+        details you provide here to reply to you, never include
         confidential PDF contents.
       </p>
 

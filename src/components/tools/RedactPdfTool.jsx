@@ -232,7 +232,7 @@ export default function RedactPdfTool() {
       // Flatten every page to a high-resolution image with the boxes
       // painted in, then rebuild the PDF from those images. The covered
       // text, hidden layers and original metadata do not exist in the
-      // output at all — this is real redaction, not a black rectangle
+      // output at all, this is real redaction, not a black rectangle
       // drawn over selectable text.
       const pdfjs = await loadPdfjs();
       const pdf = await pdfjs.getDocument({
@@ -341,8 +341,8 @@ export default function RedactPdfTool() {
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Draw boxes over names, account numbers or anything private. The
-            covered content is permanently removed — not just hidden under a
-            rectangle — and your file never leaves your browser.
+            covered content is permanently removed, not just hidden under a
+            rectangle, and your file never leaves your browser.
           </p>
           <div className="mt-6">
             <button
@@ -485,7 +485,7 @@ export default function RedactPdfTool() {
             <p className="text-xs leading-relaxed text-ink-muted">
               On download, every page is flattened to a high-resolution
               image with your boxes painted in, so the covered text and
-              metadata are gone from the file — nobody can copy, search or
+              metadata are gone from the file, nobody can copy, search or
               uncover them. That also means text in the redacted PDF is no
               longer selectable or searchable. Always open the result and
               check every page before sharing it.

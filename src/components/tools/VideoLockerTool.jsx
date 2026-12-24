@@ -124,7 +124,7 @@ export default function VideoLockerTool() {
     if (!file) return;
     if (password.length < 4) {
       setErrorMessage(
-        "Choose a password of at least 4 characters — longer is stronger."
+        "Choose a password of at least 4 characters, longer is stronger."
       );
       return;
     }
@@ -143,12 +143,12 @@ export default function VideoLockerTool() {
       const blob = await lockFile(file, password, setProgress);
       setResult({ blob, name: `${file.name}${LOCKED_EXTENSION}` });
       setSuccessMessage(
-        "Video locked with AES-256 encryption. Download the locked file and keep the password somewhere safe — it cannot be recovered if you forget it, and the locked file only opens again here with that password."
+        "Video locked with AES-256 encryption. Download the locked file and keep the password somewhere safe, it cannot be recovered if you forget it, and the locked file only opens again here with that password."
       );
     } catch (error) {
       console.error(error);
       setErrorMessage(
-        "This video could not be locked. It may be too large for this browser's memory — try a smaller file or a desktop browser."
+        "This video could not be locked. It may be too large for this browser's memory, try a smaller file or a desktop browser."
       );
     } finally {
       setIsWorking(false);
@@ -177,13 +177,13 @@ export default function VideoLockerTool() {
           : "",
       });
       setSuccessMessage(
-        `Unlocked — your original video "${unlocked.name}" is restored exactly as it was. Download it below.`
+        `Unlocked, your original video "${unlocked.name}" is restored exactly as it was. Download it below.`
       );
     } catch (error) {
       console.error(error);
       if (error instanceof WrongPasswordError) {
         setErrorMessage(
-          "Wrong password — this locked file did not open. Check the password and try again. There is no way to recover a forgotten password."
+          "Wrong password, this locked file did not open. Check the password and try again. There is no way to recover a forgotten password."
         );
       } else if (error instanceof NotLockedFileError) {
         setErrorMessage(
@@ -314,7 +314,7 @@ export default function VideoLockerTool() {
             <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
               {mode === "lock"
                 ? `Protect a video with a password and strong AES-256 encryption. You get a ${LOCKED_EXTENSION} file that only opens again here, with your password.`
-                : `Enter the password and get your original video back, exactly as it was — same name, same quality.`}
+                : `Enter the password and get your original video back, exactly as it was, same name, same quality.`}
             </p>
             <div className="mt-7">
               <button
@@ -334,7 +334,7 @@ export default function VideoLockerTool() {
                 aria-hidden="true"
               />
               <span>
-                Zero uploads — your video and its password never leave your
+                Zero uploads, your video and its password never leave your
                 browser
               </span>
             </p>
@@ -381,7 +381,7 @@ export default function VideoLockerTool() {
                   <span>
                     This is a large file ({formatFileSize(file.size)}).
                     Locking happens in your browser&apos;s memory, so it may
-                    take a while — keep this tab open. Very large videos work
+                    take a while, keep this tab open. Very large videos work
                     best on a desktop browser.
                   </span>
                 </p>
@@ -415,7 +415,7 @@ export default function VideoLockerTool() {
                       <p className="text-xs leading-relaxed text-ink-muted">
                         The locked file will not play in any video player. It
                         only opens again on this page with this password, so
-                        store the password somewhere safe — if you forget it,
+                        store the password somewhere safe, if you forget it,
                         the video cannot be recovered.
                       </p>
                     </>
@@ -430,7 +430,7 @@ export default function VideoLockerTool() {
                       )}
                       <p className="text-xs leading-relaxed text-ink-muted">
                         Type the password this video was locked with. A
-                        forgotten password cannot be recovered — not even by
+                        forgotten password cannot be recovered, not even by
                         us, because your file never leaves your browser.
                       </p>
                     </>
@@ -525,7 +525,7 @@ export default function VideoLockerTool() {
                   className="max-h-[70vh] w-full rounded-2xl bg-black shadow-lg"
                 />
                 <figcaption className="mt-2 truncate text-center text-xs text-ink-muted">
-                  {file.name} — this preview is your original video, before
+                  {file.name}, this preview is your original video, before
                   locking
                 </figcaption>
               </figure>
@@ -556,7 +556,7 @@ export default function VideoLockerTool() {
                   className="max-h-[70vh] w-full rounded-2xl bg-black shadow-lg"
                 />
                 <figcaption className="mt-2 truncate text-center text-xs text-ink-muted">
-                  {result.name} — unlocked, ready to download
+                  {result.name}, unlocked, ready to download
                 </figcaption>
               </figure>
             ) : null}

@@ -106,7 +106,7 @@ export default function CompressVideoTool() {
       if (compressed.size >= file.size) {
         setAlreadyOptimized(true);
         setSuccessMessage(
-          "This video is already well optimised — compressing it would not make it smaller, so we kept your original. Try the WhatsApp / Smallest preset if you need a much smaller file."
+          "This video is already well optimised, compressing it would not make it smaller, so we kept your original. Try the WhatsApp / Smallest preset if you need a much smaller file."
         );
         return;
       }
@@ -119,12 +119,12 @@ export default function CompressVideoTool() {
       });
       const saved = Math.round((1 - compressed.size / file.size) * 100);
       setSuccessMessage(
-        `Compressed from ${formatFileSize(file.size)} to ${formatFileSize(compressed.size)} — ${saved}% smaller. Preview it below, then download your MP4.`
+        `Compressed from ${formatFileSize(file.size)} to ${formatFileSize(compressed.size)}, ${saved}% smaller. Preview it below, then download your MP4.`
       );
     } catch (error) {
       console.error(error);
       setErrorMessage(
-        "This video could not be compressed. It may use a format this tool cannot read, or be too large for this browser's memory — try a smaller file, the WhatsApp preset, or a desktop browser."
+        "This video could not be compressed. It may use a format this tool cannot read, or be too large for this browser's memory, try a smaller file, the WhatsApp preset, or a desktop browser."
       );
     } finally {
       setIsWorking(false);
@@ -190,7 +190,7 @@ export default function CompressVideoTool() {
             Drop your video here to compress it
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
-            Reduce video size for WhatsApp, email or uploads — free, with no
+            Reduce video size for WhatsApp, email or uploads, free, with no
             watermark. Compression runs in your browser, so your video is
             never uploaded.
           </p>
@@ -207,7 +207,7 @@ export default function CompressVideoTool() {
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
             <span>
-              Zero uploads — your video never leaves your browser
+              Zero uploads, your video never leaves your browser
             </span>
           </p>
         </div>
@@ -248,7 +248,7 @@ export default function CompressVideoTool() {
                   <span>
                     This is a large video ({formatFileSize(file.size)}).
                     Compression happens in your browser, so it may be slow or
-                    fail on a phone — a desktop browser and the WhatsApp
+                    fail on a phone, a desktop browser and the WhatsApp
                     preset work best. Keep this tab open while it works.
                   </span>
                 </p>
@@ -368,7 +368,7 @@ export default function CompressVideoTool() {
 
               {alreadyOptimized && !result ? (
                 <p className="rounded-lg border border-line bg-app px-3 py-2.5 text-xs font-medium leading-relaxed text-ink-muted">
-                  Already optimised at {formatFileSize(file.size)} — your
+                  Already optimised at {formatFileSize(file.size)}, your
                   original is the smallest good-quality version. You can
                   download the original below, or try the WhatsApp /
                   Smallest preset.
@@ -426,8 +426,8 @@ export default function CompressVideoTool() {
               />
               <figcaption className="mt-2 truncate text-center text-xs text-ink-muted">
                 {result
-                  ? `${result.name} — compressed preview, ${formatFileSize(result.size)}`
-                  : `${file.name} — original, ${formatFileSize(file.size)}`}
+                  ? `${result.name}, compressed preview, ${formatFileSize(result.size)}`
+                  : `${file.name}, original, ${formatFileSize(file.size)}`}
               </figcaption>
             </figure>
           </div>

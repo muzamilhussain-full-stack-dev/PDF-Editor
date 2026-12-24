@@ -4,7 +4,7 @@
 // older apps cannot open. Conversion runs entirely in the browser: first
 // the browser's own image decoder is tried (Safari and some Chromium
 // builds decode HEIC natively), and if that fails the heic2any decoder
-// (libheif compiled to WebAssembly, ~1.3 MB) is dynamically imported —
+// (libheif compiled to WebAssembly, ~1.3 MB) is dynamically imported,
 // only on this tool page, only when a photo actually needs it, so no
 // other page downloads it and no COOP/COEP headers are required. The
 // photo itself is never uploaded.
@@ -72,14 +72,14 @@ function loadHeic2any() {
 }
 
 /**
- * Convert one HEIC/HEIF file to a JPEG blob at the given quality (0–1).
+ * Convert one HEIC/HEIF file to a JPEG blob at the given quality (0-1).
  * Returns { blob, width, height }.
  */
 export async function convertHeicToJpeg(file, quality = 0.92) {
   try {
     return await convertWithNativeDecoder(file, quality);
   } catch {
-    // Browser cannot decode HEIC natively — fall through to libheif.
+    // Browser cannot decode HEIC natively, fall through to libheif.
   }
   const heic2any = await loadHeic2any();
   const result = await heic2any({

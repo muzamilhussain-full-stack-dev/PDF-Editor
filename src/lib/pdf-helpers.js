@@ -42,7 +42,7 @@ export function parsePageRanges(input, totalPages) {
       const pageNum = Number(part);
       if (pageNum < 1 || pageNum > totalPages) {
         throw new Error(
-          `Page ${pageNum} is out of range (1–${totalPages}).`
+          `Page ${pageNum} is out of range (1-${totalPages}).`
         );
       }
       if (!seen.has(pageNum - 1)) {
