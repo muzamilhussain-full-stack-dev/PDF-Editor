@@ -232,7 +232,7 @@ export default function ContactForm({ contactEmail = "support@docupulce.dev" }) 
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center gap-2 rounded-xl bg-cta px-6 py-3 text-sm font-semibold text-pearl-aqua-50 transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-xl bg-cta px-6 py-3 text-sm font-semibold text-pearl-aqua-50 transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:cursor-not-allowed disabled:bg-tangerine-dream-100 disabled:text-tangerine-dream-800 disabled:shadow-none"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
         <span>{status === "sending" ? "Sending…" : "Send Message"}</span>

@@ -403,8 +403,14 @@
     box-shadow: 0 14px 30px -10px rgba(230,58,46,.65);
     transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
   }
-  .dp-btn-primary:hover { background: var(--accent-cta-hover); transform: translateY(-2px); box-shadow: 0 20px 36px -12px rgba(230,58,46,.7); }
-  .dp-btn-primary:disabled { opacity: .6; transform: none; }
+  .dp-btn-primary:hover:not(:disabled) { background: var(--accent-cta-hover); transform: translateY(-2px); box-shadow: 0 20px 36px -12px rgba(230,58,46,.7); }
+  /* Disabled stays readable: pale orange with dark orange text, never
+     faded white on pink. !important beats disabled:opacity-* utilities. */
+  .dp-btn-primary:disabled, .dp-btn-action:disabled {
+    background: var(--color-tangerine-dream-100) !important;
+    color: var(--color-tangerine-dream-800) !important;
+    opacity: 1 !important; box-shadow: none; cursor: not-allowed; transform: none;
+  }
   .dp-btn-action {
     display: inline-flex; align-items: center; gap: .45rem; justify-content: center; white-space: nowrap; line-height: 1.2;
     border-radius: 999px; background: var(--accent-cta); color: #fff;
@@ -412,8 +418,7 @@
     box-shadow: 0 6px 16px -8px rgba(230,58,46,.6);
     transition: transform .18s ease, background .18s ease;
   }
-  .dp-btn-action:hover { background: var(--accent-cta-hover); transform: translateY(-1px); }
-  .dp-btn-action:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .dp-btn-action:hover:not(:disabled) { background: var(--accent-cta-hover); transform: translateY(-1px); }
 
   /* Before upload: big inviting drop zone */
   .dp-dropzone {
@@ -523,15 +528,14 @@
   .dp-fs-iconbtn { display: inline-flex; align-items: center; justify-content: center; height: 2.1rem; width: 2.1rem; border-radius: .65rem; border: 1px solid var(--border-line); background: var(--surface-app); color: var(--ink-muted, inherit); }
   .dp-fs-body { position: relative; display: flex; flex: 1; min-height: 0; }
   .dp-fs-rail { display: flex; flex-direction: column; align-items: stretch; gap: .25rem; width: 5rem; flex-shrink: 0; padding: .6rem .45rem; border-right: 1px solid var(--border-line); background: var(--surface-card); overflow-y: auto; }
-  .dp-fs-tool { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .6rem .2rem; border-radius: .8rem; font-size: .68rem; font-weight: 700; color: var(--text-ink-muted); transition: background .15s, color .15s, box-shadow .15s; }
-  .dp-fs-tool:hover { background: color-mix(in srgb, var(--accent-cta) 9%, transparent); color: var(--text-ink); }
+  .dp-fs-tool { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .6rem .2rem; border-radius: .8rem; font-size: .68rem; font-weight: 700; color: inherit; opacity: .75; transition: background .15s, color .15s, opacity .15s; }
+  .dp-fs-tool:hover { background: color-mix(in srgb, var(--surface-app) 80%, transparent); color: var(--text-ink); opacity: 1; }
   .dp-fs-tool:focus-visible { outline: 2px solid var(--accent-cta); outline-offset: 1px; }
-  /* Active tool: orange tint with dark orange text/icon. The hover rule
-     above must never win here, it used to leave white text on grey. */
-  .dp-fs-tool.dp-fs-tool-active { background: color-mix(in srgb, var(--accent-cta) 16%, var(--surface-card)); color: var(--color-tangerine-dream-700); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent-cta) 45%, transparent); }
-  .dp-fs-tool.dp-fs-tool-active:hover { background: color-mix(in srgb, var(--accent-cta) 22%, var(--surface-card)); color: var(--color-tangerine-dream-700); }
-  .dark .dp-fs-tool.dp-fs-tool-active { background: color-mix(in srgb, var(--accent-cta) 24%, var(--surface-card)); color: var(--color-tangerine-dream-300); }
-  .dark .dp-fs-tool.dp-fs-tool-active:hover { background: color-mix(in srgb, var(--accent-cta) 30%, var(--surface-card)); color: var(--color-tangerine-dream-300); }
+  /* Previous solid orange active box, kept as it was. Only the text
+     contrast is fixed: white on orange, and hover must never wash the
+     box out to grey under white text. */
+  .dp-fs-tool.dp-fs-tool-active { background: var(--color-tangerine-dream-600); color: #fff; opacity: 1; }
+  .dp-fs-tool.dp-fs-tool-active:hover { background: var(--color-tangerine-dream-700); color: #fff; opacity: 1; }
   .dp-fs-rail-sep { height: 1px; margin: .35rem .4rem; background: var(--border-line); }
   .dp-fs-canvas { flex: 1; min-width: 0; overflow: auto; }
   .dp-fs-props { display: flex; flex-direction: column; gap: 1.1rem; width: 15rem; flex-shrink: 0; padding: 1rem; border-left: 1px solid var(--border-line); background: var(--surface-card); overflow-y: auto; }

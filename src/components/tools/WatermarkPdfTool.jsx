@@ -246,7 +246,7 @@ export default function WatermarkPdfTool() {
           <div className="flex flex-wrap gap-1.5">
             {ANGLES.map((deg) => (
               <button key={deg} type="button" onClick={() => setAngle(deg)}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${angle === deg ? "bg-brand text-midnight-violet-950" : "border border-line bg-card text-ink-muted hover:bg-card-hover hover:text-ink"}`}>
+                className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${angle === deg ? "bg-tangerine-dream-600 text-white hover:bg-tangerine-dream-700" : "border border-line bg-card text-ink-muted hover:bg-card-hover hover:text-ink"}`}>
                 {deg}°
               </button>
             ))}

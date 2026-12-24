@@ -43,13 +43,13 @@ export default function FeedbackCta({ variant = "card", context = "" }) {
             them.
           </span>
         </p>
-        <div className="flex shrink-0 flex-wrap gap-2">
+        <div className="flex w-full shrink-0 flex-nowrap items-center gap-2 sm:w-auto">
           <Link href="/contact"
-            className="rounded-full bg-cta px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-cta-hover">
+            className="shrink-0 whitespace-nowrap rounded-full bg-cta px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-cta-hover sm:px-4">
             Contact us
           </Link>
           <a href={mailto}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10">
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10 sm:px-4">
             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
             {SITE_CONFIG.contactEmail}
           </a>
@@ -174,7 +174,7 @@ export default function FeedbackCta({ variant = "card", context = "" }) {
           <button
             type="submit"
             disabled={status === "sending" || !message.trim()}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-cta px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-cta px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:cursor-not-allowed disabled:bg-tangerine-dream-100 disabled:text-tangerine-dream-800 disabled:shadow-none"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
             {status === "sending" ? "Sending..." : "Send feedback"}

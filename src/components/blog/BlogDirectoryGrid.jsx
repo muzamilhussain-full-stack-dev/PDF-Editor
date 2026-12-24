@@ -150,7 +150,7 @@ export default function BlogDirectoryGrid({
               onClick={() => setActiveCategory(category)}
               className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
                 isActive
-                  ? "bg-brand text-midnight-violet-950 shadow-md"
+                  ? "bg-tangerine-dream-600 text-white shadow-md hover:bg-tangerine-dream-700"
                   : "border border-line bg-card text-ink-muted hover:-translate-y-px hover:bg-card-hover hover:text-ink"
               }`}
             >

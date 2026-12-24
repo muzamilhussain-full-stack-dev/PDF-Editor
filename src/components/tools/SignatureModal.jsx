@@ -179,7 +179,7 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
             onClick={() => setActiveTab("draw")}
             className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
               activeTab === "draw"
-                ? "bg-brand text-midnight-violet-950"
+                ? "bg-tangerine-dream-600 text-white shadow-sm hover:bg-tangerine-dream-700"
                 : "border border-line bg-app text-ink-muted hover:bg-card-hover hover:text-ink"
             }`}
           >
@@ -191,7 +191,7 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
             onClick={() => setActiveTab("type")}
             className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
               activeTab === "type"
-                ? "bg-brand text-midnight-violet-950"
+                ? "bg-tangerine-dream-600 text-white shadow-sm hover:bg-tangerine-dream-700"
                 : "border border-line bg-app text-ink-muted hover:bg-card-hover hover:text-ink"
             }`}
           >
@@ -215,7 +215,7 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
                 style={{ backgroundColor: swatch.value }}
                 className={`h-7 w-7 rounded-full border-2 transition-transform ${
                   inkColor === swatch.value
-                    ? "scale-110 border-pearl-aqua-400 ring-2 ring-pearl-aqua-400/40"
+                    ? "scale-110 border-tangerine-dream-500 ring-2 ring-tangerine-dream-500/30"
                     : "border-line"
                 }`}
               />
@@ -261,14 +261,14 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
               value={typedName}
               onChange={(e) => setTypedName(e.target.value)}
               placeholder="Type your full name"
-              className="w-full rounded-xl border border-line bg-app px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:outline-none"
+              className="w-full rounded-xl border border-line bg-app px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-tangerine-dream-500 focus:outline-none"
             />
             <div className="max-h-64 space-y-2 overflow-y-auto pr-1" role="radiogroup" aria-label="Signature style">
               {SIGNATURE_STYLES.map((style) => (
                 <button key={style.id} type="button" role="radio" aria-checked={styleId === style.id}
                   onClick={() => setStyleId(style.id)}
                   className={`flex w-full items-center justify-between gap-3 rounded-xl border bg-pearl-aqua-50 px-4 py-2.5 text-left transition-colors ${
-                    styleId === style.id ? "border-pearl-aqua-400 ring-2 ring-pearl-aqua-400/40" : "border-line hover:border-pearl-aqua-300"}`}>
+                    styleId === style.id ? "border-tangerine-dream-500 ring-2 ring-tangerine-dream-500/30" : "border-line hover:border-tangerine-dream-300"}`}>
                   <span style={{ color: inkColor, fontFamily: style.family }}
                     className={`truncate text-2xl leading-tight ${style.italic ? "italic" : ""}`}>
                     {typedName.trim() || "Your Name"}
@@ -293,7 +293,7 @@ export default function SignatureModal({ isOpen, onClose, onInsert }) {
             type="button"
             disabled={!canInsert}
             onClick={handleInsertSignature}
-            className="inline-flex items-center gap-2 rounded-lg bg-cta px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-cta px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:bg-tangerine-dream-100 disabled:text-tangerine-dream-800 disabled:shadow-none"
           >
             <Check className="h-4 w-4" aria-hidden="true" />
             <span>Insert Signature</span>

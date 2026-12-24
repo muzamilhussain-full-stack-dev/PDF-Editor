@@ -172,7 +172,7 @@ export default function RotatePdfTool() {
               type="button"
               disabled={isLoading}
               onClick={() => inputRef.current?.click()}
-              className="dp-btn-primary disabled:opacity-60"
+              className="dp-btn-primary disabled:cursor-not-allowed disabled:bg-tangerine-dream-100 disabled:text-tangerine-dream-800 disabled:shadow-none"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
               <span>Select PDF File</span>
@@ -241,7 +241,7 @@ export default function RotatePdfTool() {
             type="button"
             disabled={isSaving}
             onClick={handleApplyAndDownload}
-            className="inline-flex items-center gap-2 rounded-lg bg-cta px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-cta px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:bg-tangerine-dream-100 disabled:text-tangerine-dream-800 disabled:shadow-none"
           >
             {isSaving ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

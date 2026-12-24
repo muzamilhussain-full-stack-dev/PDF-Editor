@@ -77,7 +77,7 @@ export default function ToolFullscreenPanel({
   return createPortal(
     <div className="dp-fs-editor" role="dialog" aria-label={`${title} workspace`}>
       <div className="dp-fs-topbar">
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.svg" alt="DocuPulce logo" className="h-8 w-8 shrink-0" />
           <div className="min-w-0 leading-tight">

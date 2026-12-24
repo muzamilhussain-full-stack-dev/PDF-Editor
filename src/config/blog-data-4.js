@@ -178,4 +178,475 @@ export const BLOG_POSTS_PART_4 = [
       },
     ],
   },
+  {
+    slug: "fix-wrong-phone-number-on-cv-pdf",
+    title: "Wrong Phone Number on Your CV PDF? Fix the Text Without Rebuilding It",
+    seoTitle: "Fix Wrong Phone Number or Date on a CV PDF Free",
+    metaDescription:
+      "Only have the PDF of your CV and one detail is wrong? Edit the existing text in place, keep the design and font, and check the file before you apply.",
+    targetKeyword: "edit cv pdf text free",
+    secondaryKeywords: [
+      "change phone number in pdf cv",
+      "fix typo in resume pdf",
+      "edit pdf text without word file",
+      "update old cv pdf free",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-24",
+    readTime: "5 min read",
+    excerpt:
+      "The Word file is gone, the CV design is perfect, and the phone number has one wrong digit. You do not need to rebuild the whole CV. Edit that one line in the PDF itself.",
+    relatedToolSlug: "edit-pdf",
+    sections: [
+      {
+        heading: "First Check: Is the Text Real, or a Picture?",
+        paragraphs: [
+          "Open the CV and try to select the wrong line with your mouse, or search for your own name with Ctrl+F. If the words highlight and search finds them, the PDF was exported from Word, Google Docs or a CV builder, and the existing text can be edited directly. This is the easy case, and it covers most CVs people send today.",
+          "If nothing selects and search finds nothing, your CV is a scan or a photo of a printed page. There is no text to click, only a picture of text. That file needs OCR PDF first to recognise the words, and even then the result is better rebuilt than patched. Knowing which case you have saves an hour of fighting the wrong method.",
+        ],
+        tip: "Keep an untouched copy of the original CV. Edit a copy, so a bad edit never costs you the only version you have.",
+      },
+      {
+        heading: "Edit the Line in Place, Keep the Design",
+        paragraphs: [
+          "Converting a designed CV to Word and back is where layouts usually break: columns shift, the sidebar moves, fonts change. Editing the text inside the PDF avoids the conversion completely. A good Edit PDF tool lets you click the existing line, retype it, and keeps the same font, size, weight and colour, so the corrected phone number sits on the same baseline as everything around it.",
+          "Many editors charge for this exact feature, or add a watermark on download. It is worth checking before you start: the edit should be free, the download should carry no watermark, and for a document with your phone number, address and work history, the file should be processed on your own device rather than uploaded to a server.",
+          "Make one change at a time and zoom in after each. A replacement that is much longer than the original, a longer job title or a full address where a short one sat, can crowd the line. Shorten the wording rather than shrinking the font, because one visibly smaller line stands out more than a tighter sentence.",
+        ],
+        bullets: [
+          "Click the exact line, retype, then compare it with the lines above and below.",
+          "Check bold stays bold, especially in headings and job titles.",
+          "If a line will not edit, it may be rotated, curved or part of a logo image. Add a clean text box over that spot instead of forcing it.",
+        ],
+      },
+      {
+        heading: "The Details People Forget to Update",
+        paragraphs: [
+          "A wrong digit is usually why the CV gets opened, but an old CV often carries three or four stale details. Before you download, read the header and footer slowly: phone number, email address, city, LinkedIn or portfolio link, and the job title under your name. Then check dates, because a role that ended last year still saying Present is the kind of error a recruiter notices in seconds.",
+          "If the application portal has a size limit, finish the edit first and compress second. Compress PDF after editing keeps the corrected text selectable, which matters because hiring systems read CV text automatically to match skills and keywords. A CV flattened into a picture can look fine and still be invisible to that software.",
+        ],
+      },
+      {
+        heading: "Final Check Before You Apply",
+        paragraphs: [
+          "Download the edited file and open it in a plain PDF viewer, not only in the editor. Search for the old phone number to confirm it is gone, search for the new one to confirm it is really there, and click any links. Then name the file professionally, such as firstname-lastname-cv.pdf, because the file name is often the first thing a recruiter sees.",
+          "One honest limit: visual text replacement covers the old words with new ones in the same place. For a corrected phone number that is exactly what you want. If you ever need to hide sensitive information so it cannot be recovered from the file at all, that is a different job, and Redact PDF is the right tool for it.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I edit text in a PDF CV for free?",
+        answer:
+          "Yes. If the CV text is selectable, an Edit PDF tool can change the existing line in place, keeping the font and layout, with no need for the original Word file. Check that the download has no watermark before you rely on it.",
+      },
+      {
+        question: "Why will one line of my CV not edit?",
+        answer:
+          "Rotated, vertical or decorative text, and words baked into a logo or banner image, are often not editable as text. Cover that spot neatly and add a matching text box, or leave that element as it is.",
+      },
+      {
+        question: "My CV is a scanned photo. Can I still fix it?",
+        answer:
+          "Run OCR PDF first so the words are recognised, then rebuild or edit from the recognised text. A scan has no text layer, so there is nothing to click until OCR creates one.",
+      },
+      {
+        question: "Will editing break the CV design?",
+        answer:
+          "Editing in place is the safest method for design, because nothing is converted. Only the line you changed is redrawn, in the same font and size, and every other page stays exactly as it was.",
+      },
+    ],
+  },
+  {
+    slug: "remove-your-own-signature-from-pdf-safely",
+    title: "Signed in the Wrong Place? How to Remove Your Own Signature From a PDF",
+    seoTitle: "Remove Your Signature From a PDF, the Safe Way",
+    metaDescription:
+      "A signature image, a typed name and a certificate signature are three different things. Here is which ones you can remove, which need the original, and why whiteout is not enough.",
+    targetKeyword: "remove signature from pdf",
+    secondaryKeywords: [
+      "delete signature from pdf",
+      "signed pdf wrong place fix",
+      "replace signature on pdf",
+      "whiteout signature pdf safe",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-24",
+    readTime: "5 min read",
+    excerpt:
+      "You signed on the witness line, or signed a draft that changed. Removing that signature cleanly depends on what kind of signature it is, and one common method only hides it.",
+    relatedToolSlug: "redact-pdf",
+    sections: [
+      {
+        heading: "First, Whose Signature and What Kind?",
+        paragraphs: [
+          "Only remove a signature from a document that is yours to change: your own form, your own unsent draft, a copy you are preparing again. Changing someone else's signature on a signed agreement can be fraud, and the correct fix there is a fresh version that everyone signs again.",
+          "Next, work out what the signature actually is. A drawn or typed signature placed by an online signing tool is usually a mark on the page. A signature on a scanned page is part of the photograph. A certificate-based digital signature is different again: it is cryptographic proof tied to that exact version of the file, and your PDF reader usually shows a signed banner or a signature panel for it.",
+        ],
+        bullets: [
+          "Mark on the page: removable or coverable, see below.",
+          "Part of a scan: only real removal or the unsigned original works.",
+          "Certificate signature: clear it in the app that applied it, and only your own.",
+        ],
+      },
+      {
+        heading: "Why Whiteout Only Hides a Signature",
+        paragraphs: [
+          "The tempting fix is a white rectangle over the signature. On screen and in print it looks gone. Inside the file, the original signature is often still there underneath, and anyone who selects the page contents, converts the file, or opens it in another editor can find it. For your own draft that may not matter. For anything you send to another person, it is not removal, it is hiding.",
+          "Real removal means the covered content is deleted from the file, not painted over. That is what Redact PDF does: the marked area is permanently removed and the page is flattened, so the signature cannot be recovered from the result. The trade-off is honest too, redaction removes everything inside the box, including any printed line or text the signature overlaps.",
+        ],
+        tip: "After redacting, zoom into the edges of the box. Signature strokes often extend further than you remember, and initials hide in page corners and footers.",
+      },
+      {
+        heading: "The Clean Method, Step by Step",
+        paragraphs: [
+          "Start from the unsigned original if you still have it. That is always the cleanest result, no marks, no flattened page, no questions. Most signature problems disappear when the original file is found in downloads, email attachments or the signing tool's history.",
+          "If there is no original, work on a copy. Redact the signature area, plus the printed name, date and initials that belong with it, then download and open the result in a second viewer to confirm nothing shows through. If the page then needs a correct signature, Sign PDF can place a new one in the right spot, drawn, typed or uploaded, and an Edit PDF tool can fix a wrong date or name beside it in the same sitting.",
+          "For a certificate signature, do not redact. Open the file in the application that signed it, such as Adobe Acrobat, right-click your own signature and choose Clear Signature if it is offered. If other people signed too, or the document is locked, you need the unsigned original or a new signing round. Editing a certificate-signed file in another tool does not remove the signature, it invalidates it, which readers will flag.",
+        ],
+      },
+      {
+        heading: "Check Every Page Before You Send",
+        paragraphs: [
+          "Signatures rarely appear once. Initials sit at the bottom of each page, a date sits beside the main signature, and a witness name may sit below it. Page through the whole document at a comfortable zoom before the file leaves your hands, and search for the signer's typed name in case a form field still carries it.",
+          "Finally, rename the corrected file clearly and keep the signed original separate. Sending the wrong version is the most common way a fixed document still goes out with the old signature on it.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I remove a signature image from a PDF?",
+        answer:
+          "Yes, on a document you are entitled to change. Use the unsigned original if you have it, otherwise redact the signature area so it is deleted from the file, not just covered.",
+      },
+      {
+        question: "Is covering a signature with whiteout safe?",
+        answer:
+          "No. Whiteout hides the signature visually but the original can remain inside the file and be recovered. Redaction deletes the covered content permanently.",
+      },
+      {
+        question: "How do I remove a digital certificate signature?",
+        answer:
+          "Clear your own signature in the app that applied it, if it allows that. If others signed or the file is locked, start again from the unsigned original and sign the corrected version.",
+      },
+      {
+        question: "Can I sign the corrected PDF again?",
+        answer:
+          "Yes. Once the old signature is properly removed, place the new signature in the correct position, check the date and printed name, and save it under a clear new file name.",
+      },
+    ],
+  },
+  {
+    slug: "whatsapp-pdf-too-large-or-blurry-fix",
+    title: "WhatsApp PDF Too Large or Blurry? Send It as a Document, Then Shrink It Right",
+    seoTitle: "WhatsApp PDF Too Large or Blurry? The Real Fix",
+    metaDescription:
+      "Photos of documents turn blurry on WhatsApp and big scans are slow to open. Send PDFs as documents, compress only when needed, and keep text readable.",
+    targetKeyword: "whatsapp pdf too large fix",
+    secondaryKeywords: [
+      "send pdf on whatsapp blurry",
+      "compress pdf for whatsapp",
+      "pdf not sending on whatsapp",
+      "document photo blurry whatsapp fix",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-24",
+    readTime: "5 min read",
+    excerpt:
+      "The certificate photo arrives blurry, or the scanned bundle takes forever to download. Both problems usually come from how the file was attached, not from WhatsApp itself.",
+    relatedToolSlug: "compress-pdf",
+    sections: [
+      {
+        heading: "The Attachment Button Changes Everything",
+        paragraphs: [
+          "WhatsApp treats two buttons very differently. Send a document photo through Photos and Videos and WhatsApp recompresses it like a holiday picture, which is why small print, stamps and signatures turn soft. Attach the same file through Document instead and WhatsApp sends the original file unchanged, so a PDF arrives exactly as it left your phone.",
+          "So the first fix costs nothing: if the document matters, send a PDF, and send it as a Document. Current WhatsApp versions allow documents up to 2GB, far beyond any normal certificate or CV, so size is rarely the real blocker. When a send fails anyway, it is often a weak connection or an interrupted upload, and retrying on stable Wi-Fi fixes more cases than compressing does.",
+        ],
+        tip: "Photographing pages one by one? Combine them into one PDF first, then send that single file as a Document. The receiver gets one tidy file instead of twelve blurry photos.",
+      },
+      {
+        heading: "When Shrinking the PDF Still Helps",
+        paragraphs: [
+          "A file can be allowed and still be a bad idea. A 60MB colour scan is slow and expensive for the receiver on mobile data, and the person you send it to often has to upload it somewhere with a much smaller limit, an email cap, a job portal, a university form. Making the file small once saves everyone the next round of trouble.",
+          "Compress PDF is the right step here, with one rule: compress a copy, keep the original. Choose a level that keeps stamps, seals and small print readable, then zoom the result to about 150% before sending. If names or grades go soft, remove blank pages with Delete PDF Pages or re-scan at 150-200 DPI grayscale instead of compressing harder. Typed pages stay readable at that resolution and the file drops dramatically.",
+        ],
+        bullets: [
+          "Under about 5MB opens comfortably on almost any phone connection.",
+          "Grayscale scans are far smaller than colour when colour means nothing.",
+          "Never compress an already compressed copy, always start from the original.",
+        ],
+      },
+      {
+        heading: "Fix the Document Before You Send It",
+        paragraphs: [
+          "Half of WhatsApp document problems are content problems spotted one minute too late: the old phone number, last month's date, pages in the wrong order, one page upside down. A quick pass before sending beats three correction messages after. Edit PDF can fix a wrong line of existing text in place, Organize PDF can reorder pages, and Rotate PDF can straighten the one sideways scan.",
+          "For a video that will not send, the same logic applies with different numbers. Media video is capped far lower than documents, so a long recording needs Compress Video with a WhatsApp preset, or trimming, before it will go through cleanly.",
+        ],
+      },
+      {
+        heading: "A Simple Sending Checklist",
+        paragraphs: [
+          "Before you tap send: the file is a PDF, attached as a Document, pages in order, text readable when zoomed, and the file name says what it is. That last point matters more than people think, because the receiver's downloads folder is full of files called document.pdf, and yours should be the one they can find again.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why does my document look blurry on WhatsApp?",
+        answer:
+          "It was probably sent as a photo, so WhatsApp recompressed it. Send the PDF through the Document option instead and the original file arrives unchanged.",
+      },
+      {
+        question: "What is the WhatsApp PDF size limit?",
+        answer:
+          "Current versions allow documents up to 2GB. In practice, keep important PDFs under about 5MB so they open quickly on mobile data and can be forwarded to email or portals.",
+      },
+      {
+        question: "My PDF will not send at all. What should I try?",
+        answer:
+          "Retry on a stable connection first, then check the file opens on your own phone. If it is a huge scan, compress a copy and send that as a Document.",
+      },
+      {
+        question: "Should I send pages as photos or one PDF?",
+        answer:
+          "One PDF, sent as a Document. It stays sharp, keeps pages in order, and the receiver can save, print or upload it without rebuilding it from photos.",
+      },
+    ],
+  },
+  {
+    slug: "pdf-opens-blank-on-phone-fix",
+    title: "PDF Opens Blank on Your Phone? Work Out Which of Four Problems It Is",
+    seoTitle: "PDF Opens Blank on Phone? Diagnose and Fix It",
+    metaDescription:
+      "Blank pages, a password prompt and unsearchable text look similar but need different fixes. Diagnose your PDF in one minute and rescue the content safely.",
+    targetKeyword: "pdf opens blank on phone fix",
+    secondaryKeywords: [
+      "pdf blank pages phone",
+      "pdf not opening mobile",
+      "corrupted pdf blank page fix",
+      "pdf shows blank but has text",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-24",
+    readTime: "5 min read",
+    excerpt:
+      "The file arrived, the pages are white, and the deadline is real. Blank on a phone usually means one of four things, and each has a different fix.",
+    relatedToolSlug: "pdf-to-jpg",
+    sections: [
+      {
+        heading: "Diagnose Before You Repair Anything",
+        paragraphs: [
+          "Save the file into your phone's Files or Downloads folder first, so you are testing one clear copy instead of a chat preview. Then look at what actually happens. A password prompt means the file is locked, not broken. Pages that display but cannot be searched mean a scan with no text layer. Blank pages in one app but not another mean a viewer problem. Blank or erroring everywhere, especially after a stalled download, points to a damaged file.",
+          "Check the file size too. A 30-page scan that claims to be 40KB did not finish downloading, and no repair tool can invent the missing pages. Downloading a fresh copy fixes more blank PDFs than any repair feature, so do that before anything clever.",
+        ],
+        bullets: [
+          "Password prompt: locked file, unlock it with the password you know.",
+          "Visible but unsearchable: scan, needs OCR, not repair.",
+          "Blank in one app only: try a browser or another viewer.",
+          "Blank everywhere and tiny file size: incomplete download, fetch it again.",
+        ],
+      },
+      {
+        heading: "Locked, Scanned, or Just Awkward",
+        paragraphs: [
+          "Bank statements, payslips and exam documents often arrive password protected, and some phone viewers show white pages instead of asking for the password properly. Opening the same file in a browser usually prompts correctly. If you know the password, Unlock PDF can remove it from your copy so the file opens normally everywhere, which also matters before uploading it to a portal that rejects locked files.",
+          "If the pages show fine but Ctrl+F finds nothing and text will not select, nothing is broken. It is a photograph of paper, and OCR PDF adds the missing text layer so search, copying and AI tools work. And if the file opens on a computer but not in one phone app, trust the computer: send yourself a fresh copy and open it in the browser instead of rebuilding a healthy file.",
+        ],
+      },
+      {
+        heading: "Rescue the Content From a Damaged File",
+        paragraphs: [
+          "When a PDF really is damaged, think content first, structure second. If pages still display anywhere, preserve them immediately: PDF to JPG turns each page into an image you can read, print and share, and those images can be combined back into a clean PDF. If the wording matters and any text still extracts, save that too before experimenting further.",
+          "A rebuilt file from page images is image-only, so run OCR PDF over it if you need search and copy-paste back. Once the content is safe and readable, an Edit PDF tool can correct a wrong date or detail in the rescued copy, which is often the actual reason the document was needed urgently in the first place.",
+          "Know the limit honestly: repair can rebuild a broken index and recover intact pages, but pages that never downloaded, or data overwritten by a failed copy, are gone. In that case the fix is a fresh copy from the sender, the portal, or your cloud storage version history.",
+        ],
+        tip: "Never experiment on the only copy. Duplicate the file, rescue from the duplicate, and keep the original untouched until the replacement is confirmed readable.",
+      },
+      {
+        heading: "Stop It Happening Next Time",
+        paragraphs: [
+          "Most damaged PDFs come from interrupted downloads, apps closed mid-save, and files copied while still syncing. Let downloads finish before opening or forwarding them, and for important documents keep one copy in cloud storage and one on the device. Two minutes of patience here is cheaper than an evening of rescue work.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why does my PDF show blank pages on my phone?",
+        answer:
+          "Common causes are a password the viewer did not ask for, an incomplete download, a viewer that cannot render the file, or real damage. Save a copy to Files, check its size, and try a browser before assuming corruption.",
+      },
+      {
+        question: "The PDF looks fine but I cannot search it. Is it broken?",
+        answer:
+          "No, it is a scan with no text layer. OCR adds recognised text behind the pages so search and copying work, without changing how the document looks.",
+      },
+      {
+        question: "Can a corrupted PDF always be repaired?",
+        answer:
+          "No. Intact pages can usually be recovered, but missing or overwritten data cannot be recreated. If the download was cut off, get a fresh copy.",
+      },
+      {
+        question: "How do I save pages from a PDF that barely opens?",
+        answer:
+          "Convert the pages that display to images with PDF to JPG, combine them into a clean PDF, then run OCR if you need searchable text again.",
+      },
+    ],
+  },
+  {
+    slug: "exam-form-photo-rejected-size-dimensions-fix",
+    title: "Exam Form Photo Rejected? Fix Size, Dimensions and Format in the Right Order",
+    seoTitle: "Exam Form Photo Rejected? Fix KB, Size and Format",
+    metaDescription:
+      "Portals reject photos for file size, pixel dimensions or format, and fixing one can break another. Here is the order that passes photo and signature uploads first time.",
+    targetKeyword: "exam form photo size rejected fix",
+    secondaryKeywords: [
+      "compress photo to 50kb for exam form",
+      "photo dimensions for online application",
+      "signature upload size kb fix",
+      "jpg photo rejected portal",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-24",
+    readTime: "5 min read",
+    excerpt:
+      "The form wants a photo under 50KB, exactly 200x230 pixels, JPG only. Your phone photo is 4MB and 3000 pixels wide. Fix it in the right order and it passes first time.",
+    relatedToolSlug: "compress-image",
+    sections: [
+      {
+        heading: "Read All Three Rules Before Touching the Photo",
+        paragraphs: [
+          "Photo upload boxes usually hide three separate rules: a maximum file size such as 20KB, 50KB or 100KB, exact or maximum pixel dimensions, and an accepted format, almost always JPG. Some forms also set a minimum size, so an over-compressed 4KB photo can be rejected just as firmly as a 4MB one.",
+          "Write the three numbers down before editing. Most failed attempts come from fixing the rule in the error message while silently breaking another one, resizing to the right dimensions but saving as PNG, or compressing under the limit at dimensions the form will not accept.",
+        ],
+        bullets: [
+          "File size: the KB limit, and any minimum.",
+          "Dimensions: exact pixels, or a maximum width and height.",
+          "Format: JPG for photos and signatures on almost every portal.",
+        ],
+      },
+      {
+        heading: "The Order That Works: Crop, Resize, Then Compress",
+        paragraphs: [
+          "Crop first. A passport-style photo should be head and shoulders against a plain background, face centred, no other people, no heavy shadows. Cropping away the room around you also removes a surprising amount of file weight before compression even starts.",
+          "Resize second, to the exact dimensions requested. Shrinking a 3000-pixel photo to 200x230 removes most of the data honestly, instead of asking compression to crush a huge image into a tiny file, which is what makes faces look smeared. If the form gives a maximum rather than an exact size, resize to that maximum, not smaller, so the photo stays clear.",
+          "Compress last, to a target a little under the limit. Compress Image can aim at an exact target such as 20KB, 50KB or 100KB, which beats guessing quality percentages. Aim near 45KB for a 50KB limit, because portals and phones do not always count kilobytes identically. Then open the result and check the face, eyes and background at full size. If it looks blocky, go back to the original photo and crop tighter rather than compressing the same copy again.",
+        ],
+        tip: "Signature uploads follow the same rules with one extra: sign on plain white paper with a dark pen, photograph it straight, and crop close to the signature so the strokes stay bold after compression.",
+      },
+      {
+        heading: "HEIC, PNG and Other Format Traps",
+        paragraphs: [
+          "iPhone photos are often HEIC files, which most portals refuse outright, sometimes with a confusing size error. Convert HEIC to JPG first, then crop, resize and compress in that order. Screenshots are usually PNG, which is heavy for photographs; saving the same image as JPG can cut the size dramatically before any quality loss.",
+          "The same trap catches documents. If the portal wants your certificate as one PDF under a limit, fix the photo inside first, or compress the finished PDF, rather than uploading a photo of a certificate and hoping. And if a detail on the document itself is wrong, a date or a name spelling, correct it with Edit PDF before the final compression, so you only run the size steps once.",
+        ],
+      },
+      {
+        heading: "Keep a Passing Copy for the Next Form",
+        paragraphs: [
+          "Once a photo passes, save it with a clear name such as photo-50kb-200x230.jpg and keep it with your documents. Exam, job and admission forms repeat the same few size rules, and reusing a known-good photo turns the next application into a two-minute job instead of another evening of rejected uploads.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I compress a photo to exactly 50KB?",
+        answer:
+          "Crop and resize to the required dimensions first, then use a compressor with a target size and aim slightly under, near 45KB for a 50KB limit. Check the face stays clear at full size.",
+      },
+      {
+        question: "Why was my photo rejected when it is under the size limit?",
+        answer:
+          "Probably dimensions or format. Portals check pixel size and file type separately, and HEIC or PNG photos are commonly refused even at the right KB size.",
+      },
+      {
+        question: "Can a photo be too small for an exam form?",
+        answer:
+          "Yes. Some forms set a minimum file size or minimum dimensions, and an over-compressed photo can be rejected or look too poor to verify. Aim just under the maximum, not as small as possible.",
+      },
+      {
+        question: "How do I fix a signature upload the same way?",
+        answer:
+          "Sign on white paper with a dark pen, photograph it straight, crop close, resize to the requested dimensions, then compress to the target KB as a JPG.",
+      },
+    ],
+  },
+  {
+    slug: "scanned-pdf-pages-upside-down-wrong-order-fix",
+    title: "Scanned PDF Pages Upside Down or in the Wrong Order? Fix It Before You Send",
+    seoTitle: "Fix Upside Down and Out of Order Scanned PDF Pages",
+    metaDescription:
+      "One sideways page or a shuffled scan makes a whole application look careless. Rotate, reorder and clean scanned pages, then check the file like a reviewer.",
+    targetKeyword: "scanned pdf pages wrong order fix",
+    secondaryKeywords: [
+      "pdf page upside down fix",
+      "rotate scanned pdf page",
+      "reorder pdf pages online",
+      "remove blank pages scanned pdf",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-24",
+    readTime: "5 min read",
+    excerpt:
+      "Page three is sideways, the certificate comes before the cover letter, and two blank pages slipped in. Five minutes of page housekeeping makes the file look professional.",
+    relatedToolSlug: "rotate-pdf",
+    sections: [
+      {
+        heading: "Why Scans Arrive Shuffled",
+        paragraphs: [
+          "Phone scanning apps guess page orientation from the photo, and a page with little text, a certificate with a big seal, or a form filled in by hand can fool the guess. Multi-page scans add their own chaos: pages captured out of order, blank backs of sheets, the same page scanned twice, and a final page rotated because the phone turned in your hand.",
+          "Reviewers notice. A sideways page forces the reader to tilt their head or rotate the file, blank pages look like missing documents, and a shuffled order makes even complete paperwork feel careless. The good news is that all of this is page-level housekeeping, fixable without touching the content of any page.",
+        ],
+      },
+      {
+        heading: "Rotate, Reorder, Remove, in That Order",
+        paragraphs: [
+          "Rotate first, so every page reads upright. Rotate PDF can turn a single page or the whole document, which matters because one sideways page in an upright file needs a different fix from a file where every page is sideways. Check landscape pages, wide tables and certificates, twice: they are supposed to be wide, and rotating them upright makes them worse.",
+          "Reorder second. Organize PDF shows pages as cards you can drag into the order a reader expects: cover letter, CV, certificates, ID, supporting documents, or whatever sequence the application asks for. Dragging cards beats typing page numbers, because you can see the certificate thumbnail you are moving.",
+          "Remove last. Delete PDF Pages takes out blank backs and accidental duplicates, and Split PDF can pull one needed section out of a big scan instead of sending the whole bundle. Removing pages after reordering avoids the classic mistake of deleting the wrong copy of a duplicated page.",
+        ],
+        tip: "Work on a copy and keep the raw scan. If you delete the wrong page, the original is still there to rescue it from.",
+      },
+      {
+        heading: "Clean the Content While You Are There",
+        paragraphs: [
+          "With the pages in order, read the document once as the receiver will. This is when stale details surface: last year's date, an old phone number, a reference to an attachment that is not included. Edit PDF can correct existing text in place, and Add Page Numbers helps longer bundles survive printing and reassembly at the other end.",
+          "If the cleaned file is heading to a portal or WhatsApp, finish with size. Compress PDF after the page fixes, not before, so you compress the final document once. A tidy, upright, correctly ordered file at a sensible size is the whole impression, and it takes minutes.",
+        ],
+        bullets: [
+          "Every page upright, landscape pages left wide on purpose.",
+          "Order matches the application checklist, cover page first.",
+          "No blank pages, no duplicates, no missing certificate.",
+          "File name says what it is, not scan-final-2.pdf.",
+        ],
+      },
+      {
+        heading: "The Reviewer Test",
+        paragraphs: [
+          "Open the finished PDF and page through it without touching the mouse wheel tricks you used while editing. If you have to rotate your head, hunt for a page, or wonder whether a blank page means something is missing, the reviewer will feel the same. Fix that one thing, download again, and send the version that reads cleanly from first page to last.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I rotate only one page of a PDF?",
+        answer:
+          "Use a rotate tool that lets you select individual pages, turn the sideways page upright, and leave the rest untouched. Rotating the whole file would break the pages that were already correct.",
+      },
+      {
+        question: "Can I reorder scanned pages without rescanning?",
+        answer:
+          "Yes. Page organiser tools show thumbnails as cards you drag into the right order, then download one corrected PDF. The page content is not changed.",
+      },
+      {
+        question: "Should blank pages be removed before sending?",
+        answer:
+          "Yes, unless the form asks for complete double-sided copies. Blank backs and duplicates make a bundle look careless and add file size for nothing.",
+      },
+      {
+        question: "Will rotating or reordering reduce quality?",
+        answer:
+          "No. These operations change page orientation and order, not the page content, so text and scans stay exactly as sharp as the original.",
+      },
+    ],
+  },
 ];

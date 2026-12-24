@@ -906,13 +906,13 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
     <div className="dp-fs-editor" role="dialog" aria-label="PDF Editor">
       {/* Slim top bar */}
       <div className="dp-fs-topbar">
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-1">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.svg" alt="DocuPulce logo" className="h-8 w-8 shrink-0 rounded-lg" />
           <span className="hidden font-extrabold tracking-tight text-ink sm:inline">
-            Docu<span className="text-brand">Pulce</span>
+            Docu<span className="text-tangerine-dream-600 dark:text-tangerine-dream-400">Pulce</span>
           </span>
-          <span className="truncate text-xs font-medium text-ink-muted">
+          <span className="ml-1.5 truncate text-xs font-medium text-ink-muted">
             {fileName} · {pageCount} {pageCount === 1 ? "page" : "pages"}
           </span>
         </div>

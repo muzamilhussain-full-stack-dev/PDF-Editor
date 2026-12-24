@@ -248,7 +248,7 @@ export default function VideoLockerTool() {
           onClick={() => reset(id)}
           className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${
             mode === id
-              ? "bg-tangerine-dream-500 text-white"
+              ? "bg-tangerine-dream-600 text-white hover:bg-tangerine-dream-700"
               : "text-ink-muted hover:text-ink"
           }`}
         >
