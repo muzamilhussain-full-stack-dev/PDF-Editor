@@ -64,6 +64,7 @@ export const metadata = {
     google: "wO6fsrP9LMP6dfH2wIbU3wBLUur4Y8lJ_4SlSxcX9Hw",
     other: {
       "msvalidate.01": "26B14876AA547DD45F35C5F47798E6B7",
+      "google-adsense-account": "ca-pub-9485659382351057",
     },
   },
 };
@@ -82,6 +83,13 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9485659382351057"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body suppressHydrationWarning className="font-sans antialiased">
         <a
           href="#main-content"

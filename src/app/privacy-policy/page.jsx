@@ -3,7 +3,7 @@ import { socialMetadata } from "@/lib/seo";
 
 const PRIVACY_TITLE = "Privacy Policy";
 const PRIVACY_DESCRIPTION =
-  "Read how DocuPulce protects your privacy: PDFs are processed locally in your browser, never uploaded, and the site shows no ads or tracking cookies.";
+  "Read how DocuPulce protects your privacy: PDFs are processed locally in your browser, never uploaded, and how Google AdSense cookies are used.";
 
 export const metadata = {
   title: PRIVACY_TITLE,
@@ -83,12 +83,15 @@ export default function PrivacyPolicyPage() {
             3. Advertising &amp; Tracking
           </h2>
           <p>
-            {SITE_CONFIG.name} currently displays{" "}
-            <strong className="text-ink">no advertisements</strong> and uses
-            no advertising or cross-site tracking cookies. If that ever
-            changes, this policy will be updated before any ads appear, with
-            clear information about the advertising partner and how to opt
-            out of personalized advertising.
+            {SITE_CONFIG.name} uses Google AdSense to display advertisements.
+            Google and its partners may use cookies, including the DoubleClick
+            cookie, to serve ads based on your visits to this and other
+            websites. You can opt out of personalized advertising in your
+            Google Ads Settings at adssettings.google.com, and learn how
+            Google uses information from sites that use its services at
+            policies.google.com/technologies/partner-sites. Advertising
+            cookies never include your document contents, which stay in your
+            browser.
           </p>
         </section>
 
@@ -103,7 +106,7 @@ export default function PrivacyPolicyPage() {
             ), so the site remembers your chosen appearance on your next
             visit. This value stays on your device, is not used for tracking
             or advertising, and can be cleared at any time through your
-            browser settings. We set no tracking or advertising cookies.
+            browser settings. Third-party advertising cookies from Google AdSense may be set as described above; you can block or clear cookies in your browser settings.
           </p>
         </section>
 

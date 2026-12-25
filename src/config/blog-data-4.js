@@ -649,4 +649,172 @@ export const BLOG_POSTS_PART_4 = [
       },
     ],
   },
+  {
+    slug: "wrong-name-spelling-on-certificate-pdf-fix",
+    title: "Wrong Name Spelling on Your Certificate PDF? What to Fix and What to Ask For",
+    seoTitle: "Name Spelled Wrong on Certificate PDF? Fix Guide",
+    metaDescription:
+      "A misspelled name on a certificate PDF can fail job and visa checks. Learn when to ask the issuer for a corrected copy and how to fix a certificate you issued yourself.",
+    targetKeyword: "wrong name spelling on certificate pdf",
+    secondaryKeywords: [
+      "name misspelled on certificate what to do",
+      "correct name on certificate pdf",
+      "fix spelling mistake in pdf certificate",
+      "certificate name does not match passport",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-25",
+    readTime: "5 min read",
+    excerpt:
+      "One wrong letter in your name can make a certificate fail a job, admission or visa check. The right fix depends on who issued it, and editing it yourself is not always the answer.",
+    relatedToolSlug: "edit-pdf",
+    sections: [
+      {
+        heading: "First Question: Who Issued This Certificate?",
+        paragraphs: [
+          "If a school, board, university, employer or training institute issued it, the corrected copy should come from them. An edited copy is not an official record, and presenting an altered certificate as genuine can create serious trouble in verification.",
+          "Keep the wrong copy, write to the issuer with your correct name exactly as on your CNIC or passport, attach that ID copy, and ask for a reissued certificate. Ask whether the certificate number stays the same or a replacement number is recorded.",
+          "If you issued the certificate yourself, for your students, staff, event or business, fixing the PDF before sending, or reissuing a corrected copy, is ordinary work. The rest of this guide is for that case, and for personal copies where no official record is being changed.",
+        ],
+      },
+      {
+        heading: "Check Whether the Name Is Real Text",
+        paragraphs: [
+          "Open the PDF and try to select the name with your mouse, or press Ctrl+F and search for it. If the letters highlight, the name is real text and can be retyped in place.",
+          "If nothing selects, the certificate is a scan or a flattened image. There is no text to edit. Run OCR PDF first to make it searchable, or better, go back to the original design file and export a fresh PDF. For an official certificate, the issuer reissue route above is still the correct one.",
+        ],
+      },
+      {
+        heading: "Fix the Spelling Without Breaking the Design",
+        paragraphs: [
+          "Work on a copy, never your only file. Rename the copy with the correct name so the two versions cannot be confused later.",
+          "Open the copy in Edit PDF, choose Edit Text, and click the name. Retype it in place so the size, colour and position stay the same. Existing text editing like this is paid on most big editors, a free editor that lets you click a word and retype it is enough for a one-name correction.",
+          "If the corrected name is longer, check it still sits centred and does not touch the border or seal. Zoom to 200 percent and compare letter spacing with the lines above and below. A name that looks pasted on will be questioned even when the spelling is right.",
+          "Check the rest of the certificate in the same pass: date, course title, certificate number and the signatory name. One typo often travels with another.",
+        ],
+      },
+      {
+        heading: "Dates, Numbers and the Second Copy Problem",
+        paragraphs: [
+          "If the issue date is also wrong on a certificate you issued, correct it the same way, then record the replacement. If certificates are numbered, note which number was replaced and when, so your own register stays honest.",
+          "Send the corrected file as a new message and say clearly that it replaces the earlier one. Ask the recipient to delete the old copy. Two versions with two spellings floating around is how verification mismatches start.",
+          "If the certificate carries a QR code or verification link, scan it after editing. The code should still open the record, and the record name should match the corrected spelling. If the online record still shows the wrong name, only the issuer can fix that part.",
+        ],
+      },
+      {
+        heading: "When Editing Is the Wrong Tool",
+        paragraphs: [
+          "Scanned certificates, decorative calligraphy names baked into artwork, and rotated or vertical text often cannot be edited cleanly in place. Forcing it produces a visible patch.",
+          "In those cases, re-export from the source file, or ask the issuer for a corrected copy. If the document must be rebuilt from a scan, OCR PDF can recover the text, and Word to PDF can turn a rebuilt document back into a clean PDF, but a rebuilt official certificate is still not an official reissue.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I legally correct my own name on a certificate PDF?",
+        answer:
+          "Correcting a certificate you issued, or fixing a personal copy, is fine. Changing a certificate issued by someone else and presenting it as the official document is not. Ask the issuer for a corrected copy.",
+      },
+      {
+        question: "My certificate name does not match my passport. What should I do?",
+        answer:
+          "Contact the issuer with your passport or CNIC copy and request a reissued certificate in the exact passport spelling, including middle names and order. Do this before a visa or job verification, not during it.",
+      },
+      {
+        question: "Why can I not click the name to edit it?",
+        answer:
+          "The PDF is probably a scan or flattened image with no text layer. OCR can add searchable text, but for an official document the issuer reissue is the safer fix.",
+      },
+      {
+        question: "Will editing change the certificate number or QR code?",
+        answer:
+          "Editing text does not change a printed number or QR image, which is exactly why the issuer record must also be corrected. Scan the QR after any change and confirm the record matches.",
+      },
+    ],
+  },
+  {
+    slug: "pdf-form-wont-let-you-type-fix",
+    title: "PDF Form Will Not Let You Type? Find the Cause in One Minute",
+    seoTitle: "Cannot Type in PDF Form? Causes and Fixes",
+    metaDescription:
+      "Clicking a PDF form does nothing for a few specific reasons: flat form, scanned page, restricted fields or the wrong app. Identify yours in a minute and fill it anyway.",
+    targetKeyword: "pdf form wont let me type",
+    secondaryKeywords: [
+      "cannot fill pdf form",
+      "pdf form fields not working",
+      "fill pdf form that is not fillable",
+      "type on pdf form online free",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-25",
+    readTime: "5 min read",
+    excerpt:
+      "The boxes are right there, but clicking them does nothing. That happens for a handful of specific reasons, and each one has a different fix. Here is how to tell them apart fast.",
+    relatedToolSlug: "edit-pdf",
+    sections: [
+      {
+        heading: "The One-Minute Test",
+        paragraphs: [
+          "Download the file first. Email previews, phone galleries and cloud-drive previews often show a form without letting you fill it. Open the downloaded copy in a proper reader or editor.",
+          "Click a blank box. A cursor or highlighted field means the form is fillable and your earlier app was the problem.",
+          "Try to select a printed word. If text selects but boxes do nothing, the form is flat: lines and boxes drawn on the page with no fields behind them. If nothing selects at all, it is a scanned form, a picture of paper.",
+          "If the page says please wait, or opens blank in every app except Adobe Acrobat Reader, it is likely an old XFA form, still used by some banks, universities and government departments.",
+        ],
+      },
+      {
+        heading: "Flat Form: Type on Top of the Page",
+        paragraphs: [
+          "Most forms that refuse typing are flat. Someone designed them in Word or a layout program, or scanned a paper form, and never added real fields. Nothing is broken, there is simply nothing to click.",
+          "The fix is to place your answers on top of the page, exactly in the boxes. Open the form in Edit PDF and use the text tool to click each blank and type. Keep one font size throughout, match the size of the printed labels, and sit the text on the line, not floating above it.",
+          "For tick boxes, type a capital X or use a check mark character in the same size as the labels. For the signature line, Sign PDF lets you draw or type a signature and place it cleanly instead of printing the whole form.",
+          "If the form is a blurry scan, OCR PDF can make the printed text searchable first, which helps you check you have not missed a section, but OCR does not create fillable fields. You still type your answers on top.",
+        ],
+      },
+      {
+        heading: "Real Fields That Refuse: Restrictions and Read-Only Boxes",
+        paragraphs: [
+          "If some fields work and a few do not, those fields may be set read-only by the form author, or they may depend on an earlier answer. Fill the form top to bottom and watch for fields that unlock after a choice above them.",
+          "If every field is grey or locked, the creator may have set a permissions password that blocks form filling, or the form was signed and locked before it reached you. The honest fix is to ask the sender for an open, unsigned copy.",
+          "If the file is your own and you know the password, Unlock PDF can remove the protection so you can fill it. Never try to force open a form you were not meant to change, for example an exam or bank form with locked calculated fields.",
+        ],
+      },
+      {
+        heading: "XFA Forms and Format Rules",
+        paragraphs: [
+          "XFA forms need Adobe Acrobat Reader on a computer. Browser editors and most phone apps cannot fill them, and converting them usually destroys the fields. Download, open in Reader, fill, and save a copy.",
+          "Real fields also have rules: a date field may reject the wrong date format, a phone field may refuse spaces, and a total field may ignore typing because it calculates itself. If one answer will not stick, match the format shown in the label or an example beside the box.",
+        ],
+      },
+      {
+        heading: "Before You Send the Filled Form",
+        paragraphs: [
+          "Zoom through every page and check for missed boxes, especially signature, date and declaration sections at the end. A half-filled form is the most common reason applications bounce back.",
+          "Check the file size before uploading to a portal. Scanned forms are heavy, and Compress PDF can bring the filled copy under a portal limit without making your answers unreadable.",
+          "If several pages must go as one file, Merge PDF can combine the filled form with your ID and supporting documents in the right order. Keep an unfilled copy of the original form in case you need to start again.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why can I see the boxes but not type in them?",
+        answer:
+          "The form is probably flat, meaning the boxes are drawn lines with no interactive fields, or you opened it in a preview app that cannot fill forms. Download it and type your answers on top of the page with a PDF editor.",
+      },
+      {
+        question: "Can I fill a scanned PDF form without printing it?",
+        answer:
+          "Yes. Open it in Edit PDF, click each blank and type your answers on top of the scan. Use one consistent font size so the filled form looks deliberate, then add your signature with Sign PDF.",
+      },
+      {
+        question: "The form only opens in Adobe Reader. Why?",
+        answer:
+          "It is likely an XFA form, an older dynamic format some institutions still use. Fill it in Adobe Acrobat Reader on a computer, because browser tools generally cannot handle XFA fields.",
+      },
+      {
+        question: "Some fields are locked but others work. What now?",
+        answer:
+          "Locked fields are usually read-only by design or calculated automatically. Fill everything else, and if a locked field contains a wrong value, ask the sender for a corrected copy rather than forcing it.",
+      },
+    ],
+  },
 ];
