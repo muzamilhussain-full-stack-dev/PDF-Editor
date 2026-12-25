@@ -26,13 +26,14 @@ const NAV_LINKS = [
 
 // Mega-menu groups (menu-only grouping; registry categories still
 // drive the tools hub filters). Every tool appears exactly once.
-// Columns are 5/6/6/5/5 with 27 tools (OCR PDF in Convert PDF,
-// Compress PDF moved to Organize so no column runs long).
+// Columns are 6/6/6/6/6 with 30 tools (Remove Signature Background
+// in Edit & Sign, Background Remover and QR Code Generator in
+// Files & Images, Extract Images moved to the last column to balance).
 const TOOL_CATEGORIES = [
   {
     id: "edit-sign",
     label: "Edit & Sign",
-    slugs: ["edit-pdf", "sign-pdf", "watermark-pdf", "add-page-numbers", "crop-pdf"],
+    slugs: ["edit-pdf", "sign-pdf", "remove-signature-background", "watermark-pdf", "add-page-numbers", "crop-pdf"],
   },
   {
     id: "organize",
@@ -47,12 +48,12 @@ const TOOL_CATEGORIES = [
   {
     id: "files-images",
     label: "Files & Images",
-    slugs: ["image-to-pdf", "word-to-pdf", "heic-to-jpg", "compress-image", "extract-images-from-pdf"],
+    slugs: ["image-to-pdf", "word-to-pdf", "heic-to-jpg", "compress-image", "background-remover", "qr-code-generator"],
   },
   {
     id: "protect-video",
     label: "Protect & Video",
-    slugs: ["unlock-pdf", "protect-pdf", "redact-pdf", "protect-video", "compress-video"],
+    slugs: ["unlock-pdf", "protect-pdf", "redact-pdf", "protect-video", "compress-video", "extract-images-from-pdf"],
   },
 ];
 
@@ -61,6 +62,8 @@ const MENU_LABELS = {
   "extract-images-from-pdf": "Extract Images",
   "add-page-numbers": "Page Numbers",
   "delete-pdf-pages": "Delete Pages",
+  "remove-signature-background": "Signature Cleanup",
+  "qr-code-generator": "QR Generator",
 };
 
 function toolsInCategory(category) {
@@ -119,7 +122,7 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-1 lg:flex"
         >
           {/* All Tools mega dropdown */}
           <div
@@ -142,16 +145,16 @@ export default function Navbar() {
             </button>
 
             {toolsOpen && (
-              <div className="absolute left-1/2 top-full z-50 w-[60rem] max-w-[94vw] -translate-x-1/2 pt-2">
-                <div className="overflow-hidden rounded-3xl border border-line bg-card shadow-[0_32px_70px_-28px_rgba(15,30,58,0.5)]">
-                  <div className="p-5 pb-4">
+              <div className="fixed left-1/2 top-[3.25rem] z-50 w-[56rem] max-w-[96vw] -translate-x-1/2 pt-4">
+                <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_24px_50px_-24px_rgba(15,30,58,0.45)]">
+                  <div className="px-4 py-3.5">
                   <div className="grid grid-cols-5">
                     {TOOL_CATEGORIES.map((category) => (
                       <div
                         key={category.id}
-                        className="border-l border-line/70 px-3 first:border-l-0 first:pl-0 last:pr-0"
+                        className="px-2 first:pl-0 last:pr-0"
                       >
-                        <p className="mb-2.5 flex items-center gap-1.5 px-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-ink-muted">
+                        <p className="mb-1.5 flex items-center gap-1.5 px-1 text-[10px] font-extrabold uppercase tracking-[0.11em] text-ink-muted">
                           <span className="h-1.5 w-1.5 rounded-full bg-tangerine-dream-500" />
                           {category.label}
                         </p>
@@ -161,12 +164,12 @@ export default function Navbar() {
                               <Link
                                 href={`/tools/${tool.slug}`}
                                 onClick={() => setToolsOpen(false)}
-                                className="group/item flex items-center gap-2.5 whitespace-nowrap rounded-xl px-1.5 py-[5px] text-[13.5px] font-medium text-ink transition-all duration-150 hover:translate-x-0.5 hover:bg-tangerine-dream-500/10 hover:text-tangerine-dream-600 dark:hover:text-tangerine-dream-400"
+                                className="group/item flex items-center gap-2 whitespace-nowrap rounded-lg px-1 py-[3px] text-[12.5px] font-medium leading-5 text-ink transition-colors duration-150 hover:bg-tangerine-dream-500/10 hover:text-tangerine-dream-600 dark:hover:text-tangerine-dream-400"
                               >
                                 <span
-                                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg shadow-sm ring-1 ring-black/5 transition-transform duration-150 group-hover/item:scale-110 dark:ring-white/10 ${toolAccentClass(tool.slug)}`}
+                                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md shadow-none ${toolAccentClass(tool.slug)}`}
                                 >
-                                  <ToolIcon name={tool.iconName} className="h-4 w-4" />
+                                  <ToolIcon name={tool.iconName} className="h-3.5 w-3.5" />
                                 </span>
                                 <span>{MENU_LABELS[tool.slug] || tool.title}</span>
                               </Link>
@@ -179,7 +182,7 @@ export default function Navbar() {
                   <Link
                     href="/tools"
                     onClick={() => setToolsOpen(false)}
-                    className="group/all mt-4 flex items-center justify-between rounded-2xl bg-gradient-to-r from-tangerine-dream-500/12 via-card-hover to-card-hover px-4 py-2.5 transition-colors hover:from-tangerine-dream-500/20"
+                    className="group/all mt-3 flex items-center justify-between rounded-xl bg-card-hover px-3.5 py-2 transition-colors hover:bg-tangerine-dream-500/10"
                   >
                     <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
                       <ShieldCheck className="h-3.5 w-3.5 text-tea-green-600 dark:text-tea-green-400" />
@@ -229,7 +232,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-card text-ink-muted transition-colors hover:bg-card-hover hover:text-ink md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-card text-ink-muted transition-colors hover:bg-card-hover hover:text-ink lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" />
@@ -244,38 +247,38 @@ export default function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-4.25rem)] flex-col overflow-hidden border-b border-line bg-card shadow-[0_24px_40px_-24px_rgba(15,30,58,0.45)] md:hidden"
+          className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-4.25rem)] flex-col overflow-hidden border-b border-line bg-card shadow-[0_24px_40px_-24px_rgba(15,30,58,0.45)] lg:hidden"
         >
-          <div className="overflow-y-auto px-3 py-3">
-            <div className="mb-3 grid grid-cols-4 gap-2">
+          <div className="overflow-y-auto px-3 py-2.5">
+            <div className="mb-2.5 grid grid-cols-4 gap-1.5">
               {NAV_LINKS.map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)}
-                  className="rounded-xl bg-card-hover px-1 py-2 text-center text-[13px] font-semibold text-ink transition-colors active:bg-tangerine-dream-500/15">
+                  className="rounded-lg bg-card-hover px-1 py-1.5 text-center text-[12.5px] font-semibold text-ink transition-colors active:bg-tangerine-dream-500/15">
                   {link.label}
                 </Link>
               ))}
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               {TOOL_CATEGORIES.map((category) => {
                 const open = mobileGroup === category.id;
                 return (
-                  <div key={category.id} className={`overflow-hidden rounded-2xl border transition-colors ${open ? "border-tangerine-dream-500/35 bg-tangerine-dream-500/[0.04]" : "border-line bg-card"}`}>
+                  <div key={category.id} className={`overflow-hidden rounded-xl border transition-colors ${open ? "border-tangerine-dream-500/35 bg-tangerine-dream-500/[0.04]" : "border-line bg-card"}`}>
                     <button type="button" aria-expanded={open}
                       onClick={() => setMobileGroup(open ? null : category.id)}
-                      className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left">
+                      className="flex w-full items-center gap-2 px-3 py-2 text-left">
                       <span className="h-1.5 w-1.5 rounded-full bg-tangerine-dream-500" />
-                      <span className="flex-1 text-[13px] font-extrabold uppercase tracking-[0.1em] text-ink">{category.label}</span>
+                      <span className="flex-1 text-[12px] font-extrabold uppercase tracking-[0.1em] text-ink">{category.label}</span>
                       <span className="rounded-full bg-card-hover px-2 py-0.5 text-[11px] font-bold text-ink-muted">{category.slugs.length}</span>
                       <ChevronDown className={`h-4 w-4 text-ink-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
                     </button>
                     <div className={`grid transition-all duration-200 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                       <div className="overflow-hidden">
-                        <ul className="grid grid-cols-2 gap-1.5 px-2.5 pb-2.5">
+                        <ul className="grid grid-cols-2 gap-1 px-2 pb-2">
                           {toolsInCategory(category).map((tool, i, groupTools) => (
                             <li key={tool.slug} className={i === groupTools.length - 1 && groupTools.length % 2 === 1 ? "col-span-2" : ""}>
                               <Link href={`/tools/${tool.slug}`} onClick={() => setMobileOpen(false)}
-                                className="flex items-center gap-2 rounded-xl bg-card px-2.5 py-2 text-[13px] font-semibold text-ink ring-1 ring-line/80 transition-colors active:bg-tangerine-dream-500/12">
-                                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg shadow-sm ring-1 ring-black/5 dark:ring-white/10 ${toolAccentClass(tool.slug)}`}>
+                                className="flex items-center gap-2 rounded-lg bg-card px-2 py-1.5 text-[12.5px] font-semibold leading-tight text-ink ring-1 ring-line/70 transition-colors active:bg-tangerine-dream-500/12">
+                                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md shadow-none ${toolAccentClass(tool.slug)}`}>
                                   <ToolIcon name={tool.iconName} className="h-4 w-4" />
                                 </span>
                                 <span className="leading-tight">{MENU_LABELS[tool.slug] || tool.title}</span>
@@ -290,9 +293,9 @@ export default function Navbar() {
               })}
             </div>
           </div>
-          <div className="shrink-0 border-t border-line bg-card px-3 py-2.5">
+          <div className="shrink-0 border-t border-line bg-card px-3 py-2">
             <Link href="/tools" onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between rounded-2xl bg-gradient-to-r from-tangerine-dream-500 to-amber-500 px-4 py-2.5 text-white shadow-sm">
+              className="flex items-center justify-between rounded-xl bg-tangerine-dream-500 px-3.5 py-2 text-white">
               <span className="flex items-center gap-1.5 text-xs font-semibold"><ShieldCheck className="h-3.5 w-3.5" />100% private</span>
               <span className="flex items-center gap-1.5 text-sm font-bold">View all tools<ArrowRight className="h-4 w-4" /></span>
             </Link>

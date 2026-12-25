@@ -17,6 +17,7 @@ export default function ToolFullscreenPanel({
   subtitle = "",
   onClose,
   sidebar = null,
+  tourSteps = null,
   children,
 }) {
   const [showLeavePopup, setShowLeavePopup] = useState(false);
@@ -89,23 +90,25 @@ export default function ToolFullscreenPanel({
         </div>
         <GuidedTour
           tourId={title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
-          steps={[
-            {
-              selector: ".dp-fs-main",
-              title: "Your file is here",
-              text: "This middle area shows your file. Preview it here and check everything looks right before downloading.",
-            },
-            {
-              selector: ".dp-fs-props, [aria-label='Toggle options panel']",
-              title: "Options on the side",
-              text: "All settings for this tool live in the side panel. On a phone, tap the sliders button at the top to open it.",
-            },
-            {
-              selector: ".dp-fs-props .dp-btn-action, .dp-fs-main .dp-btn-action",
-              title: "Download when ready",
-              text: "When you are happy, use this button to download your finished file. Everything happens in your browser, your file is never uploaded.",
-            },
-          ]}
+          steps={
+            tourSteps || [
+              {
+                selector: ".dp-fs-main",
+                title: "Your file is here",
+                text: "This middle area shows your file. Preview it here and check everything looks right before downloading.",
+              },
+              {
+                selector: ".dp-fs-props, [aria-label='Toggle options panel']",
+                title: "Options on the side",
+                text: "All settings for this tool live in the side panel. On a phone, tap the sliders button at the top to open it.",
+              },
+              {
+                selector: ".dp-fs-props .dp-btn-action, .dp-fs-main .dp-btn-action",
+                title: "Download when ready",
+                text: "When you are happy, use this button to download your finished file. Everything happens in your browser, your file is never uploaded.",
+              },
+            ]
+          }
         />
         {sidebar ? (
           <button type="button" onClick={() => setShowSidebar((v) => !v)}

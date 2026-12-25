@@ -111,6 +111,18 @@ const CompressImageTool = dynamic(
 const OcrPdfTool = dynamic(() => import("@/components/tools/OcrPdfTool"), {
   loading: ToolLoading,
 });
+const RemoveSignatureBackgroundTool = dynamic(
+  () => import("@/components/tools/RemoveSignatureBackgroundTool"),
+  { loading: ToolLoading }
+);
+const QrCodeGeneratorTool = dynamic(
+  () => import("@/components/tools/QrCodeGeneratorTool"),
+  { loading: ToolLoading }
+);
+const BackgroundRemoverTool = dynamic(
+  () => import("@/components/tools/BackgroundRemoverTool"),
+  { loading: ToolLoading }
+);
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -168,6 +180,12 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <CompressImageTool />;
     case "ocr-pdf":
       return <OcrPdfTool />;
+    case "remove-signature-background":
+      return <RemoveSignatureBackgroundTool />;
+    case "qr-code-generator":
+      return <QrCodeGeneratorTool />;
+    case "background-remover":
+      return <BackgroundRemoverTool />;
     default:
       return null;
   }

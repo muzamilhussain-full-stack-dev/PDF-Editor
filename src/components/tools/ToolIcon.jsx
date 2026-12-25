@@ -26,6 +26,9 @@ import {
   Camera,
   ImageMinus,
   ScanText,
+  Eraser,
+  QrCode,
+  WandSparkles,
   FileText,
 } from "lucide-react";
 
@@ -57,6 +60,9 @@ const ICON_MAP = {
   Camera,
   ImageMinus,
   ScanText,
+  Eraser,
+  QrCode,
+  WandSparkles,
 };
 
 /** Saturated solid identity tile per tool, white icon, recognisable colour. */
@@ -88,6 +94,9 @@ export const TOOL_ACCENT_CLASSES = {
   "heic-to-jpg": "bg-indigo-500 text-white shadow-lg shadow-indigo-500/40",
   "compress-image": "bg-teal-500 text-white shadow-lg shadow-teal-500/40",
   "ocr-pdf": "bg-cyan-700 text-white shadow-lg shadow-cyan-700/40",
+  "remove-signature-background": "bg-violet-500 text-white shadow-lg shadow-violet-500/40",
+  "qr-code-generator": "bg-neutral-900 text-white shadow-lg shadow-neutral-900/40",
+  "background-remover": "bg-pink-500 text-white shadow-lg shadow-pink-500/40",
 };
 
 /** Soft tinted card background per tool, for homepage/related cards. */
@@ -119,6 +128,9 @@ export const TOOL_TINT_CLASSES = {
   "heic-to-jpg": "bg-indigo-50 hover:border-indigo-300 dark:bg-indigo-500/10 dark:hover:border-indigo-400/50",
   "compress-image": "bg-teal-50 hover:border-teal-300 dark:bg-teal-500/10 dark:hover:border-teal-400/50",
   "ocr-pdf": "bg-cyan-50 hover:border-cyan-300 dark:bg-cyan-500/10 dark:hover:border-cyan-400/50",
+  "remove-signature-background": "bg-violet-50 hover:border-violet-300 dark:bg-violet-500/10 dark:hover:border-violet-400/50",
+  "qr-code-generator": "bg-neutral-100 hover:border-neutral-400 dark:bg-neutral-500/10 dark:hover:border-neutral-400/50",
+  "background-remover": "bg-pink-50 hover:border-pink-300 dark:bg-pink-500/10 dark:hover:border-pink-400/50",
 };
 
 export function toolTintClass(slug) {

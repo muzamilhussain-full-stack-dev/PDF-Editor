@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   Clock, ArrowRight, Search, PenLine, Signature, ShieldCheck, Combine, Scissors,
   LayoutGrid, RotateCw, Stamp, ImagePlus, FileImage, ListOrdered,
-  Minimize2, Crop, Images, FileText, FileCode2, LockOpen, LockKeyhole, EyeOff, FileUp, Trash2, Clapperboard, Shrink, BookOpen,
+  Minimize2, Crop, Images, FileText, FileCode2, LockOpen, LockKeyhole, EyeOff, FileUp, Trash2, Clapperboard, Shrink, BookOpen, Eraser, QrCode,
 } from "lucide-react";
 
 const CATEGORY_ORDER = [
@@ -45,6 +45,8 @@ const TOOL_COVERS = {
   "pdf-to-excel": { icon: FileText, gradient: "linear-gradient(135deg,#16a34a,#15803d 55%,#052e16)" },
   "heic-to-jpg": { icon: FileImage, gradient: "linear-gradient(135deg,#db2777,#be185d 55%,#500724)" },
   "compress-video": { icon: Shrink, gradient: "linear-gradient(135deg,#fb923c,#ea580c 55%,#7c2d12)" },
+  "remove-signature-background": { icon: Eraser, gradient: "linear-gradient(135deg,#8b5cf6,#7c3aed 55%,#4c1d95)" },
+  "qr-code-generator": { icon: QrCode, gradient: "linear-gradient(135deg,#404040,#171717 55%,#000000)" },
 };
 const DEFAULT_COVER = { icon: BookOpen, gradient: "linear-gradient(135deg,#f97316,#ea580c 55%,#7c2d12)" };
 const PRIVACY_COVER = { icon: ShieldCheck, gradient: "linear-gradient(135deg,#0f766e,#115e59 55%,#042f2e)" };

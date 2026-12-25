@@ -47,6 +47,8 @@ const TOOL_LINK_PHRASES = {
   "heic-to-jpg": ["HEIC to JPG", "HEIC converter"],
   "compress-image": ["Compress Image", "image compressor"],
   "ocr-pdf": ["OCR PDF", "scanned PDF to text"],
+  "remove-signature-background": ["Remove Signature Background", "signature background remover"],
+  "qr-code-generator": ["QR Code Generator", "qr code generator"],
 };
 
 function escapeRegExp(value) {

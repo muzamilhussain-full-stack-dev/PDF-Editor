@@ -1970,4 +1970,247 @@ export const TOOLS_REGISTRY = [
     ],
     relatedSlugs: ["pdf-to-word", "pdf-to-markdown", "compress-pdf"],
   },
+  {
+    slug: "remove-signature-background",
+    title: "Remove Signature Background",
+    h1: "Remove Background from Signature or Stamp, Free Transparent PNG",
+    shortDescription:
+      "Turn a photo of your signature or stamp on paper into a transparent PNG in your browser, no upload, no watermark.",
+    seoTitle: "Remove Signature Background Free | Transparent PNG",
+    metaDescription:
+      "Remove the white background from a signature or stamp photo and download a transparent PNG free. Runs in your browser, no sign-up, no uploads.",
+    primaryKeyword: "remove background from signature",
+    secondaryKeywords: [
+      "signature background remover online free",
+      "make signature transparent png",
+      "remove white background from stamp",
+      "transparent signature for pdf",
+      "signature png maker no upload",
+      "extract signature from photo",
+    ],
+    category: "edit-sign",
+    isAi: false,
+    iconName: "Eraser",
+    guideSlug: "how-to-remove-background-from-signature-free",
+    longDescription:
+      "Forms, contracts and job applications keep asking for a signature image, and a phone photo of your signature on paper always drags a grey-white box with it onto the document. This free tool removes that paper background and gives you a clean transparent PNG of just the ink, ready to place on any PDF or form with Sign PDF or Edit PDF. Sign with a dark pen on plain white paper, photograph it straight on in even light, then adjust background removal, edge softness and ink strength with a live preview on a checkerboard, white or dark background. Auto-crop trims the empty paper around the ink. Everything runs in your browser, so your signature, the one image you should never hand to a random server, is never uploaded anywhere. Honest limit: it is made for plain light paper, busy or coloured backgrounds will not clean up fully.",
+    useCases: [
+      "Make a transparent signature PNG for job applications and exam forms",
+      "Clean a company stamp photo so it sits neatly on invoices and letters",
+      "Reuse one good signature on PDFs instead of printing and scanning every time",
+    ],
+    lastModified: "2026-12-25",
+    howToSteps: [
+      {
+        title: "Photograph Your Signature",
+        detail:
+          "Sign with a dark pen on plain white paper, or stamp on white paper, and take a straight, evenly lit photo with no shadow across the ink.",
+      },
+      {
+        title: "Adjust the Cleanup",
+        detail:
+          "Drop the photo in and use the sliders: background removal for paper and shadows, edge softness for smooth ink edges, ink strength for faint pen. Preview on checkerboard, white or dark.",
+      },
+      {
+        title: "Download the Transparent PNG",
+        detail:
+          "Auto-crop trims the empty paper. Download the transparent PNG and place it on your document with Sign PDF or Edit PDF.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I make my signature transparent for a PDF or form?",
+        answer:
+          "Sign on plain white paper, photograph it straight on in even light, and drop the photo into this tool. It removes the paper background and gives you a transparent PNG of just the ink, which you can place on a PDF with Sign PDF or upload to a form that asks for a signature image.",
+      },
+      {
+        question: "Is my signature uploaded to a server?",
+        answer:
+          "No. The background removal runs entirely in your browser, so your signature photo never leaves your device. That matters, a signature image in the wrong hands can be pasted onto documents you never signed.",
+      },
+      {
+        question: "Does it work for stamps as well as signatures?",
+        answer:
+          "Yes. A clear stamp on plain white or light paper cleans up the same way, blue and red stamp ink included. Photograph it straight on so the stamp text stays sharp and undistorted.",
+      },
+      {
+        question: "Why is there still grey or shadow around my signature?",
+        answer:
+          "Uneven light and shadows make parts of the paper much darker than the rest. Raise the Background Removal slider first, and if faint strokes start to fade, retake the photo in brighter, even light with no shadow across the paper. That one change fixes most cases.",
+      },
+      {
+        question: "What background works best?",
+        answer:
+          "Plain white paper with dark ink. Lined notebook paper, coloured paper, desk surfaces and busy backgrounds are outside what this tool can clean fully, because the lines and colours look like ink to it. A fresh signature on blank white paper takes ten seconds and works every time.",
+      },
+      {
+        question: "Is it really free?",
+        answer:
+          "Yes, completely free, with no watermark, no sign-up and no limit. The transparent PNG is yours to use on forms, contracts and documents.",
+      },
+    ],
+    relatedSlugs: ["sign-pdf", "edit-pdf", "compress-image"],
+  },
+  {
+    slug: "qr-code-generator",
+    title: "QR Code Generator",
+    h1: "QR Code Generator Free, Link, Wi-Fi, Email and Phone",
+    shortDescription:
+      "Make a free QR code for a link, Wi-Fi, email or phone number in your browser. No expiry, no watermark, no upload.",
+    seoTitle: "QR Code Generator Free | No Expiry, No Watermark",
+    metaDescription:
+      "Create a QR code free for a website link, Wi-Fi password, email or phone number. PNG and SVG download, no expiry, made in your browser.",
+    primaryKeyword: "qr code generator free",
+    secondaryKeywords: [
+      "create qr code online free",
+      "wifi qr code generator",
+      "qr code for link no expiry",
+      "make qr code png svg",
+      "qr code generator no sign up",
+    ],
+    category: "convert",
+    isAi: false,
+    iconName: "QrCode",
+    guideSlug: "how-to-create-qr-code-free",
+    longDescription:
+      "A QR code on your shop counter, menu, visiting card or poster lets people open your link, join your Wi-Fi, email you or call you with one scan, no typing. This free QR code generator makes codes for website links, plain text, Wi-Fi networks, email addresses and phone numbers, with live preview, colour choices, and PNG or SVG download for anything from a chat message to a printed board. Unlike many free generators, your QR code never expires and has no scan limit, because the information lives inside the code itself, not on a tracking server. It is also made entirely in your browser, so a Wi-Fi password or private link is never uploaded anywhere. Keep strong contrast, dark code on a light background, and test with your phone camera before printing.",
+    useCases: [
+      "Put a QR code on a shop counter or menu linking to your website or WhatsApp",
+      "Let guests join home or cafe Wi-Fi by scanning, no password typing",
+      "Add a scan-to-call or scan-to-email code to a visiting card or flyer",
+    ],
+    lastModified: "2026-12-25",
+    howToSteps: [
+      {
+        title: "Pick a Type and Fill It In",
+        detail:
+          "Choose Link, Text, Wi-Fi, Email or Phone and enter the details. For Wi-Fi, add the network name and password exactly as they are.",
+      },
+      {
+        title: "Style and Check the Preview",
+        detail:
+          "Pick a colour preset or your own colours, keeping strong contrast. The QR code updates live, scan the preview with your phone to test it.",
+      },
+      {
+        title: "Download PNG or SVG",
+        detail:
+          "Download a PNG for screen and small print, or the SVG for posters and boards where it must stay sharp at any size.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is this QR code generator really free, and does the code expire?",
+        answer:
+          "Yes, completely free, and the QR code never expires and has no scan limit. The link or text is stored inside the code itself, not on a server that can switch it off later, which is how some free generators trap you.",
+      },
+      {
+        question: "How do I make a Wi-Fi QR code for guests?",
+        answer:
+          "Choose the Wi-Fi type, enter your network name (SSID) and password exactly, and download the code. Guests point their phone camera at it and join without typing the password. Print it for the counter or fridge.",
+      },
+      {
+        question: "Is my Wi-Fi password or link uploaded?",
+        answer:
+          "No. The QR code is generated in your browser and nothing is sent to a server. The password exists only inside the QR code image you download, so treat a printed Wi-Fi code like the password itself.",
+      },
+      {
+        question: "PNG or SVG, which should I download?",
+        answer:
+          "PNG suits screens, chat and small printing, pick 1024 px or larger for print. SVG is a vector file that stays perfectly sharp at any size, use it for posters, boards, packaging and professional printing.",
+      },
+      {
+        question: "Why will my QR code not scan?",
+        answer:
+          "Usually low contrast, a code printed too small, or a long link making a very dense pattern. Use dark on light colours, print bigger, shorten the link, and keep the white border around the code. Always test with your own phone before printing many copies.",
+      },
+      {
+        question: "How much text can one QR code hold?",
+        answer:
+          "About 210 characters here, plenty for links, Wi-Fi details and contact info. Shorter content makes a simpler pattern that scans faster and from further away.",
+      },
+    ],
+    relatedSlugs: ["compress-image", "image-to-pdf", "remove-signature-background"],
+  },
+
+  {
+    slug: "background-remover",
+    title: "Background Remover",
+    h1: "Background Remover Free, Transparent PNG from Any Photo",
+    shortDescription:
+      "Remove the background from a person, product or pet photo and download a transparent PNG free, in your browser, no upload, no watermark.",
+    seoTitle: "Background Remover Free | Transparent PNG, No Upload",
+    metaDescription:
+      "Remove photo background free and download a transparent PNG. AI runs in your browser, no sign-up, no watermark, your photo is never uploaded.",
+    primaryKeyword: "background remover free",
+    secondaryKeywords: [
+      "remove background from photo online free",
+      "transparent png maker",
+      "background eraser no watermark",
+      "remove bg product photo free",
+      "passport photo white background maker",
+      "background remover no upload",
+    ],
+    category: "convert",
+    isAi: true,
+    iconName: "WandSparkles",
+    guideSlug: "how-to-remove-background-from-photo-free",
+    longDescription:
+      "Product listings, profile pictures, posters and passport style photos all need the subject without the messy room behind it. This free background remover uses an AI model that runs entirely in your browser to cut out a person, product or pet and give you a transparent PNG at the original photo size, with no watermark and no sign-up. Preview the cutout on a checkerboard, white, dark or your own colour, then download it transparent for designs and listings, or flattened on white or a colour for forms and ID style photos. Your photo is never uploaded, the AI comes to your device instead. Honest cost: the first use downloads the AI model, about 40 MB for Fast quality or about 80 MB for Balanced, and your browser caches it for next time. On a slow connection or an old phone that first wait is real, after that each photo takes seconds.",
+    useCases: [
+      "Clean product photos for online listings with a transparent or white background",
+      "Make a profile picture or poster cutout without the room behind you",
+      "Put a plain white or colour background behind an ID style photo",
+    ],
+    lastModified: "2026-12-25",
+    howToSteps: [
+      {
+        title: "Drop Your Photo In",
+        detail:
+          "Choose a JPG, PNG or WebP photo with one clear subject, person, product or pet, fully in frame and in good light. Nothing is uploaded.",
+      },
+      {
+        title: "Wait for the First Model Download",
+        detail:
+          "First use downloads the AI model to your device, about 40 MB on Fast or about 80 MB on Balanced for cleaner hair edges. It is cached after that, and the cutout itself takes seconds.",
+      },
+      {
+        title: "Preview and Download the PNG",
+        detail:
+          "Check the cutout on checkerboard, white, dark or a colour. Download transparent for designs and listings, or flattened on white or a colour for forms.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is this background remover really free, with no watermark?",
+        answer:
+          "Yes. It is completely free, the transparent PNG has no watermark, there is no sign-up and no daily limit, and you get the cutout at your photo original size, not a tiny preview.",
+      },
+      {
+        question: "Is my photo uploaded to a server?",
+        answer:
+          "No. The AI model is downloaded to your browser and the background is removed on your device. Your photo never leaves it, which matters for personal and ID photos.",
+      },
+      {
+        question: "Why does the first photo take longer?",
+        answer:
+          "The first use downloads the AI model, about 40 MB on Fast quality or about 80 MB on Balanced, plus the runtime. Your browser caches it, so later photos start straight away. On slow mobile data, pick Fast and use Wi-Fi for the first run if you can.",
+      },
+      {
+        question: "Fast or Balanced quality, which should I pick?",
+        answer:
+          "Fast downloads about 40 MB and suits phones, product photos and slower connections. Balanced downloads about 80 MB and gives cleaner edges on hair and fur. If a Fast cutout looks rough around hair, switch to Balanced and it runs again.",
+      },
+      {
+        question: "Can I get a white background instead of transparent?",
+        answer:
+          "Yes. Set Download Background to White or pick your own colour, and the PNG comes flattened on that colour, handy for passport style photos, forms and product listings that want plain white.",
+      },
+      {
+        question: "What photos work best, and what are the limits?",
+        answer:
+          "One clear subject in good light, fully in frame, works best. Very fine hair, glass, smoke, transparent objects and busy group photos can leave rough edges or lose parts. For a signature or stamp on paper, use Remove Signature Background instead, it is made for ink on paper.",
+      },
+    ],
+    relatedSlugs: ["compress-image", "remove-signature-background", "image-to-pdf"],
+  },
 ];
