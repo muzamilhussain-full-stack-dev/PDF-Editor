@@ -12,7 +12,7 @@ import {
   Phone,
 } from "lucide-react";
 import { downloadBlob } from "@/lib/zip-store";
-import { encodeQr, qrToSvg, qrToPngBlob } from "@/lib/qr-code";
+import { encodeQr, qrToSvg, qrToPngBlob, QR_DESIGNS, QR_EYE_STYLES } from "@/lib/qr-code";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 import StatusToast from "@/components/ui/StatusToast";
 
@@ -23,6 +23,8 @@ const TYPES = [
   { id: "email", label: "Email", icon: Mail },
   { id: "phone", label: "Phone", icon: Phone },
 ];
+
+const CENTER_EMOJIS = ["❤️", "😀", "🔥", "⭐", "👍", "📱", "💬", "🌐", "🛍️", "🍔", "☕", "🎵"];
 
 const COLOR_PRESETS = [
   { label: "Black", fg: "#111111", bg: "#ffffff" },
@@ -49,6 +51,11 @@ export default function QrCodeGeneratorTool() {
   const [foreground, setForeground] = useState("#111111");
   const [background, setBackground] = useState("#ffffff");
   const [pngSize, setPngSize] = useState(1024);
+  const [design, setDesign] = useState("square");
+  const [eyeStyle, setEyeStyle] = useState("square");
+  const [centerEmoji, setCenterEmoji] = useState("");
+  const [centerLogo, setCenterLogo] = useState("");
+  const [centerSize, setCenterSize] = useState(20);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
@@ -83,12 +90,17 @@ export default function QrCodeGeneratorTool() {
     }
   }, [payload]);
 
-  const svgMarkup = qr ? qrToSvg(qr, { foreground, background }) : "";
+  const center = centerLogo
+    ? { image: centerLogo, size: centerSize / 100 }
+    : centerEmoji
+      ? { emoji: centerEmoji, size: centerSize / 100 }
+      : null;
+  const svgMarkup = qr ? qrToSvg(qr, { foreground, background, design, eyeStyle, center }) : "";
 
   const downloadPng = async () => {
     if (!qr) return;
     const scale = Math.max(4, Math.round(pngSize / (qr.size + 8)));
-    const blob = await qrToPngBlob(qr, { foreground, background, scale });
+    const blob = await qrToPngBlob(qr, { foreground, background, scale, design, eyeStyle, center });
     downloadBlob(blob, "docupulce-qr-code.png");
     setSuccessMessage("QR code PNG downloaded. Test it with your phone camera before printing.");
   };
@@ -233,6 +245,121 @@ export default function QrCodeGeneratorTool() {
                 </div>
               </div>
               {typeFields}
+              <div className="dp-fs-prop">
+                <span className="dp-fs-prop-label">QR Design</span>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {QR_DESIGNS.map((d) => (
+                    <button
+                      key={d.id}
+                      type="button"
+                      onClick={() => setDesign(d.id)}
+                      aria-pressed={design === d.id}
+                      className={`flex flex-col items-center gap-1 rounded-lg border px-1.5 py-1.5 text-[11px] font-bold transition-colors ${
+                        design === d.id
+                          ? "border-tangerine-dream-500 bg-tangerine-dream-500/10 text-tangerine-dream-600 dark:text-tangerine-dream-400"
+                          : "border-line bg-app text-ink hover:bg-card-hover"
+                      }`}
+                    >
+                      {qr ? (
+                        <span
+                          aria-hidden="true"
+                          className="block h-11 w-11 overflow-hidden rounded [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
+                          dangerouslySetInnerHTML={{
+                            __html: qrToSvg(qr, { foreground, background, design: d.id, eyeStyle, margin: 2 }),
+                          }}
+                        />
+                      ) : null}
+                      {d.label}
+                    </button>
+                  ))}
+                </div>
+                <span className="dp-fs-prop-label">Corner Eyes</span>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {QR_EYE_STYLES.map((e) => (
+                    <button
+                      key={e.id}
+                      type="button"
+                      onClick={() => setEyeStyle(e.id)}
+                      aria-pressed={eyeStyle === e.id}
+                      className={`rounded-lg border px-1 py-1.5 text-[11px] font-bold transition-colors ${
+                        eyeStyle === e.id
+                          ? "border-tangerine-dream-500 bg-tangerine-dream-500/10 text-tangerine-dream-600 dark:text-tangerine-dream-400"
+                          : "border-line bg-app text-ink hover:bg-card-hover"
+                      }`}
+                    >
+                      {e.label}
+                    </button>
+                  ))}
+                </div>
+                <span className="dp-fs-prop-label">Centre Emoji or Logo</span>
+                <div className="grid grid-cols-6 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => { setCenterEmoji(""); setCenterLogo(""); }}
+                    aria-pressed={!centerEmoji && !centerLogo}
+                    className={`rounded-lg border px-1 py-1.5 text-[11px] font-bold transition-colors ${
+                      !centerEmoji && !centerLogo
+                        ? "border-tangerine-dream-500 bg-tangerine-dream-500/10 text-tangerine-dream-600 dark:text-tangerine-dream-400"
+                        : "border-line bg-app text-ink hover:bg-card-hover"
+                    }`}
+                  >
+                    None
+                  </button>
+                  {CENTER_EMOJIS.map((emoji) => (
+                    <button
+                      key={emoji}
+                      type="button"
+                      onClick={() => { setCenterEmoji(emoji); setCenterLogo(""); }}
+                      aria-pressed={centerEmoji === emoji && !centerLogo}
+                      aria-label={`Centre emoji ${emoji}`}
+                      className={`rounded-lg border px-1 py-1 text-base leading-tight transition-colors ${
+                        centerEmoji === emoji && !centerLogo
+                          ? "border-tangerine-dream-500 bg-tangerine-dream-500/10"
+                          : "border-line bg-app hover:bg-card-hover"
+                      }`}
+                    >
+                      {emoji}
+                    </button>
+                  ))}
+                </div>
+                <label className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-line bg-app px-2 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-card-hover">
+                  {centerLogo ? "Change Logo" : "Upload Your Logo"}
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const picked = e.target.files?.[0];
+                      e.target.value = "";
+                      if (!picked) return;
+                      const reader = new FileReader();
+                      reader.onload = () => {
+                        setCenterLogo(String(reader.result || ""));
+                        setCenterEmoji("");
+                      };
+                      reader.readAsDataURL(picked);
+                    }}
+                  />
+                </label>
+                {centerEmoji || centerLogo ? (
+                  <label className="flex items-center gap-2 text-xs font-semibold text-ink">
+                    <span className="whitespace-nowrap">Centre size</span>
+                    <input
+                      type="range"
+                      min={14}
+                      max={24}
+                      value={centerSize}
+                      onChange={(e) => setCenterSize(Number(e.target.value))}
+                      className="w-full accent-tangerine-dream-500"
+                      aria-label="Centre emoji or logo size"
+                    />
+                    <span>{centerSize}%</span>
+                  </label>
+                ) : null}
+                <p className="text-xs leading-relaxed text-ink-muted">
+                  Pick a style you like, every design and centre emoji stays scannable. For very small prints, Classic or Rounded scans most easily.
+                </p>
+              </div>
               <div className="dp-fs-prop">
                 <span className="dp-fs-prop-label">Colours</span>
                 <div className="flex flex-wrap gap-1.5">

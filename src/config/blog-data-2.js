@@ -2079,7 +2079,7 @@ export const BLOG_POSTS_PART_2 = [
         heading: "Make Your QR Code in a Minute",
         paragraphs: [
           "Open the QR Code Generator, pick the type, and fill in the details. For a link, paste the full address. For Wi-Fi, enter the network name and password exactly, capitals included, and keep the security on WPA for almost every modern router. The preview updates live, so scan it with your own phone before downloading.",
-          "Pick colours if you like, but keep strong contrast, dark code on a light background. Download PNG for screens, chat and small print, 1024 px or larger for paper. For posters, boards and packaging, download the SVG, it stays perfectly sharp at any size. If the code will sit inside a PDF flyer, Edit PDF can place the PNG on the page.",
+          "Pick a design if you like, Classic, Rounded, Dots, Heart, Diamond or Fluid, with Square, Rounded, Circle or Leaf corner eyes, and put an emoji or your own logo in the centre, every style stays scannable. Pick colours too, but keep strong contrast, dark code on a light background. Download PNG for screens, chat and small print, 1024 px or larger for paper. For posters, boards and packaging, download the SVG, it stays perfectly sharp at any size. If the code will sit inside a PDF flyer, Edit PDF can place the PNG on the page.",
         ],
         bullets: [
           "Shorter link, simpler pattern, scans from further away.",
@@ -2162,12 +2162,12 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Remove the Background in a Minute",
         paragraphs: [
-          "Open the Background Remover and drop in a JPG, PNG or WebP photo. The first time, the AI model downloads to your device, about 40 MB on Fast quality or about 80 MB on Balanced, and a progress bar shows it happening. That download is cached, so the next photo starts straight away and the cutout itself takes seconds.",
+          "Open the Background Remover and drop in a JPG, PNG or WebP photo. The first time, the best quality AI model downloads to your device, about 160 MB, and a progress bar shows it happening. Balanced and Fast models download less on slow connections. That download is cached, so the next photo starts straight away and the cutout itself takes seconds.",
           "Preview the result on the checkerboard to see true transparency, on white like a listing, on dark, or on your own colour. Then choose the download: transparent for placing on designs, or flattened on white or a colour for forms and ID style photos. If the PNG is too heavy for a portal afterwards, Compress Image can shrink it to an exact KB size.",
         ],
         bullets: [
-          "Fast quality for phones and slower connections.",
-          "Balanced quality for cleaner hair and fur edges.",
+          "Best quality is selected for you, cleanest hair and fur edges.",
+          "Balanced or Fast quality for phones and slower connections.",
           "Checkerboard preview shows exactly what is transparent.",
         ],
         tip: "On slow mobile data, do the first run on Wi-Fi. The model is cached after that, so later photos need no big download.",
@@ -2175,7 +2175,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         heading: "Honest Limits",
         paragraphs: [
-          "One clear subject in good light works best. Very fine or flyaway hair, glass, smoke, transparent plastic and busy group photos are hard for any background remover, edges can come out rough or parts can go missing. Balanced quality helps with hair, and a plainer background behind the subject helps more than any setting.",
+          "One clear subject in good light works best. Very fine or flyaway hair, glass, smoke, transparent plastic and busy group photos are hard for any background remover, edges can come out rough or parts can go missing. Best quality helps with hair, stray speckles and edge halo are cleaned automatically, and a plainer background behind the subject helps more than any setting.",
           "This tool is for photos of people, products and pets. A signature or stamp photographed on paper is a different job, use Remove Signature Background for that, it is tuned for ink on white paper and gives a cleaner transparent PNG of just the signature.",
         ],
         bullets: [
@@ -2183,7 +2183,7 @@ export const BLOG_POSTS_PART_2 = [
           "Glass, smoke and fine hair can leave rough edges.",
           "Signature on paper goes to the signature tool, not this one.",
         ],
-        tip: "Zoom into the hair edge on the checkerboard preview before downloading. If it looks rough, switch to Balanced and run it again.",
+        tip: "Zoom into the hair edge on the checkerboard preview before downloading. If it looks rough, make sure Best quality is selected and run it again.",
       },
     ],
     faqs: [
@@ -2200,7 +2200,7 @@ export const BLOG_POSTS_PART_2 = [
       {
         question: "Why is the first photo slow?",
         answer:
-          "The AI model downloads once, about 40 MB on Fast or about 80 MB on Balanced, and is cached by your browser. Later photos start immediately.",
+          "The best quality AI model downloads once, about 160 MB, and is cached by your browser. Smaller Balanced and Fast models are available too. Later photos start immediately.",
       },
       {
         question: "Can I put a white background behind my photo?",

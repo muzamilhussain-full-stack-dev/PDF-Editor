@@ -400,34 +400,237 @@ export function encodeQr(text) {
   return { version, size: best.size, modules: best.modules };
 }
 
-export function qrToSvg(qr, { foreground = "#111111", background = "#ffffff", margin = 4 } = {}) {
+// ---- Styled rendering -------------------------------------------------
+// Module designs and finder-eye styles. Every shape keeps close to the
+// full module area so scanners still read the code easily; the three
+// finder eyes are drawn as one piece each, like styled QR generators do.
+
+export const QR_DESIGNS = [
+  { id: "square", label: "Classic" },
+  { id: "rounded", label: "Rounded" },
+  { id: "dots", label: "Dots" },
+  { id: "heart", label: "Heart" },
+  { id: "diamond", label: "Diamond" },
+  { id: "fluid", label: "Fluid" },
+];
+
+export const QR_EYE_STYLES = [
+  { id: "square", label: "Square" },
+  { id: "rounded", label: "Rounded" },
+  { id: "circle", label: "Circle" },
+  { id: "leaf", label: "Leaf" },
+];
+
+const n = (v) => Math.round(v * 1000) / 1000;
+
+function isFinderModule(qr, x, y) {
+  const s = qr.size;
+  return (
+    (x < 7 && y < 7) || (x >= s - 7 && y < 7) || (x < 7 && y >= s - 7)
+  );
+}
+
+function modulePath(qr, x, y, design, ox, oy) {
+  const cx = ox + x + 0.5;
+  const cy = oy + y + 0.5;
+  switch (design) {
+    case "dots": {
+      const r = 0.47;
+      return `M${n(cx - r)},${n(cy)}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0z`;
+    }
+    case "heart": {
+      // Heart filling the module, point down.
+      const w = 0.55;
+      const top = cy - 0.48;
+      return (
+        `M${n(cx)},${n(cy + 0.54)}` +
+        `C${n(cx - w)},${n(cy + 0.14)} ${n(cx - w)},${n(top + 0.08)} ${n(cx - 0.28)},${n(top)}` +
+        `C${n(cx - 0.1)},${n(top - 0.04)} ${n(cx)},${n(top + 0.1)} ${n(cx)},${n(top + 0.2)}` +
+        `C${n(cx)},${n(top + 0.1)} ${n(cx + 0.1)},${n(top - 0.04)} ${n(cx + 0.26)},${n(top)}` +
+        `C${n(cx + w)},${n(top + 0.08)} ${n(cx + w)},${n(cy + 0.12)} ${n(cx)},${n(cy + 0.54)}z`
+      );
+    }
+    case "diamond": {
+      const r = 0.57;
+      return `M${n(cx)},${n(cy - r)}L${n(cx + r)},${n(cy)}L${n(cx)},${n(cy + r)}L${n(cx - r)},${n(cy)}z`;
+    }
+    case "rounded": {
+      const i = 0.05;
+      const r = 0.3;
+      const x0 = ox + x + i;
+      const y0 = oy + y + i;
+      const w = 1 - 2 * i;
+      return (
+        `M${n(x0 + r)},${n(y0)}h${n(w - 2 * r)}a${r},${r} 0 0,1 ${r},${r}` +
+        `v${n(w - 2 * r)}a${r},${r} 0 0,1 ${-r},${r}h${n(-(w - 2 * r))}` +
+        `a${r},${r} 0 0,1 ${-r},${-r}v${n(-(w - 2 * r))}a${r},${r} 0 0,1 ${r},${-r}z`
+      );
+    }
+    case "fluid": {
+      // Connected blob: a corner is rounded only when both neighbours
+      // touching that corner are light, so runs of modules flow together.
+      const dark = (dx, dy) => {
+        const nx = x + dx;
+        const ny = y + dy;
+        return (
+          nx >= 0 && ny >= 0 && nx < qr.size && ny < qr.size &&
+          qr.modules[ny][nx] && !isFinderModule(qr, nx, ny)
+        );
+      };
+      const r = 0.5;
+      const tl = !dark(-1, 0) && !dark(0, -1) ? r : 0;
+      const tr = !dark(1, 0) && !dark(0, -1) ? r : 0;
+      const br = !dark(1, 0) && !dark(0, 1) ? r : 0;
+      const bl = !dark(-1, 0) && !dark(0, 1) ? r : 0;
+      const x0 = ox + x;
+      const y0 = oy + y;
+      return (
+        `M${n(x0 + tl)},${n(y0)}h${n(1 - tl - tr)}` +
+        (tr ? `a${tr},${tr} 0 0,1 ${tr},${tr}` : "") +
+        `v${n(1 - tr - br)}` +
+        (br ? `a${br},${br} 0 0,1 ${-br},${br}` : "") +
+        `h${n(-(1 - br - bl))}` +
+        (bl ? `a${bl},${bl} 0 0,1 ${-bl},${-bl}` : "") +
+        `v${n(-(1 - bl - tl))}` +
+        (tl ? `a${tl},${tl} 0 0,1 ${tl},${-tl}` : "") +
+        "z"
+      );
+    }
+    default:
+      return `M${ox + x},${oy + y}h1v1h-1z`;
+  }
+}
+
+// One finder eye: outer ring, light gap, centre, in the chosen style.
+// (ex, ey) is the top-left of the 7x7 finder area, margin included.
+function eyeShapes(ex, ey, style, foreground, background) {
+  const cx = ex + 3.5;
+  const cy = ey + 3.5;
+  if (style === "circle") {
+    return (
+      `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${foreground}"/>` +
+      `<circle cx="${cx}" cy="${cy}" r="2.5" fill="${background}"/>` +
+      `<circle cx="${cx}" cy="${cy}" r="1.55" fill="${foreground}"/>`
+    );
+  }
+  if (style === "leaf") {
+    // Two opposite corners sharp, two fully rounded (leaf / petal eye).
+    const leaf = (x, y, w) => {
+      const r = n(w * 0.34);
+      return (
+        `M${x},${y}h${n(w - r)}a${r},${r} 0 0,1 ${r},${r}` +
+        `v${n(w - r)}h${n(-(w - r))}a${r},${r} 0 0,1 ${-r},${-r}z`
+      );
+    };
+    return (
+      `<path d="${leaf(ex, ey, 7)}" fill="${foreground}"/>` +
+      `<path d="${leaf(ex + 1, ey + 1, 5)}" fill="${background}"/>` +
+      `<path d="${leaf(ex + 2, ey + 2, 3)}" fill="${foreground}"/>`
+    );
+  }
+  const r = style === "rounded" ? [2.1, 1.5, 0.95] : [0, 0, 0];
+  return (
+    `<rect x="${ex}" y="${ey}" width="7" height="7" rx="${r[0]}" fill="${foreground}"/>` +
+    `<rect x="${ex + 1}" y="${ey + 1}" width="5" height="5" rx="${r[1]}" fill="${background}"/>` +
+    `<rect x="${ex + 2}" y="${ey + 2}" width="3" height="3" rx="${r[2]}" fill="${foreground}"/>`
+  );
+}
+
+export function qrToSvg(
+  qr,
+  {
+    foreground = "#111111",
+    background = "#ffffff",
+    margin = 4,
+    design = "square",
+    eyeStyle = "square",
+    center = null,
+  } = {}
+) {
   const total = qr.size + margin * 2;
   let path = "";
   for (let y = 0; y < qr.size; y += 1) {
     for (let x = 0; x < qr.size; x += 1) {
-      if (qr.modules[y][x]) path += `M${x + margin},${y + margin}h1v1h-1z`;
-    }
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="${background}"/><path d="${path}" fill="${foreground}"/></svg>`;
-}
-
-export async function qrToPngBlob(qr, { foreground = "#111111", background = "#ffffff", margin = 4, scale = 20 } = {}) {
-  const total = (qr.size + margin * 2) * scale;
-  const canvas = document.createElement("canvas");
-  canvas.width = total;
-  canvas.height = total;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = background;
-  ctx.fillRect(0, 0, total, total);
-  ctx.fillStyle = foreground;
-  for (let y = 0; y < qr.size; y += 1) {
-    for (let x = 0; x < qr.size; x += 1) {
-      if (qr.modules[y][x]) {
-        ctx.fillRect((x + margin) * scale, (y + margin) * scale, scale, scale);
+      if (qr.modules[y][x] && !isFinderModule(qr, x, y)) {
+        path += modulePath(qr, x, y, design, margin, margin);
       }
     }
   }
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not create the PNG."))), "image/png")
+  const s = qr.size;
+  const eyes =
+    eyeShapes(margin, margin, eyeStyle, foreground, background) +
+    eyeShapes(margin + s - 7, margin, eyeStyle, foreground, background) +
+    eyeShapes(margin, margin + s - 7, eyeStyle, foreground, background);
+  const crisp = design === "square" && eyeStyle === "square" && !center;
+  let centerMarkup = "";
+  if (center && (center.emoji || center.image)) {
+    // White rounded badge in the middle, emoji or logo on top. Kept to
+    // about a fifth of the code width so scanners still read it easily.
+    const badge = total * (center.size || 0.2);
+    const bx = (total - badge) / 2;
+    const by = (total - badge) / 2;
+    centerMarkup =
+      `<rect x="${n(bx)}" y="${n(by)}" width="${n(badge)}" height="${n(badge)}" ` +
+      `rx="${n(badge * 0.24)}" fill="${background}"/>`;
+    if (center.image) {
+      const pad = badge * 0.1;
+      centerMarkup +=
+        `<image href="${center.image}" x="${n(bx + pad)}" y="${n(by + pad)}" ` +
+        `width="${n(badge - pad * 2)}" height="${n(badge - pad * 2)}" ` +
+        `preserveAspectRatio="xMidYMid meet"/>`;
+    } else {
+      centerMarkup +=
+        `<text x="${n(total / 2)}" y="${n(total / 2)}" font-size="${n(badge * 0.66)}" ` +
+        `text-anchor="middle" dominant-baseline="central">${center.emoji}</text>`;
+    }
+  }
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}"` +
+    `${crisp ? ' shape-rendering="crispEdges"' : ""}>` +
+    `<rect width="${total}" height="${total}" fill="${background}"/>` +
+    `<path d="${path}" fill="${foreground}"/>${eyes}${centerMarkup}</svg>`
   );
+}
+
+export async function qrToPngBlob(
+  qr,
+  {
+    foreground = "#111111",
+    background = "#ffffff",
+    margin = 4,
+    scale = 20,
+    design = "square",
+    eyeStyle = "square",
+    center = null,
+  } = {}
+) {
+  // Rasterise the exact SVG so the PNG matches the preview design.
+  const total = (qr.size + margin * 2) * scale;
+  const svg = qrToSvg(qr, { foreground, background, margin, design, eyeStyle, center });
+  const url = URL.createObjectURL(
+    new Blob([svg], { type: "image/svg+xml;charset=utf-8" })
+  );
+  try {
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error("Could not create the PNG."));
+      img.src = url;
+    });
+    const canvas = document.createElement("canvas");
+    canvas.width = total;
+    canvas.height = total;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, total, total);
+    ctx.drawImage(img, 0, 0, total, total);
+    return await new Promise((resolve, reject) =>
+      canvas.toBlob(
+        (b) => (b ? resolve(b) : reject(new Error("Could not create the PNG."))),
+        "image/png"
+      )
+    );
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }

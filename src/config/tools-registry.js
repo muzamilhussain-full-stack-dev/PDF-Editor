@@ -2073,7 +2073,7 @@ export const TOOLS_REGISTRY = [
     iconName: "QrCode",
     guideSlug: "how-to-create-qr-code-free",
     longDescription:
-      "A QR code on your shop counter, menu, visiting card or poster lets people open your link, join your Wi-Fi, email you or call you with one scan, no typing. This free QR code generator makes codes for website links, plain text, Wi-Fi networks, email addresses and phone numbers, with live preview, colour choices, and PNG or SVG download for anything from a chat message to a printed board. Unlike many free generators, your QR code never expires and has no scan limit, because the information lives inside the code itself, not on a tracking server. It is also made entirely in your browser, so a Wi-Fi password or private link is never uploaded anywhere. Keep strong contrast, dark code on a light background, and test with your phone camera before printing.",
+      "A QR code on your shop counter, menu, visiting card or poster lets people open your link, join your Wi-Fi, email you or call you with one scan, no typing. This free QR code generator makes codes for website links, plain text, Wi-Fi networks, email addresses and phone numbers, with live preview, six designs from Classic and Rounded to Dots, Heart, Diamond and Fluid, corner eye styles, a centre emoji or your own logo, colour choices, and PNG or SVG download for anything from a chat message to a printed board. Unlike many free generators, your QR code never expires and has no scan limit, because the information lives inside the code itself, not on a tracking server. It is also made entirely in your browser, so a Wi-Fi password or private link is never uploaded anywhere. Keep strong contrast, dark code on a light background, and test with your phone camera before printing.",
     useCases: [
       "Put a QR code on a shop counter or menu linking to your website or WhatsApp",
       "Let guests join home or cafe Wi-Fi by scanning, no password typing",
@@ -2155,7 +2155,7 @@ export const TOOLS_REGISTRY = [
     iconName: "WandSparkles",
     guideSlug: "how-to-remove-background-from-photo-free",
     longDescription:
-      "Product listings, profile pictures, posters and passport style photos all need the subject without the messy room behind it. This free background remover uses an AI model that runs entirely in your browser to cut out a person, product or pet and give you a transparent PNG at the original photo size, with no watermark and no sign-up. Preview the cutout on a checkerboard, white, dark or your own colour, then download it transparent for designs and listings, or flattened on white or a colour for forms and ID style photos. Your photo is never uploaded, the AI comes to your device instead. Honest cost: the first use downloads the AI model, about 40 MB for Fast quality or about 80 MB for Balanced, and your browser caches it for next time. On a slow connection or an old phone that first wait is real, after that each photo takes seconds.",
+      "Product listings, profile pictures, posters and passport style photos all need the subject without the messy room behind it. This free background remover uses an AI model that runs entirely in your browser to cut out a person, product or pet and give you a transparent PNG at the original photo size, with no watermark and no sign-up. Preview the cutout on a checkerboard, white, dark or your own colour, then download it transparent for designs and listings, or flattened on white or a colour for forms and ID style photos. Your photo is never uploaded, the AI comes to your device instead. Honest cost: the first use downloads the best quality AI model, about 160 MB (smaller Balanced and Fast models are there for slow connections), and your browser caches it for next time. Stray background speckles and the pale edge halo are cleaned up automatically. On a slow connection or an old phone that first wait is real, after that each photo takes seconds.",
     useCases: [
       "Clean product photos for online listings with a transparent or white background",
       "Make a profile picture or poster cutout without the room behind you",
@@ -2171,7 +2171,7 @@ export const TOOLS_REGISTRY = [
       {
         title: "Wait for the First Model Download",
         detail:
-          "First use downloads the AI model to your device, about 40 MB on Fast or about 80 MB on Balanced for cleaner hair edges. It is cached after that, and the cutout itself takes seconds.",
+          "First use downloads the best quality AI model to your device, about 160 MB, for the cleanest hair edges. It is cached after that, and the cutout itself takes seconds.",
       },
       {
         title: "Preview and Download the PNG",
@@ -2193,12 +2193,12 @@ export const TOOLS_REGISTRY = [
       {
         question: "Why does the first photo take longer?",
         answer:
-          "The first use downloads the AI model, about 40 MB on Fast quality or about 80 MB on Balanced, plus the runtime. Your browser caches it, so later photos start straight away. On slow mobile data, pick Fast and use Wi-Fi for the first run if you can.",
+          "The first use downloads the best quality AI model, about 160 MB, plus the runtime. Your browser caches it, so later photos start straight away. On slow mobile data, pick Balanced or Fast and use Wi-Fi for the first run if you can.",
       },
       {
-        question: "Fast or Balanced quality, which should I pick?",
+        question: "Best, Balanced or Fast quality, which should I pick?",
         answer:
-          "Fast downloads about 40 MB and suits phones, product photos and slower connections. Balanced downloads about 80 MB and gives cleaner edges on hair and fur. If a Fast cutout looks rough around hair, switch to Balanced and it runs again.",
+          "Best is selected for you, it downloads about 160 MB once and gives the cleanest edges on hair and fur. Balanced (about 80 MB) and Fast (about 40 MB) suit phones and slower connections. If a cutout looks rough around hair, switch to Best and it runs again.",
       },
       {
         question: "Can I get a white background instead of transparent?",

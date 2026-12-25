@@ -36,7 +36,7 @@ export default function BackgroundRemoverTool() {
   const [previewUrl, setPreviewUrl] = useState("");
   const [result, setResult] = useState(null);
   const [resultUrl, setResultUrl] = useState("");
-  const [model, setModel] = useState("fast");
+  const [model, setModel] = useState("best");
   const [backdrop, setBackdrop] = useState("checker");
   const [exportBg, setExportBg] = useState("transparent");
   const [customColour, setCustomColour] = useState("#ffffff");
@@ -212,7 +212,7 @@ export default function BackgroundRemoverTool() {
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
             Person, product or pet, get a transparent PNG cutout free, with
             no watermark. The AI runs in your browser, your photo is never
-            uploaded. First use downloads the AI model, about 40 MB, then
+            uploaded. First use downloads the best quality AI model, about 160 MB, then
             it is cached on your device.
           </p>
           <div className="mt-6">
@@ -239,12 +239,12 @@ export default function BackgroundRemoverTool() {
             {
               selector: ".dp-fs-main",
               title: "Quick overview",
-              text: "Your photo is never uploaded. The AI model downloads to your browser the first time, about 40 MB on Fast, then it is cached and starts straight away next time.",
+              text: "Your photo is never uploaded. The best quality AI model downloads to your browser the first time, about 160 MB, then it is cached and starts straight away next time.",
             },
             {
               selector: "[data-tour='bg-quality'], [aria-label='Toggle options panel']",
               title: "Pick the quality",
-              text: "Fast is best for most photos. Balanced downloads a larger model, about 80 MB, and gives cleaner hair and fine edges. On a phone, open these options with the sliders button at the top.",
+              text: "Best gives the cleanest hair and edges and is already selected. Balanced and Fast download less if your connection is slow. On a phone, open these options with the sliders button at the top.",
             },
             {
               selector: "[data-tour='bg-download-bg'], [aria-label='Toggle options panel']",
@@ -261,7 +261,7 @@ export default function BackgroundRemoverTool() {
             <>
               <div className="dp-fs-prop" data-tour="bg-quality">
                 <span className="dp-fs-prop-label">Quality</span>
-                <div className="grid grid-cols-2 gap-1.5">
+                <div className="grid grid-cols-3 gap-1.5">
                   {Object.entries(BG_MODELS).map(([value, info]) =>
                     choiceButton(
                       model === value,
@@ -404,7 +404,7 @@ export default function BackgroundRemoverTool() {
               Best results: one clear subject, person, product or pet, with
               the whole subject in frame and good light. Very fine hair,
               glass, smoke and busy group photos can leave rough edges, the
-              Balanced quality helps. For a signature or stamp on paper, use
+              Best quality helps most. For a signature or stamp on paper, use
               Remove Signature Background instead, it is made for ink.
             </p>
           </div>

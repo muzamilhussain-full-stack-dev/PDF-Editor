@@ -145,16 +145,16 @@ export default function Navbar() {
             </button>
 
             {toolsOpen && (
-              <div className="fixed left-1/2 top-[3.25rem] z-50 w-[56rem] max-w-[96vw] -translate-x-1/2 pt-4">
-                <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_24px_50px_-24px_rgba(15,30,58,0.45)]">
-                  <div className="px-4 py-3.5">
+              <div className="absolute left-1/2 top-full z-50 w-[50rem] max-w-[94vw] -translate-x-[32%] xl:-translate-x-1/2 pt-2">
+                <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_20px_44px_-22px_rgba(15,30,58,0.45)]">
+                  <div className="px-3.5 py-3">
                   <div className="grid grid-cols-5">
                     {TOOL_CATEGORIES.map((category) => (
                       <div
                         key={category.id}
-                        className="px-2 first:pl-0 last:pr-0"
+                        className="px-1.5 first:pl-0 last:pr-0"
                       >
-                        <p className="mb-1.5 flex items-center gap-1.5 px-1 text-[10px] font-extrabold uppercase tracking-[0.11em] text-ink-muted">
+                        <p className="mb-1 flex items-center gap-1.5 px-1 text-[9.5px] font-extrabold uppercase tracking-[0.11em] text-ink-muted">
                           <span className="h-1.5 w-1.5 rounded-full bg-tangerine-dream-500" />
                           {category.label}
                         </p>
@@ -164,12 +164,12 @@ export default function Navbar() {
                               <Link
                                 href={`/tools/${tool.slug}`}
                                 onClick={() => setToolsOpen(false)}
-                                className="group/item flex items-center gap-2 whitespace-nowrap rounded-lg px-1 py-[3px] text-[12.5px] font-medium leading-5 text-ink transition-colors duration-150 hover:bg-tangerine-dream-500/10 hover:text-tangerine-dream-600 dark:hover:text-tangerine-dream-400"
+                                className="group/item flex items-center gap-1.5 whitespace-nowrap rounded-md px-1 py-[2px] text-[12px] font-medium leading-[18px] text-ink transition-colors duration-150 hover:bg-tangerine-dream-500/10 hover:text-tangerine-dream-600 dark:hover:text-tangerine-dream-400"
                               >
                                 <span
-                                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md shadow-none ${toolAccentClass(tool.slug)}`}
+                                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] shadow-none ${toolAccentClass(tool.slug)}`}
                                 >
-                                  <ToolIcon name={tool.iconName} className="h-3.5 w-3.5" />
+                                  <ToolIcon name={tool.iconName} className="h-3 w-3" />
                                 </span>
                                 <span>{MENU_LABELS[tool.slug] || tool.title}</span>
                               </Link>
@@ -182,7 +182,7 @@ export default function Navbar() {
                   <Link
                     href="/tools"
                     onClick={() => setToolsOpen(false)}
-                    className="group/all mt-3 flex items-center justify-between rounded-xl bg-card-hover px-3.5 py-2 transition-colors hover:bg-tangerine-dream-500/10"
+                    className="group/all mt-2.5 flex items-center justify-between rounded-lg bg-card-hover px-3 py-1.5 transition-colors hover:bg-tangerine-dream-500/10"
                   >
                     <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
                       <ShieldCheck className="h-3.5 w-3.5 text-tea-green-600 dark:text-tea-green-400" />
