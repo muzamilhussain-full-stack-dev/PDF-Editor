@@ -25,11 +25,8 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-// Mega-menu groups (menu-only grouping; registry categories still
-// drive the tools hub filters). Every tool appears exactly once.
-// Columns are 6/6/7/7/7 with 33 tools, balanced for 33
-// (Cartoon Animation Maker joins Protect & Video). The AI tools also get their own small
-// dropdown next to All Tools.
+// Mega-menu groups: left sidebar categories, tools open on the right.
+// AI tools live inside All Tools here and on the /ai-tools page.
 const TOOL_CATEGORIES = [
   {
     id: "edit-sign",
@@ -37,14 +34,19 @@ const TOOL_CATEGORIES = [
     slugs: ["edit-pdf", "sign-pdf", "remove-signature-background", "watermark-pdf", "add-page-numbers", "crop-pdf"],
   },
   {
-    id: "organize",
-    label: "Organize",
-    slugs: ["merge-pdf", "split-pdf", "organize-pdf", "rotate-pdf", "delete-pdf-pages", "compress-pdf"],
-  },
-  {
     id: "convert-pdf",
     label: "Convert PDF",
     slugs: ["pdf-to-word", "pdf-to-excel", "ocr-pdf", "pdf-to-jpg", "pdf-to-png", "pdf-to-markdown", "word-to-pdf"],
+  },
+  {
+    id: "ai-tools",
+    label: "AI Tools",
+    slugs: ["ocr-pdf", "background-remover", "ai-image-upscaler", "ai-object-remover"],
+  },
+  {
+    id: "organize",
+    label: "Organize",
+    slugs: ["merge-pdf", "split-pdf", "organize-pdf", "rotate-pdf", "delete-pdf-pages", "compress-pdf"],
   },
   {
     id: "files-images",
@@ -54,7 +56,7 @@ const TOOL_CATEGORIES = [
   {
     id: "protect-video",
     label: "Protect & Video",
-    slugs: ["unlock-pdf", "protect-pdf", "redact-pdf", "protect-video", "compress-video", "extract-images-from-pdf", "cartoon-animation-maker"],
+    slugs: ["unlock-pdf", "protect-pdf", "redact-pdf", "protect-video", "compress-video", "extract-images-from-pdf"],
   },
 ];
 
@@ -67,7 +69,6 @@ const MENU_LABELS = {
   "qr-code-generator": "QR Generator",
   "ai-image-upscaler": "AI Upscaler",
   "ai-object-remover": "AI Object Remover",
-  "cartoon-animation-maker": "Cartoon Maker",
 };
 
 function toolsInCategory(category) {
@@ -80,11 +81,9 @@ export default function Navbar() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
-  const [aiOpen, setAiOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("edit-sign");
   const [mobileGroup, setMobileGroup] = useState("edit-sign");
   const toolsRef = useRef(null);
-  const aiRef = useRef(null);
-  const aiTools = TOOLS_REGISTRY.filter((tool) => tool.isAi);
 
   const handleToggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -96,14 +95,10 @@ export default function Navbar() {
       if (toolsRef.current && !toolsRef.current.contains(event.target)) {
         setToolsOpen(false);
       }
-      if (aiRef.current && !aiRef.current.contains(event.target)) {
-        setAiOpen(false);
-      }
     };
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setToolsOpen(false);
-        setAiOpen(false);
       }
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -112,7 +107,7 @@ export default function Navbar() {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [toolsOpen, aiOpen]);
+  }, [toolsOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-card/90 shadow-[0_10px_30px_-24px_rgba(15,30,58,0.5)] backdrop-blur">
@@ -141,14 +136,14 @@ export default function Navbar() {
           <div
             ref={toolsRef}
             className="relative"
-            onMouseEnter={() => { setToolsOpen(true); setAiOpen(false); }}
+            onMouseEnter={() => setToolsOpen(true)}
             onMouseLeave={() => setToolsOpen(false)}
           >
             <button
               type="button"
               aria-haspopup="true"
               aria-expanded={toolsOpen}
-              onClick={() => { setToolsOpen((prev) => !prev); setAiOpen(false); }}
+              onClick={() => setToolsOpen((prev) => !prev)}
               className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-card-hover hover:text-ink"
             >
               All Tools
@@ -158,117 +153,60 @@ export default function Navbar() {
             </button>
 
             {toolsOpen && (
-              <div className="absolute left-1/2 top-full z-50 w-[50rem] max-w-[94vw] -translate-x-[32%] xl:-translate-x-1/2 pt-2">
+              <div className="absolute left-1/2 top-full z-50 w-[44rem] max-w-[94vw] -translate-x-[30%] xl:-translate-x-1/2 pt-2">
                 <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_20px_44px_-22px_rgba(15,30,58,0.45)]">
-                  <div className="px-3.5 py-3">
-                  <div className="grid grid-cols-5">
-                    {TOOL_CATEGORIES.map((category) => (
-                      <div
-                        key={category.id}
-                        className="px-1.5 first:pl-0 last:pr-0"
-                      >
-                        <p className="mb-1 flex items-center gap-1.5 px-1 text-[9.5px] font-extrabold uppercase tracking-[0.11em] text-ink-muted">
-                          <span className="h-1.5 w-1.5 rounded-full bg-tangerine-dream-500" />
-                          {category.label}
-                        </p>
-                        <ul className="flex flex-col">
-                          {toolsInCategory(category).map((tool) => (
-                            <li key={tool.slug}>
-                              <Link
-                                href={`/tools/${tool.slug}`}
-                                onClick={() => setToolsOpen(false)}
-                                className="group/item flex items-center gap-1.5 whitespace-nowrap rounded-md px-1 py-[2px] text-[12px] font-medium leading-[18px] text-ink transition-colors duration-150 hover:bg-tangerine-dream-500/10 hover:text-tangerine-dream-600 dark:hover:text-tangerine-dream-400"
-                              >
-                                <span
-                                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] shadow-none ${toolAccentClass(tool.slug)}`}
-                                >
-                                  <ToolIcon name={tool.iconName} className="h-3 w-3" />
-                                </span>
-                                <span>{MENU_LABELS[tool.slug] || tool.title}</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                  <Link
-                    href="/tools"
-                    onClick={() => setToolsOpen(false)}
-                    className="group/all mt-2.5 flex items-center justify-between rounded-lg bg-card-hover px-3 py-1.5 transition-colors hover:bg-tangerine-dream-500/10"
-                  >
-                    <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
-                      <ShieldCheck className="h-3.5 w-3.5 text-tea-green-600 dark:text-tea-green-400" />
-                      100% private, files never leave your browser
-                    </span>
-                    <span className="flex items-center gap-1.5 text-sm font-bold text-tangerine-dream-600 dark:text-tangerine-dream-400">
-                      View all tools
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover/all:translate-x-0.5" />
-                    </span>
-                  </Link>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-
-          {/* AI Tools dropdown: private browser AI, no upload */}
-          <div
-            ref={aiRef}
-            className="relative"
-            onMouseEnter={() => { setAiOpen(true); setToolsOpen(false); }}
-            onMouseLeave={() => setAiOpen(false)}
-          >
-            <button
-              type="button"
-              aria-haspopup="true"
-              aria-expanded={aiOpen}
-              onClick={() => { setAiOpen((prev) => !prev); setToolsOpen(false); }}
-              className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-bold text-tangerine-dream-600 transition-colors hover:bg-tangerine-dream-500/10 dark:text-tangerine-dream-400"
-            >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              AI Tools
-              <ChevronDown
-                className={`h-4 w-4 transition-transform ${aiOpen ? "rotate-180" : ""}`}
-              />
-            </button>
-            {aiOpen && (
-              <div className="absolute left-1/2 top-full z-50 w-72 max-w-[94vw] -translate-x-1/2 pt-2">
-                <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_20px_44px_-22px_rgba(15,30,58,0.45)]">
-                  <div className="px-3.5 py-3">
-                    <p className="mb-1.5 px-1 text-[9.5px] font-extrabold uppercase tracking-[0.11em] text-ink-muted">
-                      Private AI and creative tools
-                    </p>
-                    <ul className="flex flex-col">
-                      {aiTools.map((tool) => (
-                        <li key={tool.slug}>
-                          <Link
-                            href={`/tools/${tool.slug}`}
-                            onClick={() => setAiOpen(false)}
-                            className="group/item flex items-center gap-2 whitespace-nowrap rounded-md px-1 py-1 text-[12.5px] font-semibold leading-[18px] text-ink transition-colors duration-150 hover:bg-tangerine-dream-500/10 hover:text-tangerine-dream-600 dark:hover:text-tangerine-dream-400"
-                          >
-                            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] shadow-none ${toolAccentClass(tool.slug)}`}>
-                              <ToolIcon name={tool.iconName} className="h-3 w-3" />
-                            </span>
-                            <span>{MENU_LABELS[tool.slug] || tool.title}</span>
-                          </Link>
-                        </li>
+                  <div className="flex">
+                    <div className="flex w-44 shrink-0 flex-col gap-0.5 border-r border-line bg-card-hover/60 p-2.5" role="tablist" aria-label="Tool categories">
+                      {TOOL_CATEGORIES.map((category) => (
+                        <button key={category.id} type="button" role="tab" aria-selected={activeCategory === category.id}
+                          onMouseEnter={() => setActiveCategory(category.id)}
+                          onClick={() => setActiveCategory(category.id)}
+                          className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[12.5px] font-bold transition-colors ${activeCategory === category.id ? "bg-tangerine-dream-500 text-white" : "text-ink hover:bg-tangerine-dream-500/10"}`}>
+                          {category.id === "ai-tools" && <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                          <span className="flex-1">{category.label}</span>
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+                        </button>
                       ))}
-                    </ul>
-                    <Link
-                      href="/#ai-tools"
-                      onClick={() => setAiOpen(false)}
-                      className="mt-2 flex items-center justify-between rounded-lg bg-card-hover px-3 py-1.5 text-xs font-semibold text-ink-muted transition-colors hover:bg-tangerine-dream-500/10"
-                    >
-                      <span>No upload, no sign-up, free</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
+                      <Link href="/ai-tools" onClick={() => setToolsOpen(false)} className="mt-2 rounded-lg px-2.5 py-1.5 text-[11.5px] font-bold text-tangerine-dream-600 hover:bg-tangerine-dream-500/10 dark:text-tangerine-dream-400">
+                        AI tools page
+                      </Link>
+                    </div>
+                    <div className="flex min-w-0 flex-1 flex-col p-3.5">
+                      <p className="mb-2 px-1 text-[9.5px] font-extrabold uppercase tracking-[0.11em] text-ink-muted">
+                        {TOOL_CATEGORIES.find((c) => c.id === activeCategory)?.label}
+                      </p>
+                      <ul className="mb-3 grid grid-cols-2 gap-x-2">
+                        {toolsInCategory(TOOL_CATEGORIES.find((c) => c.id === activeCategory)).map((tool) => (
+                          <li key={tool.slug}>
+                            <Link href={`/tools/${tool.slug}`} onClick={() => setToolsOpen(false)}
+                              className="flex items-center gap-2 whitespace-nowrap rounded-md px-1.5 py-1.5 text-[12.5px] font-medium text-ink transition-colors hover:bg-tangerine-dream-500/10 hover:text-tangerine-dream-600 dark:hover:text-tangerine-dream-400">
+                              <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md shadow-none ${toolAccentClass(tool.slug)}`}>
+                                <ToolIcon name={tool.iconName} className="h-3.5 w-3.5" />
+                              </span>
+                              <span>{MENU_LABELS[tool.slug] || tool.title}</span>
+                              {tool.isAi && <span className="rounded-full bg-tangerine-dream-500 px-1.5 py-px text-[9px] font-extrabold uppercase text-white">AI</span>}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link href="/tools" onClick={() => setToolsOpen(false)}
+                        className="group/all mt-auto flex items-center justify-between rounded-lg bg-card-hover px-3 py-1.5 transition-colors hover:bg-tangerine-dream-500/10">
+                        <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
+                          <ShieldCheck className="h-3.5 w-3.5 text-tea-green-600 dark:text-tea-green-400" />
+                          100% private, files never leave your browser
+                        </span>
+                        <span className="flex items-center gap-1.5 text-sm font-bold text-tangerine-dream-600 dark:text-tangerine-dream-400">
+                          View all tools
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover/all:translate-x-0.5" />
+                        </span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
             )}
           </div>
+
 
           {NAV_LINKS.map((link) => (
             <Link
@@ -322,7 +260,7 @@ export default function Navbar() {
         >
           <div className="overflow-y-auto px-3 py-2.5">
             <div className="mb-2.5 grid grid-cols-5 gap-1.5">
-              <Link href="/#ai-tools" onClick={() => setMobileOpen(false)}
+              <Link href="/ai-tools" onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center gap-1 rounded-lg bg-tangerine-dream-500/12 px-1 py-1.5 text-center text-[12.5px] font-bold text-tangerine-dream-600 transition-colors active:bg-tangerine-dream-500/20 dark:text-tangerine-dream-400">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 AI

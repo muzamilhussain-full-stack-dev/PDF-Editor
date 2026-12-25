@@ -7,6 +7,7 @@ export default function sitemap() {
 
   const staticPages = [
     { path: "", changeFrequency: "weekly", priority: 1 },
+    { path: "/ai-tools", changeFrequency: "weekly", priority: 0.9 },
     { path: "/tools", changeFrequency: "weekly", priority: 0.9 },
     { path: "/guides", changeFrequency: "weekly", priority: 0.85 },
     { path: "/blogs", changeFrequency: "daily", priority: 0.85 },

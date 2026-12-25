@@ -105,7 +105,6 @@ export const TOOL_ACCENT_CLASSES = {
   "background-remover": "bg-pink-500 text-white shadow-lg shadow-pink-500/40",
   "ai-image-upscaler": "bg-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/40",
   "ai-object-remover": "bg-rose-600 text-white shadow-lg shadow-rose-600/40",
-  "cartoon-animation-maker": "bg-violet-600 text-white shadow-lg shadow-violet-600/40",
 };
 
 /** Soft tinted card background per tool, for homepage/related cards. */
@@ -142,7 +141,6 @@ export const TOOL_TINT_CLASSES = {
   "background-remover": "bg-pink-50 hover:border-pink-300 dark:bg-pink-500/10 dark:hover:border-pink-400/50",
   "ai-image-upscaler": "bg-fuchsia-50 hover:border-fuchsia-300 dark:bg-fuchsia-500/10 dark:hover:border-fuchsia-400/50",
   "ai-object-remover": "bg-rose-50 hover:border-rose-300 dark:bg-rose-500/10 dark:hover:border-rose-400/50",
-  "cartoon-animation-maker": "bg-violet-50 hover:border-violet-300 dark:bg-violet-500/10 dark:hover:border-violet-400/50",
 };
 
 export function toolTintClass(slug) {

@@ -243,11 +243,10 @@ export default function HomePage() {
             Most AI websites upload your file, then charge credits for the
             result. Here the work happens on your device instead: no
             upload, no sign-up, free with no watermark. AI models download
-            once where a tool needs one, and the Cartoon Maker turns your
-            script into an animated video with ready characters.
+            once where a tool needs one, then run from your browser cache.
           </p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TOOLS_REGISTRY.filter((tool) => tool.isAi).map((tool) => (
             <Link
               key={tool.slug}
@@ -272,6 +271,9 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+        <Link href="/ai-tools" className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-tangerine-dream-600 hover:underline dark:text-tangerine-dream-400">
+          View all AI tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </section>
 
       {/* Filterable Tools Grid */}

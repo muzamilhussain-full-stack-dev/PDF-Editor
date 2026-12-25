@@ -131,10 +131,6 @@ const AiObjectRemoverTool = dynamic(
   () => import("@/components/tools/AiObjectRemoverTool"),
   { loading: ToolLoading }
 );
-const CartoonAnimationMakerTool = dynamic(
-  () => import("@/components/tools/CartoonAnimationMakerTool"),
-  { loading: ToolLoading }
-);
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -202,8 +198,6 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <AiImageUpscalerTool />;
     case "ai-object-remover":
       return <AiObjectRemoverTool />;
-    case "cartoon-animation-maker":
-      return <CartoonAnimationMakerTool />;
     default:
       return null;
   }
