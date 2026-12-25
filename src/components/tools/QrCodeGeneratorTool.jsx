@@ -12,7 +12,7 @@ import {
   Phone,
 } from "lucide-react";
 import { downloadBlob } from "@/lib/zip-store";
-import { encodeQr, qrToSvg, qrToPngBlob, QR_DESIGNS, QR_EYE_STYLES } from "@/lib/qr-code";
+import { encodeQr, qrToSvg, qrToPngBlob, QR_SHAPE_DESIGNS, QR_MODULE_STYLES, QR_EYE_STYLES } from "@/lib/qr-code";
 import ToolFullscreenPanel from "@/components/tools/ToolFullscreenPanel";
 import StatusToast from "@/components/ui/StatusToast";
 
@@ -51,11 +51,12 @@ export default function QrCodeGeneratorTool() {
   const [foreground, setForeground] = useState("#111111");
   const [background, setBackground] = useState("#ffffff");
   const [pngSize, setPngSize] = useState(1024);
-  const [design, setDesign] = useState("square");
+  const [shape, setShape] = useState("none");
+  const [moduleStyle, setModuleStyle] = useState("square");
   const [eyeStyle, setEyeStyle] = useState("square");
   const [centerEmoji, setCenterEmoji] = useState("");
   const [centerLogo, setCenterLogo] = useState("");
-  const [centerSize, setCenterSize] = useState(20);
+  const [centerSize, setCenterSize] = useState(16);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
@@ -95,12 +96,12 @@ export default function QrCodeGeneratorTool() {
     : centerEmoji
       ? { emoji: centerEmoji, size: centerSize / 100 }
       : null;
-  const svgMarkup = qr ? qrToSvg(qr, { foreground, background, design, eyeStyle, center }) : "";
+  const svgMarkup = qr ? qrToSvg(qr, { foreground, background, shape, moduleStyle, eyeStyle, center }) : "";
 
   const downloadPng = async () => {
     if (!qr) return;
     const scale = Math.max(4, Math.round(pngSize / (qr.size + 8)));
-    const blob = await qrToPngBlob(qr, { foreground, background, scale, design, eyeStyle, center });
+    const blob = await qrToPngBlob(qr, { foreground, background, scale, shape, moduleStyle, eyeStyle, center });
     downloadBlob(blob, "docupulce-qr-code.png");
     setSuccessMessage("QR code PNG downloaded. Test it with your phone camera before printing.");
   };
@@ -246,16 +247,16 @@ export default function QrCodeGeneratorTool() {
               </div>
               {typeFields}
               <div className="dp-fs-prop">
-                <span className="dp-fs-prop-label">QR Design</span>
+                <span className="dp-fs-prop-label">QR Shape</span>
                 <div className="grid grid-cols-3 gap-1.5">
-                  {QR_DESIGNS.map((d) => (
+                  {QR_SHAPE_DESIGNS.map((d) => (
                     <button
                       key={d.id}
                       type="button"
-                      onClick={() => setDesign(d.id)}
-                      aria-pressed={design === d.id}
+                      onClick={() => setShape(d.id)}
+                      aria-pressed={shape === d.id}
                       className={`flex flex-col items-center gap-1 rounded-lg border px-1.5 py-1.5 text-[11px] font-bold transition-colors ${
-                        design === d.id
+                        shape === d.id
                           ? "border-tangerine-dream-500 bg-tangerine-dream-500/10 text-tangerine-dream-600 dark:text-tangerine-dream-400"
                           : "border-line bg-app text-ink hover:bg-card-hover"
                       }`}
@@ -265,7 +266,34 @@ export default function QrCodeGeneratorTool() {
                           aria-hidden="true"
                           className="block h-11 w-11 overflow-hidden rounded [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
                           dangerouslySetInnerHTML={{
-                            __html: qrToSvg(qr, { foreground, background, design: d.id, eyeStyle, margin: 2 }),
+                            __html: qrToSvg(qr, { foreground, background, shape: d.id, moduleStyle, eyeStyle, margin: 2 }),
+                          }}
+                        />
+                      ) : null}
+                      {d.label}
+                    </button>
+                  ))}
+                </div>
+                <span className="dp-fs-prop-label">Pixel Style</span>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {QR_MODULE_STYLES.map((d) => (
+                    <button
+                      key={d.id}
+                      type="button"
+                      onClick={() => setModuleStyle(d.id)}
+                      aria-pressed={moduleStyle === d.id}
+                      className={`flex flex-col items-center gap-1 rounded-lg border px-1.5 py-1.5 text-[11px] font-bold transition-colors ${
+                        moduleStyle === d.id
+                          ? "border-tangerine-dream-500 bg-tangerine-dream-500/10 text-tangerine-dream-600 dark:text-tangerine-dream-400"
+                          : "border-line bg-app text-ink hover:bg-card-hover"
+                      }`}
+                    >
+                      {qr ? (
+                        <span
+                          aria-hidden="true"
+                          className="block h-11 w-11 overflow-hidden rounded [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
+                          dangerouslySetInnerHTML={{
+                            __html: qrToSvg(qr, { foreground, background, shape, moduleStyle: d.id, eyeStyle, margin: 2 }),
                           }}
                         />
                       ) : null}
@@ -346,8 +374,8 @@ export default function QrCodeGeneratorTool() {
                     <span className="whitespace-nowrap">Centre size</span>
                     <input
                       type="range"
-                      min={14}
-                      max={24}
+                      min={12}
+                      max={18}
                       value={centerSize}
                       onChange={(e) => setCenterSize(Number(e.target.value))}
                       className="w-full accent-tangerine-dream-500"
@@ -357,7 +385,7 @@ export default function QrCodeGeneratorTool() {
                   </label>
                 ) : null}
                 <p className="text-xs leading-relaxed text-ink-muted">
-                  Pick a style you like, every design and centre emoji stays scannable. For very small prints, Classic or Rounded scans most easily.
+                  Mix them freely, with Heart, Circle, Star, Flower, Shield and Leaf the QR code itself becomes that shape with no empty gap, and the pixels inside can be Classic, Rounded, Dots, little Hearts, Diamond or Fluid. Add a centre emoji or logo and change the colours too, every combination stays scannable. For very small prints, Square shape with Classic or Rounded pixels scans most easily.
                 </p>
               </div>
               <div className="dp-fs-prop">

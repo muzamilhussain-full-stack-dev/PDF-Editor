@@ -2079,7 +2079,7 @@ export const BLOG_POSTS_PART_2 = [
         heading: "Make Your QR Code in a Minute",
         paragraphs: [
           "Open the QR Code Generator, pick the type, and fill in the details. For a link, paste the full address. For Wi-Fi, enter the network name and password exactly, capitals included, and keep the security on WPA for almost every modern router. The preview updates live, so scan it with your own phone before downloading.",
-          "Pick a design if you like, Classic, Rounded, Dots, Heart, Diamond or Fluid, with Square, Rounded, Circle or Leaf corner eyes, and put an emoji or your own logo in the centre, every style stays scannable. Pick colours too, but keep strong contrast, dark code on a light background. Download PNG for screens, chat and small print, 1024 px or larger for paper. For posters, boards and packaging, download the SVG, it stays perfectly sharp at any size. If the code will sit inside a PDF flyer, Edit PDF can place the PNG on the page.",
+          "Pick a QR shape if you like, the code itself can be a Heart, Circle, Star, Flower, Shield or Leaf with no empty gap, and mix it with Classic, Rounded, Dots, little Heart, Diamond or Fluid pixels inside, Square, Rounded, Circle or Leaf corner eyes, and an emoji or your own logo in the centre, every combination stays scannable. Pick colours too, but keep strong contrast, dark code on a light background. Download PNG for screens, chat and small print, 1024 px or larger for paper. For posters, boards and packaging, download the SVG, it stays perfectly sharp at any size. If the code will sit inside a PDF flyer, Edit PDF can place the PNG on the page.",
         ],
         bullets: [
           "Shorter link, simpler pattern, scans from further away.",

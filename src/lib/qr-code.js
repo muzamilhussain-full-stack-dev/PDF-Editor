@@ -405,7 +405,20 @@ export function encodeQr(text) {
 // full module area so scanners still read the code easily; the three
 // finder eyes are drawn as one piece each, like styled QR generators do.
 
-export const QR_DESIGNS = [
+// Two combinable choices: the whole QR shape, and the pixel (module)
+// style inside it. A heart shaped QR can have heart pixels, dots,
+// diamonds and so on, in any colour, with a centre emoji or logo.
+export const QR_SHAPE_DESIGNS = [
+  { id: "none", label: "Square" },
+  { id: "heart", label: "Heart" },
+  { id: "circle", label: "Circle" },
+  { id: "star", label: "Star" },
+  { id: "flower", label: "Flower" },
+  { id: "shield", label: "Shield" },
+  { id: "leaf", label: "Leaf" },
+];
+
+export const QR_MODULE_STYLES = [
   { id: "square", label: "Classic" },
   { id: "rounded", label: "Rounded" },
   { id: "dots", label: "Dots" },
@@ -414,6 +427,136 @@ export const QR_DESIGNS = [
   { id: "fluid", label: "Fluid" },
 ];
 
+// Backwards compatible combined list.
+export const QR_DESIGNS = [...QR_MODULE_STYLES, ...QR_SHAPE_DESIGNS.slice(1)];
+
+const n = (v) => Math.round(v * 1000) / 1000;
+
+// Whole-shape designs: the QR code itself is the silhouette. The real,
+// scannable QR core sits inside the shape on its normal square grid
+// (scanners need the finder patterns where they expect them, warping
+// or clipping the grid into the silhouette would not scan), and the
+// rest of the silhouette, heart lobes and tip, star points, leaf top,
+// is filled edge to edge with decorative modules on the exact same
+// grid pitch and colours, so there is no frame and no empty gap: the
+// whole heart, circle, star, flower, shield or leaf is made of QR
+// modules. The inside of the silhouette is filled with a soft tint of
+// the QR colour instead of plain background, so the one-module quiet
+// ring scanners need around the core blends into the shape instead of
+// showing as a white band, and the decorative modules meet the core
+// seamlessly. Changing the QR colour retints the whole shape.
+// `module` is where the core module square sits in the 100x100 canvas
+// (x, y, width), sized so the shape stays obvious around it.
+const QR_SHAPES = {
+  heart: { module: [26, 19, 48] },
+  circle: { module: [20, 20, 60] },
+  star: { module: [29, 29, 42] },
+  flower: { module: [27, 27, 46] },
+  shield: { module: [25, 17, 50] },
+  leaf: { module: [27, 24, 46] },
+};
+
+// Soft tint of the QR colour over the background, for the inside of a
+// whole-shape QR. Light enough to keep strong module contrast.
+function tintColor(foreground, background, amount = 0.16) {
+  const parse = (hex) => {
+    const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex).trim());
+    if (!m) return null;
+    let h = m[1];
+    if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  };
+  const fg = parse(foreground);
+  const bg = parse(background);
+  if (!fg || !bg) return background;
+  const mix = bg.map((v, i) => Math.round(v + (fg[i] - v) * amount));
+  return `#${mix.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function cubicPoints(p0, p1, p2, p3, steps = 28) {
+  const points = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const t = i / steps;
+    const u = 1 - t;
+    points.push([
+      u ** 3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t ** 3 * p3[0],
+      u ** 3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t ** 3 * p3[1],
+    ]);
+  }
+  return points;
+}
+
+function shapePolygon(design) {
+  switch (design) {
+    case "heart":
+      return [
+        ...cubicPoints([50, 92], [22, 70], [5, 52], [5, 31]),
+        ...cubicPoints([5, 31], [5, 14], [18, 4], [31, 4]),
+        ...cubicPoints([31, 4], [41, 4], [48, 10], [50, 18]),
+        ...cubicPoints([50, 18], [52, 10], [59, 4], [69, 4]),
+        ...cubicPoints([69, 4], [82, 4], [95, 14], [95, 31]),
+        ...cubicPoints([95, 31], [95, 52], [78, 70], [50, 92]),
+      ];
+    case "circle":
+      return Array.from({ length: 128 }, (_, i) => {
+        const a = (i * 2 * Math.PI) / 128;
+        return [50 + 47 * Math.cos(a), 50 + 47 * Math.sin(a)];
+      });
+    case "star":
+      return Array.from({ length: 10 }, (_, i) => {
+        const r = i % 2 === 0 ? 48 : 27;
+        const a = (Math.PI / 5) * i - Math.PI / 2;
+        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
+      });
+    case "flower":
+      return Array.from({ length: 160 }, (_, i) => {
+        const a = (2 * Math.PI * i) / 160;
+        const r = 41 + 6 * Math.cos(8 * a);
+        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
+      });
+    case "shield":
+      return [
+        [50, 3],
+        [89, 13],
+        [89, 47],
+        ...cubicPoints([89, 47], [89, 72], [72, 89], [50, 97]),
+        ...cubicPoints([50, 97], [28, 89], [11, 72], [11, 47]),
+        [11, 13],
+      ];
+    case "leaf":
+      return [
+        ...cubicPoints([50, 2], [79, 21], [91, 48], [83, 72]),
+        ...cubicPoints([83, 72], [75, 91], [60, 98], [50, 98]),
+        ...cubicPoints([50, 98], [40, 98], [25, 91], [17, 72]),
+        ...cubicPoints([17, 72], [9, 48], [21, 21], [50, 2]),
+      ];
+    default:
+      return [];
+  }
+}
+
+function pointInPolygon(polygon, x, y) {
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i, i += 1) {
+    const [xi, yi] = polygon[i];
+    const [xj, yj] = polygon[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+// Decorative fill modules: deterministic QR-like texture, same density
+// as a real code, so the silhouette reads as one QR code throughout.
+function decorDark(gx, gy) {
+  let h = Math.imul(gx, 374761393) + Math.imul(gy, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) % 100 < 44;
+}
+
+let shapeClipCounter = 0;
+
 export const QR_EYE_STYLES = [
   { id: "square", label: "Square" },
   { id: "rounded", label: "Rounded" },
@@ -421,7 +564,6 @@ export const QR_EYE_STYLES = [
   { id: "leaf", label: "Leaf" },
 ];
 
-const n = (v) => Math.round(v * 1000) / 1000;
 
 function isFinderModule(qr, x, y) {
   const s = qr.size;
@@ -430,75 +572,78 @@ function isFinderModule(qr, x, y) {
   );
 }
 
-function modulePath(qr, x, y, design, ox, oy) {
-  const cx = ox + x + 0.5;
-  const cy = oy + y + 0.5;
-  switch (design) {
+// One dark module as a path. (x, y) is its top-left corner, `unit`
+// its size, `darkAt(dx, dy)` tells the fluid style about neighbours.
+function cellPath(x, y, unit, style, darkAt) {
+  const cx = x + unit / 2;
+  const cy = y + unit / 2;
+  switch (style) {
     case "dots": {
-      const r = 0.47;
-      return `M${n(cx - r)},${n(cy)}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0z`;
+      const r = unit * 0.47;
+      return `M${n(cx - r)},${n(cy)}a${n(r)},${n(r)} 0 1,0 ${n(2 * r)},0a${n(r)},${n(r)} 0 1,0 ${n(-2 * r)},0z`;
     }
     case "heart": {
-      // Heart filling the module, point down.
-      const w = 0.55;
-      const top = cy - 0.48;
+      // A small heart filling the module, point down.
+      const u = unit;
       return (
-        `M${n(cx)},${n(cy + 0.54)}` +
-        `C${n(cx - w)},${n(cy + 0.14)} ${n(cx - w)},${n(top + 0.08)} ${n(cx - 0.28)},${n(top)}` +
-        `C${n(cx - 0.1)},${n(top - 0.04)} ${n(cx)},${n(top + 0.1)} ${n(cx)},${n(top + 0.2)}` +
-        `C${n(cx)},${n(top + 0.1)} ${n(cx + 0.1)},${n(top - 0.04)} ${n(cx + 0.26)},${n(top)}` +
-        `C${n(cx + w)},${n(top + 0.08)} ${n(cx + w)},${n(cy + 0.12)} ${n(cx)},${n(cy + 0.54)}z`
+        `M${n(cx)},${n(cy + 0.44 * u)}` +
+        `C${n(cx - 0.56 * u)},${n(cy + 0.06 * u)} ${n(cx - 0.5 * u)},${n(cy - 0.44 * u)} ${n(cx - 0.25 * u)},${n(cy - 0.44 * u)}` +
+        `C${n(cx - 0.1 * u)},${n(cy - 0.44 * u)} ${n(cx)},${n(cy - 0.33 * u)} ${n(cx)},${n(cy - 0.22 * u)}` +
+        `C${n(cx)},${n(cy - 0.33 * u)} ${n(cx + 0.1 * u)},${n(cy - 0.44 * u)} ${n(cx + 0.25 * u)},${n(cy - 0.44 * u)}` +
+        `C${n(cx + 0.5 * u)},${n(cy - 0.44 * u)} ${n(cx + 0.56 * u)},${n(cy + 0.06 * u)} ${n(cx)},${n(cy + 0.44 * u)}z`
       );
     }
     case "diamond": {
-      const r = 0.57;
+      const r = unit * 0.57;
       return `M${n(cx)},${n(cy - r)}L${n(cx + r)},${n(cy)}L${n(cx)},${n(cy + r)}L${n(cx - r)},${n(cy)}z`;
     }
     case "rounded": {
-      const i = 0.05;
-      const r = 0.3;
-      const x0 = ox + x + i;
-      const y0 = oy + y + i;
-      const w = 1 - 2 * i;
+      const i = unit * 0.05;
+      const r = unit * 0.3;
+      const x0 = x + i;
+      const y0 = y + i;
+      const w = unit - 2 * i;
       return (
-        `M${n(x0 + r)},${n(y0)}h${n(w - 2 * r)}a${r},${r} 0 0,1 ${r},${r}` +
-        `v${n(w - 2 * r)}a${r},${r} 0 0,1 ${-r},${r}h${n(-(w - 2 * r))}` +
-        `a${r},${r} 0 0,1 ${-r},${-r}v${n(-(w - 2 * r))}a${r},${r} 0 0,1 ${r},${-r}z`
+        `M${n(x0 + r)},${n(y0)}h${n(w - 2 * r)}a${n(r)},${n(r)} 0 0,1 ${n(r)},${n(r)}` +
+        `v${n(w - 2 * r)}a${n(r)},${n(r)} 0 0,1 ${n(-r)},${n(r)}h${n(-(w - 2 * r))}` +
+        `a${n(r)},${n(r)} 0 0,1 ${n(-r)},${n(-r)}v${n(-(w - 2 * r))}a${n(r)},${n(r)} 0 0,1 ${n(r)},${n(-r)}z`
       );
     }
     case "fluid": {
       // Connected blob: a corner is rounded only when both neighbours
       // touching that corner are light, so runs of modules flow together.
-      const dark = (dx, dy) => {
-        const nx = x + dx;
-        const ny = y + dy;
-        return (
-          nx >= 0 && ny >= 0 && nx < qr.size && ny < qr.size &&
-          qr.modules[ny][nx] && !isFinderModule(qr, nx, ny)
-        );
-      };
-      const r = 0.5;
-      const tl = !dark(-1, 0) && !dark(0, -1) ? r : 0;
-      const tr = !dark(1, 0) && !dark(0, -1) ? r : 0;
-      const br = !dark(1, 0) && !dark(0, 1) ? r : 0;
-      const bl = !dark(-1, 0) && !dark(0, 1) ? r : 0;
-      const x0 = ox + x;
-      const y0 = oy + y;
+      const r = unit * 0.5;
+      const tl = !darkAt(-1, 0) && !darkAt(0, -1) ? r : 0;
+      const tr = !darkAt(1, 0) && !darkAt(0, -1) ? r : 0;
+      const br = !darkAt(1, 0) && !darkAt(0, 1) ? r : 0;
+      const bl = !darkAt(-1, 0) && !darkAt(0, 1) ? r : 0;
       return (
-        `M${n(x0 + tl)},${n(y0)}h${n(1 - tl - tr)}` +
-        (tr ? `a${tr},${tr} 0 0,1 ${tr},${tr}` : "") +
-        `v${n(1 - tr - br)}` +
-        (br ? `a${br},${br} 0 0,1 ${-br},${br}` : "") +
-        `h${n(-(1 - br - bl))}` +
-        (bl ? `a${bl},${bl} 0 0,1 ${-bl},${-bl}` : "") +
-        `v${n(-(1 - bl - tl))}` +
-        (tl ? `a${tl},${tl} 0 0,1 ${tl},${-tl}` : "") +
+        `M${n(x + tl)},${n(y)}h${n(unit - tl - tr)}` +
+        (tr ? `a${n(tr)},${n(tr)} 0 0,1 ${n(tr)},${n(tr)}` : "") +
+        `v${n(unit - tr - br)}` +
+        (br ? `a${n(br)},${n(br)} 0 0,1 ${n(-br)},${n(br)}` : "") +
+        `h${n(-(unit - br - bl))}` +
+        (bl ? `a${n(bl)},${n(bl)} 0 0,1 ${n(-bl)},${n(-bl)}` : "") +
+        `v${n(-(unit - bl - tl))}` +
+        (tl ? `a${n(tl)},${n(tl)} 0 0,1 ${n(tl)},${n(-tl)}` : "") +
         "z"
       );
     }
     default:
-      return `M${ox + x},${oy + y}h1v1h-1z`;
+      return `M${n(x)},${n(y)}h${n(unit)}v${n(unit)}h${n(-unit)}z`;
   }
+}
+
+function modulePath(qr, x, y, style, ox, oy) {
+  const darkAt = (dx, dy) => {
+    const nx = x + dx;
+    const ny = y + dy;
+    return (
+      nx >= 0 && ny >= 0 && nx < qr.size && ny < qr.size &&
+      qr.modules[ny][nx] && !isFinderModule(qr, nx, ny)
+    );
+  };
+  return cellPath(ox + x, oy + y, 1, style, darkAt);
 }
 
 // One finder eye: outer ring, light gap, centre, in the chosen style.
@@ -543,52 +688,142 @@ export function qrToSvg(
     background = "#ffffff",
     margin = 4,
     design = "square",
+    shape = null,
+    moduleStyle = null,
     eyeStyle = "square",
     center = null,
   } = {}
 ) {
-  const total = qr.size + margin * 2;
-  let path = "";
-  for (let y = 0; y < qr.size; y += 1) {
-    for (let x = 0; x < qr.size; x += 1) {
-      if (qr.modules[y][x] && !isFinderModule(qr, x, y)) {
-        path += modulePath(qr, x, y, design, margin, margin);
-      }
-    }
-  }
   const s = qr.size;
-  const eyes =
-    eyeShapes(margin, margin, eyeStyle, foreground, background) +
-    eyeShapes(margin + s - 7, margin, eyeStyle, foreground, background) +
-    eyeShapes(margin, margin + s - 7, eyeStyle, foreground, background);
-  const crisp = design === "square" && eyeStyle === "square" && !center;
-  let centerMarkup = "";
-  if (center && (center.emoji || center.image)) {
-    // White rounded badge in the middle, emoji or logo on top. Kept to
-    // about a fifth of the code width so scanners still read it easily.
-    const badge = total * (center.size || 0.2);
-    const bx = (total - badge) / 2;
-    const by = (total - badge) / 2;
-    centerMarkup =
+  // `shape` is the whole QR silhouette, `moduleStyle` the pixel style
+  // inside it; they combine freely. The older single `design` value
+  // still works: a shape name means that shape, anything else is a
+  // pixel style on a square QR.
+  const shapeId = shape || (QR_SHAPES[design] ? design : "none");
+  const style = moduleStyle || (QR_SHAPES[design] ? "square" : design);
+  const shapeDef = QR_SHAPES[shapeId] || null;
+
+  // Centre emoji/logo badge, centred on (cx, cy). Kept small enough
+  // that scanners still read the code easily.
+  const centerBadge = (cx, cy, badge, fill) => {
+    if (!center || !(center.emoji || center.image)) return "";
+    const bx = cx - badge / 2;
+    const by = cy - badge / 2;
+    let markup =
       `<rect x="${n(bx)}" y="${n(by)}" width="${n(badge)}" height="${n(badge)}" ` +
-      `rx="${n(badge * 0.24)}" fill="${background}"/>`;
+      `rx="${n(badge * 0.24)}" fill="${fill}"/>`;
     if (center.image) {
       const pad = badge * 0.1;
-      centerMarkup +=
+      markup +=
         `<image href="${center.image}" x="${n(bx + pad)}" y="${n(by + pad)}" ` +
         `width="${n(badge - pad * 2)}" height="${n(badge - pad * 2)}" ` +
         `preserveAspectRatio="xMidYMid meet"/>`;
     } else {
-      centerMarkup +=
-        `<text x="${n(total / 2)}" y="${n(total / 2)}" font-size="${n(badge * 0.66)}" ` +
+      markup +=
+        `<text x="${n(cx)}" y="${n(cy)}" font-size="${n(badge * 0.66)}" ` +
         `text-anchor="middle" dominant-baseline="central">${center.emoji}</text>`;
     }
+    return markup;
+  };
+
+  if (shapeDef) {
+    // The silhouette itself is the QR code: real core modules plus
+    // decorative modules filling the shape edge to edge on the same
+    // grid, in the chosen pixel style, clipped to the outline. The
+    // inside is a soft tint of the QR colour, so there is no frame,
+    // no white band and no empty gap: the whole shape is one QR code.
+    const [mx, my, mw] = shapeDef.module;
+    const pitch = mw / s;
+    const quiet = 1; // quiet modules around the core, tinted, inside the shape
+    const cx = mx - quiet * pitch;
+    const cy = my - quiet * pitch;
+    const coreCells = s + quiet * 2;
+    const polygon = shapePolygon(shapeId);
+    const tint = tintColor(foreground, background);
+    const gxMin = Math.floor((0 - cx) / pitch);
+    const gxMax = Math.ceil((100 - cx) / pitch);
+    const gyMin = Math.floor((0 - cy) / pitch);
+    const gyMax = Math.ceil((100 - cy) / pitch);
+    // One unified dark-module grid: real core, tinted quiet ring,
+    // decorative fill meeting the core seamlessly on the same pitch.
+    const darkGrid = new Map();
+    for (let gy = gyMin; gy < gyMax; gy += 1) {
+      for (let gx = gxMin; gx < gxMax; gx += 1) {
+        let dark = false;
+        if (gx >= quiet && gy >= quiet && gx < quiet + s && gy < quiet + s) {
+          const qx = gx - quiet;
+          const qy = gy - quiet;
+          dark = qr.modules[qy][qx] && !isFinderModule(qr, qx, qy);
+        } else if (gx >= 0 && gy >= 0 && gx < coreCells && gy < coreCells) {
+          dark = false; // quiet ring, tint shows through, no white band
+        } else {
+          const x = cx + gx * pitch;
+          const y = cy + gy * pitch;
+          const touchesShape = [0.25, 0.75].some((a) =>
+            [0.25, 0.75].some((b) =>
+              pointInPolygon(polygon, x + pitch * a, y + pitch * b)
+            )
+          );
+          dark = touchesShape && decorDark(gx, gy);
+        }
+        if (dark) darkGrid.set(`${gx},${gy}`, true);
+      }
+    }
+    let cells = "";
+    for (const key of darkGrid.keys()) {
+      const [gx, gy] = key.split(",").map(Number);
+      cells += cellPath(
+        cx + gx * pitch,
+        cy + gy * pitch,
+        pitch,
+        style,
+        (dx, dy) => darkGrid.has(`${gx + dx},${gy + dy}`)
+      );
+    }
+    const eyes =
+      `<g transform="translate(${mx},${my}) scale(${n(pitch)})">` +
+      eyeShapes(0, 0, eyeStyle, foreground, tint) +
+      eyeShapes(s - 7, 0, eyeStyle, foreground, tint) +
+      eyeShapes(0, s - 7, eyeStyle, foreground, tint) +
+      "</g>";
+    const outline = `M${polygon.map(([x, y]) => `${n(x)},${n(y)}`).join("L")}z`;
+    shapeClipCounter += 1;
+    const clipId = `qr-shape-${shapeId}-${shapeClipCounter}`;
+    const badge = mw * Math.min(center?.size || 0.16, 0.18);
+    return (
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">` +
+      `<rect width="100" height="100" fill="${background}"/>` +
+      `<clipPath id="${clipId}"><path d="${outline}"/></clipPath>` +
+      `<g clip-path="url(#${clipId})">` +
+      `<path d="${outline}" fill="${tint}"/>` +
+      `<path d="${cells}" fill="${foreground}"/>${eyes}</g>` +
+      centerBadge(mx + mw / 2, my + mw / 2, badge, tint) +
+      "</svg>"
+    );
   }
+
+  const total = s + margin * 2;
+  let path = "";
+  for (let y = 0; y < s; y += 1) {
+    for (let x = 0; x < s; x += 1) {
+      if (qr.modules[y][x] && !isFinderModule(qr, x, y)) {
+        path += modulePath(qr, x, y, style, margin, margin);
+      }
+    }
+  }
+  const eyes =
+    eyeShapes(margin, margin, eyeStyle, foreground, background) +
+    eyeShapes(margin + s - 7, margin, eyeStyle, foreground, background) +
+    eyeShapes(margin, margin + s - 7, eyeStyle, foreground, background);
+  const crisp = style === "square" && eyeStyle === "square" && !center;
+  const badge = total * Math.min(center?.size || 0.16, 0.18);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}"` +
     `${crisp ? ' shape-rendering="crispEdges"' : ""}>` +
     `<rect width="${total}" height="${total}" fill="${background}"/>` +
-    `<path d="${path}" fill="${foreground}"/>${eyes}${centerMarkup}</svg>`
+    `<path d="${path}" fill="${foreground}"/>${eyes}` +
+    centerBadge(total / 2, total / 2, badge, background) +
+    "</svg>"
   );
 }
 
@@ -600,13 +835,15 @@ export async function qrToPngBlob(
     margin = 4,
     scale = 20,
     design = "square",
+    shape = null,
+    moduleStyle = null,
     eyeStyle = "square",
     center = null,
   } = {}
 ) {
   // Rasterise the exact SVG so the PNG matches the preview design.
   const total = (qr.size + margin * 2) * scale;
-  const svg = qrToSvg(qr, { foreground, background, margin, design, eyeStyle, center });
+  const svg = qrToSvg(qr, { foreground, background, margin, design, shape, moduleStyle, eyeStyle, center });
   const url = URL.createObjectURL(
     new Blob([svg], { type: "image/svg+xml;charset=utf-8" })
   );
