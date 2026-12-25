@@ -246,7 +246,7 @@ export default function HomePage() {
             once where a tool needs one, then run from your browser cache.
           </p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {TOOLS_REGISTRY.filter((tool) => tool.isAi).map((tool) => (
             <Link
               key={tool.slug}

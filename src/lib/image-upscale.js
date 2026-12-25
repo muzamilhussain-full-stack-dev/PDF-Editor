@@ -30,7 +30,7 @@ export const UPSCALE_MODELS = {
     file: "realesrgan-x4plus.onnx",
     tile: 192,
     maxInputPixels: 1_600_000,
-    hint: "Full Real-ESRGAN quality, sharpest detail. Biggest first download, best on Wi-Fi, a computer or a WebGPU phone.",
+    hint: "Sharpest detail. Best on Wi-Fi or a computer.",
   },
   fast: {
     label: "Fast",
@@ -38,7 +38,7 @@ export const UPSCALE_MODELS = {
     file: "realesr-general-x4v3.onnx",
     tile: 320,
     maxInputPixels: 2_600_000,
-    hint: "Compact AI model, small download and quicker on phones. Detail is a little softer than Best.",
+    hint: "Quicker on phones, detail a little softer.",
   },
 };
 

@@ -41,7 +41,7 @@ const TOOL_CATEGORIES = [
   {
     id: "ai-tools",
     label: "AI Tools",
-    slugs: ["ocr-pdf", "background-remover", "ai-image-upscaler", "ai-object-remover"],
+    slugs: ["speech-to-text", "ask-pdf", "pdf-summarizer", "pdf-to-audio", "ai-image-upscaler", "ai-object-remover", "background-remover", "ocr-pdf", "smart-redact", "cv-checker"],
   },
   {
     id: "organize",
@@ -69,6 +69,9 @@ const MENU_LABELS = {
   "qr-code-generator": "QR Generator",
   "ai-image-upscaler": "AI Upscaler",
   "ai-object-remover": "AI Object Remover",
+  "pdf-summarizer": "AI Summarizer",
+  "smart-redact": "Smart Redact",
+  "cv-checker": "AI CV Checker",
 };
 
 function toolsInCategory(category) {

@@ -658,3 +658,124 @@
   user-select: text;
   -webkit-touch-callout: default;
 }
+
+/* Professional right sidebar (all tools + editor): adjustable width via
+   drag handle, clean sections, compact controls, short hints that expand
+   on hover instead of long theory text. Mobile overlay unchanged. */
+.dp-fs-props {
+  width: min(var(--dp-props-w, 17.5rem), 42vw);
+  gap: .9rem;
+  padding: 1rem .95rem;
+  scrollbar-width: thin;
+}
+.dp-props-resize {
+  position: relative;
+  flex: 0 0 9px;
+  margin-right: -9px;
+  z-index: 6;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.dp-props-resize::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 4px;
+  width: 2px;
+  background: transparent;
+  transition: background .15s ease;
+}
+.dp-props-resize::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 1px;
+  width: 7px; height: 44px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  border: 1px solid var(--border-line);
+  background:
+    radial-gradient(circle, rgba(100,116,139,.85) 1.1px, transparent 1.2px) center 8px / 3px 9px repeat-y,
+    var(--surface-card);
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.dp-props-resize:hover::before,
+.dp-props-resize:focus-visible::before,
+.dp-props-resize-active::before { background: var(--accent-cta); }
+.dp-props-resize:hover::after,
+.dp-props-resize:focus-visible::after,
+.dp-props-resize-active::after { opacity: 1; }
+
+/* Clean sections: hairline divider, small label with orange tick */
+.dp-fs-prop {
+  gap: .45rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-line) 75%, transparent);
+}
+.dp-fs-prop:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.dp-fs-prop-label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .68rem;
+  opacity: 1;
+  color: color-mix(in srgb, var(--text-ink) 62%, transparent);
+}
+.dp-fs-prop-label::before {
+  content: "";
+  width: 3px; height: .72rem;
+  border-radius: 999px;
+  background: var(--accent-cta);
+  flex-shrink: 0;
+}
+
+/* Compact controls */
+.dp-fs-props .grid button,
+.dp-fs-props .flex button:not(.rounded-full) {
+  padding: .45rem .55rem;
+  border-radius: .6rem;
+  font-size: .78rem;
+  line-height: 1.25;
+}
+.dp-fs-props select,
+.dp-fs-props input[type="text"],
+.dp-fs-props input[type="number"],
+.dp-fs-props input[type="password"],
+.dp-fs-props textarea {
+  padding: .45rem .6rem;
+  border-radius: .6rem;
+  font-size: .82rem;
+}
+.dp-fs-props input[type="range"] { width: 100%; accent-color: var(--accent-cta); }
+.dp-fs-props .dp-btn-action { padding: .62rem 1rem; font-size: .86rem; border-radius: .75rem; }
+.dp-fs-props > button,
+.dp-fs-props .mt-auto > button { padding-top: .55rem; padding-bottom: .55rem; font-size: .83rem; }
+
+/* Short hints: two lines max, full text expands on hover/focus.
+   Warning/status boxes (bordered) always stay fully visible. */
+.dp-fs-props .dp-fs-prop > p:not([class*="border-"]),
+.dp-fs-props > p:not([class*="border-"]) {
+  font-size: .72rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: help;
+  border-radius: .5rem;
+  transition: background .15s ease;
+}
+.dp-fs-props .dp-fs-prop > p:not([class*="border-"]):hover,
+.dp-fs-props .dp-fs-prop > p:not([class*="border-"]):active,
+.dp-fs-props > p:not([class*="border-"]):hover,
+.dp-fs-props > p:not([class*="border-"]):active {
+  -webkit-line-clamp: unset;
+  background: color-mix(in srgb, var(--surface-app) 85%, transparent);
+  padding: .35rem .45rem;
+  margin: -.35rem -.45rem;
+}
+
+@media (max-width: 767px) {
+  .dp-props-resize { display: none; }
+  .dp-fs-props { width: min(16.5rem, 86vw); }
+}

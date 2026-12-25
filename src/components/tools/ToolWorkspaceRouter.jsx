@@ -132,6 +132,30 @@ const AiObjectRemoverTool = dynamic(
   { loading: ToolLoading }
 );
 
+const SpeechToTextTool = dynamic(
+  () => import("@/components/tools/SpeechToTextTool"),
+  { loading: ToolLoading }
+);
+const AskPdfTool = dynamic(() => import("@/components/tools/AskPdfTool"), {
+  loading: ToolLoading,
+});
+const PdfSummarizerTool = dynamic(
+  () => import("@/components/tools/PdfSummarizerTool"),
+  { loading: ToolLoading }
+);
+const PdfToAudioTool = dynamic(
+  () => import("@/components/tools/PdfToAudioTool"),
+  { loading: ToolLoading }
+);
+const SmartRedactTool = dynamic(
+  () => import("@/components/tools/SmartRedactTool"),
+  { loading: ToolLoading }
+);
+const CvCheckerTool = dynamic(
+  () => import("@/components/tools/CvCheckerTool"),
+  { loading: ToolLoading }
+);
+
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
     case "edit-pdf":
@@ -198,6 +222,18 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <AiImageUpscalerTool />;
     case "ai-object-remover":
       return <AiObjectRemoverTool />;
+    case "speech-to-text":
+      return <SpeechToTextTool />;
+    case "ask-pdf":
+      return <AskPdfTool />;
+    case "pdf-summarizer":
+      return <PdfSummarizerTool />;
+    case "pdf-to-audio":
+      return <PdfToAudioTool />;
+    case "smart-redact":
+      return <SmartRedactTool />;
+    case "cv-checker":
+      return <CvCheckerTool />;
     default:
       return null;
   }

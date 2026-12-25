@@ -269,8 +269,8 @@ export default function AiImageUpscalerTool() {
                 {dims ? (
                   <p className="text-xs leading-relaxed text-ink-muted">
                     {dims.width} × {dims.height} px becomes about {outputDims}.
-                    Very large photos are reduced a little first so phones
-                    do not run out of memory, and the tool tells you if so.
+                    Very large photos are reduced first, the tool tells you
+                    if so, so phones do not run out of memory.
                   </p>
                 ) : null}
               </div>
@@ -286,8 +286,8 @@ export default function AiImageUpscalerTool() {
                   )}
                 </div>
                 <p className="text-xs leading-relaxed text-ink-muted">
-                  {UPSCALE_MODELS[model].hint} The model downloads once and
-                  is cached, your photo itself is never uploaded.
+                  {UPSCALE_MODELS[model].hint} Downloads once, then cached.
+                  Your photo is never uploaded.
                 </p>
               </div>
               <div className="dp-fs-prop">
@@ -297,8 +297,7 @@ export default function AiImageUpscalerTool() {
                   {choiceButton(format === "jpg", () => setFormat("jpg"), "JPG (smaller)")}
                 </div>
                 <p className="text-xs leading-relaxed text-ink-muted">
-                  PNG keeps every detail and transparency. JPG is a much
-                  smaller file for sharing and uploads.
+                  PNG keeps full detail. JPG is smaller for sharing.
                 </p>
               </div>
               <button

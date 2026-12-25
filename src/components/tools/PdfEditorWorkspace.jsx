@@ -23,6 +23,10 @@ import {
 import SignatureModal from "@/components/tools/SignatureModal";
 import GuidedTour from "@/components/tools/GuidedTour";
 import {
+  SidebarResizeHandle,
+  useSidebarWidth,
+} from "@/components/tools/SidebarResize";
+import {
   fontInfoFromName,
   extractTextColors,
   assignTextColors,
@@ -109,6 +113,8 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
   }, [pageCount]);
   const [isSignatureModalOpen, setIsSignatureModalOpen] = useState(false);
   const [showProps, setShowProps] = useState(false);
+  const { width: sidebarWidth, setWidth: setSidebarWidth, resetWidth: resetSidebarWidth } =
+    useSidebarWidth();
   const [isDirty, setIsDirty] = useState(false);
   const [fabricReady, setFabricReady] = useState(false);
   const [fontSize, setFontSize] = useState(22);
@@ -1012,8 +1018,13 @@ export default function PdfEditorWorkspace({ initialTool = "select" }) {
           </div>
         </div>
 
+        <SidebarResizeHandle
+          width={sidebarWidth}
+          setWidth={setSidebarWidth}
+          resetWidth={resetSidebarWidth}
+        />
         {/* Right properties panel */}
-        <div className={`dp-fs-props ${showProps ? "dp-fs-props-open" : ""}`}>
+        <div className={`dp-fs-props ${showProps ? "dp-fs-props-open" : ""}`} style={{ "--dp-props-w": `${sidebarWidth}px` }}>
           <div className="dp-fs-prop">
             <span className="dp-fs-prop-label">Color</span>
             <div className="flex flex-wrap items-center gap-2" aria-label="Annotation color">

@@ -8,7 +8,7 @@ import { socialMetadata } from "@/lib/seo";
 
 const TITLE = "Free AI Tools Online, Private and No Upload";
 const DESCRIPTION =
-  "Free AI tools that run in your browser: AI OCR PDF, background remover, AI image upscaler and AI object remover. No upload, no sign-up, no watermark.";
+  "Free AI tools that run in your browser: speech to text, ask PDF, AI summarizer, PDF to audio, image upscaler, object remover and more. No upload, no sign-up.";
 
 export const metadata = {
   title: TITLE,
@@ -21,6 +21,11 @@ export const metadata = {
     "ai image upscaler free",
     "ai object remover free",
     "ocr pdf online free",
+    "speech to text free",
+    "ask pdf free",
+    "ai pdf summarizer free",
+    "pdf to audio free",
+    "ai cv checker free",
   ],
   alternates: { canonical: "/ai-tools" },
   ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: "/ai-tools" }),
@@ -88,7 +93,7 @@ export default function AiToolsPage() {
         </p>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {aiTools.map((tool) => (
           <Link
             key={tool.slug}

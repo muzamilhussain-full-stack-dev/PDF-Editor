@@ -2378,4 +2378,461 @@ export const TOOLS_REGISTRY = [
     relatedSlugs: ["background-remover", "ai-image-upscaler", "compress-image"],
   },
 
+  {
+    slug: "speech-to-text",
+    title: "Speech to Text",
+    h1: "Speech to Text Free, Audio and Video to Text with AI",
+    shortDescription:
+      "Turn voice notes, lectures and videos into text and subtitles with Whisper AI, free in your browser, no upload.",
+    seoTitle: "Speech to Text Free | Audio to Text AI, No Upload",
+    metaDescription:
+      "Speech to text free with Whisper AI in your browser. Convert voice notes, lectures and videos to text and SRT subtitles, no sign-up, no upload.",
+    primaryKeyword: "speech to text free online",
+    secondaryKeywords: [
+      "audio to text converter free",
+      "video to text ai",
+      "voice note to text",
+      "whisper transcription free",
+      "urdu speech to text",
+      "generate subtitles free",
+    ],
+    category: "convert",
+    isAi: true,
+    iconName: "Mic",
+    guideSlug: "how-to-convert-speech-to-text-free",
+    longDescription:
+      "A long voice note, a recorded lecture, a meeting video: typing it all out by hand takes forever. This free speech to text tool uses OpenAI Whisper AI running entirely in your browser to transcribe audio and video files, or record straight from your microphone. You get editable text with timestamps, plus SRT subtitles you can drop onto a video. English, Urdu and Hindi are supported, with an auto-detect option. Your recording is never uploaded, the AI comes to your device instead. Honest cost: the first use downloads the Whisper model, about 40 MB for Fast or about 80 MB for Better accuracy, and your browser caches it for next time. Accents, background noise and overlapping speakers cause mistakes, so check names and numbers before you rely on the text.",
+    useCases: [
+      "Turn WhatsApp voice notes and lectures into readable notes",
+      "Make subtitles for a video without typing every line",
+      "Transcribe meetings and interviews privately on your device",
+    ],
+    lastModified: "2026-12-26",
+    howToSteps: [
+      {
+        title: "Add Audio, Video or Record",
+        detail:
+          "Drop an MP3, WAV, M4A, MP4 or similar file, or record with your microphone. Nothing is uploaded.",
+      },
+      {
+        title: "Pick Language and Quality",
+        detail:
+          "Auto-detect or choose English, Urdu or Hindi. Fast downloads less, Better is more accurate. First use downloads the AI model once, then it is cached.",
+      },
+      {
+        title: "Copy Text or Download Subtitles",
+        detail:
+          "Edit the transcript, copy it, or download a .txt file and an .srt subtitle file with timestamps, free with no watermark.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is speech to text really free, with no limits?",
+        answer:
+          "Yes, completely free, no sign-up and no per-minute charges. Longer recordings simply take longer on your device.",
+      },
+      {
+        question: "Is my recording uploaded to a server?",
+        answer:
+          "No. The Whisper AI model downloads to your browser and transcribes on your device. Your audio never leaves it.",
+      },
+      {
+        question: "Why does the first transcription take longer?",
+        answer:
+          "The first use downloads the AI model, about 40 MB for Fast or about 80 MB for Better, and your browser caches it. Later files start straight away.",
+      },
+      {
+        question: "Does it understand Urdu and Hindi?",
+        answer:
+          "Yes, pick Urdu or Hindi, or leave auto-detect. Accuracy is best with clear speech close to the microphone, and Better quality helps for these languages.",
+      },
+      {
+        question: "Can I get subtitles for my video?",
+        answer:
+          "Yes. Download the .srt file and add it in your video editor or player. Timestamps come from the AI, so give them a quick check.",
+      },
+    ],
+    relatedSlugs: ["pdf-to-audio", "ocr-pdf", "ask-pdf"],
+  },
+
+  {
+    slug: "ask-pdf",
+    title: "Ask PDF",
+    h1: "Ask PDF Free, Find Answers Inside Your PDF with AI",
+    shortDescription:
+      "Ask a question and AI finds the exact passages that answer it in your PDF, with page numbers, no upload.",
+    seoTitle: "Ask PDF Free | Chat with PDF, No Upload, No Sign-Up",
+    metaDescription:
+      "Ask questions about any PDF free. AI finds the exact answer passages with page numbers in your browser, no sign-up, PDF never uploaded.",
+    primaryKeyword: "ask pdf free",
+    secondaryKeywords: [
+      "chat with pdf free",
+      "ai pdf question answer",
+      "talk to pdf online",
+      "pdf ai assistant no upload",
+      "find answers in pdf",
+    ],
+    category: "convert",
+    isAi: true,
+    iconName: "MessageCircleQuestion",
+    guideSlug: "how-to-ask-questions-about-a-pdf-free",
+    longDescription:
+      "Contracts, textbooks, reports and manuals hide the one paragraph you need somewhere in a hundred pages. Ask PDF lets you type a question in plain words and AI searches the meaning of your document, not just keywords, then shows the exact passages that answer it with their page numbers. It quotes your PDF word for word instead of inventing an answer, so you can trust and verify every result. Everything runs in your browser and your document is never uploaded. Honest cost: the first question downloads the AI model, about 23 MB, cached after that. Scanned PDFs have no text to search, run those through OCR PDF first.",
+    useCases: [
+      "Find the notice period or payment terms inside a long contract",
+      "Revise from a textbook by asking topic questions",
+      "Locate a rule, fee or deadline inside a policy or manual",
+    ],
+    lastModified: "2026-12-26",
+    howToSteps: [
+      {
+        title: "Drop Your PDF In",
+        detail:
+          "Choose the document you want to question. Its text is read locally, nothing is uploaded.",
+      },
+      {
+        title: "Ask in Plain Words",
+        detail:
+          "Type your question the way you would ask a person. The first question downloads the AI model once, about 23 MB, then it is cached.",
+      },
+      {
+        title: "Read the Exact Passages",
+        detail:
+          "The best matching passages appear with page numbers and a relevance score, quoted exactly from your PDF.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Ask PDF really free?",
+        answer:
+          "Yes, completely free with no sign-up, no credits and no page limits. It runs on your device.",
+      },
+      {
+        question: "Does it invent answers like a chatbot?",
+        answer:
+          "No. It finds and quotes the exact passages from your PDF that best match your question, with page numbers, so nothing is made up. If nothing matches well, it says so plainly.",
+      },
+      {
+        question: "Is my PDF uploaded anywhere?",
+        answer:
+          "No. The AI model downloads to your browser and the search happens on your device. Your document never leaves it, which matters for contracts and statements.",
+      },
+      {
+        question: "Why does the first question take longer?",
+        answer:
+          "The first use downloads the AI model, about 23 MB, and reads your document once. Follow-up questions on the same PDF are fast.",
+      },
+      {
+        question: "My PDF is a scan, will it work?",
+        answer:
+          "Scanned pages have no stored text to search. Run the file through OCR PDF first to make it searchable, then ask your questions.",
+      },
+    ],
+    relatedSlugs: ["pdf-summarizer", "ocr-pdf", "edit-pdf"],
+  },
+
+  {
+    slug: "pdf-summarizer",
+    title: "AI PDF Summarizer",
+    h1: "AI PDF Summarizer Free, Key Points from Any PDF",
+    shortDescription:
+      "Get the key sentences of a long PDF in seconds with AI, in the document's own words, free, no upload.",
+    seoTitle: "AI PDF Summarizer Free | Summarize PDF, No Upload",
+    metaDescription:
+      "Summarize any PDF free with AI in your browser. Key points in the document's own words with page numbers, no sign-up, PDF never uploaded.",
+    primaryKeyword: "ai pdf summarizer free",
+    secondaryKeywords: [
+      "summarize pdf online free",
+      "pdf summary generator",
+      "ai document summarizer",
+      "summarize long pdf",
+      "pdf key points extractor",
+    ],
+    category: "convert",
+    isAi: true,
+    iconName: "ListChecks",
+    guideSlug: "how-to-summarize-a-pdf-with-ai-free",
+    longDescription:
+      "A 60 page report before a meeting, a research paper before class, a policy document before you sign. The AI PDF Summarizer reads the whole document and pulls out the key sentences that carry its meaning, in the document's own words, each with its page number. Choose a short, medium or detailed summary, then copy it or download it as text. Because the summary is quoted, not rewritten, figures and terms stay exact. Everything runs in your browser and your PDF is never uploaded. Honest cost: the first summary downloads the AI model, about 23 MB, cached after that. Scanned PDFs need OCR PDF first.",
+    useCases: [
+      "Get the gist of a long report before a meeting",
+      "Revise a chapter or research paper from its key sentences",
+      "Check what a policy or agreement really says before signing",
+    ],
+    lastModified: "2026-12-26",
+    howToSteps: [
+      {
+        title: "Drop Your PDF In",
+        detail:
+          "Choose the long document. Its text is read locally in your browser, nothing is uploaded.",
+      },
+      {
+        title: "Pick Summary Length",
+        detail:
+          "Short for the gist, Medium for the main points, Detailed for a thorough brief. First use downloads the AI model once, about 23 MB.",
+      },
+      {
+        title: "Copy or Download",
+        detail:
+          "Read the key sentences with page numbers, see how much shorter the summary is, then copy or download it free.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the AI PDF summarizer free?",
+        answer:
+          "Yes, completely free with no sign-up, no credits and no page limits.",
+      },
+      {
+        question: "Does it rewrite the text or quote it?",
+        answer:
+          "It selects the most important sentences exactly as written, so numbers and wording stay true to the original. That also means it cannot add anything the document does not say.",
+      },
+      {
+        question: "Is my PDF uploaded to a server?",
+        answer:
+          "No. The AI model downloads to your browser and the summary is made on your device. Your document never leaves it.",
+      },
+      {
+        question: "How long can the PDF be?",
+        answer:
+          "Long documents are fine. For very long files the tool samples sentences evenly across the whole document so every section is represented, and tells you when it does.",
+      },
+      {
+        question: "My PDF is a scan, will it work?",
+        answer:
+          "Scanned pages have no stored text. Run the file through OCR PDF first, then summarize the searchable result.",
+      },
+    ],
+    relatedSlugs: ["ask-pdf", "pdf-to-audio", "ocr-pdf"],
+  },
+
+  {
+    slug: "pdf-to-audio",
+    title: "PDF to Audio",
+    h1: "PDF to Audio Free, Listen to Any PDF with AI Voice",
+    shortDescription:
+      "Turn a PDF into a natural AI voice recording you can play and download, free in your browser, no upload.",
+    seoTitle: "PDF to Audio Free | Listen to PDF, AI Voice, No Upload",
+    metaDescription:
+      "Convert PDF to audio free with a natural AI voice in your browser. Listen on the go and download the recording, no sign-up, PDF never uploaded.",
+    primaryKeyword: "pdf to audio free",
+    secondaryKeywords: [
+      "listen to pdf online",
+      "pdf to speech converter",
+      "text to speech pdf free",
+      "read pdf aloud ai voice",
+      "convert pdf to mp3 voice",
+    ],
+    category: "convert",
+    isAi: true,
+    iconName: "AudioLines",
+    guideSlug: "how-to-listen-to-a-pdf-as-audio-free",
+    longDescription:
+      "Notes to revise on a walk, a report to hear while driving, a document your eyes are too tired to read. PDF to Audio turns your document into a natural neural voice recording right in your browser: pick from eight English voices, press generate, listen in the page or download the audio file. You can trim the extracted text first so headers, page numbers and tables do not get read aloud. Your PDF and its text are never uploaded. Honest cost: the first use downloads the voice model, about 93 MB, and your browser caches it for next time. The voices are English, so Urdu or Hindi script text will not read correctly, and very long documents should be done in parts.",
+    useCases: [
+      "Revise study notes by listening on a walk or bus ride",
+      "Hear a report or article while driving or cooking",
+      "Make documents accessible for someone who prefers listening",
+    ],
+    lastModified: "2026-12-26",
+    howToSteps: [
+      {
+        title: "Drop Your PDF In",
+        detail:
+          "Choose the document and check the extracted text. Trim anything you do not want read aloud. Nothing is uploaded.",
+      },
+      {
+        title: "Pick a Voice",
+        detail:
+          "Choose from eight natural English voices, female and male, US and British. First use downloads the voice model once, about 93 MB.",
+      },
+      {
+        title: "Listen and Download",
+        detail:
+          "Play the recording in the page or download the audio file to keep, free with no watermark.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is PDF to audio really free?",
+        answer:
+          "Yes, completely free with no sign-up, no character credits and no watermark on the audio.",
+      },
+      {
+        question: "Is my PDF or its text uploaded?",
+        answer:
+          "No. The voice model downloads to your browser and the speech is generated on your device. Your document never leaves it.",
+      },
+      {
+        question: "Why does the first recording take longer?",
+        answer:
+          "The first use downloads the neural voice model, about 93 MB, and your browser caches it. Later recordings start straight away. On slow mobile data, do the first run on Wi-Fi.",
+      },
+      {
+        question: "Does it read Urdu or Hindi?",
+        answer:
+          "The voices are English, so Urdu or Hindi script will not read correctly. English documents, including Roman Urdu names and terms, read well.",
+      },
+      {
+        question: "How much text can I convert at once?",
+        answer:
+          "About 12,000 characters per recording, roughly 15 to 20 minutes of speech. For a long document, trim the text box to the part you need and generate in parts.",
+      },
+    ],
+    relatedSlugs: ["speech-to-text", "pdf-summarizer", "ocr-pdf"],
+  },
+
+  {
+    slug: "smart-redact",
+    title: "Smart Redact PDF",
+    h1: "Smart Redact PDF Free, Auto-Find and Hide Private Details",
+    shortDescription:
+      "AI-style detection finds emails, phone, CNIC, card and account numbers in your PDF, you review, then they are truly deleted.",
+    seoTitle: "Smart Redact PDF Free | Auto Hide Private Details",
+    metaDescription:
+      "Auto-detect and redact emails, phone numbers, CNIC, card and account numbers in a PDF free. True deletion, in your browser, no upload.",
+    primaryKeyword: "smart redact pdf free",
+    secondaryKeywords: [
+      "auto redact pdf",
+      "hide cnic in pdf",
+      "redact bank statement pdf",
+      "remove personal information from pdf",
+      "redact phone number from pdf",
+    ],
+    category: "protect-video",
+    isAi: true,
+    iconName: "ShieldAlert",
+    guideSlug: "how-to-auto-redact-private-details-in-pdf",
+    longDescription:
+      "Before you send a bank statement, CV or ID document, the private details scattered through it have to go: emails, phone numbers, CNIC, card numbers, IBANs and long account numbers. Smart Redact scans your PDF on your device, lists everything it finds with page numbers, and lets you tick exactly what to hide. The download is flattened page by page, so the hidden text is truly deleted, not covered with a box that copy-paste can undo. Your document is never uploaded, which is the whole point. Honest limit: detection is pattern based, so names and addresses written in plain words can be missed. Always review the list, and use the manual Redact PDF tool for anything it does not catch.",
+    useCases: [
+      "Hide account and card numbers before sending a bank statement",
+      "Remove CNIC and phone numbers from documents you share",
+      "Clean personal details out of a CV or form before posting it",
+    ],
+    lastModified: "2026-12-26",
+    howToSteps: [
+      {
+        title: "Drop Your PDF In",
+        detail:
+          "Choose the statement, CV or ID document. It is scanned locally in your browser, nothing is uploaded.",
+      },
+      {
+        title: "Review What Was Found",
+        detail:
+          "Every email, phone, CNIC, card, IBAN and account number is listed with its page. Untick anything you want to keep visible.",
+      },
+      {
+        title: "Redact and Download",
+        detail:
+          "Pages are flattened with black boxes baked in, so the hidden text is deleted for good. Download free, no watermark.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the hidden text really deleted, or just covered?",
+        answer:
+          "Really deleted. Each page is rebuilt as an image with the black boxes baked in, so copy, search and text extraction cannot recover what was hidden.",
+      },
+      {
+        question: "What does Smart Redact find automatically?",
+        answer:
+          "Email addresses, phone numbers, CNIC numbers, card numbers (checked with the card checksum), IBANs and long account numbers, each listed with its page for your review.",
+      },
+      {
+        question: "What can it miss?",
+        answer:
+          "Names, addresses and other details written in plain words have no fixed pattern, so they can be missed. Review the list, and hide anything extra with the manual Redact PDF tool.",
+      },
+      {
+        question: "Is my document uploaded anywhere?",
+        answer:
+          "No. Scanning and redaction happen entirely in your browser. A bank statement or ID document never leaves your device.",
+      },
+      {
+        question: "Why is the redacted file bigger, with no selectable text?",
+        answer:
+          "Flattening pages into images is what makes the deletion permanent. The trade-off is a larger file whose text is no longer selectable.",
+      },
+    ],
+    relatedSlugs: ["redact-pdf", "protect-pdf", "edit-pdf"],
+  },
+
+  {
+    slug: "cv-checker",
+    title: "AI CV Checker",
+    h1: "AI CV Checker Free, Match Your CV to a Job",
+    shortDescription:
+      "Paste a job description and AI scores your CV match, shows missing keywords and weak sections, free, no upload.",
+    seoTitle: "AI CV Checker Free | Resume Match Score, No Upload",
+    metaDescription:
+      "Check your CV against a job description free with AI. Match score, missing keywords and section checks in your browser, CV never uploaded.",
+    primaryKeyword: "ai cv checker free",
+    secondaryKeywords: [
+      "resume checker free",
+      "cv match job description",
+      "ats cv checker",
+      "resume keyword checker",
+      "cv score checker online",
+    ],
+    category: "edit-sign",
+    isAi: true,
+    iconName: "BriefcaseBusiness",
+    guideSlug: "how-to-check-your-cv-against-a-job-free",
+    longDescription:
+      "Most CVs are screened by software before a human ever sees them, and the software is looking for the words in the job description. The AI CV Checker compares your CV with the job you want: a match score based on meaning, the exact keywords present and missing, and a checklist of the sections recruiters expect, contact details, summary, experience, education, skills and measurable results. You get plain, practical fixes, not fluff. Your CV is never uploaded, the AI runs in your browser. Honest cost: the first check downloads the AI model, about 23 MB, cached after that. It is guidance to improve your chances, no tool can guarantee a job or an interview.",
+    useCases: [
+      "Tailor your CV to a specific job before applying",
+      "Find the keywords an ATS scan will look for",
+      "Check your CV has every section recruiters expect",
+    ],
+    lastModified: "2026-12-26",
+    howToSteps: [
+      {
+        title: "Add Your CV",
+        detail:
+          "Drop your CV as a PDF or paste its text. It stays on your device, nothing is uploaded.",
+      },
+      {
+        title: "Paste the Job Description",
+        detail:
+          "Copy the job advert text in. The first check downloads the AI model once, about 23 MB, then it is cached.",
+      },
+      {
+        title: "Fix What Is Missing",
+        detail:
+          "See your match score, missing keywords and weak sections, then update your CV and check again, free every time.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the AI CV checker really free?",
+        answer:
+          "Yes, completely free with no sign-up and no limit on checks. Tailor your CV for every job you apply to.",
+      },
+      {
+        question: "Is my CV uploaded to a server?",
+        answer:
+          "No. The AI model downloads to your browser and the comparison happens on your device. Your CV and the job description never leave it.",
+      },
+      {
+        question: "What does the match score mean?",
+        answer:
+          "It measures how closely the meaning and wording of your CV match the job description. Higher is better, and the missing keyword list shows the fastest way to raise it, only add skills you truly have.",
+      },
+      {
+        question: "Will a high score guarantee an interview?",
+        answer:
+          "No tool can guarantee that. A strong match and complete sections improve your chances of passing screening, the rest is your experience and the competition.",
+      },
+      {
+        question: "Can I check my CV without a job description?",
+        answer:
+          "Yes. You still get the section checklist, word count and practical tips. Add a job description whenever you want the match score and keyword analysis.",
+      },
+    ],
+    relatedSlugs: ["edit-pdf", "pdf-to-word", "merge-pdf"],
+  },
+
 ];

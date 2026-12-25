@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import GuidedTour from "@/components/tools/GuidedTour";
+import {
+  SidebarResizeHandle,
+  useSidebarWidth,
+} from "@/components/tools/SidebarResize";
 
 /**
  * Full-screen workspace panel shown after a file is selected (same pattern
@@ -23,6 +27,8 @@ export default function ToolFullscreenPanel({
   const [showLeavePopup, setShowLeavePopup] = useState(false);
   const [showSidebar, setShowSidebar] = useState(false);
   const downloadedRef = useRef(false);
+  const { width: sidebarWidth, setWidth: setSidebarWidth, resetWidth: resetSidebarWidth } =
+    useSidebarWidth();
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -130,12 +136,17 @@ export default function ToolFullscreenPanel({
         <div className="dp-fs-main" onClickCapture={onClickCapture}>
           {children}
         </div>
+        <SidebarResizeHandle
+          width={sidebarWidth}
+          setWidth={setSidebarWidth}
+          resetWidth={resetSidebarWidth}
+        />
         {sidebar ? (
-          <aside className={`dp-fs-props ${showSidebar ? "dp-fs-props-open" : ""}`} aria-label="Options" onClickCapture={onClickCapture}>
+          <aside className={`dp-fs-props ${showSidebar ? "dp-fs-props-open" : ""}`} aria-label="Options" onClickCapture={onClickCapture} style={{ "--dp-props-w": `${sidebarWidth}px` }}>
             {sidebar}
           </aside>
         ) : (
-        <aside className="dp-fs-props dp-fs-info" aria-label="About this workspace">
+        <aside className="dp-fs-props dp-fs-info" aria-label="About this workspace" style={{ "--dp-props-w": `${sidebarWidth}px` }}>
           <div className="dp-fs-prop">
             <p className="dp-fs-prop-label">{title}</p>
             <p className="text-sm leading-relaxed text-ink-muted">

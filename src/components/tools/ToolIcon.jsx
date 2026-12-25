@@ -32,6 +32,12 @@ import {
   Sparkles,
   Brush,
   Film,
+  Mic,
+  MessageCircleQuestion,
+  ListChecks,
+  AudioLines,
+  ShieldAlert,
+  BriefcaseBusiness,
   FileText,
 } from "lucide-react";
 
@@ -69,6 +75,12 @@ const ICON_MAP = {
   Sparkles,
   Brush,
   Film,
+  Mic,
+  MessageCircleQuestion,
+  ListChecks,
+  AudioLines,
+  ShieldAlert,
+  BriefcaseBusiness,
 };
 
 /** Saturated solid identity tile per tool, white icon, recognisable colour. */
@@ -105,6 +117,12 @@ export const TOOL_ACCENT_CLASSES = {
   "background-remover": "bg-pink-500 text-white shadow-lg shadow-pink-500/40",
   "ai-image-upscaler": "bg-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/40",
   "ai-object-remover": "bg-rose-600 text-white shadow-lg shadow-rose-600/40",
+  "speech-to-text": "bg-violet-600 text-white shadow-lg shadow-violet-600/40",
+  "ask-pdf": "bg-sky-500 text-white shadow-lg shadow-sky-500/40",
+  "pdf-summarizer": "bg-teal-600 text-white shadow-lg shadow-teal-600/40",
+  "pdf-to-audio": "bg-fuchsia-600 text-white shadow-lg shadow-fuchsia-600/40",
+  "smart-redact": "bg-neutral-900 text-white shadow-lg shadow-neutral-900/40",
+  "cv-checker": "bg-emerald-600 text-white shadow-lg shadow-emerald-600/40",
 };
 
 /** Soft tinted card background per tool, for homepage/related cards. */
@@ -141,6 +159,12 @@ export const TOOL_TINT_CLASSES = {
   "background-remover": "bg-pink-50 hover:border-pink-300 dark:bg-pink-500/10 dark:hover:border-pink-400/50",
   "ai-image-upscaler": "bg-fuchsia-50 hover:border-fuchsia-300 dark:bg-fuchsia-500/10 dark:hover:border-fuchsia-400/50",
   "ai-object-remover": "bg-rose-50 hover:border-rose-300 dark:bg-rose-500/10 dark:hover:border-rose-400/50",
+  "speech-to-text": "bg-violet-50 hover:border-violet-300 dark:bg-violet-500/10 dark:hover:border-violet-400/50",
+  "ask-pdf": "bg-sky-50 hover:border-sky-300 dark:bg-sky-500/10 dark:hover:border-sky-400/50",
+  "pdf-summarizer": "bg-teal-50 hover:border-teal-300 dark:bg-teal-500/10 dark:hover:border-teal-400/50",
+  "pdf-to-audio": "bg-fuchsia-50 hover:border-fuchsia-300 dark:bg-fuchsia-500/10 dark:hover:border-fuchsia-400/50",
+  "smart-redact": "bg-neutral-100 hover:border-neutral-400 dark:bg-neutral-500/10 dark:hover:border-neutral-400/50",
+  "cv-checker": "bg-emerald-50 hover:border-emerald-300 dark:bg-emerald-500/10 dark:hover:border-emerald-400/50",
 };
 
 export function toolTintClass(slug) {
