@@ -1,12 +1,25 @@
 // QR Code generation in the browser, no library, no upload.
-// Byte mode, error correction level M, versions 1-10 (up to about
-// 213 bytes of text, plenty for links, Wi-Fi, contact and payment
-// text). Implements the standard QR specification: Reed-Solomon
-// error correction over GF(256), block interleaving, mask selection
-// by penalty score, format and version information.
+// Byte mode, error correction level M by default and H when a centre
+// emoji or logo covers the middle (H recovers about 30% of the code,
+// so a much bigger centre badge still scans), versions 1-10 (up to
+// about 213 bytes of text at M, 119 at H, plenty for links, Wi-Fi,
+// contact and payment text). Implements the standard QR
+// specification: Reed-Solomon error correction over GF(256), block
+// interleaving, mask selection by penalty score, format and version
+// information.
 
-const ECC_PER_BLOCK_M = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
-const NUM_BLOCKS_M = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+const ECC_TABLES = {
+  M: {
+    formatBits: 0b00,
+    perBlock: [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26],
+    numBlocks: [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5],
+  },
+  H: {
+    formatBits: 0b10,
+    perBlock: [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28],
+    numBlocks: [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8],
+  },
+};
 const MAX_VERSION = 10;
 
 function numRawDataModules(ver) {
@@ -19,10 +32,11 @@ function numRawDataModules(ver) {
   return result;
 }
 
-function numDataCodewords(ver) {
+function numDataCodewords(ver, ecc = "M") {
+  const table = ECC_TABLES[ecc] || ECC_TABLES.M;
   return (
     Math.floor(numRawDataModules(ver) / 8) -
-    ECC_PER_BLOCK_M[ver] * NUM_BLOCKS_M[ver]
+    table.perBlock[ver] * table.numBlocks[ver]
   );
 }
 
@@ -76,8 +90,8 @@ function gfMultiply(x, y) {
   return z & 0xff;
 }
 
-function encodeDataCodewords(bytes, ver) {
-  const capacityBits = numDataCodewords(ver) * 8;
+function encodeDataCodewords(bytes, ver, ecc = "M") {
+  const capacityBits = numDataCodewords(ver, ecc) * 8;
   const bits = [];
   const push = (value, length) => {
     for (let i = length - 1; i >= 0; i -= 1) bits.push((value >>> i) & 1);
@@ -103,9 +117,10 @@ function encodeDataCodewords(bytes, ver) {
   return codewords;
 }
 
-function addEccAndInterleave(data, ver) {
-  const numBlocks = NUM_BLOCKS_M[ver];
-  const eccLen = ECC_PER_BLOCK_M[ver];
+function addEccAndInterleave(data, ver, ecc = "M") {
+  const table = ECC_TABLES[ecc] || ECC_TABLES.M;
+  const numBlocks = table.numBlocks[ver];
+  const eccLen = table.perBlock[ver];
   const rawCodewords = Math.floor(numRawDataModules(ver) / 8);
   const numShortBlocks = numBlocks - (rawCodewords % numBlocks);
   const shortBlockLen = Math.floor(rawCodewords / numBlocks);
@@ -132,8 +147,9 @@ function addEccAndInterleave(data, ver) {
 }
 
 class QrMatrix {
-  constructor(ver) {
+  constructor(ver, ecc = "M") {
     this.ver = ver;
+    this.ecc = ecc;
     this.size = ver * 4 + 17;
     this.modules = Array.from({ length: this.size }, () =>
       new Array(this.size).fill(false)
@@ -200,7 +216,8 @@ class QrMatrix {
   }
 
   drawFormatBits(mask) {
-    const data = (0b00 << 3) | mask; // error correction level M = 00
+    const levelBits = (ECC_TABLES[this.ecc] || ECC_TABLES.M).formatBits;
+    const data = (levelBits << 3) | mask;
     let rem = data;
     for (let i = 0; i < 10; i += 1) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
     const bits = ((data << 10) | rem) ^ 0x5412;
@@ -362,14 +379,16 @@ class QrMatrix {
 
 /**
  * Encode text as a QR code. Returns { version, size, modules }
- * where modules[y][x] is true for a dark module. Throws when the
- * text is longer than version 10-M byte capacity (213 bytes).
+ * where modules[y][x] is true for a dark module. Options: ecc "M"
+ * (default) or "H" for a big centre logo. Throws when the text is
+ * longer than version 10 byte capacity (213 bytes at M, 119 at H).
  */
-export function encodeQr(text) {
+export function encodeQr(text, { ecc = "M" } = {}) {
+  const level = ECC_TABLES[ecc] ? ecc : "M";
   const bytes = Array.from(new TextEncoder().encode(text));
   let version = 0;
   for (let ver = 1; ver <= MAX_VERSION; ver += 1) {
-    const capacityBits = numDataCodewords(ver) * 8;
+    const capacityBits = numDataCodewords(ver, level) * 8;
     const headerBits = 4 + (ver <= 9 ? 8 : 16);
     if (headerBits + bytes.length * 8 <= capacityBits) {
       version = ver;
@@ -378,16 +397,18 @@ export function encodeQr(text) {
   }
   if (!version) {
     throw new Error(
-      "That text is too long for one QR code. Keep it under about 210 characters, or shorten the link first."
+      level === "H"
+        ? "That text is too long for a QR code with a big centre logo. Shorten it to about 115 characters, or remove the centre logo."
+        : "That text is too long for one QR code. Keep it under about 210 characters, or shorten the link first."
     );
   }
-  const data = encodeDataCodewords(bytes, version);
-  const allCodewords = addEccAndInterleave(data, version);
+  const data = encodeDataCodewords(bytes, version, level);
+  const allCodewords = addEccAndInterleave(data, version, level);
 
   let best = null;
   let bestPenalty = Infinity;
   for (let mask = 0; mask < 8; mask += 1) {
-    const qr = new QrMatrix(version);
+    const qr = new QrMatrix(version, level);
     qr.drawCodewords(allCodewords);
     qr.applyMask(mask);
     qr.drawFormatBits(mask);
@@ -397,7 +418,7 @@ export function encodeQr(text) {
       best = qr;
     }
   }
-  return { version, size: best.size, modules: best.modules };
+  return { version, size: best.size, modules: best.modules, ecc: level };
 }
 
 // ---- Styled rendering -------------------------------------------------
@@ -789,7 +810,7 @@ export function qrToSvg(
     const outline = `M${polygon.map(([x, y]) => `${n(x)},${n(y)}`).join("L")}z`;
     shapeClipCounter += 1;
     const clipId = `qr-shape-${shapeId}-${shapeClipCounter}`;
-    const badge = mw * Math.min(center?.size || 0.16, 0.18);
+    const badge = mw * Math.min(center?.size || 0.2, 0.34);
     return (
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">` +
       `<rect width="100" height="100" fill="${background}"/>` +
@@ -816,7 +837,7 @@ export function qrToSvg(
     eyeShapes(margin + s - 7, margin, eyeStyle, foreground, background) +
     eyeShapes(margin, margin + s - 7, eyeStyle, foreground, background);
   const crisp = style === "square" && eyeStyle === "square" && !center;
-  const badge = total * Math.min(center?.size || 0.16, 0.18);
+  const badge = total * Math.min(center?.size || 0.2, 0.34);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}"` +
     `${crisp ? ' shape-rendering="crispEdges"' : ""}>` +

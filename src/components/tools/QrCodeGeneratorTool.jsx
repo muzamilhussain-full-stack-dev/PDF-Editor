@@ -56,7 +56,7 @@ export default function QrCodeGeneratorTool() {
   const [eyeStyle, setEyeStyle] = useState("square");
   const [centerEmoji, setCenterEmoji] = useState("");
   const [centerLogo, setCenterLogo] = useState("");
-  const [centerSize, setCenterSize] = useState(16);
+  const [centerSize, setCenterSize] = useState(20);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
@@ -82,14 +82,18 @@ export default function QrCodeGeneratorTool() {
     }
   }, [type, link, text, ssid, wifiPassword, wifiSecurity, email, phone]);
 
+  const hasCenter = Boolean(centerEmoji || centerLogo);
   const { qr, qrError } = useMemo(() => {
     if (!payload) return { qr: null, qrError: "" };
     try {
-      return { qr: encodeQr(payload), qrError: "" };
+      // A centre emoji or logo covers the middle of the code, so use
+      // the strongest error correction (H, about 30% recovery). That
+      // is what lets the centre badge go much bigger and still scan.
+      return { qr: encodeQr(payload, { ecc: hasCenter ? "H" : "M" }), qrError: "" };
     } catch (error) {
       return { qr: null, qrError: error.message };
     }
-  }, [payload]);
+  }, [payload, hasCenter]);
 
   const center = centerLogo
     ? { image: centerLogo, size: centerSize / 100 }
@@ -375,7 +379,7 @@ export default function QrCodeGeneratorTool() {
                     <input
                       type="range"
                       min={12}
-                      max={18}
+                      max={32}
                       value={centerSize}
                       onChange={(e) => setCenterSize(Number(e.target.value))}
                       className="w-full accent-tangerine-dream-500"
@@ -384,8 +388,20 @@ export default function QrCodeGeneratorTool() {
                     <span>{centerSize}%</span>
                   </label>
                 ) : null}
+                {hasCenter && payload.length > 90 ? (
+                  <p className="rounded-lg bg-amber-500/10 px-2.5 py-2 text-xs font-semibold leading-relaxed text-amber-700 dark:text-amber-400">
+                    Long text makes a dense QR code, and a centre logo on top can stop some cameras scanning it. Shorten the link if you can, keep the centre at 24% or under, and test with your phone before printing.
+                  </p>
+                ) : null}
+                {hasCenter && centerSize > 24 ? (
+                  <p className={`rounded-lg px-2.5 py-2 text-xs font-semibold leading-relaxed ${centerSize > 28 ? "bg-red-500/10 text-red-600 dark:text-red-400" : "bg-amber-500/10 text-amber-700 dark:text-amber-400"}`}>
+                    {centerSize > 28
+                      ? "Very big centre: scan risk. Some phone cameras may fail, especially on small prints or long links. Test it with your phone before printing, or bring it back to 24% or under."
+                      : "Big centre: still scannable with strong error correction, but test it with your phone camera before printing, especially for small prints."}
+                  </p>
+                ) : null}
                 <p className="text-xs leading-relaxed text-ink-muted">
-                  Mix them freely, with Heart, Circle, Star, Flower, Shield and Leaf the QR code itself becomes that shape with no empty gap, and the pixels inside can be Classic, Rounded, Dots, little Hearts, Diamond or Fluid. Add a centre emoji or logo and change the colours too, every combination stays scannable. For very small prints, Square shape with Classic or Rounded pixels scans most easily.
+                  Mix them freely, with Heart, Circle, Star, Flower, Shield and Leaf the QR code itself becomes that shape with no empty gap, and the pixels inside can be Classic, Rounded, Dots, little Hearts, Diamond or Fluid. Add a centre emoji or logo, up to a big 32% of the code, and change the colours too. A centre badge switches on the strongest error correction so it stays scannable, 24% or under is the safest size. For very small prints, Square shape with Classic or Rounded pixels scans most easily.
                 </p>
               </div>
               <div className="dp-fs-prop">

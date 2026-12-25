@@ -7,6 +7,7 @@ import ToolIcon, { toolAccentClass, toolTintClass } from "@/components/tools/Too
 
 const CATEGORIES = [
   { id: "all", label: "All Tools" },
+  { id: "ai", label: "AI Tools" },
   { id: "edit-sign", label: "Edit & Sign" },
   { id: "organize", label: "Organize" },
   { id: "convert", label: "Convert" },
@@ -20,7 +21,9 @@ export default function ToolHubGrid({ tools }) {
   const filteredTools =
     activeCategory === "all"
       ? tools
-      : tools.filter((tool) => tool.category === activeCategory);
+      : activeCategory === "ai"
+        ? tools.filter((tool) => tool.isAi)
+        : tools.filter((tool) => tool.category === activeCategory);
 
   return (
     <section id="tools" aria-labelledby="tools-grid-heading" className="py-12">

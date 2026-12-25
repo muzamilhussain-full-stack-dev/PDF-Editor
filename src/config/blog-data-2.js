@@ -2209,4 +2209,269 @@ export const BLOG_POSTS_PART_2 = [
       },
     ],
   },
+
+  {
+    slug: "how-to-upscale-image-with-ai-free",
+    title: "How to Upscale an Image with AI Free (2x or 4x, No Upload)",
+    seoTitle: "Upscale Image with AI Free, 2x 4x Photo Enhancer",
+    metaDescription:
+      "Make a small or blurry photo 2x or 4x bigger with AI rebuilt detail, free in your browser. No watermark, no sign-up, photo never uploaded.",
+    targetKeyword: "upscale image with ai free",
+    secondaryKeywords: [
+      "ai image upscaler free",
+      "enhance blurry photo online",
+      "increase image quality online",
+      "make image bigger without losing quality",
+    ],
+    category: "Tutorials",
+    publishedAt: "2026-12-26",
+    readTime: "3 min read",
+    excerpt:
+      "Small photo, big need? AI can rebuild the detail as it enlarges your image 2x or 4x, free in your browser with no upload.",
+    relatedToolSlug: "ai-image-upscaler",
+    sections: [
+      {
+        heading: "Why Normal Enlarging Looks Blurry",
+        paragraphs: [
+          "Stretching a photo the normal way does not add information, it just spreads the same pixels over a bigger area, so edges go soft, text smears and faces look waxy. That is fine for a tiny thumbnail and useless for a product listing, a poster or a print.",
+          "An AI upscaler works differently. It has learned what hair, brick, fabric, skin and printed text usually look like at high resolution, so as it enlarges your photo it rebuilds plausible detail instead of smearing. The DocuPulce AI Image Upscaler runs that model in your browser, so your photo is never uploaded and the bigger image comes back free with no watermark.",
+        ],
+        bullets: [
+          "2x for a lighter file, 4x for the biggest result.",
+          "Before and after slider to check the detail honestly.",
+          "PNG for best quality, JPG for a smaller shareable file.",
+        ],
+        tip: "Start from the clearest original you have. AI rebuilds detail, it cannot invent a face that was only a few pixels wide.",
+      },
+      {
+        heading: "Upscale Your Photo in a Minute",
+        paragraphs: [
+          "Open the AI Image Upscaler and drop in a JPG, PNG or WebP photo. Pick 2x or 4x, then the quality: Best is the full Real-ESRGAN model and the sharpest, Fast is a compact model with a small download that suits phones. The first time, the AI model downloads to your device, about 64 MB for Best or about 5 MB for Fast, with a progress bar. It is cached after that, so the next photo starts straight away.",
+          "Press Upscale and the photo is rebuilt tile by tile, which keeps memory sane on phones. Very large photos are reduced a little before the AI runs so the device can handle them, and the tool tells you if that happened. When it finishes, drag the compare slider across the photo to see exactly what the AI added, then download.",
+        ],
+        bullets: [
+          "Best quality for computers and WebGPU phones, sharpest detail.",
+          "Fast quality for phones and slow connections, small download.",
+          "Compare slider shows before and after on the same photo.",
+        ],
+        tip: "On slow mobile data, do the first run on Wi-Fi or pick Fast. The model is cached after that, so later photos need no big download.",
+      },
+      {
+        heading: "Honest Limits",
+        paragraphs: [
+          "Small and slightly soft photos improve the most. Heavy motion blur, strong noise, and faces that were only a few pixels wide cannot be truly recovered, the AI fills in plausible detail and the result can look waxy or over-smooth. Text that was unreadable stays unreadable, just bigger.",
+          "Upscaling also makes the file heavier. If a portal or form then rejects it for size, Compress Image can shrink it to an exact KB target. And if what you actually need is the subject without its background, the Background Remover does that job, the two tools pair well for product photos: remove the background, then upscale the cutout.",
+        ],
+        bullets: [
+          "Clear original in, sharp result out. Blur in, waxy out.",
+          "Bigger image, bigger file. Compress afterwards if a portal complains.",
+          "Background first, upscale second, for clean product photos.",
+        ],
+        tip: "Zoom into hair, eyes or text on the compare slider before downloading. If it looks waxy, try 2x instead of 4x, it is gentler on weak originals.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the AI image upscaler free with no watermark?",
+        answer:
+          "Yes, completely free, no watermark, no sign-up and no daily limit.",
+      },
+      {
+        question: "Is my photo uploaded anywhere?",
+        answer:
+          "No. The AI model downloads to your browser and runs on your device. Your photo never leaves it.",
+      },
+      {
+        question: "Why is the first photo slow?",
+        answer:
+          "The AI model downloads once, about 64 MB for Best quality or about 5 MB for Fast, and is cached by your browser. Later photos start immediately.",
+      },
+      {
+        question: "2x or 4x, which should I choose?",
+        answer:
+          "4x when you need the biggest size for print or a large display. 2x when the file must stay light for sharing or uploads, it is also gentler on blurry originals.",
+      },
+    ],
+  },
+
+  {
+    slug: "how-to-remove-object-from-photo-with-ai-free",
+    title: "How to Remove an Object from a Photo with AI Free (No Upload)",
+    seoTitle: "Remove Object from Photo with AI Free, AI Eraser",
+    metaDescription:
+      "Erase a person, wire, sign or clutter from a photo free with AI in your browser. No watermark, no sign-up, photo never uploaded.",
+    targetKeyword: "remove object from photo with ai free",
+    secondaryKeywords: [
+      "ai object remover free",
+      "remove person from photo online",
+      "ai eraser photo",
+      "erase unwanted objects from picture",
+    ],
+    category: "Tutorials",
+    publishedAt: "2026-12-26",
+    readTime: "3 min read",
+    excerpt:
+      "Stranger in the background, wire across the sky? Paint over it and AI fills the background in, free in your browser with no upload.",
+    relatedToolSlug: "ai-object-remover",
+    sections: [
+      {
+        heading: "Why the Old Clone Stamp Looked Fake",
+        paragraphs: [
+          "Removing something from a photo used to mean copying nearby pixels by hand with a clone stamp. On grass or sky that could pass, but around edges, shadows and texture the copied patch repeated itself and the eye caught it straight away.",
+          "An AI object remover works differently. The LaMa model has learned how backgrounds continue behind things, so when you paint over an object it invents the missing sky, wall, road or grass to match the surroundings. The DocuPulce AI Object Remover runs that model in your browser, so your photo is never uploaded and the cleaned image comes back free with no watermark.",
+        ],
+        bullets: [
+          "Paint with a brush, no selection skills needed.",
+          "Undo, clear and brush size control while you paint.",
+          "Before and after slider to check the fill honestly.",
+        ],
+        tip: "Paint a little wider than the object, including its shadow. Leftover edge pixels are the main cause of ghost outlines.",
+      },
+      {
+        heading: "Erase an Object in a Minute",
+        paragraphs: [
+          "Open the AI Object Remover and drop in a JPG, PNG or WebP photo. Set the brush size, then paint over the whole object and slightly beyond its edges. The first time, the AI model downloads to your device, about 37 MB, with a progress bar. It is cached after that, so the next photo starts straight away.",
+          "Press Remove Object and the painted area fills with matching background in seconds. Drag the compare slider to check it, and if there is another wire, sign or stranger, press Remove More and clean that spot too. Download PNG for best quality or JPG for a smaller file, at the original photo size.",
+        ],
+        bullets: [
+          "One object at a time gives the cleanest fill.",
+          "Bigger brush for people and signs, smaller for wires and text.",
+          "Remove More keeps cleaning the same photo.",
+        ],
+        tip: "On slow mobile data, do the first run on Wi-Fi. The model is cached after that, so later photos need no big download.",
+      },
+      {
+        heading: "Honest Limits",
+        paragraphs: [
+          "Plain and repeating backgrounds fill cleanest: sky, grass, walls, roads, water. Faces, hands, detailed patterns, reflections and an object covering most of the photo are harder, because the AI invents plausible background, it cannot know what was really behind. A person standing in front of a detailed building may leave a soft patch where the building detail should be.",
+          "For a clean product or profile shot, pair this with the Background Remover: erase the clutter first, then cut out the subject. And if the cleaned photo is small, the AI Image Upscaler can rebuild it bigger afterwards.",
+        ],
+        bullets: [
+          "Plain background in, invisible removal out.",
+          "Detailed scene behind the object, expect some softness.",
+          "Erase clutter first, remove background second, for product photos.",
+        ],
+        tip: "Zoom into the filled area on the compare slider before downloading. If a ghost edge remains, paint wider and run it again.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the AI object remover free with no watermark?",
+        answer:
+          "Yes, completely free, no watermark, no sign-up and no daily limit, at the original photo size.",
+      },
+      {
+        question: "Is my photo uploaded anywhere?",
+        answer:
+          "No. The AI model downloads to your browser and runs on your device. Your photo never leaves it.",
+      },
+      {
+        question: "Why is the first photo slow?",
+        answer:
+          "The AI model downloads once, about 37 MB, and is cached by your browser. Later photos start immediately.",
+      },
+      {
+        question: "Can it remove a person from a photo?",
+        answer:
+          "Yes, paint over the person including their shadow. It works cleanest when the background behind them is plain or repeating, like grass, sky, a wall or a road.",
+      },
+    ],
+  },
+
+  {
+    slug: "how-to-make-cartoon-animation-from-script-free",
+    title: "How to Make a Cartoon Animation from a Script Free",
+    seoTitle: "Make Cartoon Animation from Script Free",
+    metaDescription:
+      "Turn Ali and Hamna style dialogue into a cartoon video free. Choose characters, scenes and voices, then export MP4 or WebM with character voices, subtitles and music in your browser.",
+    targetKeyword: "make cartoon animation from script free",
+    secondaryKeywords: [
+      "cartoon animation maker free",
+      "script to cartoon video",
+      "animated story maker free",
+      "cartoon maker no watermark",
+    ],
+    category: "Tutorials",
+    publishedAt: "2026-12-26",
+    readTime: "3 min read",
+    excerpt:
+      "Write simple dialogue, pick ready cartoon characters and a scene, generate character voices, then export an MP4 or WebM video with voice and subtitles free in your browser.",
+    relatedToolSlug: "cartoon-animation-maker",
+    sections: [
+      {
+        heading: "Start With Dialogue, Not Drawing",
+        paragraphs: [
+          "A cartoon story usually begins as lines people say to each other. Write one dialogue per line with the speaker name first, such as Ali: Assalamualaikum Hamna, then Hamna: Wow, this park is beautiful. The Cartoon Animation Maker reads the names, gives each speaker a character, and turns every line into an animated moment with subtitles.",
+          "Actions go in square brackets before the dialogue. Write [wave] for a greeting, [jump] for excitement, [dance] for a happy ending, or [think], [laugh], [sad], [surprised], [point] and [shrug] when the story needs them. To move the story, put [scene: school], [scene: beach], [scene: city] or another scene name on its own line.",
+        ],
+        bullets: [
+          "One speaker and one dialogue on each line.",
+          "Short lines make cleaner subtitles and better timing.",
+          "Actions and scene changes use square brackets.",
+        ],
+        tip: "Read the script aloud once before exporting. If a line feels long when spoken, split it into two shorter lines.",
+      },
+      {
+        heading: "Choose Characters, Scene and Voices",
+        paragraphs: [
+          "Characters are auto assigned from speaker names, so Ali and Hamna get suitable ready characters straight away. If you want a different look, every speaker has a menu with 12 cartoon characters. Pick a ready background scene or upload your own background image, choose 16:9 for YouTube, 9:16 for Shorts and Reels, or square for social posts, then press Play Preview.",
+          "Each speaker can also have a neural cartoon voice and pitch. Press Generate Voices and the tool creates every line in your browser: English with the Kokoro model, Urdu script dialogue with a Piper Urdu voice, and Hindi Devanagari in a Hinglish style voice. Use the Voice button to hear a speaker, and keep voice preview on while playing the cartoon. The model downloads once, about 93 MB for English or about 82 MB for Urdu, then runs from browser cache.",
+        ],
+        bullets: [
+          "12 ready SVG cartoon characters, auto assigned or chosen by you.",
+          "Park, home, school, city, beach, office, space and night scenes, or upload your own background image.",
+          "Expressions and actions follow your script directions.",
+        ],
+        tip: "For a two character story, pick clearly different voices for Ali and Hamna so viewers always know who is speaking. Write Urdu dialogue in Urdu script for the real Urdu voice, Roman Urdu is read by an English voice.",
+      },
+      {
+        heading: "Export With Voices, Subtitles and Music in the File",
+        paragraphs: [
+          "Press Export MP4 / WebM. Voices generate first, then the cartoon records in your browser in realtime, timed to the real speech so subtitles stay in sync. A 30 second cartoon takes about 30 seconds to record. The finished video has character voices, subtitles and optional background music mixed together, with no watermark and no sign-up.",
+          "One format note matters. Chrome records MP4 video without audio, so Auto format may save WebM to keep the voices and music. WebM uploads fine to YouTube and most platforms. Keep the tab visible while recording, and split very long stories into parts under 3 minutes.",
+        ],
+        bullets: [
+          "Export format depends on your browser recorder, MP4 or WebM.",
+          "Character voices, subtitles and music are recorded into the exported video.",
+          "Line timing follows the generated speech, so subtitles stay in sync.",
+        ],
+        tip: "Keep the tab visible while exporting. If the cartoon file is too large for WhatsApp or a portal afterwards, Compress Video can shrink it.",
+      },
+      {
+        heading: "What This Tool Is, and What It Is Not",
+        paragraphs: [
+          "This is a script to cartoon maker using ready characters, scenes, expressions and actions. It is not a generative AI video model, and it does not invent new artwork from a prompt. That honesty is also the advantage: the result is predictable, the characters stay consistent, your script is never uploaded, and there are no credits to buy.",
+          "Use it for kids stories, moral lessons, classroom dialogues, funny short scenes and simple product skits. For a stronger final video, write a tight script, change scenes when the story moves, and let subtitles carry the dialogue clearly on mute, which is how many people watch short videos.",
+        ],
+        bullets: [
+          "Consistent characters from the first line to the last.",
+          "No upload, no sign-up, no watermark, no credits.",
+          "Best for dialogue stories, lessons and short comedy scenes.",
+        ],
+        tip: "End with one clear action, such as [dance] or [wave], so the final frame feels like an ending instead of stopping mid sentence.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the cartoon animation maker free with no watermark?",
+        answer:
+          "Yes, completely free, no watermark, no sign-up and no daily limit.",
+      },
+      {
+        question: "Is it generative AI video?",
+        answer:
+          "No. It animates ready SVG characters and scenes from your dialogue script. It does not invent new artwork from a prompt, which keeps it free and consistent.",
+      },
+      {
+        question: "Can I choose characters for Ali and Hamna myself?",
+        answer:
+          "Yes. Characters auto assign from names, and each speaker menu lets you choose any of the 12 ready characters.",
+      },
+      {
+        question: "Are the character voices inside the exported video?",
+        answer:
+          "Yes. Voices are generated in your browser with free neural models and mixed into the export with subtitles and optional music. English uses Kokoro, Urdu script dialogue uses Piper Urdu, Hindi Devanagari is read in a Hinglish style voice. The model downloads once, then runs from cache.",
+      },
+    ],
+  },
 ];

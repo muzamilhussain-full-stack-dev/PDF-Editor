@@ -1908,7 +1908,7 @@ export const TOOLS_REGISTRY = [
       "image pdf to text no upload",
     ],
     category: "convert",
-    isAi: false,
+    isAi: true,
     iconName: "ScanText",
     guideSlug: "how-to-ocr-scanned-pdf-to-searchable-text-free",
     longDescription:
@@ -2211,6 +2211,253 @@ export const TOOLS_REGISTRY = [
           "One clear subject in good light, fully in frame, works best. Very fine hair, glass, smoke, transparent objects and busy group photos can leave rough edges or lose parts. For a signature or stamp on paper, use Remove Signature Background instead, it is made for ink on paper.",
       },
     ],
-    relatedSlugs: ["compress-image", "remove-signature-background", "image-to-pdf"],
+    relatedSlugs: ["ai-object-remover", "ai-image-upscaler", "compress-image"],
+  },
+
+  {
+    slug: "ai-image-upscaler",
+    title: "AI Image Upscaler",
+    h1: "AI Image Upscaler Free, Make Photos 2x or 4x Bigger",
+    shortDescription:
+      "Upscale a small or blurry photo 2x or 4x with AI rebuilt detail, free in your browser, no upload, no watermark.",
+    seoTitle: "AI Image Upscaler Free | 2x 4x Photo Enhancer, No Upload",
+    metaDescription:
+      "AI image upscaler free: make photos 2x or 4x bigger with AI detail. Runs in your browser, no sign-up, no watermark, photo never uploaded.",
+    primaryKeyword: "ai image upscaler free",
+    secondaryKeywords: [
+      "upscale image online free",
+      "enhance blurry photo online",
+      "increase image quality online free",
+      "photo enhancer no watermark",
+      "make image bigger without losing quality",
+      "ai upscaler no upload",
+    ],
+    category: "convert",
+    isAi: true,
+    iconName: "Sparkles",
+    guideSlug: "how-to-upscale-image-with-ai-free",
+    longDescription:
+      "A small photo stretched the normal way just goes soft and blocky. This free AI image upscaler uses a Real-ESRGAN model running entirely in your browser to rebuild the detail as it enlarges your photo 2x or 4x, so edges, hair, text and texture come out sharper instead of smeared. Drag the compare slider to see before and after, then download PNG for best quality or JPG for a smaller file, with no watermark and no sign-up. Your photo is never uploaded, the AI comes to your device instead. Honest cost: the first use downloads the AI model, about 64 MB for Best quality or about 5 MB for Fast, and your browser caches it for next time. Very large photos are reduced a little before the AI so phones do not run out of memory, and the tool tells you when that happens.",
+    useCases: [
+      "Enlarge a small profile or product photo for a listing or poster",
+      "Sharpen a blurry screenshot or old family photo before printing",
+      "Make a low resolution logo or image usable at a bigger size",
+    ],
+    lastModified: "2026-12-26",
+    howToSteps: [
+      {
+        title: "Drop Your Photo In",
+        detail:
+          "Choose a JPG, PNG or WebP photo. Small and slightly soft photos benefit most. Nothing is uploaded.",
+      },
+      {
+        title: "Pick 2x or 4x and Quality",
+        detail:
+          "4x for the biggest result, 2x for a lighter file. Best quality is sharpest, Fast downloads less and suits phones. First use downloads the AI model once, then it is cached.",
+      },
+      {
+        title: "Compare and Download",
+        detail:
+          "Drag the before and after slider to check the detail, then download PNG for best quality or JPG for a smaller file, free with no watermark.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is this AI image upscaler really free, with no watermark?",
+        answer:
+          "Yes. It is completely free, the enlarged image has no watermark, there is no sign-up and no daily limit.",
+      },
+      {
+        question: "Is my photo uploaded to a server?",
+        answer:
+          "No. The AI model is downloaded to your browser and the upscaling happens on your device. Your photo never leaves it.",
+      },
+      {
+        question: "Why does the first photo take longer?",
+        answer:
+          "The first use downloads the AI model, about 64 MB for Best quality or about 5 MB for Fast, plus the runtime. Your browser caches it, so later photos start straight away. On slow mobile data, pick Fast and use Wi-Fi for the first run if you can.",
+      },
+      {
+        question: "Best or Fast quality, which should I pick?",
+        answer:
+          "Best is the full Real-ESRGAN model and gives the sharpest rebuilt detail, best on a computer or a phone with WebGPU. Fast is a compact model with a small download that runs quicker on phones, with slightly softer detail.",
+      },
+      {
+        question: "Can AI fix a very blurry photo completely?",
+        answer:
+          "It rebuilds plausible detail, so small and slightly soft photos look much sharper. A face that was only a few pixels wide, heavy motion blur or strong noise cannot be truly recovered and can look waxy. A clearer original always wins.",
+      },
+      {
+        question: "What happens with a very large photo?",
+        answer:
+          "To keep phones from running out of memory, very large photos are reduced a little before the AI runs, and the tool tells you the size it used. The result is still 2x or 4x that size.",
+      },
+    ],
+    relatedSlugs: ["ai-object-remover", "background-remover", "compress-image"],
+  },
+
+  {
+    slug: "ai-object-remover",
+    title: "AI Object Remover",
+    h1: "AI Object Remover Free, Erase Anything from a Photo",
+    shortDescription:
+      "Paint over a person, wire, sign or clutter and AI fills the background in, free in your browser, no upload, no watermark.",
+    seoTitle: "AI Object Remover Free | Erase Objects, No Upload",
+    metaDescription:
+      "Remove unwanted objects, people, wires or text from photos free with AI. Runs in your browser, no sign-up, no watermark, photo never uploaded.",
+    primaryKeyword: "ai object remover free",
+    secondaryKeywords: [
+      "remove object from photo online free",
+      "ai eraser photo",
+      "remove person from photo online",
+      "erase unwanted objects from picture",
+      "remove text from image ai",
+      "object remover no upload",
+    ],
+    category: "convert",
+    isAi: true,
+    iconName: "Brush",
+    guideSlug: "how-to-remove-object-from-photo-with-ai-free",
+    longDescription:
+      "A stranger in the background, a wire across the sky, a sign, a bin, clutter on the table. Paint over it with the brush and this free AI object remover fills the area with matching background, so the photo looks like the object was never there. It uses the LaMa inpainting model running entirely in your browser, with undo, clear, brush size control and a before and after compare slider. Remove one spot, then press Remove More to clean the next, and download at the original photo size with no watermark and no sign-up. Your photo is never uploaded, the AI comes to your device instead. Honest cost: the first use downloads the AI model, about 37 MB, and your browser caches it for next time. Plain backgrounds like sky, grass, walls and roads fill cleanest, detailed faces and patterns can smudge.",
+    useCases: [
+      "Remove a stranger or photobomber from a travel or family photo",
+      "Erase wires, signs, bins and clutter from property and product photos",
+      "Clean text, logos or dates stamped on an old photo",
+    ],
+    lastModified: "2026-12-26",
+    howToSteps: [
+      {
+        title: "Drop Your Photo In",
+        detail:
+          "Choose a JPG, PNG or WebP photo. Nothing is uploaded, the AI runs on your device.",
+      },
+      {
+        title: "Paint Over the Object",
+        detail:
+          "Brush over the whole object and a little beyond its edges. Adjust brush size, undo a stroke or clear and start again any time.",
+      },
+      {
+        title: "Remove, Compare and Download",
+        detail:
+          "Press Remove Object, drag the before and after slider to check the fill, remove more spots if needed, then download free with no watermark.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is this AI object remover really free, with no watermark?",
+        answer:
+          "Yes. It is completely free, the cleaned photo has no watermark, there is no sign-up and no daily limit, and you download at the original photo size.",
+      },
+      {
+        question: "Is my photo uploaded to a server?",
+        answer:
+          "No. The AI model is downloaded to your browser and the object is removed on your device. Your photo never leaves it, which matters for personal photos.",
+      },
+      {
+        question: "Why does the first photo take longer?",
+        answer:
+          "The first use downloads the AI model, about 37 MB, plus the runtime. Your browser caches it, so later photos start straight away. On slow mobile data, do the first run on Wi-Fi if you can.",
+      },
+      {
+        question: "What removes cleanest, and what are the limits?",
+        answer:
+          "Objects against sky, grass, walls, roads and other plain or repeating backgrounds fill cleanest. Faces, hands, detailed patterns, reflections and objects covering most of the photo can leave smudges, because the AI invents plausible background, it cannot know what was really behind.",
+      },
+      {
+        question: "How do I get the cleanest result?",
+        answer:
+          "Paint a little wider than the object, including its shadow and edge outline. Remove one object at a time with Remove More instead of painting half the photo at once.",
+      },
+      {
+        question: "Can it remove text or a date stamp from a photo?",
+        answer:
+          "Yes, paint over the text and the AI fills it with surrounding background. Small text on a plain area works best, large text over a detailed scene may leave traces.",
+      },
+    ],
+    relatedSlugs: ["background-remover", "ai-image-upscaler", "compress-image"],
+  },
+
+  {
+    slug: "cartoon-animation-maker",
+    title: "Cartoon Animation Maker",
+    h1: "Cartoon Animation Maker Free, Script to Animated Video",
+    shortDescription:
+      "Write Ali and Hamna style dialogue, choose from 12 cartoon characters and scenes, add character voices, then export MP4 or WebM with voice, subtitles and music free.",
+    seoTitle: "Cartoon Animation Maker Free | Script to Video, No Upload",
+    metaDescription:
+      "Make a cartoon animation from your script free. Choose characters, scenes, expressions and voices, add voices and subtitles, export MP4 or WebM with sound in your browser.",
+    primaryKeyword: "cartoon animation maker free",
+    secondaryKeywords: [
+      "script to cartoon video free",
+      "make cartoon video online free",
+      "animated story maker free",
+      "cartoon maker no watermark",
+      "text to cartoon animation",
+      "create cartoon characters talking",
+    ],
+    category: "video",
+    isAi: true,
+    aiBadge: "Creative",
+    iconName: "Film",
+    guideSlug: "how-to-make-cartoon-animation-from-script-free",
+    longDescription:
+      "Write a simple dialogue script, such as Ali: Assalamualaikum Hamna, and Hamna: Wow, let us make a cartoon. The maker reads each speaker, auto assigns a character from 12 ready SVG cartoon characters, and lets you change every character yourself. Choose park, home, school, city, beach, office, space or night scenes, add actions like wave, jump, dance, point, think, laugh, sad and surprised, choose a neural cartoon voice for each speaker, and export a 16:9, 9:16 or square video with character voices, subtitles and background music recorded in. Everything runs in your browser and your script is never uploaded. Honest limit: this is not generative AI video and it does not invent new artwork from a prompt. It animates ready characters and scenes from your script, which keeps it free, fast and predictable. Voices are generated free in your browser with neural models: Kokoro for English, Piper for Urdu script dialogue, and Hindi Devanagari read in a Hinglish style voice. The voice model downloads once, about 93 MB for English or about 82 MB for Urdu, then runs from browser cache. Roman Urdu is read by an English voice, so write dialogue in Urdu script for the real Urdu voice.",
+    useCases: [
+      "Make a kids story or moral lesson cartoon from a short dialogue script",
+      "Create a funny Ali and Hamna style Shorts or Reels scene without drawing",
+      "Turn a classroom dialogue, poem or product skit into a subtitled animated video",
+    ],
+    lastModified: "2026-12-26",
+    howToSteps: [
+      {
+        title: "Write Your Dialogue Script",
+        detail:
+          "Use one speaker per line, for example Ali: Hello Hamna, then Hamna: Hello Ali. Add [wave], [happy], [jump] or [dance] before dialogue for actions, and [scene: school] on its own line to change the background.",
+      },
+      {
+        title: "Choose Characters, Scene and Voices",
+        detail:
+          "Characters are auto assigned from speaker names, or pick any of the 12 ready characters yourself. Choose a background scene, video size, cartoon voice and pitch for each speaker, press Generate Voices, then play the preview.",
+      },
+      {
+        title: "Export MP4 or WebM",
+        detail:
+          "Press Export. Voices generate first, then the cartoon records in your browser in realtime with character voices, subtitles and optional music mixed in. Auto format keeps the audio track, which may mean WebM in Chrome. Download free with no watermark.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is this an AI video generator?",
+        answer:
+          "No, and the tool says so plainly. It does not generate new artwork from a prompt. It reads your dialogue script and animates ready SVG characters, scenes, expressions and actions. That is why it can run free in your browser with no credits.",
+      },
+      {
+        question: "How do I write the script?",
+        answer:
+          "One dialogue per line with the speaker name first, such as Ali: Hello, then Hamna: Hello Ali. Put an action in square brackets before the dialogue, such as [wave] or [jump], and put [scene: beach] on its own line to change the background.",
+      },
+      {
+        question: "Can I choose the characters myself?",
+        answer:
+          "Yes. The maker auto assigns characters from speaker names, and every speaker has a character menu with 12 ready cartoon characters. You can also choose a cartoon voice and pitch for each speaker, generate the voices, and preview them.",
+      },
+      {
+        question: "Will the exported video have voices?",
+        answer:
+          "Yes. Each speaker gets a neural cartoon voice generated in your browser, and the exported video records those voices with subtitles and optional background music. English uses the Kokoro model, about 93 MB first download then cached. Urdu script dialogue uses a Piper Urdu voice, about 82 MB first download then cached. Hindi Devanagari is read in a Hinglish style voice, and Roman Urdu is read by an English voice.",
+      },
+      {
+        question: "MP4 or WebM, which will I get?",
+        answer:
+          "It depends on your browser recorder. Auto keeps the voice and music track, which often means WebM in Chrome because Chrome MP4 recording is usually silent. Both play in modern players and upload to major platforms, and the tool tells you the format before download.",
+      },
+      {
+        question: "Is my script uploaded anywhere?",
+        answer:
+          "No. Script parsing, animation, preview and video recording all happen in your browser. Your script never leaves your device.",
+      },
+    ],
+    relatedSlugs: ["compress-video", "background-remover", "ai-image-upscaler"],
   },
 ];

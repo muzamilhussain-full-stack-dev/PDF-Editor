@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Check, CheckCircle2, XCircle, ShieldCheck, Zap, Wallet, UserX } from "lucide-react";
-import ToolIcon, { toolAccentClass } from "@/components/tools/ToolIcon";
+import { ArrowRight, Check, CheckCircle2, XCircle, ShieldCheck, Zap, Wallet, UserX, Sparkles } from "lucide-react";
+import ToolIcon, { toolAccentClass, toolTintClass } from "@/components/tools/ToolIcon";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import { BLOG_POSTS } from "@/config/blog-posts";
@@ -224,6 +224,55 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8">
+
+
+      {/* AI Tools: private browser AI, no upload, no sign-up */}
+      <section id="ai-tools" aria-labelledby="ai-tools-heading" className="scroll-mt-24 py-12">
+        <div className="mb-8 max-w-2xl">
+          <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-tangerine-dream-500/12 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-tangerine-dream-600 dark:text-tangerine-dream-400">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            AI Tools
+          </p>
+          <h2
+            id="ai-tools-heading"
+            className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl"
+          >
+            Private AI tools that run in your browser
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+            Most AI websites upload your file, then charge credits for the
+            result. Here the work happens on your device instead: no
+            upload, no sign-up, free with no watermark. AI models download
+            once where a tool needs one, and the Cartoon Maker turns your
+            script into an animated video with ready characters.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {TOOLS_REGISTRY.filter((tool) => tool.isAi).map((tool) => (
+            <Link
+              key={tool.slug}
+              href={`/tools/${tool.slug}`}
+              className={`group relative flex h-full flex-col rounded-3xl border-2 border-transparent p-6 transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-20px_rgba(15,30,58,0.45)] ${toolTintClass(tool.slug)}`}
+            >
+              <span className="absolute right-5 top-5 inline-flex items-center gap-1 rounded-full bg-tangerine-dream-500 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                {tool.aiBadge || "AI"}
+              </span>
+              <span
+                className={`mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110 ${toolAccentClass(tool.slug)}`}
+              >
+                <ToolIcon name={tool.iconName} className="h-7 w-7" />
+              </span>
+              <h3 className="text-lg font-extrabold tracking-tight text-ink">
+                {tool.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                {tool.shortDescription}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* Filterable Tools Grid */}
       <ToolHubGrid tools={TOOLS_REGISTRY} />

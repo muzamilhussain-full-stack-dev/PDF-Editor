@@ -123,6 +123,18 @@ const BackgroundRemoverTool = dynamic(
   () => import("@/components/tools/BackgroundRemoverTool"),
   { loading: ToolLoading }
 );
+const AiImageUpscalerTool = dynamic(
+  () => import("@/components/tools/AiImageUpscalerTool"),
+  { loading: ToolLoading }
+);
+const AiObjectRemoverTool = dynamic(
+  () => import("@/components/tools/AiObjectRemoverTool"),
+  { loading: ToolLoading }
+);
+const CartoonAnimationMakerTool = dynamic(
+  () => import("@/components/tools/CartoonAnimationMakerTool"),
+  { loading: ToolLoading }
+);
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -186,6 +198,12 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <QrCodeGeneratorTool />;
     case "background-remover":
       return <BackgroundRemoverTool />;
+    case "ai-image-upscaler":
+      return <AiImageUpscalerTool />;
+    case "ai-object-remover":
+      return <AiObjectRemoverTool />;
+    case "cartoon-animation-maker":
+      return <CartoonAnimationMakerTool />;
     default:
       return null;
   }
