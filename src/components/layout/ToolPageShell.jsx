@@ -212,6 +212,7 @@ export default function ToolPageShell({ tool, children }) {
         <div className="space-y-3">
           {tool.faqs.map((faq) => (
             <details
+              name="tool-faq"
               key={faq.question}
               className="group rounded-xl border border-line bg-card px-5 py-4 transition-colors open:bg-card-hover"
             >

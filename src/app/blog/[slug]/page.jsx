@@ -444,6 +444,7 @@ async function BlogPostContent({ params }) {
           <div className="space-y-3">
             {post.faqs.map((faq) => (
               <details
+                name="blog-faq"
                 key={faq.question}
                 className="group rounded-xl border border-line bg-card px-5 py-4 transition-colors open:bg-card-hover"
               >

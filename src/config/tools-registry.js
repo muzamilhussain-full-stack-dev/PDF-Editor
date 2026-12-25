@@ -1894,7 +1894,7 @@ export const TOOLS_REGISTRY = [
     title: "OCR PDF",
     h1: "OCR PDF Online Free, Scanned PDF to Searchable Text",
     shortDescription:
-      "Make scanned PDFs searchable and copyable with free OCR in your browser, English, Urdu, Hindi and Arabic, no upload.",
+      "Make scanned PDFs searchable with free OCR in English, Urdu, Hindi and Arabic.",
     seoTitle: "OCR PDF Online Free | Scanned PDF to Text",
     metaDescription:
       "OCR PDF online free: turn scanned PDFs into searchable, copyable text in English, Urdu, Hindi or Arabic. Runs in your browser, files are never uploaded.",
@@ -2137,7 +2137,7 @@ export const TOOLS_REGISTRY = [
     title: "Background Remover",
     h1: "Background Remover Free, Transparent PNG from Any Photo",
     shortDescription:
-      "Remove the background from a person, product or pet photo and download a transparent PNG free, in your browser, no upload, no watermark.",
+      "Remove a photo background and download a transparent PNG, free in your browser.",
     seoTitle: "Background Remover Free | Transparent PNG, No Upload",
     metaDescription:
       "Remove photo background free and download a transparent PNG. AI runs in your browser, no sign-up, no watermark, your photo is never uploaded.",
@@ -2219,7 +2219,7 @@ export const TOOLS_REGISTRY = [
     title: "AI Image Upscaler",
     h1: "AI Image Upscaler Free, Make Photos 2x or 4x Bigger",
     shortDescription:
-      "Upscale a small or blurry photo 2x or 4x with AI rebuilt detail, free in your browser, no upload, no watermark.",
+      "Upscale a small or blurry photo 2x or 4x with AI rebuilt detail, free.",
     seoTitle: "AI Image Upscaler Free | 2x 4x Photo Enhancer, No Upload",
     metaDescription:
       "AI image upscaler free: make photos 2x or 4x bigger with AI detail. Runs in your browser, no sign-up, no watermark, photo never uploaded.",
@@ -2301,7 +2301,7 @@ export const TOOLS_REGISTRY = [
     title: "AI Object Remover",
     h1: "AI Object Remover Free, Erase Anything from a Photo",
     shortDescription:
-      "Paint over a person, wire, sign or clutter and AI fills the background in, free in your browser, no upload, no watermark.",
+      "Paint over a person or object and AI fills the background in, free.",
     seoTitle: "AI Object Remover Free | Erase Objects, No Upload",
     metaDescription:
       "Remove unwanted objects, people, wires or text from photos free with AI. Runs in your browser, no sign-up, no watermark, photo never uploaded.",
@@ -2383,7 +2383,7 @@ export const TOOLS_REGISTRY = [
     title: "Speech to Text",
     h1: "Speech to Text Free, Audio and Video to Text with AI",
     shortDescription:
-      "Turn voice notes, lectures and videos into text and subtitles with Whisper AI, free in your browser, no upload.",
+      "Turn voice notes, lectures and videos into text and subtitles with Whisper AI.",
     seoTitle: "Speech to Text Free | Audio to Text AI, No Upload",
     metaDescription:
       "Speech to text free with Whisper AI in your browser. Convert voice notes, lectures and videos to text and SRT subtitles, no sign-up, no upload.",
@@ -2460,7 +2460,7 @@ export const TOOLS_REGISTRY = [
     title: "Ask PDF",
     h1: "Ask PDF Free, Find Answers Inside Your PDF with AI",
     shortDescription:
-      "Ask a question and AI finds the exact passages that answer it in your PDF, with page numbers, no upload.",
+      "Ask a question and AI finds the exact answering passages, with page numbers.",
     seoTitle: "Ask PDF Free | Chat with PDF, No Upload, No Sign-Up",
     metaDescription:
       "Ask questions about any PDF free. AI finds the exact answer passages with page numbers in your browser, no sign-up, PDF never uploaded.",
@@ -2536,7 +2536,7 @@ export const TOOLS_REGISTRY = [
     title: "AI PDF Summarizer",
     h1: "AI PDF Summarizer Free, Key Points from Any PDF",
     shortDescription:
-      "Get the key sentences of a long PDF in seconds with AI, in the document's own words, free, no upload.",
+      "Get the key sentences of a long PDF in seconds, in its own words.",
     seoTitle: "AI PDF Summarizer Free | Summarize PDF, No Upload",
     metaDescription:
       "Summarize any PDF free with AI in your browser. Key points in the document's own words with page numbers, no sign-up, PDF never uploaded.",
@@ -2612,7 +2612,7 @@ export const TOOLS_REGISTRY = [
     title: "PDF to Audio",
     h1: "PDF to Audio Free, Listen to Any PDF with AI Voice",
     shortDescription:
-      "Turn a PDF into a natural AI voice recording you can play and download, free in your browser, no upload.",
+      "Turn a PDF into a natural AI voice recording you can play and download.",
     seoTitle: "PDF to Audio Free | Listen to PDF, AI Voice, No Upload",
     metaDescription:
       "Convert PDF to audio free with a natural AI voice in your browser. Listen on the go and download the recording, no sign-up, PDF never uploaded.",
@@ -2688,7 +2688,7 @@ export const TOOLS_REGISTRY = [
     title: "Smart Redact PDF",
     h1: "Smart Redact PDF Free, Auto-Find and Hide Private Details",
     shortDescription:
-      "AI-style detection finds emails, phone, CNIC, card and account numbers in your PDF, you review, then they are truly deleted.",
+      "Auto-find emails, phone, CNIC and account numbers, review, then delete them.",
     seoTitle: "Smart Redact PDF Free | Auto Hide Private Details",
     metaDescription:
       "Auto-detect and redact emails, phone numbers, CNIC, card and account numbers in a PDF free. True deletion, in your browser, no upload.",
@@ -2764,7 +2764,7 @@ export const TOOLS_REGISTRY = [
     title: "AI CV Checker",
     h1: "AI CV Checker Free, Match Your CV to a Job",
     shortDescription:
-      "Paste a job description and AI scores your CV match, shows missing keywords and weak sections, free, no upload.",
+      "Score your CV against a job description and find missing keywords.",
     seoTitle: "AI CV Checker Free | Resume Match Score, No Upload",
     metaDescription:
       "Check your CV against a job description free with AI. Match score, missing keywords and section checks in your browser, CV never uploaded.",

@@ -93,7 +93,7 @@ export default function AiToolsPage() {
         </p>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {aiTools.map((tool) => (
           <Link
             key={tool.slug}
@@ -109,15 +109,11 @@ export default function AiToolsPage() {
             </span>
             <h2 className="text-lg font-extrabold tracking-tight text-ink">{tool.title}</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{tool.shortDescription}</p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-tangerine-dream-600 dark:text-tangerine-dream-400">
-              Open tool
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </span>
           </Link>
         ))}
       </div>
 
-      <section className="mt-12 max-w-3xl">
+      <section className="mt-12 w-full">
         <h2 className="text-2xl font-extrabold tracking-tight text-ink">How browser AI works here</h2>
         <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
           Pick a tool and add your file. On first use the tool may download
@@ -141,13 +137,13 @@ export default function AiToolsPage() {
         </p>
       </section>
 
-      <section aria-labelledby="ai-faq-heading" className="mt-12 max-w-3xl">
+      <section aria-labelledby="ai-faq-heading" className="mt-12 w-full">
         <h2 id="ai-faq-heading" className="text-2xl font-extrabold tracking-tight text-ink">
           Frequently Asked Questions
         </h2>
         <div className="mt-5 space-y-3">
           {FAQS.map((faq) => (
-            <details key={faq.question} className="group rounded-xl border border-line bg-card px-5 py-4 transition-colors open:bg-card-hover">
+            <details name="ai-faq" key={faq.question} className="group rounded-xl border border-line bg-card px-5 py-4 transition-colors open:bg-card-hover">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink sm:text-base">
                 <span>{faq.question}</span>
                 <span className="text-lg leading-none text-ink-muted transition-transform group-open:rotate-45">+</span>
