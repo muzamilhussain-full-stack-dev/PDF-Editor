@@ -605,11 +605,13 @@
    pinned at the bottom. */
 .dp-fs-main {
   padding: 0;
+  min-height: 0;
+  overscroll-behavior: contain;
   background:
     radial-gradient(rgba(15,30,58,.07) 1.4px, transparent 1.5px) 0 0/22px 22px,
     linear-gradient(180deg, var(--surface-card), var(--surface-app));
 }
-.dp-fs-props { background: var(--surface-card); }
+.dp-fs-props { background: var(--surface-card); min-height: 0; overscroll-behavior: contain; }
 .dp-fs-main .dp-panel { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0; }
 .dark .dp-fs-main { background: radial-gradient(rgba(255,255,255,.06) 1.4px, transparent 1.5px) 0 0/22px 22px, linear-gradient(180deg,#121f3a,#0a1428); }
 .dp-fs-main > * { min-height: 100%; }

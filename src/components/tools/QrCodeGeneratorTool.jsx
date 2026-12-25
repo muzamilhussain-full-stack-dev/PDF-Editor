@@ -350,12 +350,12 @@ export default function QrCodeGeneratorTool() {
                     </button>
                   ))}
                 </div>
-                <label className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-line bg-app px-2 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-card-hover">
+                <label className="relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-line bg-app px-2 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-card-hover">
                   {centerLogo ? "Change Logo" : "Upload Your Logo"}
                   <input
                     type="file"
                     accept="image/png,image/jpeg,image/webp,image/svg+xml"
-                    className="sr-only"
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                     onChange={(e) => {
                       const picked = e.target.files?.[0];
                       e.target.value = "";
@@ -466,16 +466,17 @@ export default function QrCodeGeneratorTool() {
             </>
           }
         >
-          <div className="dp-workspace flex flex-col items-center justify-center gap-4">
+          <div className="dp-workspace flex h-full max-h-full flex-col items-center justify-center gap-4 overflow-hidden">
             {qr ? (
               <>
                 <div
-                  className="w-full max-w-md overflow-hidden rounded-2xl border border-line shadow-sm [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+                  style={{ width: "min(28rem, 100%, calc(100dvh - 13rem))" }}
+                  className="shrink-0 overflow-hidden rounded-2xl border border-line shadow-sm [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
                   role="img"
                   aria-label={`QR code for ${payload}`}
                   dangerouslySetInnerHTML={{ __html: svgMarkup }}
                 />
-                <p className="max-w-md break-all text-center text-sm font-semibold text-ink">
+                <p className="line-clamp-2 max-w-md break-all text-center text-sm font-semibold text-ink">
                   {payload}
                 </p>
               </>
