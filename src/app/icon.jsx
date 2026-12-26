@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const size = { width: 64, height: 64 };
+export const size = { width: 192, height: 192 };
 export const contentType = "image/png";
 
 // Exact DocuPulce logo (embedded so this text file carries it in one push).
@@ -8,7 +8,7 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhm
 
 export default function Icon() {
   return new ImageResponse(
-    <img src={LOGO} width={64} height={64} alt="DocuPulce logo" />,
+    <img src={LOGO} width={192} height={192} alt="DocuPulce logo" />,
     { ...size }
   );
 }

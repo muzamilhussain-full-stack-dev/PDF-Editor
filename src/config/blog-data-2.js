@@ -2881,5 +2881,89 @@ export const BLOG_POSTS_PART_2 = [
       },
     ],
   },
+  {
+    slug: "how-to-remove-pdf-metadata-free",
+    title: "How to Remove PDF Metadata Free (Author, Title and Dates)",
+    seoTitle: "Remove PDF Metadata Free, Step-by-Step Guide",
+    metaDescription:
+      "Remove PDF metadata free: see and strip the author name, title, dates, creator and XMP data hidden in a PDF, in your browser. No uploads.",
+    targetKeyword: "remove pdf metadata free",
+    secondaryKeywords: [
+      "remove author name from pdf",
+      "pdf metadata remover",
+      "strip metadata from pdf",
+      "delete pdf document properties",
+    ],
+    category: "Privacy & Security",
+    publishedAt: "2026-12-26",
+    readTime: "3 min read",
+    excerpt:
+      "Your PDF quietly carries your name, dates and software details. See what is inside and remove it before you share.",
+    relatedToolSlug: "remove-pdf-metadata",
+    sections: [
+      {
+        heading: "The Hidden Details Inside Every PDF",
+        paragraphs: [
+          "Open any PDF, look at Document Properties, and you will usually find more than you expected: an author name taken from the computer that made the file, an original title, the software used to create it, and the exact dates it was created and last changed. None of this shows on the page, but it travels with the file wherever you send it.",
+          "That matters when the author field holds a personal name on a document meant to look anonymous, when dates reveal how late a report really was finished, or when a CV carries the name of a previous employer in its creator details. Checking first takes seconds, and removing the lot takes one click.",
+        ],
+        bullets: [
+          "Author and title fields, often filled in automatically.",
+          "Creator and producer, the apps that made the file.",
+          "Creation and modification dates, down to the minute.",
+          "An XMP metadata stream that can repeat all of the above.",
+        ],
+        tip: "Word and Google Docs exports are common culprits: the account name on the computer becomes the author of every PDF it produces.",
+      },
+      {
+        heading: "See It, Then Remove It",
+        paragraphs: [
+          "Open the PDF Metadata Remover and drop your file in. Before anything is changed, you see every field found in the document: title, author, subject, keywords, creator, producer, both dates, any custom fields, and whether an XMP metadata stream is present. Empty fields are shown as empty, so a clean file looks clean.",
+          "Click Remove Metadata and Download, and a cleaned copy saves to your device with the pages exactly as they were. The fields are removed rather than blanked, and the XMP stream object is deleted from the file itself, so the data is not left hiding inside for someone to recover. Your original file is untouched, and nothing is uploaded at any point.",
+        ],
+        bullets: [
+          "Step 1: Load the PDF and read the fields it carries.",
+          "Step 2: Click Remove Metadata and Download.",
+          "Step 3: Open the cleaned copy and check Document Properties.",
+        ],
+        tip: "If the PDF needs a password to open, run it through Unlock PDF first, clean the metadata, then add the password back with Protect PDF if you still need it.",
+      },
+      {
+        heading: "What Metadata Removal Does Not Do",
+        paragraphs: [
+          "Metadata is only the hidden label on the file. Names, account numbers or addresses printed on the page itself are content, not metadata, and they stay exactly where they are. Comments, annotations and filled form answers also remain. If private details are visible on the page, black them out permanently with Redact PDF before sharing, then remove the metadata as the finishing step.",
+          "It is also worth knowing that a cleaned PDF can pick up fresh metadata later. Open it in an editor, save it again, and the new save may stamp its own producer and modification date. Clean the file as the last step before sending, not the first.",
+        ],
+        bullets: [
+          "Visible page content is never changed by metadata removal.",
+          "Comments and form answers need Redact PDF or Edit PDF.",
+          "Re-saving in another app can add new metadata back.",
+        ],
+        tip: "A simple sharing routine: redact what is visible, remove the metadata, then send. Two minutes, no surprises.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is removing PDF metadata free?",
+        answer:
+          "Yes, completely free with no sign-up, no watermark and no page limits.",
+      },
+      {
+        question: "Is my PDF uploaded?",
+        answer:
+          "No. The file is read and cleaned in your browser, so the original with your details still in it never leaves your device.",
+      },
+      {
+        question: "Does it remove the author name from the page too?",
+        answer:
+          "No, it removes the hidden author field. A name printed on the page is content: cover it with Redact PDF, or retype it with Edit PDF.",
+      },
+      {
+        question: "What if my PDF has no metadata?",
+        answer:
+          "The tool tells you nothing was found and still lets you download a clean copy, so you can share with confidence either way.",
+      },
+    ],
+  },
 
 ];

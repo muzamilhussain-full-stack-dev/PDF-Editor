@@ -155,6 +155,10 @@ const CvCheckerTool = dynamic(
   () => import("@/components/tools/CvCheckerTool"),
   { loading: ToolLoading }
 );
+const RemovePdfMetadataTool = dynamic(
+  () => import("@/components/tools/RemovePdfMetadataTool"),
+  { loading: ToolLoading }
+);
 
 export default function ToolWorkspaceRouter({ slug }) {
   switch (slug) {
@@ -234,6 +238,8 @@ export default function ToolWorkspaceRouter({ slug }) {
       return <SmartRedactTool />;
     case "cv-checker":
       return <CvCheckerTool />;
+    case "remove-pdf-metadata":
+      return <RemovePdfMetadataTool />;
     default:
       return null;
   }

@@ -11,6 +11,16 @@ const nextConfig = {
       },
     },
   },
+  // The old generic favicon.ico in src/app is what Google kept showing in
+  // search results. Serve the exact logo PNG (192x192) at that classic URL
+  // instead, before the filesystem file is checked.
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: "/favicon.ico", destination: "/icon" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   // Old markdown-converter URLs still get Google clicks but 404 since the
   // rebuild. PDF to Markdown now has a real tool page, so send that old
   // URL straight to it; the rest go to the tools hub instead of a dead page.

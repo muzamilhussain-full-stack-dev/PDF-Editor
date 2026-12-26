@@ -2834,5 +2834,86 @@ export const TOOLS_REGISTRY = [
     ],
     relatedSlugs: ["edit-pdf", "pdf-to-word", "merge-pdf"],
   },
+  {
+    slug: "remove-pdf-metadata",
+    title: "PDF Metadata Remover",
+    h1: "Remove PDF Metadata Free, Strip Author, Title and Dates",
+    shortDescription:
+      "See the hidden author, title, dates and software details inside your PDF, then remove them in one click, no uploads.",
+    seoTitle: "Remove PDF Metadata Free | PDF Metadata Remover, No Upload",
+    metaDescription:
+      "Remove PDF metadata free: strip the author name, title, dates, creator and XMP data from a PDF in your browser. No upload, no watermark, no sign-up.",
+    primaryKeyword: "remove pdf metadata",
+    secondaryKeywords: [
+      "remove author name from pdf",
+      "pdf metadata remover free",
+      "remove pdf metadata no upload",
+      "strip metadata from pdf online",
+      "delete pdf document properties",
+    ],
+    category: "protect",
+    isAi: false,
+    iconName: "FileX",
+    guideSlug: "how-to-remove-pdf-metadata-free",
+    longDescription:
+      "Every PDF quietly carries hidden details about itself: the author name from the computer that made it, the original title, the software used, and the dates it was created and last changed. Send a CV, invoice or report and anyone who opens Document Properties can read all of it, including a name you never meant to share. This free PDF metadata remover shows you exactly what is inside your file first, title, author, subject, keywords, creator, producer, creation and modification dates, any custom fields, and the XMP metadata stream, then removes them all in one click and downloads a cleaned copy with the pages untouched. The XMP stream object itself is deleted from the file, not just unlinked, so the data is not left hiding inside. Everything runs in your browser, so the original is never uploaded, and there is no watermark, sign-up or page limit. Honest limit: visible text, images, comments and form answers on the pages are not changed. If a name or number is printed on the page itself, black it out with Redact PDF before sharing.",
+    useCases: [
+      "Remove your name as author before sending a CV or proposal",
+      "Strip creation dates and software details from a shared report",
+      "Clean document properties before publishing a PDF online",
+      "Check what hidden details a PDF carries before forwarding it",
+    ],
+    lastModified: "2026-12-26",
+    howToSteps: [
+      {
+        title: "Select Your PDF",
+        detail:
+          "Drop or choose the PDF. It loads into your browser memory and its hidden metadata fields are read locally, nothing is uploaded.",
+      },
+      {
+        title: "Review What Is Inside",
+        detail:
+          "See the title, author, subject, keywords, creator, producer, dates, custom fields and XMP stream found in the file, so you know exactly what will be removed.",
+      },
+      {
+        title: "Remove Metadata and Download",
+        detail:
+          "One click clears every field and downloads a cleaned copy. The pages look exactly the same, only the hidden details are gone.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is removing PDF metadata here really free?",
+        answer:
+          "Yes. Viewing and removing metadata is completely free, with no watermark, no sign-up, no email required and no page limits.",
+      },
+      {
+        question: "What metadata does this tool remove?",
+        answer:
+          "Title, author, subject, keywords, creator, producer, creation date, modification date, any custom document info fields, the XMP metadata stream, app private data and the document ID. The XMP stream object is deleted from the file itself, so it cannot be recovered from the cleaned copy.",
+      },
+      {
+        question: "Does it change anything on the pages?",
+        answer:
+          "No. Visible text, images, comments, annotations and form answers stay exactly as they are. If private details are printed on the page itself, use Redact PDF to black them out permanently before sharing.",
+      },
+      {
+        question: "Is my PDF uploaded to a server?",
+        answer:
+          "No. The file is read and cleaned entirely in your browser, so the original, with your name and details still in it, never leaves your device.",
+      },
+      {
+        question: "Can I remove metadata from a password-protected PDF?",
+        answer:
+          "Not directly. If the PDF needs a password to open, remove it first with the Unlock PDF tool using the password you know, then clean the metadata here. You can add a password back afterwards with Protect PDF.",
+      },
+      {
+        question: "Why does my cleaned PDF show no author or dates?",
+        answer:
+          "That is the point. The fields are removed rather than replaced, so Document Properties shows them empty. Some readers may still show the file name and size, which come from the file itself, not from metadata.",
+      },
+    ],
+    relatedSlugs: ["redact-pdf", "protect-pdf", "unlock-pdf"],
+  },
 
 ];

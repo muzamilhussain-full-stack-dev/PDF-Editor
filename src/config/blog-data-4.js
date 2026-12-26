@@ -817,4 +817,182 @@ export const BLOG_POSTS_PART_4 = [
       },
     ],
   },
+  {
+    slug: "fix-wrong-date-on-invoice-pdf",
+    title: "Wrong Date on Your Invoice PDF? Fix It Without Remaking the Invoice",
+    seoTitle: "Fix Wrong Date on Invoice PDF, Free",
+    metaDescription:
+      "Sent or saved an invoice with last month date or a wrong due date? Change the date in the PDF itself, check the copies hiding in footers, and resend a clean file.",
+    targetKeyword: "fix wrong date on invoice pdf",
+    secondaryKeywords: [
+      "change date on pdf invoice",
+      "edit due date in pdf",
+      "invoice pdf wrong month fix",
+      "change date in pdf free online",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-26",
+    readTime: "5 min read",
+    excerpt:
+      "The invoice is perfect except the date says last month, and the original file is gone. You do not need to rebuild it. Here is how to correct the date in the PDF and catch every copy.",
+    relatedToolSlug: "edit-pdf",
+    sections: [
+      {
+        heading: "First, Decide Which Fix You Actually Need",
+        paragraphs: [
+          "If you still have the Word, Excel or accounting file the invoice came from, change the date there and export a fresh PDF. That is always the cleanest route, because totals, invoice numbers and tax fields stay consistent.",
+          "If the PDF is all you have, which is common with templates, old invoices and files a colleague sent you, edit the date directly in the PDF. A date is ordinary text, so any editor that can change existing PDF text can fix it in place without touching the rest of the layout.",
+          "One boundary matters: only correct dates on documents you issued or are authorised to change, such as your own invoices, quotes and letters. If a bank, employer or university issued the document and its date is wrong, ask them for a corrected copy instead of altering their record.",
+        ],
+      },
+      {
+        heading: "Change the Date in Place",
+        paragraphs: [
+          "Open the invoice in Edit PDF, choose the edit text option, and click the date. The existing words become editable where they sit, so you can retype the correct date and keep the same font, size and position. Most large editors charge for editing existing text; here it is free.",
+          "Match the format the invoice already uses. If it says 03 Dec 2026, do not replace it with 12/03/2026, because day and month order reads differently in the USA and Europe and a swapped date creates a second problem. Keep leading zeros, month names and separators exactly as they were, and only change the numbers that are wrong.",
+          "Watch the line length. A longer month name can push text toward the margin because PDF lines do not rewrap like Word paragraphs. If September crowds the edge where May sat comfortably, use the short form Sep, or nudge the whole line left after editing.",
+        ],
+        bullets: [
+          "Issue date and due date are two different dates. Fix both, and check the gap between them still matches your payment terms.",
+          "If the due date moved, confirm any late fee or discount line that quotes a date still agrees with it.",
+          "Save as a new file name, for example invoice-1042-corrected.pdf, so the client can tell which copy replaces which.",
+        ],
+      },
+      {
+        heading: "Hunt the Other Copies of the Date",
+        paragraphs: [
+          "Invoices repeat dates in places people forget: the footer, a payment reference, the file name, and sometimes a line like valid until in the terms. Press Ctrl+F in a PDF reader and search for the old month and year, then search for the old year alone, to catch every copy before you resend.",
+          "Also check the invoice number. If it embeds the month, such as INV-2026-11-042 on a December invoice, decide whether your numbering rules allow it to stay or whether the number must change too. If you renumber, tell the client plainly so their accounts team does not pay the same invoice twice under two numbers.",
+          "When the corrected invoice goes out, say in one line what changed: corrected copy attached, date fixed to 26 December, amount unchanged. That single sentence prevents most accounts payable confusion.",
+        ],
+        tip: "Search the PDF for the old year before sending. One missed footer date is enough for a client to query the whole invoice.",
+      },
+      {
+        heading: "When the Date Will Not Edit",
+        paragraphs: [
+          "If clicking the date selects nothing, the invoice is probably a scan or a photo, so the page is a picture with no real text. Run OCR PDF first to add a text layer, then edit, or retype the whole invoice if it is short. Handwritten dates on scanned invoices cannot be edited as text at all.",
+          "If the date sits inside a box you can type in, it is a form field: click and type over it, no text editing needed. If the PDF asks for a password and it is your own file, Unlock PDF can open it with the known password so you can make the correction.",
+          "Very complex or rotated text is left untouched by design in many editors so the layout never breaks. A date printed sideways in a stamp is a sign to go back to the source file or reissue the invoice instead.",
+        ],
+      },
+      {
+        heading: "Stop It Happening Next Month",
+        paragraphs: [
+          "The usual cause is reusing last month invoice as a template and updating the amount but not the date. Before exporting, run a ten second check: date, due date, invoice number, client name, total. Those five fields cause nearly every corrected invoice.",
+          "If several corrected pages and attachments must go together, Merge PDF can combine the fixed invoice with your terms or delivery note into one file, and Compress PDF helps if the email or portal rejects the size.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I change the date on a PDF invoice for free?",
+        answer:
+          "Yes, if it is your own invoice. Open it in Edit PDF, click the date text and retype it in place, keeping the same format. Then search the file for the old month and year to catch footer or reference copies before resending.",
+      },
+      {
+        question: "Will the edited date look different from the rest?",
+        answer:
+          "Usually not. Editing existing text keeps the font, size and position of the original line. A much longer month name can crowd the margin, so use the short month form if space is tight.",
+      },
+      {
+        question: "The date will not select when I click it. Why?",
+        answer:
+          "The invoice is likely a scan, so the page is a picture without a text layer. Run OCR PDF first, then edit the recognised text, or reissue the invoice from its source file.",
+      },
+      {
+        question: "Should I change the invoice number as well?",
+        answer:
+          "Only if your numbering embeds the date and your records require it. If you renumber, tell the client clearly so they do not pay both copies. Keeping the same number with a corrected date is usually simpler.",
+      },
+    ],
+  },
+  {
+    slug: "remove-your-name-from-pdf-properties-before-sending",
+    title: "Your Name Is Hidden in Your PDF Properties. Check Before You Send",
+    seoTitle: "Remove Your Name From PDF Properties",
+    metaDescription:
+      "PDFs quietly carry author name, title and software details in their properties, even when the page shows none of it. See what yours reveals and clean it before sending.",
+    targetKeyword: "remove name from pdf properties",
+    secondaryKeywords: [
+      "pdf author name remove",
+      "check pdf metadata before sending",
+      "remove personal information from pdf",
+      "pdf properties author field",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-26",
+    readTime: "5 min read",
+    excerpt:
+      "A CV, quote or report can look anonymous on the page while its file properties announce your full name, your computer account and when you last edited it. Two minutes of checking fixes that.",
+    relatedToolSlug: "redact-pdf",
+    sections: [
+      {
+        heading: "What a PDF Reveals Without Showing It",
+        paragraphs: [
+          "Every PDF carries a small set of document properties: title, author, subject, keywords, the program that created it, and the dates it was created and last modified. None of this prints on the page, but anyone can read it in seconds through File, then Properties, in a free PDF reader.",
+          "The author field is the usual surprise. Word, Excel and LibreOffice fill it from the name on your account, which may be your full legal name, a former employee name on a shared office computer, or a family member name on a home laptop. A CV sent for blind screening, a quote sent under a business name, or a report sent by a team can all carry a personal name the sender never meant to share.",
+          "Titles leak too. A working title like final-offer-for-client-draft or a client surname typed into the document title stays in the properties even after the file is renamed. The file name itself is the third giveaway, so check all three before sending.",
+        ],
+      },
+      {
+        heading: "The Two Minute Check",
+        paragraphs: [
+          "Open the exact PDF you are about to send, not an earlier draft. In Adobe Acrobat Reader, Chrome or Edge, open the document properties, usually Ctrl+D on Windows or Command+D on a Mac, and read the title and author lines. On a Mac, Preview shows the same under Tools, then Show Inspector.",
+          "Then search the pages themselves. Press Ctrl+F and look for your surname, your email address and any client name that should not travel. Check headers and footers on the last page as well as the first, because templates love hiding contact details there.",
+          "Finally, look at comments and highlights if the file passed through other hands. Every sticky note records who wrote it, and a comment thread can reveal internal discussion that was never meant for the recipient.",
+        ],
+        bullets: [
+          "Properties: title, author, subject and keywords say nothing private.",
+          "Pages: Ctrl+F finds no surname, email or client name that should stay internal.",
+          "Comments: no sticky notes or highlights from reviewers remain.",
+          "File name: professional and free of client surnames or the word draft.",
+        ],
+      },
+      {
+        heading: "Clean It at the Source",
+        paragraphs: [
+          "The most reliable fix is before the PDF exists. In Word on Windows, open File, then Info, then Check for Issues, then Inspect Document, and remove Document Properties and Personal Information. When saving as PDF, open Options and untick the document properties box so the details do not come back.",
+          "In LibreOffice, clear the name under Tools, then Options, then User Data, or edit the document properties under File before exporting. Google Docs downloads usually carry little more than the document title, but check the result anyway, because the title itself may be the leak.",
+          "If the PDF already exists and the source is gone, a metadata cleaning step can clear the property fields from the file itself. Whichever route you use, reopen the cleaned copy and read its properties again. Trust the check, not the promise, because some tools change the visible author field while leaving a second hidden copy inside the file.",
+        ],
+        tip: "Always verify the copy you will actually attach. Cleaning a draft and then sending the original is the most common way this goes wrong.",
+      },
+      {
+        heading: "Properties Are Only Half the Problem",
+        paragraphs: [
+          "Clearing properties does nothing about private details printed on the pages. Account numbers, CNIC digits, phone numbers and addresses in the text need real removal, not a black rectangle drawn on top that leaves the words selectable underneath.",
+          "That is what Redact PDF is for: the covered content is removed from the file, not just hidden. For bank statements and ID copies, Smart Redact PDF can first find emails, phone and account numbers automatically so you can review each one before deleting. If the whole document is sensitive, Protect PDF adds a password so only the intended reader can open it.",
+          "And if a visible name or date on the page is simply wrong rather than private, Edit PDF can correct the existing text in place. Use redaction for secrets, editing for mistakes, and property cleaning for the hidden layer. They solve three different problems.",
+        ],
+      },
+      {
+        heading: "A Simple Habit for Every Send",
+        paragraphs: [
+          "Treat the properties check like checking the recipient address. It takes under a minute once it is routine: open properties, glance at title and author, Ctrl+F your surname, confirm the file name. CVs, quotes, invoices, legal drafts and anything leaving under a business or team name deserve it every time.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I see the author name inside a PDF?",
+        answer:
+          "Open the PDF and view its document properties, usually Ctrl+D on Windows or Command+D on a Mac in a PDF reader, or Tools then Show Inspector in Mac Preview. The author, title and dates are listed there.",
+      },
+      {
+        question: "Does renaming the file remove the author name?",
+        answer:
+          "No. The file name and the internal properties are separate. Renaming helps if the name itself was private, but the author and title fields inside the PDF stay until they are cleaned at the source or removed from the file.",
+      },
+      {
+        question: "I removed the author in Word but the PDF still shows it. Why?",
+        answer:
+          "The export step can re-add document properties. In Word, inspect the document and remove personal information, then untick the document properties option in the Save as PDF options, export again, and recheck the new file properties.",
+      },
+      {
+        question: "Does cleaning properties hide account numbers on the pages?",
+        answer:
+          "No. Properties are hidden data about the file; printed content is separate. Use Redact PDF to permanently remove sensitive details from the pages themselves, then check both layers before sending.",
+      },
+    ],
+  },
 ];

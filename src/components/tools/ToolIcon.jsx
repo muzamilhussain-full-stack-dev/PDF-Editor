@@ -38,6 +38,7 @@ import {
   AudioLines,
   ShieldAlert,
   BriefcaseBusiness,
+  FileX,
   FileText,
 } from "lucide-react";
 
@@ -81,6 +82,7 @@ const ICON_MAP = {
   AudioLines,
   ShieldAlert,
   BriefcaseBusiness,
+  FileX,
 };
 
 /** Saturated solid identity tile per tool, white icon, recognisable colour. */
@@ -123,6 +125,7 @@ export const TOOL_ACCENT_CLASSES = {
   "pdf-to-audio": "bg-fuchsia-600 text-white shadow-lg shadow-fuchsia-600/40",
   "smart-redact": "bg-neutral-900 text-white shadow-lg shadow-neutral-900/40",
   "cv-checker": "bg-emerald-600 text-white shadow-lg shadow-emerald-600/40",
+  "remove-pdf-metadata": "bg-slate-700 text-white shadow-lg shadow-slate-700/40",
 };
 
 /** Soft tinted card background per tool, for homepage/related cards. */
@@ -165,6 +168,7 @@ export const TOOL_TINT_CLASSES = {
   "pdf-to-audio": "bg-fuchsia-50 hover:border-fuchsia-300 dark:bg-fuchsia-500/10 dark:hover:border-fuchsia-400/50",
   "smart-redact": "bg-neutral-100 hover:border-neutral-400 dark:bg-neutral-500/10 dark:hover:border-neutral-400/50",
   "cv-checker": "bg-emerald-50 hover:border-emerald-300 dark:bg-emerald-500/10 dark:hover:border-emerald-400/50",
+  "remove-pdf-metadata": "bg-slate-100 hover:border-slate-400 dark:bg-slate-500/10 dark:hover:border-slate-400/50",
 };
 
 export function toolTintClass(slug) {
