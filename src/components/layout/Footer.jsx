@@ -53,7 +53,7 @@ export default function Footer() {
           {/* Brand & Privacy Summary */}
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="inline-flex items-center gap-1">
-              <img src="/logo.svg" alt="DocuPulce logo" className="h-10 w-10 -mr-1 rounded-2xl object-contain" />
+              <img src="/logo.svg" alt="DocuPulce logo, an orange document page with a white pulse line" className="h-10 w-10 -mr-1 rounded-2xl object-contain" />
               <span className="text-lg font-extrabold tracking-tight text-white">
                 Docu
                 <span className="text-tangerine-dream-500 dark:text-tangerine-dream-400">

@@ -56,7 +56,7 @@ const TOOL_CATEGORIES = [
   {
     id: "protect-video",
     label: "Protect & Video",
-    slugs: ["unlock-pdf", "protect-pdf", "redact-pdf", "protect-video", "compress-video", "extract-images-from-pdf"],
+    slugs: ["unlock-pdf", "protect-pdf", "redact-pdf", "remove-pdf-metadata", "protect-video", "compress-video", "extract-images-from-pdf"],
   },
 ];
 
@@ -120,7 +120,7 @@ export default function Navbar() {
           href="/"
           className="group flex items-center gap-1 focus:outline-none"
         >
-          <img src="/logo.svg" alt="DocuPulce logo" className="h-11 w-11 -mr-1 rounded-2xl object-contain" />
+          <img src="/logo.svg" alt="DocuPulce logo, an orange document page with a white pulse line" className="h-11 w-11 -mr-1 rounded-2xl object-contain" />
           <span className="text-xl font-extrabold tracking-tight text-ink">
             Docu
             <span className="text-tangerine-dream-500 dark:text-tangerine-dream-400">

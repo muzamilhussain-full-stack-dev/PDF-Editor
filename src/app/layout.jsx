@@ -94,6 +94,21 @@ export default function RootLayout({ children }) {
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9485659382351057"
           crossOrigin="anonymous"
         />
+        {/* Google Analytics (GA4) for DocuPulce. Measurement ID G-F4QRVYN7P8,
+            Google tag GTM-KJCHX4CZ. Counts visits and traffic sources only.
+            Document contents are never sent: tools run locally in the browser. */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-F4QRVYN7P8"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-F4QRVYN7P8');`,
+          }}
+        />
       </head>
       <body suppressHydrationWarning className="font-sans antialiased">
         <a

@@ -3,7 +3,7 @@ import { socialMetadata } from "@/lib/seo";
 
 const PRIVACY_TITLE = "Privacy Policy";
 const PRIVACY_DESCRIPTION =
-  "Read how DocuPulce protects your privacy: PDFs are processed locally in your browser, never uploaded, and how Google AdSense cookies are used.";
+  "Read how DocuPulce protects your privacy: PDFs are processed locally in your browser, never uploaded, and how Google Analytics and Google AdSense cookies are used.";
 
 export const metadata = {
   title: PRIVACY_TITLE,
@@ -26,7 +26,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm text-ink-muted">
-          Last updated: {SITE_CONFIG.lastUpdated} &bull; {SITE_CONFIG.name}
+          Last updated: 2026-12-27 &bull; {SITE_CONFIG.name}
         </p>
       </header>
 
@@ -80,8 +80,22 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-ink">
-            3. Advertising &amp; Tracking
+            3. Analytics &amp; Advertising
           </h2>
+          <p>
+            {SITE_CONFIG.name} uses Google Analytics to understand how many
+            people visit the site, which pages they open, and where visits
+            come from, for example Google search, social media, or another
+            website that links to us. Google Analytics sets cookies and
+            collects standard usage information such as pages viewed,
+            approximate location, device and browser type, and the referring
+            site. It never receives your document contents, file names, or
+            the results you download, because every tool runs locally in
+            your browser. You can block or clear analytics cookies in your
+            browser settings, and learn how Google uses information from
+            sites that use its services at
+            policies.google.com/technologies/partner-sites.
+          </p>
           <p>
             {SITE_CONFIG.name} uses Google AdSense to display advertisements.
             Google and its partners may use cookies, including the DoubleClick
@@ -106,7 +120,9 @@ export default function PrivacyPolicyPage() {
             ), so the site remembers your chosen appearance on your next
             visit. This value stays on your device, is not used for tracking
             or advertising, and can be cleared at any time through your
-            browser settings. Third-party advertising cookies from Google AdSense may be set as described above; you can block or clear cookies in your browser settings.
+            browser settings. Google Analytics and Google AdSense cookies
+            may also be set as described above; you can block or clear
+            cookies in your browser settings.
           </p>
         </section>
 
