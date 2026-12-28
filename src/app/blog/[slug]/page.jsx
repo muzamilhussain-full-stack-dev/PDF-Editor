@@ -49,6 +49,16 @@ const TOOL_LINK_PHRASES = {
   "ocr-pdf": ["OCR PDF", "scanned PDF to text"],
   "remove-signature-background": ["Remove Signature Background", "signature background remover"],
   "qr-code-generator": ["QR Code Generator", "qr code generator"],
+  "background-remover": ["Background Remover"],
+  "ai-image-upscaler": ["AI Image Upscaler"],
+  "ai-object-remover": ["AI Object Remover"],
+  "speech-to-text": ["Speech to Text"],
+  "ask-pdf": ["Ask PDF"],
+  "pdf-summarizer": ["AI PDF Summarizer"],
+  "pdf-to-audio": ["PDF to Audio"],
+  "smart-redact": ["Smart Redact PDF"],
+  "cv-checker": ["AI CV Checker"],
+  "remove-pdf-metadata": ["PDF Metadata Remover"],
 };
 
 function escapeRegExp(value) {
