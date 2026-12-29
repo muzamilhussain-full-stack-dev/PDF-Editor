@@ -324,4 +324,171 @@ export const BLOG_POSTS_PART_5 = [
         }
       ]
     },
+  {
+    slug: "update-resume-pdf-without-original-word-file",
+    title: "Lost the Word File? Update Your Resume PDF Directly",
+    seoTitle: "How to Update a Resume PDF Without the Word File",
+    metaDescription:
+      "Your only copy of your resume is a PDF and the Word or Canva file is gone. Here is how to update the job title, dates and contact details in the PDF itself, without wrecking the layout.",
+    targetKeyword: "update resume pdf without word file",
+    secondaryKeywords: [
+      "edit pdf resume directly",
+      "lost original resume file",
+      "change job title on cv pdf",
+      "edit cv pdf free online",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-29",
+    readTime: "5 min read",
+    excerpt:
+      "A recruiter wants an updated resume tonight, and all you have is last year's PDF. The good news: for most updates, you never needed the Word file at all.",
+    relatedToolSlug: "edit-pdf",
+    sections: [
+      {
+        heading: "First, Spend Two Minutes Looking for the Original",
+        paragraphs: [
+          "Before editing anything, check the places old files hide: Google Drive, OneDrive or iCloud including the trash folder, your email sent items from the last time you applied, and the account of whatever resume builder or template site made it. If the original turns up, edit that and export a fresh PDF. It is always the cleanest route, and you get your source file back for next time.",
+          "If it truly is gone, do not panic and do not rebuild from scratch yet. What you need to change decides the method. A new job title, corrected dates, a new phone number or one stronger bullet point are small, targeted changes, and a PDF handles those well. Rewriting half the resume or changing the whole design is a different job, and that one is faster in a word processor.",
+        ],
+      },
+      {
+        heading: "Why Converting to Word Often Makes It Worse",
+        paragraphs: [
+          "The usual advice is to convert the PDF back to Word, edit, and export again. On a plain one-column resume in a common font, that works. On a two-column design with a coloured sidebar, skill bars or tables, conversion usually shifts columns, swaps fonts and pushes content onto a second page, and you spend longer repairing the layout than the update itself would have taken.",
+          "PDF to Word is still useful when you want the text out of the file to reuse in a new template. Just go in expecting to check tables, spacing and page breaks afterwards, and keep the original PDF untouched so you can compare.",
+        ],
+      },
+      {
+        heading: "Edit the Existing Text Where It Sits",
+        paragraphs: [
+          "For targeted updates, open the resume in Edit PDF and use the edit text option. Click the job title, date or phone number itself and retype it in place. The existing words are replaced where they sit, keeping the font, size and position, so the design you liked survives exactly as it was. There is no white box patch and no shifted column, because nothing else on the page moves.",
+          "Work through the resume top to bottom in one pass: name and contact line first, then current job title and dates, then any bullet that mentions old numbers, and finally the skills list. Dates deserve a slow read, because an end date that still says Present on a job you left is the kind of detail recruiters notice. When you finish, search the file for your old phone number and old job title to confirm no copy survived in a footer or second page.",
+          "Two honest limits. A scanned or photographed resume is a picture with no real text to click, so it needs OCR PDF first to add a text layer, and even then every word should be proofread. And very complex or rotated text is left untouched so the layout never breaks. A normal resume exported from Word, Google Docs or Canva has real text and edits cleanly.",
+        ],
+        tip: "Save the updated copy with a clear name such as your-name-resume-2026.pdf, and keep the old PDF. Version names save you from sending last year's file by mistake.",
+      },
+      {
+        heading: "Adding a Whole New Job or Section",
+        paragraphs: [
+          "Adding lines is where PDF editing reaches its limit, because PDF text does not flow like a Word paragraph. Each line sits at a fixed position, so a new bullet will not push the section below it down by itself. If there is spare space at the bottom of the page, a new text box in a matching font size works fine. If the page is already full, shorten an older bullet to make room, or accept that this update is really a rebuild.",
+          "A practical middle path: make this update in the PDF so you can apply today, then rebuild the resume properly in Word or Google Docs when you have a quiet hour, using the updated PDF as your reference. From then on, keep the source file and the PDF together in the same folder.",
+        ],
+        bullets: [
+          "Small changes: edit the PDF text in place.",
+          "New job on a full page: shorten older content or rebuild.",
+          "Design change: rebuild in a word processor, export fresh.",
+          "After any route: proofread dates, phone and email once, slowly.",
+        ],
+      },
+      {
+        heading: "Before You Send It",
+        paragraphs: [
+          "Check the file the way a recruiter and an applicant tracking system will. Open it on your phone to confirm nothing is cut off, and confirm the text is still selectable, because systems that parse resumes need real text, not a picture. If you tailored the resume for a specific job advert, AI CV Checker compares your CV against the advert and lists missing keywords worth adding honestly.",
+          "Finally, look at the file size. A resume with a large photo can grow past portal limits, and Compress PDF brings it down without making the text blurry. Small, current and readable is the combination that gets opened.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I edit my resume if I only have the PDF?",
+        answer:
+          "Yes. If the PDF has real selectable text, which most resumes exported from Word, Google Docs or Canva do, you can click existing words in Edit PDF and retype them in place. The layout and fonts stay as they were.",
+      },
+      {
+        question: "Will recruiters be able to tell the PDF was edited?",
+        answer:
+          "Not from a clean in-place edit, because the replacement text keeps the same font, size and position as the original. Covering old text with a white box and typing over it is what shows, especially in print.",
+      },
+      {
+        question: "My resume PDF text cannot be selected. What now?",
+        answer:
+          "It is probably a scan or photo, so there is no text to edit yet. Run OCR PDF to add a text layer first, proofread every line, or rebuild the resume in a word processor using the scan as a reference.",
+      },
+      {
+        question: "Should I convert the PDF to Word instead?",
+        answer:
+          "Only if you want a new editable source file or a design change, and expect layout repairs on two-column designs. For a job title, dates or contact details, editing the PDF directly is faster and keeps the design intact.",
+      },
+    ],
+  },
+  {
+    slug: "add-page-numbers-to-pdf-skip-cover-page",
+    title: "Page Numbers on a PDF, but Not on the Cover Page",
+    seoTitle: "Add Page Numbers to PDF and Skip the Cover Page",
+    metaDescription:
+      "Reports, theses and proposals should not carry a number on the cover. Here is how to start PDF page numbering from page 2 or later, and decide whether the cover still counts.",
+    targetKeyword: "add page numbers to pdf skip first page",
+    secondaryKeywords: [
+      "page numbers starting from page 2 pdf",
+      "no page number on cover page",
+      "start page numbering later in pdf",
+      "number thesis pdf pages",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-29",
+    readTime: "5 min read",
+    excerpt:
+      "A number sitting on your cover page looks like a mistake, even when every other page is perfect. The fix is two small settings, and one decision most people get wrong.",
+    relatedToolSlug: "add-page-numbers",
+    sections: [
+      {
+        heading: "The One Decision: Does the Cover Count?",
+        paragraphs: [
+          "Every document with a cover follows one of two rules. Under the first, the cover counts as page 1 but shows no number, so the second page displays 2. This is common for business reports, where the numbers match the physical pages and a reader told to turn to page 5 lands on the fifth sheet. Under the second rule, the cover does not count at all, so the second page displays 1. Theses, dissertations and many university assignments use this, sometimes with roman numerals for the front matter before chapter one.",
+          "Neither rule is wrong, but mixing them up is. Check your assignment brief, company template or submission guidelines before numbering, because examiners and reviewers do notice, and renumbering after the contents page is written means fixing every reference too.",
+        ],
+      },
+      {
+        heading: "The Two Settings That Do the Work",
+        paragraphs: [
+          "Numbering tools split the job into two independent choices. The first is which page gets the first number: page 2 for a cover only, page 3 if there is a cover and a contents page, page 4 if a declaration or abstract page follows. The second is what that first number says: 1 if the front pages do not count, or the physical page number if they do.",
+          "A quick example makes it concrete. Take a 12-page report with a cover and a contents page. Start numbering on page 3 with the first number set to 1, and the last page shows 10. Start on page 3 with the first number set to 3, and the last page shows 12, matching the sheet count. Same document, same start page, different rule.",
+        ],
+        bullets: [
+          "Cover only, cover counts: start on page 2, first number 2.",
+          "Cover only, cover does not count: start on page 2, first number 1.",
+          "Cover plus contents, neither counts: start on page 3, first number 1.",
+          "Appendix numbered separately: finish the main numbering first, then number the appendix range with its own starting number.",
+        ],
+      },
+      {
+        heading: "Number the Finished PDF",
+        paragraphs: [
+          "If you still have the Word or Google Docs source, numbering there is cleaner because the numbers move with the text when you edit. When the PDF is final, or the source is gone, open it in Add Page Numbers, choose the position and format, set the page numbering should start from, and set the first number to match your rule. Bottom centre suits most reports; bottom right is easier to flip through in print. Formats such as Page 3 or 3 of 12 help readers who print single pages.",
+          "Preview the first numbered page and the last page before downloading. The first confirms the cover stayed clean and the count starts where you intended; the last confirms the total matches the rule you chose. If a footer or signature line already sits where the number lands, move the number to a corner rather than overlapping existing text.",
+          "One warning that saves real pain: number last. Adding or deleting a page after numbering throws every following number out, and the contents page references with them. Finish all edits, merge any appendices, remove blank pages, and only then stamp the numbers.",
+        ],
+        tip: "If your guidelines want roman numerals on front matter and normal numbers from chapter one, number the body in the PDF and add the roman numerals in the source document, or submit the front matter as its own file if the portal allows it.",
+      },
+      {
+        heading: "Common Problems and Their Causes",
+        paragraphs: [
+          "A number appearing on the cover usually means the start page was left at 1, or the PDF already had numbers baked in from Word and you have added a second set. Zoom into a body page: two numbers in different positions means the old set is part of the page content, and the clean fix is to re-export from the source without numbers, then stamp once.",
+          "Numbers that skip or repeat after a merged appendix point to pages added after numbering. Reorder or merge first with Merge PDF, check the order page by page, remove any stray blank sheets with Delete PDF Pages, and number the final file in one pass. If the document is scanned, the numbers still stamp on fine, but run OCR PDF first if readers also need to search the text.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I add page numbers to a PDF starting from page 2?",
+        answer:
+          "Open the PDF in Add Page Numbers, set numbering to start from page 2 so the cover stays blank, then choose the first number: 1 if the cover does not count, or 2 if it does. Preview, then download.",
+      },
+      {
+        question: "Should the second page show 1 or 2?",
+        answer:
+          "It depends on your guidelines. Business reports usually count the cover, so page two shows 2. Theses and many assignments do not count front matter, so the first body page shows 1. Check the brief before numbering.",
+      },
+      {
+        question: "Can I start numbering from page 3 or 4 instead?",
+        answer:
+          "Yes. Set the start page to 3 for a cover plus contents page, or later if declaration and abstract pages come first, and set the first number to match whether those pages count.",
+      },
+      {
+        question: "Why are there two page numbers on each page?",
+        answer:
+          "The PDF already had numbers from its source document, and a second set was stamped on top. Re-export the source without page numbers, then add one set to the final PDF.",
+      },
+    ],
+  },
 ];
