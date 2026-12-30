@@ -32,7 +32,6 @@ export const metadata = {
     // logo must be declared as a square PNG larger than 48x48.
     icon: [
       { url: "/icon", type: "image/png", sizes: "192x192" },
-      { url: "/logo.svg", type: "image/svg+xml", sizes: "any" },
     ],
     shortcut: [{ url: "/icon", type: "image/png", sizes: "192x192" }],
     apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],

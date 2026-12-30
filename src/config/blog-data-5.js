@@ -491,4 +491,164 @@ export const BLOG_POSTS_PART_5 = [
       },
     ],
   },
+  {
+    slug: "change-bank-details-on-invoice-pdf",
+    title: "Old Bank Details on Your Invoice PDF? Fix Them Before You Send",
+    seoTitle: "How to Change Bank Details on an Invoice PDF",
+    metaDescription:
+      "New bank account, wrong IBAN digit, or an old sort code on your invoice PDF means delayed or lost payment. Here is how to correct the payment details cleanly and safely.",
+    targetKeyword: "change bank details on invoice pdf",
+    secondaryKeywords: [
+      "wrong iban on invoice pdf",
+      "edit payment details on pdf invoice",
+      "update bank account on invoice",
+      "correct account number on pdf",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-30",
+    readTime: "5 min read",
+    excerpt:
+      "You changed banks, or one digit of the IBAN is wrong, and the invoice PDF is already made. Sending it as it is can send your payment to the wrong place, or nowhere at all.",
+    relatedToolSlug: "edit-pdf",
+    sections: [
+      {
+        heading: "Why This One Line Decides Whether You Get Paid",
+        paragraphs: [
+          "Payment details are the most acted-on lines on any invoice. A client copies the account number or IBAN exactly as printed, and their bank either rejects the transfer, which costs you days, or accepts it into a closed or wrong account, which can cost you weeks of recovery paperwork. One transposed digit is enough.",
+          "It happens constantly at year end and whenever someone switches banks for a better account, moves country, or starts invoicing through a new business account. The invoice template still carries the old details, and nobody notices until the money does not arrive.",
+        ],
+      },
+      {
+        heading: "Correct the Details in Place",
+        paragraphs: [
+          "If the invoice is your own document, correcting it is simple. Open the PDF in Edit PDF, choose the edit text option, and click the bank details lines themselves. The existing words become editable where they sit, so you can retype the account number, IBAN, sort code or SWIFT code while the font, size and layout stay exactly as they were. There is no white patch and nothing shifts, so the invoice still looks like the original your client expects.",
+          "Type long numbers slowly and in groups, the way banks print them, then read the finished line back against your bank app or statement, digit by digit. IBANs carry a built-in check, so many banking apps will reject a mistyped IBAN before sending, but plain account numbers often have no such safety net.",
+          "Two honest limits: a scanned invoice is a picture, so its text cannot be clicked until OCR PDF has added a text layer, and very complex or rotated text is left untouched so the layout never breaks. An invoice exported from accounting software, Word or Google Docs has real text and edits cleanly.",
+        ],
+        tip: "Search the finished PDF for the old account number before sending. Payment details often hide in a footer or a second page as well as the payment box.",
+      },
+      {
+        heading: "Tell the Client the Details Changed",
+        paragraphs: [
+          "This step matters as much as the edit. Invoice fraud works by emailing a client a convincing invoice with swapped bank details, so careful finance teams now treat any change of payment details as a warning sign. If you silently send corrected details, a good client may hold the payment while they check, and a careless one may pay the old account from their saved payee list.",
+          "Send one short message through a channel the client already trusts, ideally a phone call or a reply in your existing email thread, saying your bank details have changed and the new invoice replaces the old one. Ask them to delete the old payee details. That two-minute call is what separates a legitimate change from the fraud pattern, and it protects you if their inbox is ever compromised.",
+        ],
+        bullets: [
+          "Correct the PDF, then announce the change separately.",
+          "Ask the client to update or delete the saved payee.",
+          "Keep the invoice number the same, or mark it clearly as revised.",
+          "Never accept bank detail changes from an unexpected email yourself.",
+        ],
+      },
+      {
+        heading: "Fix the Source So It Never Happens Again",
+        paragraphs: [
+          "Editing this one PDF solves today. Then update the template, accounting software profile or saved document the invoice came from, because the next invoice will otherwise carry the same old details. While you are there, check the rest of the payment block: account holder name exactly as the bank holds it, bank name, and any payment reference instructions.",
+          "If old invoices with the wrong details are already sitting unpaid with clients, do not just send replacements quietly. Send the corrected invoice with a note explaining the change and ask them to confirm which version they will pay. A short paper trail now prevents a month of chasing later.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I change the bank details on an invoice PDF I already made?",
+        answer:
+          "Yes, if it is your own invoice and the PDF has real selectable text. Click the payment lines in Edit PDF and retype them in place, keeping the same font and layout, then tell the client the details changed.",
+      },
+      {
+        question: "What if the client already paid the wrong account?",
+        answer:
+          "Contact your bank and the client immediately. If the account is closed, the money usually returns on its own within days. If it went to someone else's account, both banks need to be involved quickly, and recovery is not guaranteed.",
+      },
+      {
+        question: "Will clients think a corrected invoice is fraud?",
+        answer:
+          "They might, and that caution is healthy, because swapped bank details are a common invoice scam. A quick call or a note in your existing email thread confirming the change resolves it and builds trust.",
+      },
+      {
+        question: "The bank details on my invoice cannot be clicked or selected. Why?",
+        answer:
+          "The invoice is probably a scan or photo, so the page is a picture with no real text. Run OCR PDF to add a text layer first and proofread every digit, or regenerate the invoice from your accounting software with the new details.",
+      },
+    ],
+  },
+  {
+    slug: "pdf-too-large-to-email-fix",
+    title: "PDF Too Large to Email? Get It Under the Limit",
+    seoTitle: "PDF Too Large to Email: How to Shrink It Under 25 MB",
+    metaDescription:
+      "Gmail stops at 25 MB and the receiving mailbox may allow far less. Here is how to shrink a PDF for email without making the text unreadable, and when to split it instead.",
+    targetKeyword: "pdf too large to email",
+    secondaryKeywords: [
+      "gmail attachment limit 25 mb pdf",
+      "reduce pdf size for email",
+      "send large pdf by email",
+      "pdf attachment too big fix",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-30",
+    readTime: "5 min read",
+    excerpt:
+      "The email bounces, or the attachment silently turns into a Drive link your client cannot open. The fix is usually two minutes, once you know which limit you are actually hitting.",
+    relatedToolSlug: "compress-pdf",
+    sections: [
+      {
+        heading: "There Are Two Limits, Not One",
+        paragraphs: [
+          "Personal Gmail allows 25 MB of attachments per message, counted across every file attached, not per file. Go over and Gmail does not refuse: it removes the attachment and inserts a Google Drive link instead, which fails quietly when the recipient has no access or works somewhere that blocks Drive.",
+          "The second limit is the one nobody sees. The receiving mailbox has its own cap, often 10 or 20 MB in company systems, and email encoding inflates attachments by roughly a third in transit. A 19 MB PDF can arrive as about 25 MB of mail. So aiming for 24.9 MB is aiming to bounce. A sensible target is under 18 MB for Gmail, and under 7 MB when you do not know the recipient's system at all.",
+        ],
+      },
+      {
+        heading: "Shrink the PDF First",
+        paragraphs: [
+          "Most oversized PDFs are large because of images: scanned pages, phone photos of documents, or a report full of screenshots. Open the file in Compress PDF and choose the balanced setting first. It reduces the image weight while keeping pages sharp enough to read and print, which is where nearly all the saving lives.",
+          "If the result is still too big, run the strong setting for the smallest file, then zoom into the smallest print and any signature before sending. If the recipient needs to copy or search the text, use the keep selectable text setting instead: it saves less, but the words stay real text rather than becoming part of a picture.",
+          "Check the total, not just the one file. Three PDFs of 9 MB each break the same limit as one of 27 MB, so compress the biggest attachment first and add the sizes up again before you hit send.",
+        ],
+        tip: "Name the smaller copy clearly, for example report-email.pdf, so nobody later mistakes the compressed version for the print original.",
+      },
+      {
+        heading: "When Compressing Is the Wrong Answer",
+        paragraphs: [
+          "Some PDFs must not be squeezed: signed contracts, detailed drawings, medical scans, anything where a softened page could change what the document proves. For those, Split PDF divides the file into parts that each fit, sent in separate emails with part numbers in the subject line. The pages stay exactly as they were; only the packaging changes.",
+          "Before either route, look for dead weight. Blank pages, duplicate scans and an appendix nobody asked for can be half the file. Delete PDF Pages removes them in seconds, and a shorter document is also a kinder one to receive.",
+        ],
+        bullets: [
+          "Scans and photo-heavy PDFs: compress, balanced first.",
+          "Text the recipient must copy: keep selectable text.",
+          "Signed or detailed documents: split, never squeeze.",
+          "Blank or duplicate pages: delete them before anything else.",
+        ],
+      },
+      {
+        heading: "Send It So It Actually Arrives",
+        paragraphs: [
+          "Attach the smaller file, then send a one-line follow-up through another channel if the document matters: a message saying the report is in their inbox. Company spam filters quietly quarantine large attachments, and silence looks exactly like being ignored.",
+          "If the file is still far too large after honest compression, a shared drive link is the right tool, with sharing set so the recipient can open it without requesting access. Just do not let Gmail make that decision for you mid-send, because the link it inserts carries your sharing settings, not the recipient's needs.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the Gmail attachment limit for a PDF?",
+        answer:
+          "25 MB per message on personal Gmail, shared across all attachments. Over that, Gmail swaps the attachment for a Google Drive link. Work and school accounts follow limits set by their administrator.",
+      },
+      {
+        question: "My PDF is under 25 MB but the email still bounced. Why?",
+        answer:
+          "Two usual reasons: email encoding inflates the file by about a third in transit, and the recipient's mailbox often allows less than Gmail does. Aim under 18 MB, or under 7 MB for unknown company inboxes.",
+      },
+      {
+        question: "Will compressing make my PDF text blurry?",
+        answer:
+          "The balanced setting keeps normal text and print readable because it mainly reduces image weight. The strong setting goes further, so check small print afterwards. The keep selectable text setting preserves real text when that matters more than size.",
+      },
+      {
+        question: "Should I split a large PDF or compress it?",
+        answer:
+          "Compress scans and photo-heavy files. Split signed contracts, drawings and anything that must stay byte-for-byte faithful, and send the parts in numbered emails.",
+      },
+    ],
+  },
 ];
