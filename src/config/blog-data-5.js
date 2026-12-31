@@ -651,4 +651,163 @@ export const BLOG_POSTS_PART_5 = [
       },
     ],
   },
+
+  {
+    slug: "fix-wrong-email-address-on-pdf",
+    title: "Wrong Email Address on Your PDF? Fix It Before Replies Go Nowhere",
+    seoTitle: "How to Fix a Wrong Email Address on a PDF",
+    metaDescription:
+      "One wrong letter in the email on your CV, invoice or quotation PDF sends every reply to a stranger or a dead inbox. Here is how to correct it cleanly in minutes.",
+    targetKeyword: "fix wrong email address on pdf",
+    secondaryKeywords: [
+      "change email address on pdf",
+      "wrong email on cv pdf",
+      "edit email in pdf free",
+      "correct contact email on invoice pdf",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-31",
+    readTime: "5 min read",
+    excerpt:
+      "A phone number with a wrong digit at least rings somebody. A wrong email fails silently, and you never learn that the job reply or the payment query went to the wrong inbox.",
+    relatedToolSlug: "edit-pdf",
+    sections: [
+      {
+        heading: "Why This One Line Matters More Than It Looks",
+        paragraphs: [
+          "Email addresses fail quietly. If the address on your CV has one letter wrong, the recruiter's reply either bounces, which makes you look careless, or lands in a stranger's inbox, which looks like silence. The same line on an invoice or quotation decides where payment questions, purchase orders and approvals get sent.",
+          "The usual causes are small: an old work address you no longer check, a personal address you replaced, or a typing slip in a long name. The document itself is fine, so remaking the whole PDF from scratch is wasted work. The line just needs correcting where it sits.",
+        ],
+      },
+      {
+        heading: "Correct the Address in Place",
+        paragraphs: [
+          "Open the file in Edit PDF and click directly on the email address. Existing text in a normal PDF is editable in place, so you can retype the address over the old one and keep the same position, size and layout. If the corrected address is longer than the old one, check that it still fits its line and does not run into the text beside it, and use the font size control to nudge it down a point if it looks crowded.",
+          "Check every place the address appears, not just the header. CVs often repeat contact details in a footer, invoices repeat them near the payment details, and quotations put them on the last page as well. Use your PDF viewer's find function on the old address before you finish, so no copy of it survives anywhere in the file.",
+        ],
+        tip: "Send yourself a test email at the corrected address, copied exactly as printed in the PDF. If it arrives, the address is right. This catches swapped letters that your eyes keep reading as correct.",
+      },
+      {
+        heading: "Two Traps to Check Before Sending",
+        paragraphs: [
+          "First, the clickable link. Many PDFs make the email address a link, and the link target is stored separately from the visible text. After correcting the text, download the file, open it, and click the address. If your mail app opens with the old address in the To field, the link still points at the old inbox. In that case, mention the correct address in your covering message as plain text, so the reader has a working route even if they click.",
+          "Second, scanned documents. If the PDF is a scan or a photo of a page, the address is part of a picture and cannot be clicked or retyped. Run OCR PDF first to make the text real, then correct it. Expect OCR to stumble on email addresses in particular, because dots, underscores and similar letters like l, I and 1 are easy to misread, so proofread the whole address character by character afterwards.",
+        ],
+        bullets: [
+          "Header, footer and last page: fix every copy of the address.",
+          "Click the downloaded file's email link and check where it points.",
+          "Scanned page: OCR PDF first, then proofread the address slowly.",
+          "Send yourself a test email at the printed address before sending.",
+        ],
+      },
+      {
+        heading: "When the PDF Is Already Sent",
+        paragraphs: [
+          "If the wrong version is already out, do not quietly hope. Send a short follow-up from the correct address saying the earlier PDF carried a wrong contact email, attach the corrected file, and name it clearly, for example with the word corrected in the file name. People forward the newest attachment, so make the newest one the right one.",
+          "For a job application, the same short note works and reads as careful rather than careless: one line, the corrected CV attached, no long apology. What loses interviews is not the typo, it is the reply that never reaches you.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I change the email address on a PDF without the original file?",
+        answer:
+          "Yes, if the PDF has real text. Open it in Edit PDF, click the address, and retype it in place. You do not need the Word file or the software that made the PDF.",
+      },
+      {
+        question: "I fixed the text but clicking the email still opens the old address. Why?",
+        answer:
+          "The clickable link inside a PDF is stored separately from the visible text, so the words can be corrected while the link still points at the old inbox. Test the link in the downloaded file, and put the correct address in your covering message as plain text if it still points the wrong way.",
+      },
+      {
+        question: "The email on my scanned CV cannot be clicked. How do I fix it?",
+        answer:
+          "A scanned page is a picture, so its text cannot be edited directly. Run OCR PDF to turn the picture into real text first, then correct the address, and proofread it character by character because OCR often misreads dots and underscores in emails.",
+      },
+      {
+        question: "Should I resend a CV or invoice that had a wrong email?",
+        answer:
+          "Yes. Send a one-line follow-up from the correct address with the corrected PDF attached and clearly named. Silence costs more than a short correction note.",
+      },
+    ],
+  },
+  {
+    slug: "insert-missing-page-into-pdf",
+    title: "A Page Is Missing From Your PDF? Insert It in the Right Place",
+    seoTitle: "How to Insert a Missing Page Into a PDF",
+    metaDescription:
+      "The scanner skipped a page, or the signed page never made it into the file. Here is how to insert the missing page into a PDF at the exact spot, without rescanning everything.",
+    targetKeyword: "insert missing page into pdf",
+    secondaryKeywords: [
+      "add page to pdf in middle",
+      "insert page into pdf free",
+      "pdf missing a page fix",
+      "add scanned page to pdf",
+    ],
+    category: "Trending Tips",
+    publishedAt: "2026-12-31",
+    readTime: "5 min read",
+    excerpt:
+      "Page 7 jumps straight to page 9, or the signed page is sitting in a separate file. You do not need to rebuild the document: split, insert, merge, done.",
+    relatedToolSlug: "merge-pdf",
+    sections: [
+      {
+        heading: "First, Work Out What Kind of Missing Page You Have",
+        paragraphs: [
+          "There are three common cases. The page exists in another PDF, for example a signed page returned separately. The page exists only on paper, so it needs scanning or photographing first. Or the page is genuinely blank space you want to add, for notes or to separate sections before printing double-sided.",
+          "Each case ends the same way, with the new page sitting between the right two pages of the main file. The reliable method uses two ordinary operations: cut the main PDF at the insertion point, then join the pieces back together with the new page in the middle. That keeps every original page exactly as it was, with its text still sharp and searchable.",
+        ],
+      },
+      {
+        heading: "The Split and Merge Method, Step by Step",
+        paragraphs: [
+          "Say the missing page belongs after page 6 of a 12-page document. Open the main file in Split PDF and extract pages 1-6 as one file, then extract pages 7-12 as a second file. If the missing page is in another PDF with extra pages around it, extract just that page from it the same way, so you hold three clean pieces: the front, the missing page, and the rest.",
+          "Then open Merge PDF, add the three files in order, front first, missing page second, rest last, and download the combined document. Check the join points by reading the last line before the inserted page and the first line after it. Sentence flow across the joins is the fastest proof that the page landed in the right place.",
+        ],
+        bullets: [
+          "Split the main PDF into the part before and the part after the gap.",
+          "Extract the missing page on its own if it sits inside another PDF.",
+          "Merge front, missing page, then rest, in that exact order.",
+          "Read across both joins to confirm the page is in the right spot.",
+        ],
+        tip: "Name the pieces clearly while you work, for example report-front.pdf, report-page-7.pdf and report-rest.pdf. Most insertion mistakes are really file-name mix-ups at the merge step.",
+      },
+      {
+        heading: "When the Missing Page Is Still on Paper",
+        paragraphs: [
+          "Photograph or scan the page flat, in good light, with the whole page inside the frame and no fingers or shadows over the text. Turn the photo into a one-page PDF with Image to PDF, choosing page sizing that matches the rest of the document, usually A4 or Letter, so the inserted page does not look shrunk or stretched beside its neighbours.",
+          "If the inserted page is rotated compared with the rest, fix that with Rotate PDF before merging, not after. And if the rest of the document has searchable text but the new page is a photo, the inserted page will not be searchable. That is fine for a signed page, but if readers need to search or copy its text, run OCR PDF on the one-page file before you merge it in.",
+        ],
+      },
+      {
+        heading: "Finish the Job Properly",
+        paragraphs: [
+          "Page numbers printed on the pages themselves will now be wrong after the insertion point, because the document has one more page than the numbers claim. If the numbers matter, remove the confusion by adding fresh ones with Add Page Numbers, which can start from the page and number you choose. If the old printed numbers are part of the content, for example in a contract that refers to page 9 by number, leave them and tell the reader a page was inserted, rather than renumbering a document other people cite.",
+          "Finally, open the finished file in Organize PDF and scroll the thumbnails from start to end. One visual pass catches duplicates, a page inserted twice, or a blank page that rode along from the scanner, and it takes less than a minute even on a long document.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I add a page in the middle of a PDF?",
+        answer:
+          "Split the PDF at the insertion point with Split PDF, so you have the part before the gap and the part after it. Then use Merge PDF to join front, new page and rest in that order. The original pages stay unchanged.",
+      },
+      {
+        question: "Can I insert a photo of a page into a PDF?",
+        answer:
+          "Yes. Turn the photo into a one-page PDF with Image to PDF, matching the page size of the main document, then merge it between the two halves. Rotate it first with Rotate PDF if it came out sideways.",
+      },
+      {
+        question: "Will inserting a page change the rest of my PDF?",
+        answer:
+          "No. Splitting and merging copy the existing pages as they are, so text stays sharp and searchable and the layout does not move. Only the page count changes.",
+      },
+      {
+        question: "The page numbers are wrong after inserting a page. What now?",
+        answer:
+          "Add fresh numbers with Add Page Numbers, which lets you choose the starting page and number. But if other documents refer to your pages by their printed numbers, keep the originals and note that a page was inserted instead.",
+      },
+    ],
+  },
 ];

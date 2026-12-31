@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/config/site-config";
 import { socialMetadata } from "@/lib/seo";
 
 const ABOUT_TITLE = "About Us, Privacy-First Browser PDF Toolkit";
-const ABOUT_DESCRIPTION = `Learn about ${SITE_CONFIG.name}'s mission to deliver fast, free, and 100% client-side PDF editing and document tools without server uploads.`;
+const ABOUT_DESCRIPTION = `DocuPulce was founded by Muzamil Hussain to deliver fast, free, and 100% client-side PDF editing and document tools without server uploads.`;
 
 export const metadata = {
   title: ABOUT_TITLE,
@@ -152,6 +152,28 @@ export default function AboutPage() {
       </header>
 
       <AboutHeroVisual />
+
+      <section className="mb-8 rounded-2xl border border-line bg-card p-6 sm:p-8">
+        <h2 className="text-xl font-bold text-ink">Meet the Founder</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+          DocuPulce was founded by <strong className="text-ink">Muzamil Hussain</strong>,
+          who builds and maintains the site as an independent project. It started
+          from a simple frustration: fixing one wrong word in a PDF, shrinking a
+          file for a job portal, or removing a photo background usually meant
+          uploading a private document to an unknown server, creating an account,
+          and then meeting a paywall at the download button.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+          So DocuPulce takes the opposite approach. Every tool, including the
+          AI tools, runs inside your own browser using open source models and
+          libraries that download to your device. Your files are never uploaded,
+          there is no sign-up, and the tools stay free because your device does
+          the work instead of an expensive cloud server. Muzamil reads the
+          feedback sent through the contact page and uses it to decide which
+          tools and guides to build next. You can reach him at
+          support@docupulce.dev.
+        </p>
+      </section>
 
       <div className="space-y-8">
         <section className="rounded-2xl border border-line bg-card p-6 sm:p-8">

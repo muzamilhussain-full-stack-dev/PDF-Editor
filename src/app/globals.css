@@ -420,33 +420,97 @@
   }
   .dp-btn-action:hover:not(:disabled) { background: var(--accent-cta-hover); transform: translateY(-1px); }
 
-  /* Before upload: big inviting drop zone */
+  /* Before upload: Split Professional (choice 3).
+     Desktop: left explains with ticks, right peach side uploads.
+     Mobile/tablet: one clean peach upload card. One shared style,
+     so every tool using .dp-dropzone gets the same design. */
   .dp-dropzone {
+    position: relative; overflow: hidden;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    min-height: 520px; text-align: center;
-    padding: 4rem 1.5rem; border-radius: 2rem;
-    border: 3px dashed #f0a49a;
-    background:
-      radial-gradient(circle at 8% 10%, rgba(245,166,35,.20) 0 70px, transparent 71px),
-      radial-gradient(circle at 94% 90%, rgba(59,130,246,.16) 0 90px, transparent 91px),
-      linear-gradient(165deg, #fffaf3, #fff3f1 55%, #f0f5ff);
-    transition: border-color .2s ease, transform .2s ease;
+    min-height: 380px; text-align: center; max-width: 1200px; margin-inline: auto;
+    padding: 2.75rem 2rem; border-radius: 2rem;
+    border: 1px solid #f3e2d8;
+    background: radial-gradient(560px 320px at 50% 18%, rgba(249,115,22,.14), transparent 68%), linear-gradient(180deg, #fffaf5, #fff0e4);
+    box-shadow: 0 28px 64px -30px rgba(15,30,58,.42), inset 0 1px 0 rgba(255,255,255,.9);
+    transition: border-color .2s ease, box-shadow .2s ease;
   }
-  .dark .dp-dropzone { border-color: #7a3a34; background: linear-gradient(165deg,#16264a,#1d1f3d 60%,#241a33); }
-  .dp-dropzone-idle:hover { border-color: var(--accent-cta); }
+  .dark .dp-dropzone { border-color: #7a3a34; background: linear-gradient(180deg,#1d1f3d,#241a33); }
+  .dp-dropzone-idle:hover { border-color: #f0a49a; }
   .dp-dropzone-icon {
-    margin: 0 auto 1.75rem; display: flex; height: 6.5rem; width: 6.5rem;
-    align-items: center; justify-content: center; border-radius: 1.75rem;
-    background: var(--accent-cta); color: #fff;
-    box-shadow: 0 20px 38px -14px rgba(230,58,46,.75);
-    transform: rotate(-4deg);
+    margin: 0 auto 1.15rem; display: flex; height: 5.75rem; width: 5.75rem;
+    align-items: center; justify-content: center; border-radius: 999px;
+    background: #fff; color: var(--accent-cta);
+    box-shadow: 0 20px 42px -16px rgba(230,58,46,.55), 0 0 0 10px rgba(249,115,22,.08);
   }
+  .dark .dp-dropzone-icon { background: #16264a; }
   .dp-dropzone-icon svg { height: 2.6rem; width: 2.6rem; }
+  .dp-dropzone > h2 { font-size: 1.85rem !important; line-height: 1.2; letter-spacing: -.01em; }
+  .dp-dropzone > div:has(.dp-btn-primary) { margin-top: 1.5rem !important; }
+  .dp-dropzone > div:last-child, .dp-dropzone > p:last-child { margin-top: 1.15rem !important; }
   @media (max-width: 639px) {
-    .dp-dropzone { min-height: 0; padding: 2rem 1rem; border-radius: 1.5rem; border-width: 2px; }
-    .dp-dropzone-icon { height: 4rem; width: 4rem; margin-bottom: 1rem; border-radius: 1.25rem; }
-    .dp-dropzone-icon svg { height: 1.75rem; width: 1.75rem; }
-    .dp-btn-primary { padding: .85rem 1.6rem; font-size: 1rem; }
+    .dp-dropzone { min-height: 360px; padding: 2.4rem 1.25rem; border-radius: 1.75rem; }
+    .dp-dropzone-icon { height: 5rem; width: 5rem; margin-bottom: 1.1rem; }
+    .dp-dropzone-icon svg { height: 2.3rem; width: 2.3rem; }
+    .dp-dropzone > h2 { font-size: 1.65rem !important; }
+    .dp-dropzone > div:has(.dp-btn-primary) { width: 100%; margin-top: 1.45rem !important; } .dp-dropzone .dp-btn-primary { width: 100%; justify-content: center; }
+    .dp-btn-primary { padding: 1.05rem 1.6rem; font-size: 1.05rem; }
+  }
+  @media (min-width: 900px) {
+    .dp-dropzone {
+      display: grid; grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto auto;
+      align-content: center; column-gap: 0; row-gap: .45rem;
+      min-height: 392px; padding: 2.75rem 0; text-align: left;
+      background: radial-gradient(520px 340px at 75% 42%, rgba(249,115,22,.16), transparent 68%), linear-gradient(90deg, var(--surface-card) 0 50%, #fff3e9 50% 100%);
+    }
+    .dark .dp-dropzone { background: linear-gradient(90deg, #121f3a 0 50%, #241a33 50% 100%); }
+    .dp-dropzone::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+      border-left: 2px dashed #f5c6a8;
+    }
+    .dark .dp-dropzone::before { border-left-color: #7a3a34; }
+    .dp-dropzone > * { grid-column: 1; padding-left: 3.5rem; padding-right: 3rem; }
+    .dp-dropzone > h2 {
+      grid-row: 1; align-self: end; margin: 0;
+      font-size: 2rem !important; line-height: 1.22; letter-spacing: -.01em;
+    }
+    .dp-dropzone > p { grid-row: 2; margin-left: 0 !important; margin-right: 0 !important; max-width: none !important; }
+    .dp-dropzone > p:first-of-type::after {
+      content: "\2713  Files stay on your device\A\2713  Free, no sign-up\A\2713  No watermark";
+      display: block; white-space: pre-line; margin-top: 1.1rem;
+      font-size: .92rem; font-weight: 700; line-height: 1.9; color: var(--text-ink, inherit);
+    }
+    /* Right upload cluster: generous premium size with balanced
+       breathing room, independent of the left explain column. */
+    .dp-dropzone > .dp-dropzone-icon {
+      position: absolute; left: 75%; top: calc(50% - 112px);
+      transform: translateX(-50%); margin: 0; padding: 0;
+    }
+    .dp-dropzone::after {
+      content: "Drop files here"; position: absolute;
+      left: 75%; top: calc(50% + 2px); transform: translateX(-50%);
+      white-space: nowrap; line-height: 1.3;
+      font-size: 1.25rem; font-weight: 800; color: var(--text-ink, inherit);
+    }
+    .dp-dropzone > div:has(.dp-btn-primary) {
+      position: absolute; left: 75%; top: calc(50% + 52px);
+      transform: translateX(-50%); text-align: center;
+      width: max-content; max-width: 48%;
+      padding-left: 1rem; padding-right: 1rem; margin-top: 0 !important;
+    }
+    /* Taller button block (e.g. Speech to Text while recording):
+       shift the whole cluster up so nothing clips at the bottom. */
+    .dp-dropzone:has(> div:has(.dp-btn-primary) > p) > .dp-dropzone-icon { top: calc(50% - 158px); }
+    .dp-dropzone:has(> div:has(.dp-btn-primary) > p)::after { top: calc(50% - 44px); }
+    .dp-dropzone:has(> div:has(.dp-btn-primary) > p) > div:has(.dp-btn-primary) { top: calc(50% + 6px); }
+    .dp-dropzone > div:last-child, .dp-dropzone > p:last-child {
+      grid-column: 1; grid-row: 4; justify-self: start; margin-top: 1rem !important;
+      margin-left: 3.5rem; padding-left: .875rem; padding-right: .875rem;
+    }
+    .dp-dropzone-start::after { content: "Start here"; }
+    /* Extra blocks some tools add (mic, sample, errors) stay on the
+       explain side, under the ticks, never breaking the split. */
+    .dp-dropzone > div:not(:has(.dp-btn-primary)):not(.dp-dropzone-icon):not(:last-child) { grid-row: 4; }
   }
 
   /* After upload: full dashboard workspace */

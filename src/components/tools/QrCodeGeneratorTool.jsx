@@ -199,7 +199,7 @@ export default function QrCodeGeneratorTool() {
   return (
     <div className="space-y-6">
       {!open ? (
-        <div className="dp-dropzone dp-dropzone-idle">
+        <div className="dp-dropzone dp-dropzone-idle dp-dropzone-start">
           <div className="dp-dropzone-icon">
             <QrCode className="h-8 w-8" aria-hidden="true" />
           </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, ShieldCheck, Lock, Cpu, ArrowRight, Check } from "lucide-react";
+import { ChevronRight, ShieldCheck, Lock, Cpu, ArrowRight, Check, Sparkles, Lightbulb, Info, BadgeCheck } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TOOLS_REGISTRY } from "@/config/tools-registry";
 import JsonLd from "@/components/seo/JsonLd";
@@ -7,6 +7,23 @@ import ToolIcon, { toolAccentClass, toolTintClass } from "@/components/tools/Too
 import { getBlogPostBySlug } from "@/config/blog-posts";
 import FeedbackCta from "@/components/layout/FeedbackCta";
 
+function splitIntoSmallParagraphs(text) {
+  if (!text) return [];
+  const sentences = text.match(/[^.!?]+[.!?]+["']?\s*/g) || [text];
+  const chunks = [];
+  for (let i = 0; i < sentences.length; i += 3) chunks.push(sentences.slice(i, i + 3).join("").trim());
+  return chunks.filter(Boolean);
+}
+const CARD_HEADINGS = [
+  { title: "Real examples", Icon: Sparkles },
+  { title: "How it helps", Icon: Lightbulb },
+  { title: "Good to know", Icon: Info },
+  { title: "Practical tips", Icon: Check },
+  { title: "Before you download", Icon: BadgeCheck },
+  { title: "Who it suits", Icon: Sparkles },
+  { title: "Worth checking", Icon: Info },
+  { title: "Honest limits", Icon: BadgeCheck },
+];
 export default function ToolPageShell({ tool, children }) {
   const relatedTools = (tool.relatedSlugs || [])
     .map((slug) => TOOLS_REGISTRY.find((item) => item.slug === slug))
@@ -14,6 +31,9 @@ export default function ToolPageShell({ tool, children }) {
 
   const toolUrl = `${SITE_CONFIG.url}/tools/${tool.slug}`;
   const guide = tool.guideSlug ? getBlogPostBySlug(tool.guideSlug) : null;
+  const paragraphs = splitIntoSmallParagraphs(tool.longDescription);
+  const introParagraph = paragraphs[0] || "";
+  const restParagraphs = paragraphs.slice(1);
 
   return (
     <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
@@ -67,10 +87,10 @@ export default function ToolPageShell({ tool, children }) {
           <h1 className="text-lg font-extrabold leading-tight tracking-tight text-ink sm:text-2xl sm:leading-snug">
             {tool.h1}
           </h1>
-          <p className="hidden max-w-3xl text-ink-muted sm:mt-0.5 sm:block sm:text-sm sm:leading-relaxed">
+          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-muted">
             {tool.shortDescription}
           </p>
-          <p className="hidden font-semibold text-tea-green-700 dark:text-tea-green-300 sm:mt-1 sm:inline-flex sm:items-center sm:gap-1.5 sm:text-xs">
+          <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-tea-green-700 dark:text-tea-green-300">
             <ShieldCheck className="sm:h-3.5 sm:w-3.5" aria-hidden="true" />
             <span>
               100% private, files are processed in your browser and never
@@ -79,6 +99,29 @@ export default function ToolPageShell({ tool, children }) {
           </p>
         </div>
       </header>
+
+
+      <section aria-label={`About ${tool.title} in short`} className="mb-4 grid gap-3 sm:mb-5 md:grid-cols-3">
+        {introParagraph ? (
+          <article className="rounded-2xl border border-line bg-card p-4 shadow-sm sm:p-5">
+            <h2 className="mb-1.5 flex items-center gap-2 text-sm font-bold text-ink"><Sparkles className="h-4 w-4 text-pearl-aqua-600" aria-hidden="true" /> In short</h2>
+            <p className="text-[13px] leading-relaxed text-ink-muted">{introParagraph}</p>
+          </article>
+        ) : null}
+        <article className="rounded-2xl border border-line bg-card p-4 shadow-sm sm:p-5">
+          <h2 className="mb-1.5 flex items-center gap-2 text-sm font-bold text-ink"><Lightbulb className="h-4 w-4 text-amber-500" aria-hidden="true" /> Good for</h2>
+          <ul className="space-y-1.5">
+            {(tool.useCases || []).slice(0, 3).map((useCase) => (
+              <li key={useCase} className="flex items-start gap-1.5 text-[13px] leading-snug text-ink-muted"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-tea-green-600" aria-hidden="true" /> {useCase}</li>
+            ))}
+          </ul>
+        </article>
+        <article className="rounded-2xl border border-line bg-card p-4 shadow-sm sm:p-5">
+          <h2 className="mb-1.5 flex items-center gap-2 text-sm font-bold text-ink"><Lock className="h-4 w-4 text-safe" aria-hidden="true" /> Private and free</h2>
+          <p className="text-[13px] leading-relaxed text-ink-muted">Your files stay on your device. Nothing is uploaded, there is no sign-up and no watermark.</p>
+          <p className="mt-2 text-[11px] font-medium text-ink-muted">Built by Muzamil Hussain, founder of DocuPulce.</p>
+        </article>
+      </section>
 
       {/* Interactive Tool Workspace */}
       <section
@@ -90,19 +133,32 @@ export default function ToolPageShell({ tool, children }) {
 
       {/* Guide content framed in the same panel design (all SEO text kept) */}
       <div className="dp-guide-panel">
-      {tool.longDescription ? (
-        <section aria-label={`About ${tool.title}`} className="mb-12 max-w-3xl">
-          <p className="text-base leading-relaxed text-ink-muted">
-            {tool.longDescription}
-          </p>
+      {restParagraphs.length > 0 ? (
+        <section aria-label={`More about ${tool.title}`} className="mb-10">
+          <h2 className="mb-1 text-xl font-bold tracking-tight text-ink sm:text-2xl">More about {tool.title}</h2>
+          <p className="mb-5 text-sm text-ink-muted">Small, honest notes. What it does well, and where its limits are.</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {restParagraphs.map((paragraph, index) => {
+              const { title, Icon } = CARD_HEADINGS[index % CARD_HEADINGS.length];
+              return (
+                <article key={index} className="rounded-2xl border border-line bg-card p-5 shadow-sm">
+                  <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-ink">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-pearl-aqua-500/15 text-pearl-aqua-700 dark:text-pearl-aqua-300"><Icon className="h-4 w-4" aria-hidden="true" /></span>
+                    {title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-ink-muted">{paragraph}</p>
+                </article>
+              );
+            })}
+          </div>
         </section>
       ) : null}
 
       {Array.isArray(tool.useCases) && tool.useCases.length > 0 ? (
-        <section aria-labelledby="common-uses-heading" className="mb-12">
+        <section aria-labelledby="common-uses-heading" className="mb-10">
           <h2
             id="common-uses-heading"
-            className="mb-6 text-2xl font-bold tracking-tight text-ink"
+            className="mb-4 text-xl font-bold tracking-tight text-ink sm:text-2xl"
           >
             Common Uses for {tool.title}
           </h2>
@@ -125,10 +181,10 @@ export default function ToolPageShell({ tool, children }) {
       ) : null}
 
       {/* How to Use Section */}
-      <section aria-labelledby="how-to-use-heading" className="mb-12">
+      <section aria-labelledby="how-to-use-heading" className="mb-10">
         <h2
           id="how-to-use-heading"
-          className="mb-6 text-2xl font-bold tracking-tight text-ink"
+          className="mb-4 text-xl font-bold tracking-tight text-ink sm:text-2xl"
         >
           How to Use {tool.title}
         </h2>
@@ -202,10 +258,10 @@ export default function ToolPageShell({ tool, children }) {
       </section>
 
       {/* Accessible FAQ Section */}
-      <section aria-labelledby="faq-heading" className="mb-12">
+      <section aria-labelledby="faq-heading" className="mb-10">
         <h2
           id="faq-heading"
-          className="mb-6 text-2xl font-bold tracking-tight text-ink"
+          className="mb-4 text-xl font-bold tracking-tight text-ink sm:text-2xl"
         >
           Frequently Asked Questions
         </h2>
@@ -230,12 +286,12 @@ export default function ToolPageShell({ tool, children }) {
         </div>
       </section>
 
-      <div className="mb-12">
+      <div className="mb-10">
         <FeedbackCta context={tool.title} />
       </div>
 
       {guide ? (
-        <section aria-label="Related guide" className="mb-12">
+        <section aria-label="Related guide" className="mb-10">
           <Link
             href={`/blog/${guide.slug}`}
             className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-card px-6 py-5 transition-all duration-200 hover:border-ink-muted/50 hover:shadow-[0_10px_30px_-12px_rgba(23,27,30,0.25)]"
@@ -261,7 +317,7 @@ export default function ToolPageShell({ tool, children }) {
         <section aria-labelledby="related-tools-heading">
           <h2
             id="related-tools-heading"
-            className="mb-6 text-2xl font-bold tracking-tight text-ink"
+            className="mb-4 text-xl font-bold tracking-tight text-ink sm:text-2xl"
           >
             Related PDF Tools
           </h2>
