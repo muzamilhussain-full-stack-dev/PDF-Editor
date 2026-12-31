@@ -12,7 +12,7 @@ export default function manifest() {
     icons: [
       {
         src: "/icon",
-        sizes: "192x192",
+        sizes: "480x480",
         type: "image/png",
         purpose: "any",
       },

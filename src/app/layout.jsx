@@ -31,9 +31,9 @@ export const metadata = {
     // PNG first: Google Search does not accept SVG favicons, so the exact
     // logo must be declared as a square PNG larger than 48x48.
     icon: [
-      { url: "/icon", type: "image/png", sizes: "192x192" },
+      { url: "/icon", type: "image/png", sizes: "480x480" },
     ],
-    shortcut: [{ url: "/icon", type: "image/png", sizes: "192x192" }],
+    shortcut: [{ url: "/icon", type: "image/png", sizes: "480x480" }],
     apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
   },
   authors: [{ name: SITE_CONFIG.author }],
